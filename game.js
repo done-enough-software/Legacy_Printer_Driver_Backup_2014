@@ -173,7 +173,7 @@ function renderChart(s) {
       labels,
       datasets: [
         { label: `${s.ticker} Close`, data: closes, borderColor: "#38bdf8", borderWidth: 2, pointRadius: 0, tension: 0.15 },
-        { label: `Volume POC (${s.technicals.volume_poc})`, data: pocLine, borderColor: "#fbbf24", borderWidth: 1.5, borderDash:, pointRadius: 0 }
+        { label: `Volume POC (${s.technicals.volume_poc})`, data: pocLine, borderColor: "#fbbf24", borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0 }
       ]
     },
     options: {
