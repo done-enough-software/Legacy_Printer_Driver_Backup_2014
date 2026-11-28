@@ -241,7 +241,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   }
   status.textContent = `Fetching live OHLCV for ${raw}...`;
   try {
-    const url = `https://corsproxy.io{encodeURIComponent(`https://yahoo.com{raw}?range=6mo&interval=1d`)}`;
+    const url = `https://corsproxy.io?/${encodeURIComponent(`https://yahoo.com{raw}?range=6mo&interval=1d`)}`;
     const data = await (await fetch(url)).json();
     const res = data.chart.result[0];
     const quotes = res.indicators.quote[0];
