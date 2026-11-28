@@ -218,7 +218,7 @@ def analyze_ticker(ticker: str, regime: str):
     bs, fin, cf = tk.balance_sheet, tk.financials, tk.cashflow
 
     def get_row(df, keys, col=0):
-        if df is None or df.empty or df.shape <= col:
+        if df is None or df.empty or df.shape[1] <= col:
             return None
         for k in keys:
             if k in df.index:
