@@ -1,0 +1,479 @@
+let telemetry = null;
+let selectedStock = null;
+let priceChart = null;
+const liveCache = {};
+
+const DEFAULT_SIM = {
+  mode: "TFSA",
+  drip: true,
+  cashCAD: 100000,
+  cashUSD: 100000,
+  positions: []
+};
+
+let simState = JSON.parse(localStorage.getItem("telemetry_sim_v1")) || structuredClone(DEFAULT_SIM);
+
+function saveSim() {
+  localStorage.setItem("telemetry_sim_v1", JSON.stringify(simState));
+  renderSimulator();
+}
+
+async function init() {
+  try {
+    const res = await fetch(`data.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error("data.json not generated yet");
+    telemetry = await res.json();
+    document.getElementById("lastUpdated").textContent = `Last synced: ${telemetry.updated_utc}`;
+    telemetry.watchlist.forEach(s => { liveCache[s.ticker] = s; });
+    renderMacro();
+    renderWatchlist();
+    if (telemetry.watchlist.length > 0) selectStock(telemetry.watchlist[0]);
+  } catch (err) {
+    document.getElementById("lastUpdated").textContent = "Run the 'Sync Market Telemetry' GitHub Action once to generate data.json.";
+  }
+  renderSimulator();
+}
+
+function renderMacro() {
+  const m = telemetry.macro;
+  const fg = m.fear_greed;
+  const b = m.bonds_credit;
+  const ca = m.canada;
+
+  const regimeColor = m.regime === "BULL" ? "text-emerald-400 border-emerald-700/60"
+    : m.regime === "BEAR" ? "text-rose-400 border-rose-700/60"
+    : "text-amber-400 border-amber-700/60";
+
+  document.getElementById("macroBar").innerHTML = `
+    <div class="bg-slate-900 border ${regimeColor} rounded-xl p-3.5">
+      <div class="text-[11px] uppercase text-slate-400">Market Regime</div>
+      <div class="text-lg font-extrabold mt-0.5">${m.regime}</div>
+      <p class="text-[11px] text-slate-300 mt-1 leading-snug">${m.regime_note}</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+      <div class="text-[11px] uppercase text-slate-400">5-Factor Fear & Greed</div>
+      <div class="text-lg font-extrabold text-white mt-0.5">${fg.score} / 100 <span class="text-xs font-normal text-slate-300">(${fg.label})</span></div>
+      <p class="text-[11px] text-slate-400 mt-1">VIX: ${m.vix} • SPX: ${m.spx} (200SMA: ${m.spx_200sma})</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+      <div class="text-[11px] uppercase text-slate-400">Bonds & Credit Spreads</div>
+      <div class="text-sm font-bold text-white mt-1">HYG/IEF: ${b.hyg_ief_ratio ?? "N/A"} (${b.hyg_ief_20d_pct}%)</div>
+      <p class="text-[11px] text-slate-400 mt-1">US 10Y: ${b.us_10y ?? "N/A"}% • 10Y-3M: ${b.curve_10y_3m ?? "N/A"} • Corr60d: ${b.stock_bond_corr_60d ?? "N/A"}</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+      <div class="text-[11px] uppercase text-slate-400">Canada / BoC & FX</div>
+      <div class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate ?? "N/A"}%</div>
+      <p class="text-[11px] text-slate-400 mt-1">USD/CAD: ${ca.usdcad} • TSX: ${m.tsx}</p>
+    </div>
+  `;
+}
+
+function renderWatchlist() {
+  const divOnly = document.getElementById("divOnlyToggle").checked;
+  const items = Object.values(liveCache).filter(s => !divOnly || s.dividend.is_payer);
+
+  document.getElementById("watchlistGrid").innerHTML = items.map(s => {
+    const safeBadge = s.safety.passed
+      ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">SAFE</span>`
+      : `<span class="bg-rose-950 text-rose-400 border border-rose-700/50 px-2 py-0.5 rounded text-[10px] font-bold">FLAG</span>`;
+    const chgColor = s.chg_pct >= 0 ? "text-emerald-400" : "text-rose-400";
+    return `
+      <div onclick="selectStockByTicker('${s.ticker}')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 rounded-xl p-4 transition space-y-2">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="font-bold text-white text-base">${s.ticker} ${safeBadge}</div>
+            <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-white">${s.price} ${s.currency}</div>
+            <div class="text-xs ${chgColor}">${s.chg_pct >= 0 ? "+" : ""}${s.chg_pct}%</div>
+          </div>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-800/80">
+          <span>MoS: <strong class="${s.valuation.margin_of_safety_pct >= 0 ? "text-emerald-400" : "text-slate-300"}">${s.valuation.margin_of_safety_pct}%</strong></span>
+          <span>Div: <strong>${s.dividend.yield_pct}%</strong></span>
+          <span>F-Score: <strong>${s.safety.piotroski_f}/9</strong></span>
+        </div>
+        <div class="flex justify-between text-[10px] pt-1">
+          <span class="px-2 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">Track A: ${s.technicals.track_a}</span>
+          <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-800">Track B: ${s.technicals.track_b}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function selectStockByTicker(tk) {
+  if (liveCache[tk]) selectStock(liveCache[tk]);
+}
+function selectStock(s) {
+  selectedStock = s;
+  const panel = document.getElementById("detailPanel");
+  panel.classList.remove("hidden");
+
+  document.getElementById("detTitle").textContent = `${s.ticker} — ${s.name}`;
+  document.getElementById("detSub").textContent = `${s.sector} • ${s.safety.sec_audit.jurisdiction} • Ex-Div: ${s.dividend.ex_div_date ?? "N/A"} • Earnings: ${s.catalysts.earnings_date ?? "N/A"}`;
+  document.getElementById("detPrice").textContent = `${s.price} ${s.currency}`;
+  document.getElementById("detIntrinsic").textContent = `Intrinsic (${s.valuation.model}): ${s.valuation.intrinsic_value} ${s.currency} (MoS: ${s.valuation.margin_of_safety_pct}%)`;
+
+  const badge = document.getElementById("detSafetyBadge");
+  if (s.safety.passed) {
+    badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-700";
+    badge.textContent = "ALL SAFETY CHECKS PASSED";
+  } else {
+    badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-950 text-rose-400 border border-rose-700";
+    badge.textContent = `WARNING: ${s.safety.issues.join(" | ")}`;
+  }
+
+  document.getElementById("detMetricsGrid").innerHTML = `
+    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+      <div class="font-bold text-white text-sm">1. Defense & Audit Gate</div>
+      <div>Altman Z-Score: <strong>${s.safety.altman_z ?? "N/A (Financial/Bank)"}</strong></div>
+      <div>Piotroski F-Score: <strong>${s.safety.piotroski_f} / 9</strong></div>
+      <div>Beneish Accrual Flag: <strong>${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong></div>
+      <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
+      <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
+    </div>
+    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+      <div class="font-bold text-white text-sm">2. Quality & Intrinsic Value</div>
+      <div>Buffett Quality Score: <strong>${s.valuation.buffett_score} / 100</strong></div>
+      <div>Fisher Growth Score: <strong>${s.valuation.fisher_score} / 100</strong></div>
+      <div>Greenblatt Magic Score: <strong>${s.valuation.greenblatt_score} / 100</strong></div>
+      <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong></div>
+      <div class="text-slate-400 pt-1">Analyst Buy/Sell ratings excluded</div>
+    </div>
+    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+      <div class="font-bold text-white text-sm">3. Technicals & Volume POC</div>
+      <div>50-SMA / 200-SMA: <strong>${s.technicals.sma50} / ${s.technicals.sma200}</strong></div>
+      <div>RSI(2) / RSI(14) / ATR(14): <strong>${s.technicals.rsi2} / ${s.technicals.rsi14} / ${s.technicals.atr14}</strong></div>
+      <div>Volume Profile POC: <strong class="text-amber-400">${s.technicals.volume_poc}</strong></div>
+      <div>Darvas 20D Box: <strong>${s.technicals.darvas_low} – ${s.technicals.darvas_high}</strong></div>
+      <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
+    </div>
+  `;
+
+  // Pre-fill simulator ticket for convenience
+  document.getElementById("ordTicker").value = s.ticker;
+  document.getElementById("ordPrice").value = s.price;
+  document.getElementById("ordCurrency").value = s.currency === "CAD" ? "CAD" : "USD";
+
+  renderChart(s);
+}
+
+function renderChart(s) {
+  const ctx = document.getElementById("priceChart").getContext("2d");
+  if (priceChart) priceChart.destroy();
+  const labels = s.ohlcv.map(b => b.d);
+  const closes = s.ohlcv.map(b => b.c);
+  const pocLine = s.ohlcv.map(() => s.technicals.volume_poc);
+
+  priceChart = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: `${s.ticker} Close`, data: closes, borderColor: "#38bdf8", borderWidth: 2, pointRadius: 0, tension: 0.15 },
+        { label: `Volume POC (${s.technicals.volume_poc})`, data: pocLine, borderColor: "#fbbf24", borderWidth: 1.5, borderDash:, pointRadius: 0 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } },
+      scales: {
+        x: { ticks: { color: "#64748b", maxTicksLimit: 8 }, grid: { color: "#1e293b" } },
+        y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+      }
+    }
+  });
+}
+
+document.getElementById("btnRunBacktest").addEventListener("click", () => {
+  if (!selectedStock) return;
+  const strat = document.getElementById("btStrategy").value;
+  const bars = selectedStock.ohlcv;
+  let cash = 10000, shares = 0, trades = 0, wins = 0, entryPrice = 0, peak = 10000, maxDD = 0;
+
+  for (let i = 5; i < bars.length; i++) {
+    const c = bars[i].c;
+    const prevHigh = Math.max(...bars.slice(i - 5, i).map(b => b.h));
+    const prevLow = Math.min(...bars.slice(i - 5, i).map(b => b.l));
+
+    if (shares === 0) {
+      const enter = strat === "trackA" ? (c <= prevLow * 1.005) : (c >= prevHigh);
+      if (enter) {
+        shares = Math.floor(cash / c);
+        entryPrice = c;
+        cash -= shares * c;
+        trades++;
+      }
+    } else {
+      const exit = strat === "trackA" ? (c >= entryPrice * 1.03 || c <= entryPrice * 0.96) : (c <= prevLow);
+      if (exit) {
+        cash += shares * c;
+        if (c > entryPrice) wins++;
+        shares = 0;
+      }
+    }
+    const equity = cash + shares * c;
+    if (equity > peak) peak = equity;
+    const dd = ((peak - equity) / peak) * 100;
+    if (dd > maxDD) maxDD = dd;
+  }
+  const finalEq = cash + shares * bars[bars.length - 1].c;
+  const retPct = (((finalEq - 10000) / 10000) * 100).toFixed(2);
+  const winRate = trades > 0 ? Math.round((wins / trades) * 100) : 0;
+
+  document.getElementById("btResults").innerHTML = `
+    <div>Return (90D): <strong class="${retPct >= 0 ? "text-emerald-400" : "text-rose-400"}">${retPct}%</strong></div>
+    <div>Closed Trades: <strong>${trades}</strong> (Win Rate: <strong>${winRate}%</strong>)</div>
+    <div>Max Drawdown: <strong class="text-amber-400">${maxDD.toFixed(2)}%</strong></div>
+  `;
+});
+
+document.getElementById("btnLookup").addEventListener("click", async () => {
+  const raw = document.getElementById("tickerInput").value.trim().toUpperCase();
+  const status = document.getElementById("lookupStatus");
+  if (!raw) return;
+  if (liveCache[raw]) {
+    selectStock(liveCache[raw]);
+    status.textContent = `Loaded ${raw} from cache.`;
+    return;
+  }
+  status.textContent = `Fetching live OHLCV for ${raw}...`;
+  try {
+    const url = `https://corsproxy.io{encodeURIComponent(`https://yahoo.com{raw}?range=6mo&interval=1d`)}`;
+    const data = await (await fetch(url)).json();
+    const res = data.chart.result[0];
+    const quotes = res.indicators.quote[0];
+    const ohlcv = res.timestamp.map((t, idx) => ({
+      d: new Date(t * 1000).toISOString().slice(0, 10),
+      o: +(quotes.open[idx] || 0).toFixed(2),
+      h: +(quotes.high[idx] || 0).toFixed(2),
+      l: +(quotes.low[idx] || 0).toFixed(2),
+      c: +(quotes.close[idx] || 0).toFixed(2),
+      v: quotes.volume[idx] || 0
+    })).filter(b => b.c > 0).slice(-90);
+
+    const last = ohlcv[ohlcv.length - 1].c;
+    const prev = ohlcv[ohlcv.length - 2].c;
+    const closes = ohlcv.map(b => b.c);
+    const sma50 = +(closes.slice(-50).reduce((a, b) => a + b, 0) / Math.min(50, closes.length)).toFixed(2);
+    const cur = res.meta.currency || (raw.endsWith(".TO") ? "CAD" : "USD");
+
+    const adhoc = {
+      ticker: raw, name: res.meta.longName || raw, currency: cur, sector: "On-Demand Lookup",
+      price: last, chg_pct: +(((last / prev) - 1) * 100).toFixed(2),
+      dividend: { is_payer: false, yield_pct: 0, annual_rate: 0, payout_ratio: 0, ex_div_date: null },
+      catalysts: { earnings_date: null },
+      safety: { passed: true, issues: [], altman_z: null, piotroski_f: "N/A", beneish_flag: false,
+                sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "On-demand lightweight quote" } },
+      valuation: { model: "Live Price Action Only", intrinsic_value: last, margin_of_safety_pct: 0,
+                   buffett_score: "-", fisher_score: "-", greenblatt_score: "-" },
+      technicals: { sma50, sma200: sma50, rsi2: 50, rsi14: 50, atr14: +(last * 0.02).toFixed(2),
+                    high_52w: Math.max(...ohlcv.map(b => b.h)), low_52w: Math.min(...ohlcv.map(b => b.l)),
+                    darvas_high: Math.max(...ohlcv.slice(-20).map(b => b.h)), darvas_low: Math.min(...ohlcv.slice(-20).map(b => b.l)),
+                    volume_poc: sma50, track_a: last <= sma50 ? "PULLBACK ZONE" : "WAIT", track_b: "ON-DEMAND" },
+      ohlcv
+    };
+    liveCache[raw] = adhoc;
+    renderWatchlist();
+    selectStock(adhoc);
+    status.textContent = `Loaded live chart & backtester for ${raw}.`;
+  } catch (e) {
+    status.textContent = `Could not fetch ${raw}. Check ticker symbol (use .TO for TSX).`;
+  }
+});
+          function renderSimulator() {
+  document.getElementById("acctMode").value = simState.mode;
+  document.getElementById("dripToggle").checked = simState.drip;
+
+  let mktValCAD = 0, mktValUSD = 0;
+  simState.positions.forEach(p => {
+    const live = liveCache[p.ticker]?.price ?? p.avgCost;
+    const mult = (p.side === "BUY_CALL" || p.side === "BUY_PUT") ? 100 : 1;
+    const val = p.side === "SHORT_STOCK" ? (p.avgCost - live) * p.qty : live * p.qty * mult;
+    if (p.currency === "CAD") mktValCAD += val;
+    else mktValUSD += val;
+  });
+
+  document.getElementById("simBalances").innerHTML = `
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+      <div class="text-slate-400">Cash (CAD)</div>
+      <div class="text-base font-bold text-white">$${simState.cashCAD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+    </div>
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+      <div class="text-slate-400">Cash (USD)</div>
+      <div class="text-base font-bold text-white">$${simState.cashUSD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+    </div>
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+      <div class="text-slate-400">Positions Value (CAD)</div>
+      <div class="text-base font-bold text-emerald-400">$${mktValCAD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+    </div>
+    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+      <div class="text-slate-400">Positions Value (USD)</div>
+      <div class="text-base font-bold text-sky-400">$${mktValUSD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+    </div>
+  `;
+
+  const tbody = document.getElementById("positionsBody");
+  if (simState.positions.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="py-3 text-slate-500 text-center">No open positions yet. Select a stock above or enter a trade.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = simState.positions.map((p, idx) => {
+    const live = liveCache[p.ticker]?.price ?? p.avgCost;
+    const mult = (p.side === "BUY_CALL" || p.side === "BUY_PUT") ? 100 : 1;
+    const pnl = p.side === "SHORT_STOCK"
+      ? (p.avgCost - live) * p.qty
+      : (live - p.avgCost) * p.qty * mult;
+    const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
+    return `
+      <tr>
+        <td class="py-2 font-bold text-white">${p.ticker} <span class="text-[10px] text-slate-400">(${p.currency})</span></td>
+        <td class="py-2">${p.side.replace("_", " ")}</td>
+        <td class="py-2">${p.qty}</td>
+        <td class="py-2">${p.avgCost.toFixed(2)}</td>
+        <td class="py-2">${live.toFixed(2)}</td>
+        <td class="py-2 font-bold ${pnlColor}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}</td>
+        <td class="py-2 space-x-1">
+          ${p.side === "BUY_STOCK" ? `<button onclick="payDiv(${idx})" class="bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 px-2 py-0.5 rounded text-[10px]">+Div</button>` : ""}
+          ${p.side === "BUY_STOCK" ? `<button onclick="splitStock(${idx})" class="bg-sky-900/60 hover:bg-sky-800 text-sky-200 px-2 py-0.5 rounded text-[10px]">2:1 Split</button>` : ""}
+          <button onclick="closePos(${idx})" class="bg-slate-800 hover:bg-slate-700 text-white px-2 py-0.5 rounded text-[10px]">Close</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+document.getElementById("btnPlaceOrder").addEventListener("click", () => {
+  const ticker = document.getElementById("ordTicker").value.trim().toUpperCase();
+  const type = document.getElementById("ordType").value;
+  const qty = parseFloat(document.getElementById("ordQty").value);
+  const price = parseFloat(document.getElementById("ordPrice").value);
+  const currency = document.getElementById("ordCurrency").value;
+  const msg = document.getElementById("ordMsg");
+
+  if (!ticker || isNaN(qty) || qty <= 0 || isNaN(price) || price <= 0) {
+    msg.textContent = "Enter a valid ticker, quantity, and price.";
+    return;
+  }
+  if (simState.mode === "TFSA" && (type === "SHORT_STOCK" || type === "BUY_CALL" || type === "BUY_PUT")) {
+    msg.textContent = "TFSA Rule Block: Short selling & speculative options are restricted in TFSA mode. Switch to Margin Mode.";
+    return;
+  }
+
+  const mult = (type === "BUY_CALL" || type === "BUY_PUT") ? 100 : 1;
+  const total = qty * price * mult;
+  const cashKey = currency === "CAD" ? "cashCAD" : "cashUSD";
+
+  if (type === "SELL_STOCK") {
+    const pos = simState.positions.find(p => p.ticker === ticker && p.side === "BUY_STOCK" && p.currency === currency);
+    if (!pos || pos.qty < qty) {
+      msg.textContent = `Not enough ${ticker} shares in ${currency} account to sell.`;
+      return;
+    }
+    pos.qty -= qty;
+    simState[cashKey] += total;
+    if (pos.qty === 0) simState.positions = simState.positions.filter(p => p !== pos);
+    msg.textContent = `Sold ${qty} ${ticker} @ ${price} ${currency}.`;
+  } else {
+    if (simState[cashKey] < total) {
+      msg.textContent = `Insufficient ${currency} cash ($${simState[cashKey].toFixed(2)} available).`;
+      return;
+    }
+    simState[cashKey] -= total;
+    const existing = simState.positions.find(p => p.ticker === ticker && p.side === type && p.currency === currency);
+    if (existing) {
+      existing.avgCost = ((existing.avgCost * existing.qty) + (price * qty)) / (existing.qty + qty);
+      existing.qty += qty;
+    } else {
+      simState.positions.push({ ticker, side: type, qty, avgCost: price, currency });
+    }
+    msg.textContent = `Executed ${type.replace("_", " ")} ${qty} ${ticker} @ ${price} ${currency}.`;
+  }
+  saveSim();
+});
+
+function closePos(idx) {
+  const p = simState.positions[idx];
+  const live = liveCache[p.ticker]?.price ?? p.avgCost;
+  const mult = (p.side === "BUY_CALL" || p.side === "BUY_PUT") ? 100 : 1;
+  const cashKey = p.currency === "CAD" ? "cashCAD" : "cashUSD";
+
+  if (p.side === "SHORT_STOCK") {
+    simState[cashKey] += (p.avgCost * p.qty) + ((p.avgCost - live) * p.qty);
+  } else {
+    simState[cashKey] += live * p.qty * mult;
+  }
+  simState.positions.splice(idx, 1);
+  saveSim();
+}
+
+function payDiv(idx) {
+  const p = simState.positions[idx];
+  const live = liveCache[p.ticker]?.price ?? p.avgCost;
+  const annual = liveCache[p.ticker]?.dividend?.annual_rate || (live * 0.04);
+  const qtrDiv = (annual / 4) * p.qty;
+  if (simState.drip) {
+    const newShares = qtrDiv / live;
+    p.qty = +(p.qty + newShares).toFixed(4);
+    document.getElementById("ordMsg").textContent = `DRIP: Reinvested $${qtrDiv.toFixed(2)} into +${newShares.toFixed(4)} shares of ${p.ticker}.`;
+  } else {
+    const cashKey = p.currency === "CAD" ? "cashCAD" : "cashUSD";
+    simState[cashKey] += qtrDiv;
+    document.getElementById("ordMsg").textContent = `Dividend Cash: Credited +$${qtrDiv.toFixed(2)} ${p.currency} from ${p.ticker}.`;
+  }
+  saveSim();
+}
+
+function splitStock(idx) {
+  const p = simState.positions[idx];
+  p.qty = +(p.qty * 2).toFixed(4);
+  p.avgCost = +(p.avgCost / 2).toFixed(4);
+  document.getElementById("ordMsg").textContent = `2:1 Stock Split applied to ${p.ticker}.`;
+  saveSim();
+}
+
+document.getElementById("acctMode").addEventListener("change", e => { simState.mode = e.target.value; saveSim(); });
+document.getElementById("dripToggle").addEventListener("change", e => { simState.drip = e.target.checked; saveSim(); });
+document.getElementById("divOnlyToggle").addEventListener("change", renderWatchlist);
+
+document.getElementById("btnResetSim").addEventListener("click", () => {
+  simState = structuredClone(DEFAULT_SIM);
+  saveSim();
+});
+
+document.getElementById("btnExportSim").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(simState, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `sandbox_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+});
+
+document.getElementById("importSimFile").addEventListener("change", e => {
+  const file = e.target.files;
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      simState = JSON.parse(ev.target.result);
+      saveSim();
+      document.getElementById("ordMsg").textContent = "Portfolio backup restored!";
+    } catch {
+      document.getElementById("ordMsg").textContent = "Invalid JSON backup file.";
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("btnEnablePush").addEventListener("click", () => {
+  if (window.OneSignalDeferred) {
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.Notifications.requestPermission();
+    });
+  }
+});
+
+init();
