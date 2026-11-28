@@ -1,0 +1,482 @@
+import os
+import json
+import math
+import datetime as dt
+import requests
+import numpy as np
+import pandas as pd
+import yfinance as yf
+
+WATCHLIST = ["RY.TO", "ENB.TO", "FTS.TO", "AAPL", "MSFT"]
+SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
+
+
+def safe_float(val, default=None):
+    try:
+        if val is None or (isinstance(val, float) and (math.isnan(val) or math.isinf(val))):
+            return default
+        return float(val)
+    except Exception:
+        return default
+
+
+def calc_rsi(series: pd.Series, period: int = 14) -> pd.Series:
+    delta = series.diff()
+    gain = delta.clip(lower=0).ewm(alpha=1 / period, min_periods=period).mean()
+    loss = (-delta.clip(upper=0)).ewm(alpha=1 / period, min_periods=period).mean()
+    rs = gain / loss.replace(0, np.nan)
+    return 100 - (100 / (1 + rs))
+
+
+def calc_atr(df: pd.DataFrame, period: int = 14) -> pd.Series:
+    high_low = df["High"] - df["Low"]
+    high_close = (df["High"] - df["Close"].shift()).abs()
+    low_close = (df["Low"] - df["Close"].shift()).abs()
+    tr = pd.concat([high_low, high_close, low_close], axis=1).max(axis=1)
+    return tr.rolling(period).mean()
+
+
+def get_boc_rate():
+    try:
+        url = "https://bankofcanada.ca"
+        r = requests.get(url, timeout=10).json()
+        obs = r.get("observations", [])
+        if obs:
+            return {"rate": safe_float(obs[-1]["V39079"]["v"]), "date": obs[-1]["d"]}
+    except Exception:
+        pass
+    return {"rate": None, "date": None}
+def build_macro_radar():
+    tickers = ["^GSPC", "^GSPTSE", "^VIX", "HYG", "IEF", "TLT", "^TNX", "^IRX", "CAD=X"]
+    hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker")
+
+    def close_series(sym):
+        try:
+            return hist[sym]["Close"].dropna()
+        except Exception:
+            return pd.Series(dtype=float)
+
+    spx, tsx, vix = close_series("^GSPC"), close_series("^GSPTSE"), close_series("^VIX")
+    hyg, ief, tlt = close_series("HYG"), close_series("IEF"), close_series("TLT")
+    tnx, irx, usdcad = close_series("^TNX"), close_series("^IRX"), close_series("CAD=X")
+
+    spx_last = safe_float(spx.iloc[-1]) if len(spx) else 0
+    spx_200 = safe_float(spx.rolling(200).mean().iloc[-1]) if len(spx) >= 200 else spx_last
+    spx_50 = safe_float(spx.rolling(50).mean().iloc[-1]) if len(spx) >= 50 else spx_last
+    spx_200_prev = safe_float(spx.rolling(200).mean().iloc[-20]) if len(spx) >= 220 else spx_200
+
+    if spx_last > spx_200 and spx_50 > spx_200 and spx_200 >= spx_200_prev:
+        regime = "BULL"
+        regime_note = "Uptrend above rising 200-SMA. Track B Breakouts & Track A Pullbacks active."
+    elif spx_last < spx_200 and spx_50 < spx_200:
+        regime = "BEAR"
+        regime_note = "Downtrend below 200-SMA. Breakouts LOCKED; strict safety + defensive mode only."
+    else:
+        regime = "SIDEWAYS"
+        regime_note = "Range-bound tape. Breakouts LOCKED; Track A Support/Mean-Reversion favored."
+
+    spx_125 = safe_float(spx.rolling(125).mean().iloc[-1]) if len(spx) >= 125 else spx_last
+    mom_pct = ((spx_last / spx_125) - 1) * 100 if spx_125 else 0
+    c_mom = np.clip(50 + mom_pct * 6, 0, 100)
+
+    vix_last = safe_float(vix.iloc[-1], 18.0)
+    c_vix = np.clip(100 - ((vix_last - 11) * (100 / 26)), 0, 100)
+
+    credit_ratio = (hyg / ief).dropna()
+    cr_chg = ((credit_ratio.iloc[-1] / credit_ratio.iloc[-20]) - 1) * 100 if len(credit_ratio) >= 20 else 0
+    c_credit = np.clip(50 + cr_chg * 18, 0, 100)
+
+    spx_20d = ((spx.iloc[-1] / spx.iloc[-20]) - 1) * 100 if len(spx) >= 20 else 0
+    tlt_20d = ((tlt.iloc[-1] / tlt.iloc[-20]) - 1) * 100 if len(tlt) >= 20 else 0
+    c_haven = np.clip(50 + (spx_20d - tlt_20d) * 5, 0, 100)
+
+    spx_rsi = safe_float(calc_rsi(spx, 14).iloc[-1], 50.0) if len(spx) >= 20 else 50.0
+    c_rsi = np.clip(spx_rsi, 0, 100)
+
+    fg_score = round(float(np.mean([c_mom, c_vix, c_credit, c_haven, c_rsi])), 1)
+    fg_label = "Extreme Fear" if fg_score <= 25 else "Fear" if fg_score <= 45 else "Neutral" if fg_score <= 55 else "Greed" if fg_score <= 75 else "Extreme Greed"
+
+    y10 = safe_float(tnx.iloc[-1]) if len(tnx) else None
+    y3m = safe_float(irx.iloc[-1]) if len(irx) else None
+    curve_10_3m = round(y10 - y3m, 2) if (y10 is not None and y3m is not None) else None
+
+    aligned = pd.DataFrame({"spx": spx.pct_change(), "tlt": tlt.pct_change()}).dropna()
+    corr_60d = round(float(aligned["spx"].tail(60).corr(aligned["tlt"].tail(60))), 2) if len(aligned) >= 60 else None
+
+    boc = get_boc_rate()
+    fx_rate = round(safe_float(usdcad.iloc[-1], 1.38), 4)
+
+    return {
+        "regime": regime,
+        "regime_note": regime_note,
+        "spx": round(spx_last, 2),
+        "spx_200sma": round(spx_200, 2),
+        "tsx": round(safe_float(tsx.iloc[-1], 0), 2),
+        "vix": round(vix_last, 2),
+        "fear_greed": {
+            "score": fg_score,
+            "label": fg_label,
+            "components": {
+                "momentum": round(float(c_mom), 1),
+                "volatility": round(float(c_vix), 1),
+                "junk_credit": round(float(c_credit), 1),
+                "safe_haven": round(float(c_haven), 1),
+                "rsi_breadth": round(float(c_rsi), 1),
+            },
+        },
+        "bonds_credit": {
+            "hyg_ief_ratio": round(float(credit_ratio.iloc[-1]), 4) if len(credit_ratio) else None,
+            "hyg_ief_20d_pct": round(float(cr_chg), 2),
+            "us_10y": round(y10, 2) if y10 is not None else None,
+            "curve_10y_3m": curve_10_3m,
+            "stock_bond_corr_60d": corr_60d,
+        },
+        "canada": {
+            "boc_overnight_rate": boc["rate"],
+            "boc_date": boc["date"],
+            "usdcad": fx_rate,
+        },
+    }
+  _SEC_CIK_MAP = None
+
+
+def get_sec_cik_map():
+    global _SEC_CIK_MAP
+    if _SEC_CIK_MAP is not None:
+        return _SEC_CIK_MAP
+    try:
+        r = requests.get(
+            "https://sec.gov",
+            headers={"User-Agent": SEC_USER_AGENT},
+            timeout=10,
+        ).json()
+        _SEC_CIK_MAP = {v["ticker"].upper(): str(v["cik_str"]).zfill(10) for v in r.values()}
+    except Exception:
+        _SEC_CIK_MAP = {}
+    return _SEC_CIK_MAP
+
+
+def check_sec_audit_flags(ticker: str):
+    if ticker.endswith(".TO") or ticker.endswith(".V"):
+        return {
+            "jurisdiction": "CA (SEDAR+)",
+            "flag": False,
+            "status": "Canadian issuer — review SEDAR+ material change reports",
+            "recent_filings": [],
+        }
+    cik = get_sec_cik_map().get(ticker.upper())
+    if not cik:
+        return {"jurisdiction": "US", "flag": False, "status": "CIK not matched", "recent_filings": []}
+
+    try:
+        url = f"https://sec.gov{cik}.json"
+        data = requests.get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=10).json()
+        recent = data.get("filings", {}).get("recent", {})
+        forms = recent.get("form", [])[:35]
+        dates = recent.get("filingDate", [])[:35]
+        items = recent.get("items", [])[:35]
+
+        alerts, filings_list = [], []
+        cutoff = (dt.date.today() - dt.timedelta(days=60)).isoformat()
+
+        for form, fdate, item in zip(forms, dates, items):
+            if form in ("10-K", "10-Q", "8-K", "NT 10-K", "NT 10-Q"):
+                filings_list.append(f"{form} ({fdate})")
+            if fdate >= cutoff:
+                if form.startswith("NT"):
+                    alerts.append(f"Late filing notice ({form} on {fdate})")
+                if form == "8-K" and ("4.01" in str(item) or "4.02" in str(item)):
+                    alerts.append(f"8-K Audit/Restatement Item {item} on {fdate}")
+
+        return {
+            "jurisdiction": "US (SEC EDGAR)",
+            "flag": len(alerts) > 0,
+            "status": "; ".join(alerts) if alerts else "Clean (No NT or Item 4.01/4.02 flags in 60d)",
+            "recent_filings": filings_list[:5],
+        }
+    except Exception:
+        return {"jurisdiction": "US (SEC EDGAR)", "flag": False, "status": "EDGAR timeout", "recent_filings": []}
+
+
+def analyze_ticker(ticker: str, regime: str):
+    tk = yf.Ticker(ticker)
+    hist = tk.history(period="1y", interval="1d", auto_adjust=False)
+    if hist.empty or len(hist) < 50:
+        return None
+
+    info = tk.info or {}
+    close = hist["Close"]
+    price = round(float(close.iloc[-1]), 2)
+    prev_close = round(float(close.iloc[-2]), 2)
+    chg_pct = round(((price / prev_close) - 1) * 100, 2)
+
+    currency = info.get("currency", "CAD" if ticker.endswith(".TO") else "USD")
+    sector = info.get("sector", "General")
+    name = info.get("shortName") or ticker
+
+    bs, fin, cf = tk.balance_sheet, tk.financials, tk.cashflow
+
+    def get_row(df, keys, col=0):
+        if df is None or df.empty or df.shape <= col:
+            return None
+        for k in keys:
+            if k in df.index:
+                return safe_float(df.loc[k].iloc[col])
+        return None
+
+    tot_assets = get_row(bs, ["Total Assets"])
+    tot_liab = get_row(bs, ["Total Liabilities Net Minority Interest", "Total Liab"])
+    curr_assets = get_row(bs, ["Current Assets", "Total Current Assets"])
+    curr_liab = get_row(bs, ["Current Liabilities", "Total Current Liabilities"])
+    retained_earn = get_row(bs, ["Retained Earnings"])
+    ebit = get_row(fin, ["EBIT", "Operating Income"])
+    net_inc = get_row(fin, ["Net Income", "Net Income Common Stockholders"])
+    revenue = get_row(fin, ["Total Revenue"])
+    ocf = get_row(cf, ["Operating Cash Flow", "Total Cash From Operating Activities"])
+    capex = get_row(cf, ["Capital Expenditure", "Capital Expenditures"])
+    mkt_cap = safe_float(info.get("marketCap"))
+
+    altman_z = None
+    if all(v is not None for v in [tot_assets, tot_liab, curr_assets, curr_liab, retained_earn, ebit, revenue, mkt_cap]) and tot_assets > 0 and tot_liab > 0:
+        if "Financial" not in sector:
+            x1 = (curr_assets - curr_liab) / tot_assets
+            x2 = retained_earn / tot_assets
+            x3 = ebit / tot_assets
+            x4 = mkt_cap / tot_liab
+            x5 = revenue / tot_assets
+            altman_z = round(1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5, 2)
+           f_score = 0
+    if net_inc is not None and net_inc > 0:
+        f_score += 1
+    if ocf is not None and ocf > 0:
+        f_score += 1
+    if ocf is not None and net_inc is not None and ocf > net_inc:
+        f_score += 1
+    net_inc_prev = get_row(fin, ["Net Income", "Net Income Common Stockholders"], 1)
+    tot_assets_prev = get_row(bs, ["Total Assets"], 1)
+    if all(v is not None for v in [net_inc, tot_assets, net_inc_prev, tot_assets_prev]) and tot_assets > 0 and tot_assets_prev > 0:
+        if (net_inc / tot_assets) > (net_inc_prev / tot_assets_prev):
+            f_score += 1
+    ltd = get_row(bs, ["Long Term Debt"], 0)
+    ltd_prev = get_row(bs, ["Long Term Debt"], 1)
+    if ltd is not None and ltd_prev is not None and ltd <= ltd_prev:
+        f_score += 1
+    curr_assets_prev = get_row(bs, ["Current Assets", "Total Current Assets"], 1)
+    curr_liab_prev = get_row(bs, ["Current Liabilities", "Total Current Liabilities"], 1)
+    if all(v is not None for v in [curr_assets, curr_liab, curr_assets_prev, curr_liab_prev]) and curr_liab > 0 and curr_liab_prev > 0:
+        if (curr_assets / curr_liab) > (curr_assets_prev / curr_liab_prev):
+            f_score += 1
+    shares = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 0)
+    shares_prev = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 1)
+    if shares is not None and shares_prev is not None and shares <= shares_prev:
+        f_score += 1
+    gp = get_row(fin, ["Gross Profit"], 0)
+    gp_prev = get_row(fin, ["Gross Profit"], 1)
+    rev_prev = get_row(fin, ["Total Revenue"], 1)
+    if all(v is not None for v in [gp, revenue, gp_prev, rev_prev]) and revenue > 0 and rev_prev > 0:
+        if (gp / revenue) > (gp_prev / rev_prev):
+            f_score += 1
+    if all(v is not None for v in [revenue, tot_assets, rev_prev, tot_assets_prev]) and tot_assets > 0 and tot_assets_prev > 0:
+        if (revenue / tot_assets) > (rev_prev / tot_assets_prev):
+            f_score += 1
+
+    beneish_flag = False
+    if all(v is not None for v in [net_inc, ocf, tot_assets]) and tot_assets > 0:
+        if ((net_inc - ocf) / tot_assets) > 0.08:
+            beneish_flag = True
+
+    div_yield = round(safe_float(info.get("dividendYield"), 0.0) * 100, 2)
+    payout_ratio = round(safe_float(info.get("payoutRatio"), 0.0) * 100, 1)
+    is_dividend_payer = div_yield > 0.2
+    div_stress = False
+    if is_dividend_payer:
+        if "Real Estate" not in sector and payout_ratio > 95:
+            div_stress = True
+        if ocf is not None and ocf < 0:
+            div_stress = True
+
+    sec_audit = check_sec_audit_flags(ticker)
+
+    safety_issues = []
+    if altman_z is not None and altman_z < 1.8:
+        safety_issues.append(f"Altman Z distress ({altman_z})")
+    if f_score <= 3:
+        safety_issues.append(f"Weak Piotroski F-Score ({f_score}/9)")
+    if beneish_flag:
+        safety_issues.append("High accruals / Beneish flag")
+    if div_stress:
+        safety_issues.append(f"Dividend payout stress ({payout_ratio}%)")
+    if sec_audit["flag"]:
+        safety_issues.append(sec_audit["status"])
+
+    safety_passed = len(safety_issues) == 0
+
+    roe = safe_float(info.get("returnOnEquity"), 0.0)
+    rev_growth = safe_float(info.get("revenueGrowth"), 0.0)
+    gross_margin = safe_float(info.get("grossMargins"), 0.0)
+    buffett_score = min(100, int((roe * 250) + (gross_margin * 60) + (f_score * 4)))
+    fisher_score = min(100, int((rev_growth * 220) + (gross_margin * 70) + 25))
+    earn_yield = (ebit / mkt_cap) if (ebit and mkt_cap and mkt_cap > 0) else 0.05
+    greenblatt_score = min(100, int((earn_yield * 450) + (roe * 150)))
+
+    eps = safe_float(info.get("trailingEps"), 0.0)
+    bvps = safe_float(info.get("bookValue"), 0.0)
+    div_rate = safe_float(info.get("dividendRate"), 0.0)
+
+    if "Financial" in sector and bvps > 0:
+        model_used = "Bank P/B & ROE Excess Return"
+        intrinsic_value = round(bvps * max(0.9, min(2.4, roe / 0.085)), 2)
+    elif ("Utilities" in sector or "Communication" in sector) and div_rate > 0:
+        model_used = "Dividend Discount Model (DDM)"
+        intrinsic_value = round((div_rate * 1.035) / (0.08 - 0.035), 2)
+    elif ("Energy" in sector or "Basic Materials" in sector) and eps > 0:
+        model_used = "Cyclical Normalized EV/EBITDA"
+        intrinsic_value = round(eps * 12.5, 2)
+    elif "Real Estate" in sector and div_rate > 0:
+        model_used = "REIT P/FFO & Cap Rate Model"
+        intrinsic_value = round(div_rate / 0.055, 2)
+    else:
+        model_used = "Conservative 2-Stage FCF / Graham DCF"
+        fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
+        if fcf and shares and shares > 0 and fcf > 0:
+            g_rate = min(0.14, max(0.04, rev_growth))
+            intrinsic_value = round((fcf / shares) * (8.5 + 2 * (g_rate * 100)) * 0.75, 2)
+        elif eps > 0:
+            intrinsic_value = round(eps * 15.0, 2)
+        else:
+            intrinsic_value = price
+
+    margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
+    sma50 = float(close.rolling(50).mean().iloc[-1])
+    sma200 = float(close.rolling(200).mean().iloc[-1]) if len(close) >= 200 else sma50
+    rsi2 = round(float(calc_rsi(close, 2).iloc[-1]), 1)
+    rsi14 = round(float(calc_rsi(close, 14).iloc[-1]), 1)
+    atr14 = round(float(calc_atr(hist, 14).iloc[-1]), 2)
+    high_52w = round(float(hist["High"].max()), 2)
+    low_52w = round(float(hist["Low"].min()), 2)
+    darvas_box_high = round(float(hist["High"].tail(20).max()), 2)
+    darvas_box_low = round(float(hist["Low"].tail(20).min()), 2)
+
+    bins = np.linspace(low_52w, high_52w, 25)
+    vol_profile, bin_edges = np.histogram(close, bins=bins, weights=hist["Volume"])
+    poc_idx = int(np.argmax(vol_profile))
+    poc_price = round(float((bin_edges[poc_idx] + bin_edges[poc_idx + 1]) / 2), 2)
+
+    track_a_signal = "WAIT"
+    if safety_passed and price >= sma200 * 0.97 and (rsi2 <= 15 or price <= poc_price * 1.01):
+        track_a_signal = "BUY PULLBACK"
+
+    if regime != "BULL":
+        track_b_signal = f"LOCKED ({regime} REGIME)"
+    elif safety_passed and price >= high_52w * 0.97 and price >= sma50:
+        track_b_signal = "BREAKOUT BUY"
+    else:
+        track_b_signal = "WATCHING BOX"
+
+    ex_div_ts = info.get("exDividendDate")
+    ex_div_str = dt.datetime.fromtimestamp(ex_div_ts, tz=dt.timezone.utc).strftime("%Y-%m-%d") if ex_div_ts else None
+    days_to_ex_div = (dt.date.fromisoformat(ex_div_str) - dt.date.today()).days if ex_div_str else None
+
+    earn_ts = info.get("earningsTimestamp") or info.get("earningsTimestampStart")
+    earn_str = dt.datetime.fromtimestamp(earn_ts, tz=dt.timezone.utc).strftime("%Y-%m-%d") if earn_ts else None
+    days_to_earn = (dt.date.fromisoformat(earn_str) - dt.date.today()).days if earn_str else None
+
+    ohlcv_90d = [
+        {"d": idx.strftime("%Y-%m-%d"), "o": round(float(r["Open"]), 2), "h": round(float(r["High"]), 2),
+         "l": round(float(r["Low"]), 2), "c": round(float(r["Close"]), 2), "v": int(r["Volume"])}
+        for idx, r in hist.tail(90).iterrows()
+    ]
+
+    return {
+        "ticker": ticker, "name": name, "currency": currency, "sector": sector,
+        "price": price, "chg_pct": chg_pct,
+        "dividend": {"is_payer": is_dividend_payer, "yield_pct": div_yield, "annual_rate": round(div_rate, 2),
+                     "payout_ratio": payout_ratio, "ex_div_date": ex_div_str, "days_to_ex_div": days_to_ex_div},
+        "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
+        "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z,
+                   "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
+        "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "margin_of_safety_pct": margin_of_safety,
+                      "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score},
+        "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
+                       "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
+                       "darvas_low": darvas_box_low, "volume_poc": poc_price, "track_a": track_a_signal, "track_b": track_b_signal},
+        "ohlcv": ohlcv_90d,
+    }
+
+
+def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
+    app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
+    rest_key = os.environ.get("ONESIGNAL_REST_KEY", "").strip()
+    if not app_id or not rest_key:
+        return []
+
+    alerts = []
+    prev_regime = prev_data.get("macro", {}).get("regime")
+    curr_regime = new_data["macro"]["regime"]
+    if prev_regime and prev_regime != curr_regime:
+        alerts.append(f"REGIME SHIFT: {prev_regime} -> {curr_regime}. {new_data['macro']['regime_note']}")
+
+    fg = new_data["macro"]["fear_greed"]["score"]
+    prev_fg = prev_data.get("macro", {}).get("fear_greed", {}).get("score", 50)
+    if fg <= 20 and prev_fg > 20:
+        alerts.append(f"EXTREME FEAR ({fg}/100): Contrarian pullback window opened.")
+    elif fg >= 80 and prev_fg < 80:
+        alerts.append(f"EXTREME GREED ({fg}/100): Market euphoria warning.")
+
+    prev_stocks = {s["ticker"]: s for s in prev_data.get("watchlist", [])}
+    for s in new_data["watchlist"]:
+        tk = s["ticker"]
+        old = prev_stocks.get(tk, {})
+        if not s["safety"]["passed"] and old.get("safety", {}).get("passed", True):
+            alerts.append(f"SAFETY FLAG on {tk}: {', '.join(s['safety']['issues'])}")
+        if s["technicals"]["track_a"] == "BUY PULLBACK" and old.get("technicals", {}).get("track_a") != "BUY PULLBACK":
+            alerts.append(f"{tk} SIGNAL: Track A Pullback @ {s['price']} {s['currency']}")
+        if s["technicals"]["track_b"] == "BREAKOUT BUY" and old.get("technicals", {}).get("track_b") != "BREAKOUT BUY":
+            alerts.append(f"{tk} SIGNAL: Track B Breakout @ {s['price']} {s['currency']}")
+        d_ex = s["dividend"].get("days_to_ex_div")
+        if d_ex is not None and 0 <= d_ex <= 2:
+            alerts.append(f"DIVIDEND ALERT: {tk} ex-div in {d_ex}d ({s['dividend']['ex_div_date']}).")
+        d_earn = s["catalysts"].get("days_to_earnings")
+        if d_earn is not None and 0 <= d_earn <= 2:
+            alerts.append(f"EARNINGS ALERT: {tk} reports in {d_earn}d ({s['catalysts']['earnings_date']}).")
+
+    if not alerts:
+        return []
+
+    try:
+        requests.post(
+            "https://onesignal.com",
+            json={"app_id": app_id, "included_segments": ["Subscribed Users"],
+                  "headings": {"en": "Market Telemetry Alert"}, "contents": {"en": " | ".join(alerts[:4])}},
+            headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
+            timeout=10,
+        )
+    except Exception:
+        pass
+    return alerts
+
+
+def main():
+    prev_data = {}
+    if os.path.exists("data.json"):
+        try:
+            with open("data.json", "r", encoding="utf-8") as f:
+                prev_data = json.load(f)
+        except Exception:
+            prev_data = {}
+
+    macro = build_macro_radar()
+    watchlist_data = [res for tk in WATCHLIST if (res := analyze_ticker(tk, macro["regime"]))]
+    output = {
+        "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "macro": macro,
+        "watchlist": watchlist_data,
+    }
+    output["last_alerts_sent"] = evaluate_and_send_alerts(prev_data, output)
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2)
+
+
+if __name__ == "__main__":
+    main()
+  
