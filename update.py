@@ -1,4 +1,4 @@
-import os
+seeimport os
 import json
 import math
 import datetime as dt
@@ -137,7 +137,8 @@ def build_macro_radar():
             "usdcad": fx_rate,
         },
     }
-  _SEC_CIK_MAP = None
+    
+_SEC_CIK_MAP = None
 
 
 def get_sec_cik_map():
