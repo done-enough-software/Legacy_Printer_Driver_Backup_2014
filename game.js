@@ -254,7 +254,8 @@ const proxies = [
     for (const p of proxies) {
       try {
         const r = await fetch(p);
-        if (r.ok) { const j = await r.json(); if (j?.chart?.result?.[0]) { data = j; break; } }
+        if (r.ok) { const j = await r.json(); if (j && j.chart && j.chart.result && j.chart.result.length) { data = j; break; } }
+        
       } catch (_) {}
     }
     if (!data) throw new Error("All proxies failed");
