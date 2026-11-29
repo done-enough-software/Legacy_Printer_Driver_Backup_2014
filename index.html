@@ -110,7 +110,61 @@ serviceWorkerPath: "/Legacy_Printer_Driver_Backup_2014/OneSignalSDKWorker.js"
 
 
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
-  <div class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+  <div id="stealthDecoy" style="font-family:'Courier New',monospace;background:#008080;min-height:100vh;padding:16px;display:flex;align-items:center;justify-content:center;color:#000">
+  <div style="background:#c0c0c0;border:3px outset #fff;max-width:440px;width:100%;box-shadow:4px 4px 0 #000">
+    <div style="background:#000080;color:#fff;padding:4px 8px;font-weight:bold;font-size:13px;display:flex;justify-content:space-between">
+      <span>LPT1: Legacy Printer Spooler (v4.12.2014)</span><span>[X]</span>
+    </div>
+    <div style="padding:14px;font-size:12px;line-height:1.45">
+      <div style="background:#000;color:#33ff33;padding:12px;border:2px inset #808080;margin-bottom:12px;image-rendering:pixelated">
+        <pre style="margin:0;font-size:11px;line-height:1.15;color:#d4d4d4">
+      +--------------------+
+
+      |  [HP LaserJet 4L]  |
+      |   ==============   |
+      |  /~~~~~~~~~~~~~~/  | &lt;-- PAPER JAM (TRAY 2)
+      +--~~~~~~~~~~~~~~~~--+
+
+      | [READY]  [<span id="jamLed" style="color:#ffaa00;font-weight:bold;cursor:pointer">JAM!!</span>]   |
+      +--------------------+
+        </pre>
+      </div>
+      <div style="background:#ffffcc;border:2px inset #808080;padding:8px;margin-bottom:10px;color:#800000;font-weight:bold">
+        ERR_0x4F: PCL6 SPOOLER DRIVER CORRUPTED.<br>
+        Legacy OEM archive (2014) failed checksum. Do NOT use for production printing.
+      </div>
+      <div id="decoyMsg" style="min-height:18px;margin-bottom:8px;color:#000080;font-weight:bold">Status: Paper jam detected in Tray 2.</div>
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <button type="button" onclick="document.getElementById('decoyMsg').textContent='FATAL: spoolss.dll corrupted. Manual feed blocked.'" style="background:#c0c0c0;border:2px outset #fff;padding:4px 10px;font-family:inherit;font-size:12px;cursor:pointer">Clear Spooler</button>
+        <button type="button" onclick="document.getElementById('decoyMsg').textContent='ERROR 0x80070002: Missing legacy INF archive.'" style="background:#c0c0c0;border:2px outset #fff;padding:4px 10px;font-family:inherit;font-size:12px;cursor:pointer">Reinstall Driver</button>
+      </div>
+      <div style="border-top:1px solid #808080;padding-top:8px;display:flex;gap:6px;align-items:center">
+        <span>Repair Key:</span>
+        <input id="decoyKey" type="password" placeholder="hex" style="width:80px;background:#fff;border:2px inset #808080;padding:2px 4px;font-family:inherit;font-size:12px">
+        <button type="button" id="decoyBtn" style="background:#c0c0c0;border:2px outset #fff;padding:2px 8px;font-family:inherit;font-size:12px;cursor:pointer">Patch</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  let taps = 0;
+  const unlock = () => {
+    document.getElementById("stealthDecoy").style.display = "none";
+    document.getElementById("realApp").classList.remove("hidden");
+  };
+  const led = document.getElementById("jamLed");
+  setInterval(() => { led.style.visibility = led.style.visibility === "hidden" ? "visible" : "hidden"; }, 550);
+  led.addEventListener("click", () => { taps++; if (taps >= 3) unlock(); });
+  document.getElementById("decoyBtn").addEventListener("click", () => {
+    if (document.getElementById("decoyKey").value.trim() === "5674") unlock();
+    else document.getElementById("decoyMsg").textContent = "Invalid OEM hex key.";
+  });
+})();
+</script>
+  
+  <div id="realApp" class="hidden max-w-7xl mx-auto px-4 py-5 space-y-5">
+
 
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
       <div>
