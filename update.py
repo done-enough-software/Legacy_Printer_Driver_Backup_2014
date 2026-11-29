@@ -454,7 +454,6 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
         requests.post(
             "https://onesignal.com/api/v1/notifications",
             json={"app_id": app_id, "filters": [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
-,
                   "headings": {"en": "Market Telemetry Alert"}, "contents": {"en": " | ".join(alerts[:4])}},
             headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
             timeout=10,
