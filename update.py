@@ -111,7 +111,8 @@ def build_macro_radar():
         "regime_note": regime_note,
         "spx": round(spx_last, 2),
         "spx_200sma": round(spx_200, 2),
-        "tsx": round(safe_float(tsx.iloc[-1], 0), 2),
+        "tsx": round(safe_float(tsx.iloc[-1] if len(tsx) > 0 else 0), 2),
+        
         "vix": round(vix_last, 2),
         "fear_greed": {
             "score": fg_score,
