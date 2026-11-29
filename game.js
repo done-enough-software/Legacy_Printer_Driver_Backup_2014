@@ -149,6 +149,8 @@ function selectStock(s) {
       <div>Volume Profile POC: <strong class="text-amber-400">${s.technicals.volume_poc}</strong></div>
       <div>Darvas 20D Box: <strong>${s.technicals.darvas_low} – ${s.technicals.darvas_high}</strong></div>
       <div>Gann 50% Swing Midpoint: <strong>${s.technicals.high_52w && s.technicals.low_52w ? ((s.technicals.high_52w + s.technicals.low_52w) / 2).toFixed(2) : "N/A"}</strong></div>
+      <div>14-Methods Signal: <strong>${(() => { const t = s.technicals || {}; const v = s.valuation || {}; const bStr = String(v.buffett_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); const quality = !isNaN(roe) && (bStr.includes("ROE") ? roe >= 15 : roe >= 60); const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; if (rng <= 25 && quality && s.safety && s.safety.passed) return "PANIC / CAPITULATION ZONE (Quality Pullback)"; if (rng <= 25 && !quality) return "WEAK EARNINGS DROP (Avoid Catching Knife)"; if (t.darvas_low && s.price <= t.darvas_low * 1.02) return "SUPPORT TEST (Tight Stop Below Low)"; if (rng >= 80) return "EXTENDED RALLY (Trail Stop)"; return rng <= 45 ? "NORMAL REACTION (Watch Exhaustion)" : "MID-RANGE SWING"; })()}</strong></div>
+
       <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
     </div>
   `;
