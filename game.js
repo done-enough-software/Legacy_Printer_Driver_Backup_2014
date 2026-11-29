@@ -254,9 +254,11 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const m = (mJson && mJson.metric) ? mJson.metric : {};
     const last = +q.c.toFixed(2);
     const prev = +(q.pc || q.c).toFixed(2);
-    const eps = m.epsTTM || m.epsAnnual || 0;
+        const eps = m.epsTTM || m.epsAnnual || 0;
     const bvps = m.bookValuePerShareQuarterly || m.bookValuePerShareAnnual || 0;
-    const rawIv = (eps > 0 && bvps > 0) ? Math.sqrt(22.5 * eps * bvps) : (eps > 0 ? eps * 15 : 0);
+    const isGrowth = (m.roeTTM || 0) > 25;
+    const gRate = Math.min(Math.max(m.epsGrowth5Y || m.epsGrowthTTMYoy || 12, 0), 20);
+    const rawIv = (eps > 0 && isGrowth) ? eps * (8.5 + 2 * gRate) * (4.4 / 4.94) : ((eps > 0 && bvps > 0) ? Math.sqrt(22.5 * eps * bvps) : (eps > 0 ? eps * 15 : 0));
     const iv = rawIv > 0 ? +rawIv.toFixed(2) : null;
     const mos = iv ? +(((iv - last) / iv) * 100).toFixed(1) : null;
     const divY = +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
@@ -271,18 +273,19 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     });
 
     const adhoc = {
-      ticker: raw, name: (prof && prof.name) ? prof.name : raw, currency: cur,
+      ticker: raw, name: (prof && prof.name) ? prof.name : raw, sector: (prof && prof.finnhubIndustry) ? prof.finnhubIndustry : "US Equity", currency: cur,
       price: last, chg_pct: +(((last / prev) - 1) * 100).toFixed(2),
       dividend: { is_payer: divY > 0.1, yield_pct: divY, annual_rate: +((last * divY) / 100).toFixed(2), payout_ratio: +(m.payoutRatioTTM || 0).toFixed(1), stress: (m.payoutRatioTTM || 0) > 95 },
       catalysts: { earnings_date: null },
-      safety: { passed: true, issues: [], altman_z: null, piotroski_f: null,
+      safety: { passed: true, issues: [], altman_z: null, piotroski_f: "N/A",
         sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB", last_filing: null, flags: [] } },
-      valuation: { model: iv ? "Graham Intrinsic Value (Finnhub TTM)" : "Insufficient EPS/Book Data", intrinsic_value: iv, margin_of_safety_pct: mos,
-        buffett_score: m.roeTTM ? "ROE " + m.roeTTM.toFixed(1) + "%" : "-", fisher_score: "-", greenblatt_rank: "-" },
+      valuation: { model: iv ? (isGrowth ? "Graham 1974 Growth Formula (g=" + gRate.toFixed(1) + "%)" : "Graham Asset Number (Finnhub TTM)") : "Insufficient EPS/Book Data", intrinsic_value: iv, margin_of_safety_pct: mos,
+        buffett_score: m.roeTTM ? "ROE " + m.roeTTM.toFixed(1) + "%" : "-", fisher_score: "-", greenblatt_rank: "N/A" },
       technicals: { sma50: sma50, sma200: sma200, rsi2: 50, rsi14: 50, atr14: +(last * 0.02).toFixed(2),
-        high_52w: h52, low_52w: l52, darvas_high: h52,
+        high_52w: h52, low_52w: l52, darvas_low: l52, darvas_high: h52,
         volume_poc: sma50, track_a: last <= sma50 ? "BUY PULLBACK" : "WAIT", track_b: "LIVE LOOKUP" },
       ohlcv
+      
     };
     
     
