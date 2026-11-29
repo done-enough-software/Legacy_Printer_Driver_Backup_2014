@@ -148,6 +148,7 @@ function selectStock(s) {
       <div>RSI(2) / RSI(14) / ATR(14): <strong>${s.technicals.rsi2} / ${s.technicals.rsi14} / ${s.technicals.atr14}</strong></div>
       <div>Volume Profile POC: <strong class="text-amber-400">${s.technicals.volume_poc}</strong></div>
       <div>Darvas 20D Box: <strong>${s.technicals.darvas_low} – ${s.technicals.darvas_high}</strong></div>
+      <div>Gann 50% Swing Midpoint: <strong>${s.technicals.high_52w && s.technicals.low_52w ? ((s.technicals.high_52w + s.technicals.low_52w) / 2).toFixed(2) : "N/A"}</strong></div>
       <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
     </div>
   `;
