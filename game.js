@@ -285,7 +285,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       ohlcv
     };
     
-    };
+    
     liveCache[raw] = adhoc;
     renderWatchlist();
     selectStock(adhoc);
