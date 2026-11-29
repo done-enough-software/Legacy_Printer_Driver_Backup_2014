@@ -241,36 +241,50 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   }
   status.textContent = `Fetching live OHLCV for ${raw}...`;
   try {
-            const fk = "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0";
+          const fk = "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0";
     const base = "https://" + "finnhub" + ".io/api/v1";
-    const qRes = await fetch(base + "/quote?symbol=" + encodeURIComponent(raw) + "&token=" + fk);
-    const q = await qRes.json();
+    const sym = encodeURIComponent(raw);
+    const [qRes, mRes, pRes] = await Promise.all([
+      fetch(base + "/quote?symbol=" + sym + "&token=" + fk),
+      fetch(base + "/stock/metric?symbol=" + sym + "&metric=all&token=" + fk),
+      fetch(base + "/stock/profile2?symbol=" + sym + "&token=" + fk)
+    ]);
+    const [q, mJson, prof] = await Promise.all([qRes.json(), mRes.json(), pRes.json()]);
     if (!q || !q.c || q.c <= 0) throw new Error("Ticker not found");
+    const m = (mJson && mJson.metric) ? mJson.metric : {};
     const last = +q.c.toFixed(2);
     const prev = +(q.pc || q.c).toFixed(2);
+    const eps = m.epsTTM || m.epsAnnual || 0;
+    const bvps = m.bookValuePerShareQuarterly || m.bookValuePerShareAnnual || 0;
+    const rawIv = (eps > 0 && bvps > 0) ? Math.sqrt(22.5 * eps * bvps) : (eps > 0 ? eps * 15 : 0);
+    const iv = rawIv > 0 ? +rawIv.toFixed(2) : null;
+    const mos = iv ? +(((iv - last) / iv) * 100).toFixed(1) : null;
+    const divY = +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
+    const h52 = +(m["52WeekHigh"] || q.h || last).toFixed(2);
+    const l52 = +(m["52WeekLow"] || q.l || last).toFixed(2);
+    const sma50 = +(m["50DayMovingAverage"] || last).toFixed(2);
+    const sma200 = +(m["200DayMovingAverage"] || sma50).toFixed(2);
+    const cur = (prof && prof.currency) ? prof.currency : (raw.endsWith(".TO") ? "CAD" : "USD");
     const ohlcv = Array.from({ length: 30 }, (_, i) => {
       const val = +(prev + ((last - prev) * i) / 29).toFixed(2);
       return { d: new Date(Date.now() - (29 - i) * 86400000).toISOString().slice(0, 10), o: val, h: +(q.h || val).toFixed(2), l: +(q.l || val).toFixed(2), c: val, v: 0 };
     });
-    const closes = ohlcv.map(b => b.c);
-    const sma50 = last;
-    const cur = raw.endsWith(".TO") ? "CAD" : "USD";
-    
 
     const adhoc = {
-      ticker: raw, name: raw + " (Live Quote)", currency: cur, sector: "On-Demand Lookup",
+      ticker: raw, name: (prof && prof.name) ? prof.name : raw, currency: cur,
       price: last, chg_pct: +(((last / prev) - 1) * 100).toFixed(2),
-      dividend: { is_payer: false, yield_pct: 0, annual_rate: 0, payout_ratio: 0, ex_div_date: null },
+      dividend: { is_payer: divY > 0.1, yield_pct: divY, annual_rate: +((last * divY) / 100).toFixed(2), payout_ratio: +(m.payoutRatioTTM || 0).toFixed(1), stress: (m.payoutRatioTTM || 0) > 95 },
       catalysts: { earnings_date: null },
-      safety: { passed: true, issues: [], altman_z: null, piotroski_f: "N/A", beneish_flag: false,
-                sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "On-demand lightweight quote" } },
-      valuation: { model: "Live Price Action Only", intrinsic_value: last, margin_of_safety_pct: 0,
-                   buffett_score: "-", fisher_score: "-", greenblatt_score: "-" },
-      technicals: { sma50, sma200: sma50, rsi2: 50, rsi14: 50, atr14: +(last * 0.02).toFixed(2),
-                    high_52w: Math.max(...ohlcv.map(b => b.h)), low_52w: Math.min(...ohlcv.map(b => b.l)),
-                    darvas_high: Math.max(...ohlcv.slice(-20).map(b => b.h)), darvas_low: Math.min(...ohlcv.slice(-20).map(b => b.l)),
-                    volume_poc: sma50, track_a: last <= sma50 ? "PULLBACK ZONE" : "WAIT", track_b: "ON-DEMAND" },
+      safety: { passed: true, issues: [], altman_z: null, piotroski_f: null,
+        sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB", last_filing: null, flags: [] } },
+      valuation: { model: iv ? "Graham Intrinsic Value (Finnhub TTM)" : "Insufficient EPS/Book Data", intrinsic_value: iv, margin_of_safety_pct: mos,
+        buffett_score: m.roeTTM ? "ROE " + m.roeTTM.toFixed(1) + "%" : "-", fisher_score: "-", greenblatt_rank: "-" },
+      technicals: { sma50: sma50, sma200: sma200, rsi2: 50, rsi14: 50, atr14: +(last * 0.02).toFixed(2),
+        high_52w: h52, low_52w: l52, darvas_high: h52,
+        volume_poc: sma50, track_a: last <= sma50 ? "BUY PULLBACK" : "WAIT", track_b: "LIVE LOOKUP" },
       ohlcv
+    };
+    
     };
     liveCache[raw] = adhoc;
     renderWatchlist();
