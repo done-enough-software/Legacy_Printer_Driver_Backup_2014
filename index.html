@@ -88,6 +88,21 @@
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: 8px 6px; border-bottom: 1px solid #1e293b; }
   </style>
+
+
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "69a98528-3c76-40fe-938b-b5797f18c416",
+
+      serviceWorkerParam: { scope: "/Legacy_Printer_Driver_Backup_2014/" },
+serviceWorkerPath: "Legacy_Printer_Driver_Backup_2014/OneSignalSDKWorker.js"
+      
+    });
+  });
+</script>
 </head>
   
 
