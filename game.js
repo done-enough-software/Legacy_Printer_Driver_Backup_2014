@@ -275,7 +275,8 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       catalysts: { earnings_date: null },
       safety: { passed: true, issues: [], altman_z: null, piotroski_f: "N/A",
         sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB", last_filing: null, flags: [] } },
-      valuation: { model: "No Single Formula (52W Range: " + rangePct + "%)", intrinsic_value: null, margin_of_safety_pct: null,
+      valuation: { model: "No Single Formula (52W Range: " + rangePct + "%)", intrinsic_value: "N/A", margin_of_safety_pct: "N/A",
+
         buffett_score: m.roeTTM ? "ROE " + m.roeTTM.toFixed(1) + "%" : "-", fisher_score: "-", greenblatt_score: ey !== null ? "EY " + ey + "%" : "N/A" },
       technicals: { sma50: sma50, sma200: sma200, rsi2: 50, rsi14: 50, atr14: +(last * 0.02).toFixed(2),
         high_52w: h52, low_52w: l52, darvas_low: l52, darvas_high: h52,
