@@ -239,7 +239,7 @@ def analyze_ticker(ticker: str, regime: str):
 
     altman_z = None
     if all(v is not None for v in [tot_assets, tot_liab, curr_assets, curr_liab, retained_earn, ebit, revenue, mkt_cap]) and tot_assets > 0 and tot_liab > 0:
-        if "Financial" not in sector:
+                if not any(s in sector for s in ("Financial", "Energy", "Utilities", "Real Estate")):
             x1 = (curr_assets - curr_liab) / tot_assets
             x2 = retained_earn / tot_assets
             x3 = ebit / tot_assets
@@ -286,15 +286,21 @@ def analyze_ticker(ticker: str, regime: str):
         if ((net_inc - ocf) / tot_assets) > 0.08:
             beneish_flag = True
 
-    div_yield = round(safe_float(info.get("dividendYield"), 0.0) * 100, 2)
-    payout_ratio = round(safe_float(info.get("payoutRatio"), 0.0) * 100, 1)
+    raw_dy = safe_float(info.get("dividendYield"))
+    div_yield = round(raw_dy if raw_dy > 1 else raw_dy * 100, 2)
+    payout_ratio = round(safe_float(info.get("payoutRatio")) * 100, 1)
+    div_rate = safe_float(info.get("dividendRate"))
+    shares_out = safe_float(info.get("sharesOutstanding"))
+    if any(s in sector for s in ("Energy", "Utilities", "Real Estate")) and ocf and ocf > 0 and div_rate > 0 and shares_out > 0:
+        payout_ratio = round((div_rate * shares_out / ocf) * 100, 1)
     is_dividend_payer = div_yield > 0.2
     div_stress = False
     if is_dividend_payer:
-        if "Real Estate" not in sector and payout_ratio > 95:
+        if payout_ratio > 95:
             div_stress = True
         if ocf is not None and ocf < 0:
             div_stress = True
+            
 
     sec_audit = check_sec_audit_flags(ticker)
 
