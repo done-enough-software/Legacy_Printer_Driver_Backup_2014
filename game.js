@@ -473,6 +473,8 @@ document.getElementById("btnEnablePush").addEventListener("click", () => {
     window.OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.Notifications.requestPermission();
 await OneSignal.User.PushSubscription.optIn();
+      OneSignal.User.addTag("telemetry", "true");
+      
 alert("Push Status: " + OneSignal.User.PushSubscription.optedIn);
       
     });
@@ -480,3 +482,12 @@ alert("Push Status: " + OneSignal.User.PushSubscription.optedIn);
 });
 
 init();
+
+
+
+
+
+
+
+
+
