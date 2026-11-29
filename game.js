@@ -254,16 +254,12 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const m = (mJson && mJson.metric) ? mJson.metric : {};
     const last = +q.c.toFixed(2);
     const prev = +(q.pc || q.c).toFixed(2);
-        const eps = m.epsTTM || m.epsAnnual || 0;
-    const bvps = m.bookValuePerShareQuarterly || m.bookValuePerShareAnnual || 0;
-    const isGrowth = (m.roeTTM || 0) > 25;
-    const gRate = Math.min(Math.max(m.epsGrowth5Y || m.epsGrowthTTMYoy || 12, 0), 20);
-    const rawIv = (eps > 0 && isGrowth) ? eps * (8.5 + 2 * gRate) * (4.4 / 4.94) : ((eps > 0 && bvps > 0) ? Math.sqrt(22.5 * eps * bvps) : (eps > 0 ? eps * 15 : 0));
-    const iv = rawIv > 0 ? +rawIv.toFixed(2) : null;
-    const mos = iv ? +(((iv - last) / iv) * 100).toFixed(1) : null;
+    const eps = m.epsTTM || m.epsAnnual || 0;
+    const ey = (eps > 0 && last > 0) ? +((eps / last) * 100).toFixed(2) : null;
     const divY = +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
     const h52 = +(m["52WeekHigh"] || q.h || last).toFixed(2);
     const l52 = +(m["52WeekLow"] || q.l || last).toFixed(2);
+    const rangePct = (h52 > l52) ? +(((last - l52) / (h52 - l52)) * 100).toFixed(1) : 50;
     const sma50 = +(m["50DayMovingAverage"] || last).toFixed(2);
     const sma200 = +(m["200DayMovingAverage"] || sma50).toFixed(2);
     const cur = (prof && prof.currency) ? prof.currency : (raw.endsWith(".TO") ? "CAD" : "USD");
@@ -279,12 +275,14 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       catalysts: { earnings_date: null },
       safety: { passed: true, issues: [], altman_z: null, piotroski_f: "N/A",
         sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB", last_filing: null, flags: [] } },
-      valuation: { model: iv ? (isGrowth ? "Graham 1974 Growth Formula (g=" + gRate.toFixed(1) + "%)" : "Graham Asset Number (Finnhub TTM)") : "Insufficient EPS/Book Data", intrinsic_value: iv, margin_of_safety_pct: mos,
-        buffett_score: m.roeTTM ? "ROE " + m.roeTTM.toFixed(1) + "%" : "-", fisher_score: "-", greenblatt_rank: "N/A" },
+      valuation: { model: "No Single Formula (52W Range: " + rangePct + "%)", intrinsic_value: null, margin_of_safety_pct: null,
+        buffett_score: m.roeTTM ? "ROE " + m.roeTTM.toFixed(1) + "%" : "-", fisher_score: "-", greenblatt_score: ey !== null ? "EY " + ey + "%" : "N/A" },
       technicals: { sma50: sma50, sma200: sma200, rsi2: 50, rsi14: 50, atr14: +(last * 0.02).toFixed(2),
         high_52w: h52, low_52w: l52, darvas_low: l52, darvas_high: h52,
         volume_poc: sma50, track_a: last <= sma50 ? "BUY PULLBACK" : "WAIT", track_b: "LIVE LOOKUP" },
       ohlcv
+
+
       
     };
     
