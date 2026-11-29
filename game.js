@@ -248,7 +248,7 @@ const proxies = [
   "https://" + "corsproxy" + ".io/?" + encodeURIComponent(target)
 ];
     
-];
+
     
     let data = null;
     for (const p of proxies) {
