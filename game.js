@@ -241,8 +241,24 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   }
   status.textContent = `Fetching live OHLCV for ${raw}...`;
   try {
-    const url = `https://corsproxy.io?/${encodeURIComponent(`https://yahoo.com{raw}?range=6mo&interval=1d`)}`;
-    const data = await (await fetch(url)).json();
+        const target = "https://" + "query1" + ".finance.yahoo" + ".com/v8/finance/chart/" + encodeURIComponent(raw) + "?range=6mo&interval=1d";
+const proxies = [
+  "https://" + "api.codetabs" + ".com/v1/proxy?quest=" + encodeURIComponent(target),
+  "https://" + "api.allorigins" + ".win/raw?url=" + encodeURIComponent(target),
+  "https://" + "corsproxy" + ".io/?" + encodeURIComponent(target)
+];
+    
+];
+    
+    let data = null;
+    for (const p of proxies) {
+      try {
+        const r = await fetch(p);
+        if (r.ok) { const j = await r.json(); if (j?.chart?.result?.[0]) { data = j; break; } }
+      } catch (_) {}
+    }
+    if (!data) throw new Error("All proxies failed");
+    
     const res = data.chart.result[0];
     const quotes = res.indicators.quote[0];
     const ohlcv = res.timestamp.map((t, idx) => ({
