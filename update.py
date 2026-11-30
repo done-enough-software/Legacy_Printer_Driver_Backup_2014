@@ -46,7 +46,7 @@ def calc_atr(df: pd.DataFrame, period: int = 14) -> pd.Series:
 
 def get_boc_rate():
     try:
-        url = "https://bankofcanada.ca"
+        url = "https://" + "www.bankofcanada.ca/valet/observations/V39079/json?recent=1"
         r = requests.get(url, timeout=10).json()
         obs = r.get("observations", [])
         if obs:
@@ -164,7 +164,7 @@ def get_sec_cik_map():
         return _SEC_CIK_MAP
     try:
         r = requests.get(
-            "https://sec.gov",
+            "https://" + "www.sec.gov/files/company_tickers.json",
             headers={"User-Agent": SEC_USER_AGENT},
             timeout=10,
         ).json()
@@ -187,7 +187,7 @@ def check_sec_audit_flags(ticker: str):
         return {"jurisdiction": "US", "flag": False, "status": "CIK not matched", "recent_filings": []}
 
     try:
-        url = f"https://sec.gov{cik}.json"
+        url = "https://" + f"data.sec.gov/submissions/CIK{cik}.json"
         data = requests.get(url, headers={"User-Agent": SEC_USER_AGENT}, timeout=10).json()
         recent = data.get("filings", {}).get("recent", {})
         forms = recent.get("form", [])[:35]
@@ -355,16 +355,30 @@ def analyze_ticker(ticker: str, regime: str):
     elif "Real Estate" in sector and div_rate > 0:
         model_used = "REIT P/FFO & Cap Rate Model"
         intrinsic_value = round(div_rate / 0.055, 2)
-    else:
-        model_used = "Conservative 2-Stage FCF / Graham DCF"
-        fcf = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
-        if fcf and shares and shares > 0 and fcf > 0:
-            g_rate = min(0.14, max(0.04, rev_growth))
-            intrinsic_value = round((fcf / shares) * (8.5 + 2 * (g_rate * 100)) * 0.75, 2)
-        elif eps > 0:
-            intrinsic_value = round(eps * 15.0, 2)
+        else:
+        model_used = "Normalized FCF & Earnings Graham DCF"
+        fcf_ttm = safe_float(info.get("freeCashflow"))
+        fcf_stmt = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
+        fcf = fcf_ttm if (fcf_ttm and fcf_ttm > 0) else fcf_stmt
+        sh = shares_out if (shares_out and shares_out > 0) else shares
+        fwd_eps = safe_float(info.get("forwardEps"), 0.0)
+        eff_eps = max(eps, fwd_eps) if (eps > 0 or fwd_eps > 0) else 0.0
+
+        g_rate = min(0.15, max(0.04, rev_growth))
+        mult = 8.5 + 2 * (g_rate * 100)
+
+        iv_fcf = (fcf / sh) * mult if (fcf and sh and sh > 0 and fcf > 0) else None
+        iv_eps = eff_eps * mult if eff_eps > 0 else None
+
+        if iv_fcf and iv_eps:
+            intrinsic_value = round((iv_fcf * 0.5) + (iv_eps * 0.5), 2)
+        elif iv_fcf:
+            intrinsic_value = round(iv_fcf, 2)
+        elif iv_eps:
+            intrinsic_value = round(iv_eps, 2)
         else:
             intrinsic_value = price
+
 
     margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
     sma50 = float(close.rolling(50).mean().iloc[-1])
@@ -465,7 +479,7 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
 
     try:
         requests.post(
-            "https://onesignal.com",
+            "https://" + "api." + "onesignal.com" + "/notifications",
             json={
                 "app_id": app_id,
                 "filters": [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
@@ -518,7 +532,7 @@ def main():
             pts -= 2
         return (pts, round(b_score + g_score, 2))
 
-    eligible = [x for x in raw_candidates if _rank_top5(x) > -900]
+    eligible = [x for x in raw_candidates if next(iter(_rank_top5(x))) > -900]
     watchlist_data = sorted(eligible, key=_rank_top5, reverse=True)[:5]
 
     output = {
