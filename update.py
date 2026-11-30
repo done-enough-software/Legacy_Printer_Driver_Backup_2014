@@ -532,9 +532,9 @@ def main():
         if res is not None:
             raw_candidates.append(res)
 
-    def _rank_top5(item):
+    def _rank_best(item):
         px = float(item.get("price") or 0)
-        if px < 5.0 or px > 200.0:
+        if px <= 10.0 or px >= 150.0:
             return (-999, 0.0)
         val = item.get("valuation") or {}
         tech = item.get("technicals") or {}
@@ -558,8 +558,13 @@ def main():
             pts -= 2
         return (pts, round(b_score + g_score, 2))
 
-    eligible = [x for x in raw_candidates if next(iter(_rank_top5(x))) > -900]
-    watchlist_data = sorted(eligible, key=_rank_top5, reverse=True)[:5]
+    eligible = [x for x in raw_candidates if next(iter(_rank_best(x))) > -900]
+    us_eligible = [x for x in eligible if str(x.get("currency") or "").upper() == "USD" and not str(x.get("ticker") or "").endswith(".TO")]
+    ca_eligible = [x for x in eligible if str(x.get("currency") or "").upper() == "CAD" or str(x.get("ticker") or "").endswith(".TO")]
+
+    top3_us = sorted(us_eligible, key=_rank_best, reverse=True)[:3]
+    top3_ca = sorted(ca_eligible, key=_rank_best, reverse=True)[:3]
+    watchlist_data = top3_us + top3_ca
 
     output = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
