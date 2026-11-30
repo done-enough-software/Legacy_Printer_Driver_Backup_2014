@@ -445,20 +445,20 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
             return []
 
 def _send_push(headings: str, body: str, filters: list):
-        try:
-            requests.post(
-                "https://" + "api." + "onesignal.com" + "/notifications",
-                json={
-                    "app_id": app_id,
-                    "filters": filters,
-                    "headings": {"en": headings},
-                    "contents": {"en": body},
-                },
-                headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
-                timeout=10,
-            )
-        except Exception:
-            pass
+    try:
+        requests.post(
+            "https://" + "api." + "onesignal.com" + "/notifications",
+            json={
+                "app_id": app_id,
+                "filters": filters,
+                "headings": {"en": headings},
+                "contents": {"en": body},
+            },
+            headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
+            timeout=10,
+        )
+    except Exception:
+        pass
 
     alerts = []
     prev_regime = prev_data.get("macro", {}).get("regime")
