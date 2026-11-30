@@ -474,7 +474,38 @@ def main():
             prev_data = {}
 
     macro = build_macro_radar()
-    watchlist_data = [res for tk in WATCHLIST if (res := analyze_ticker(tk, macro["regime"]))]
+    raw_candidates = [res for tk in WATCHLIST if (res := YOUR_FUNC(tk)) is not None]
+    def _rank_top5(item):
+        px = float(item.get("price") or 0)
+        if px < 5.0 or px > 200.0:
+            return (-999, 0.0)
+        val = item.get("valuation") or {}
+        tech = item.get("technicals") or {}
+        saf = item.get("safety") or {}
+        b_str = str(val.get("buffett_score") or "")
+        g_str = str(val.get("greenblatt_score") or "")
+        roe_nums = [float(x) for x in __import__("re").findall(r"-?\d+\.?\d*", b_str)]
+        ey_nums = [float(x) for x in __import__("re").findall(r"-?\d+\.?\d*", g_str)]
+        roe = roe_nums[0] if roe_nums else 0.0
+        ey = ey_nums[0] if ey_nums else 0.0
+        hi, lo = float(tech.get("high_52w") or 0), float(tech.get("low_52w") or 0)
+        rng = ((px - lo) / (hi - lo) * 100.0) if hi > lo else 50.0
+        sma50 = float(tech.get("sma50") or 0)
+        pts = 0
+        if saf.get("passed"):
+            pts += 1
+        if ("ROE" in b_str and roe >= 15.0) or ("ROE" not in b_str and roe >= 60.0):
+            pts += 1
+        if ey > 4.94 or (isinstance(val.get("margin_of_safety_pct"), (int, float)) and val["margin_of_safety_pct"] > 0):
+            pts += 1
+        if (sma50 > 0 and px < sma50) or rng <= 50.0:
+            pts += 1
+        if rng <= 15.0:
+            pts -= 2
+        return (pts, round(roe + ey * 5.0, 2))
+    eligible = [x for x in raw_candidates if _rank_top5(x)[0] > -900]
+    watchlist_data = sorted(eligible, key=_rank_top5, reverse=True)[:5]
+
     output = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "macro": macro,
