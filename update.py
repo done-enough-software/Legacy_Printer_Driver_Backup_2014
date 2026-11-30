@@ -444,7 +444,7 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
         if not app_id or not rest_key:
             return []
 
-    def _send_push(headings: str, body: str, filters: list):
+def _send_push(headings: str, body: str, filters: list):
         try:
             requests.post(
                 "https://" + "api." + "onesignal.com" + "/notifications",
