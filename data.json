@@ -1,34 +1,34 @@
 {
-  "updated_utc": "2026-11-30 17:27 UTC",
+  "updated_utc": "2026-11-30 19:28 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Range-bound tape. Breakouts LOCKED; Track A Support/Mean-Reversion favored.",
-    "spx": 7344.36,
-    "spx_200sma": 7356.83,
-    "tsx": 0.0,
-    "vix": 22.4,
+    "spx": 7349.24,
+    "spx_200sma": 7356.85,
+    "tsx": 34855.82,
+    "vix": 21.96,
     "fear_greed": {
-      "score": 44.5,
+      "score": 43.8,
       "label": "Fear",
       "components": {
-        "momentum": 31.9,
-        "volatility": 56.2,
-        "junk_credit": 46.9,
-        "safe_haven": 40.7,
-        "rsi_breadth": 46.9
+        "momentum": 32.3,
+        "volatility": 57.8,
+        "junk_credit": 43.5,
+        "safe_haven": 38.5,
+        "rsi_breadth": 47.0
       }
     },
     "bonds_credit": {
-      "hyg_ief_ratio": 0.8389,
-      "hyg_ief_20d_pct": -0.17,
-      "us_10y": 4.97,
-      "curve_10y_3m": 0.8,
+      "hyg_ief_ratio": 0.8373,
+      "hyg_ief_20d_pct": -0.36,
+      "us_10y": 4.93,
+      "curve_10y_3m": 0.78,
       "stock_bond_corr_60d": -0.07
     },
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-11-27",
-      "usdcad": 1.428
+      "usdcad": 1.4275
     }
   },
   "watchlist": [
@@ -37,8 +37,8 @@
       "name": "QUALCOMM Incorporated",
       "currency": "USD",
       "sector": "Technology",
-      "price": 176.4,
-      "chg_pct": -1.6,
+      "price": 176.16,
+      "chg_pct": -1.73,
       "dividend": {
         "is_payer": true,
         "yield_pct": 2.05,
@@ -72,16 +72,16 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 181.59,
-        "margin_of_safety_pct": 2.9,
+        "margin_of_safety_pct": 3.0,
         "buffett_score": 100,
         "fisher_score": 43,
         "greenblatt_score": 100
       },
       "technicals": {
-        "sma50": 176.02,
-        "sma200": 171.35,
-        "rsi2": 68.2,
-        "rsi14": 54.2,
+        "sma50": 176.01,
+        "sma200": 171.34,
+        "rsi2": 66.7,
+        "rsi14": 54.0,
         "atr14": 9.7,
         "high_52w": 259.92,
         "low_52w": 121.99,
@@ -809,8 +809,8 @@
           "o": 181.46,
           "h": 181.46,
           "l": 175.1,
-          "c": 176.4,
-          "v": 3296999
+          "c": 176.16,
+          "v": 4816743
         }
       ]
     },
@@ -819,8 +819,8 @@
       "name": "Pepsico, Inc.",
       "currency": "USD",
       "sector": "Consumer Defensive",
-      "price": 141.5,
-      "chg_pct": -2.14,
+      "price": 142.12,
+      "chg_pct": -1.72,
       "dividend": {
         "is_payer": true,
         "yield_pct": 4.09,
@@ -836,7 +836,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 3.45,
+        "altman_z": 3.46,
         "piotroski_f": 5,
         "beneish_flag": false,
         "sec_audit": {
@@ -855,17 +855,17 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 150.02,
-        "margin_of_safety_pct": 5.7,
+        "margin_of_safety_pct": 5.3,
         "buffett_score": 100,
         "fisher_score": 75,
         "greenblatt_score": 100
       },
       "technicals": {
-        "sma50": 134.99,
+        "sma50": 135.0,
         "sma200": 144.64,
-        "rsi2": 24.1,
-        "rsi14": 53.0,
-        "atr14": 3.2,
+        "rsi2": 28.2,
+        "rsi14": 54.3,
+        "atr14": 3.21,
         "high_52w": 171.48,
         "low_52w": 123.47,
         "darvas_high": 148.25,
@@ -1591,9 +1591,9 @@
           "d": "2026-11-30",
           "o": 143.75,
           "h": 143.91,
-          "l": 141.49,
-          "c": 141.5,
-          "v": 1805538
+          "l": 141.36,
+          "c": 142.12,
+          "v": 2600540
         }
       ]
     },
@@ -1602,8 +1602,8 @@
       "name": "CDN NATURAL RES",
       "currency": "CAD",
       "sector": "Energy",
-      "price": 67.03,
-      "chg_pct": 0.98,
+      "price": 66.94,
+      "chg_pct": 0.84,
       "dividend": {
         "is_payer": true,
         "yield_pct": 3.77,
@@ -1632,16 +1632,16 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 84.75,
-        "margin_of_safety_pct": 20.9,
+        "margin_of_safety_pct": 21.0,
         "buffett_score": 100,
         "fisher_score": 100,
         "greenblatt_score": 95
       },
       "technicals": {
-        "sma50": 70.22,
+        "sma50": 70.21,
         "sma200": 65.52,
-        "rsi2": 96.0,
-        "rsi14": 45.3,
+        "rsi2": 95.7,
+        "rsi14": 44.9,
         "atr14": 1.66,
         "high_52w": 78.6,
         "low_52w": 41.68,
@@ -2369,8 +2369,8 @@
           "o": 66.74,
           "h": 67.3,
           "l": 66.62,
-          "c": 67.03,
-          "v": 1301473
+          "c": 66.94,
+          "v": 1812713
         }
       ]
     },
@@ -2379,8 +2379,8 @@
       "name": "BARRICK MINING CORPORATION",
       "currency": "CAD",
       "sector": "Basic Materials",
-      "price": 51.51,
-      "chg_pct": -0.9,
+      "price": 51.48,
+      "chg_pct": -0.96,
       "dividend": {
         "is_payer": true,
         "yield_pct": 1.92,
@@ -2409,7 +2409,7 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 67.88,
-        "margin_of_safety_pct": 24.1,
+        "margin_of_safety_pct": 24.2,
         "buffett_score": 100,
         "fisher_score": 100,
         "greenblatt_score": 89
@@ -2417,7 +2417,7 @@
       "technicals": {
         "sma50": 55.1,
         "sma200": 57.09,
-        "rsi2": 72.0,
+        "rsi2": 71.0,
         "rsi14": 47.5,
         "atr14": 2.09,
         "high_52w": 74.0,
@@ -3144,10 +3144,10 @@
         {
           "d": "2026-11-30",
           "o": 51.03,
-          "h": 51.7,
+          "h": 51.73,
           "l": 51.03,
-          "c": 51.51,
-          "v": 739765
+          "c": 51.48,
+          "v": 981285
         }
       ]
     },
@@ -3156,8 +3156,8 @@
       "name": "SUNCOR ENERGY INC.",
       "currency": "CAD",
       "sector": "Energy",
-      "price": 93.88,
-      "chg_pct": 0.35,
+      "price": 93.65,
+      "chg_pct": 0.11,
       "dividend": {
         "is_payer": true,
         "yield_pct": 2.82,
@@ -3186,16 +3186,16 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 117.62,
-        "margin_of_safety_pct": 20.2,
+        "margin_of_safety_pct": 20.4,
         "buffett_score": 100,
         "fisher_score": 100,
         "greenblatt_score": 71
       },
       "technicals": {
-        "sma50": 100.22,
+        "sma50": 100.21,
         "sma200": 90.49,
-        "rsi2": 86.3,
-        "rsi14": 41.6,
+        "rsi2": 82.8,
+        "rsi14": 40.9,
         "atr14": 2.15,
         "high_52w": 112.8,
         "low_52w": 57.95,
@@ -3923,8 +3923,8 @@
           "o": 94.72,
           "h": 95.12,
           "l": 93.39,
-          "c": 93.88,
-          "v": 7993033
+          "c": 93.65,
+          "v": 8431074
         }
       ]
     }
