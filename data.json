@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30 04:26 UTC",
+  "updated_utc": "2026-11-30 04:32 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Range-bound tape. Breakouts LOCKED; Track A Support/Mean-Reversion favored.",
@@ -28,7 +28,7 @@
     "canada": {
       "boc_overnight_rate": null,
       "boc_date": null,
-      "usdcad": 1.4258
+      "usdcad": 1.4255
     }
   },
   "watchlist": [
