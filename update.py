@@ -438,13 +438,7 @@ def analyze_ticker(ticker: str, regime: str):
         "ohlcv": ohlcv_90d,
     }
 
-def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
-        app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
-        rest_key = os.environ.get("ONESIGNAL_REST_KEY", "").strip()
-        if not app_id or not rest_key:
-            return []
-
-def _send_push(headings: str, body: str, filters: list):
+def _send_push(app_id: str, rest_key: str, headings: str, body: str, filters: list):
     try:
         requests.post(
             "https://" + "api." + "onesignal.com" + "/notifications",
@@ -460,58 +454,57 @@ def _send_push(headings: str, body: str, filters: list):
     except Exception:
         pass
 
-alerts = []
-prev_regime = prev_data.get("macro", {}).get("regime")
-curr_regime = new_data["macro"]["regime"]
-if prev_regime and prev_regime != curr_regime:
-    alerts.append(f"REGIME SHIFT: {prev_regime} -> {curr_regime}. {new_data['macro']['regime_note']}")
 
-fg = new_data["macro"]["fear_greed"]["score"]
-prev_fg = prev_data.get("macro", {}).get("fear_greed", {}).get("score", 50)
-if fg <= 20 and prev_fg > 20:
-    alerts.append(f"EXTREME FEAR ({fg}/100): Contrarian pullback window opened.")
-elif fg >= 80 and prev_fg < 80:
-    alerts.append(f"EXTREME GREED ({fg}/100): Market euphoria warning.")
+def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
+    app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
+    rest_key = os.environ.get("ONESIGNAL_REST_KEY", "").strip()
+    if not app_id or not rest_key:
+        return []
 
-if alerts:
-    _send_push(
-        "Market Telemetry Macro Alert",
-        " | ".join(alerts[:4]),
-        [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
-    )
+    alerts = []
+    prev_regime = prev_data.get("macro", {}).get("regime")
+    curr_regime = new_data["macro"]["regime"]
+    if prev_regime and prev_regime != curr_regime:
+        alerts.append(f"REGIME SHIFT: {prev_regime} -> {curr_regime}. {new_data['macro']['regime_note']}")
 
-prev_map = {s["ticker"]: s for s in (prev_data.get("watchlist", []) + prev_data.get("tracked_watchlist", []))}
-seen = set()
-for s in (new_data.get("tracked_watchlist", []) + new_data.get("watchlist", [])):
-    tk = s["ticker"]
-    if tk in seen:
-        continue
-    seen.add(tk)
-    old = prev_map.get(tk, {})
-    tk_alerts = []
+    fg = new_data["macro"]["fear_greed"]["score"]
+    prev_fg = prev_data.get("macro", {}).get("fear_greed", {}).get("score", 50)
+    if fg <= 20 and prev_fg > 20:
+        alerts.append(f"EXTREME FEAR ({fg}/100): Contrarian pullback window opened.")
+    elif fg >= 80 and prev_fg < 80:
+        alerts.append(f"EXTREME GREED ({fg}/100): Market euphoria warning.")
 
-    if not s["safety"]["passed"] and old.get("safety", {}).get("passed", True):
-        tk_alerts.append(f"SAFETY FLAG on {tk}: {', '.join(s['safety']['issues'])}")
-    if s["technicals"]["track_a"] == "BUY PULLBACK" and old.get("technicals", {}).get("track_a") != "BUY PULLBACK":
-        tk_alerts.append(f"{tk} SIGNAL: Track A Pullback @ {s['price']} {s['currency']}")
-    if s["technicals"]["track_b"] == "BREAKOUT BUY" and old.get("technicals", {}).get("track_b") != "BREAKOUT BUY":
-        tk_alerts.append(f"{tk} SIGNAL: Track B Breakout @ {s['price']} {s['currency']}")
-    d_ex = s["dividend"].get("days_to_ex_div")
-    if d_ex is not None and 0 <= d_ex <= 2:
-        tk_alerts.append(f"DIVIDEND ALERT: {tk} ex-div in {d_ex}d ({s['dividend']['ex_div_date']}).")
-    d_earn = s["catalysts"].get("days_to_earnings")
-    if d_earn is not None and 0 <= d_earn <= 2:
-        tk_alerts.append(f"EARNINGS ALERT: {tk} reports in {d_earn}d ({s['catalysts']['earnings_date']}).")
+    if alerts:
+        _send_push(app_id, rest_key, "Market Telemetry Macro Alert", " | ".join(alerts[:4]), [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}])
 
-    if tk_alerts:
-        alerts.extend(tk_alerts)
-        _send_push(
-            f"Stock Alert: {tk}",
-            " | ".join(tk_alerts[:3]),
-            [{"field": "tag", "key": f"track_{tk}", "relation": "=", "value": "true"}],
-            )
+    prev_map = {s["ticker"]: s for s in (prev_data.get("watchlist", []) + prev_data.get("tracked_watchlist", []))}
+    seen = set()
+    for s in (new_data.get("tracked_watchlist", []) + new_data.get("watchlist", [])):
+        tk = s["ticker"]
+        if tk in seen:
+            continue
+        seen.add(tk)
+        old = prev_map.get(tk, {})
+        tk_alerts = []
 
-        return alerts
+        if not s["safety"]["passed"] and old.get("safety", {}).get("passed", True):
+            tk_alerts.append(f"SAFETY FLAG on {tk}: {', '.join(s['safety']['issues'])}")
+        if s["technicals"]["track_a"] == "BUY PULLBACK" and old.get("technicals", {}).get("track_a") != "BUY PULLBACK":
+            tk_alerts.append(f"{tk} SIGNAL: Track A Pullback @ {s['price']} {s['currency']}")
+        if s["technicals"]["track_b"] == "BREAKOUT BUY" and old.get("technicals", {}).get("track_b") != "BREAKOUT BUY":
+            tk_alerts.append(f"{tk} SIGNAL: Track B Breakout @ {s['price']} {s['currency']}")
+        d_ex = s["dividend"].get("days_to_ex_div")
+        if d_ex is not None and 0 <= d_ex <= 2:
+            tk_alerts.append(f"DIVIDEND ALERT: {tk} ex-div in {d_ex}d ({s['dividend']['ex_div_date']}).")
+        d_earn = s["catalysts"].get("days_to_earnings")
+        if d_earn is not None and 0 <= d_earn <= 2:
+            tk_alerts.append(f"EARNINGS ALERT: {tk} reports in {d_earn}d ({s['catalysts']['earnings_date']}).")
+
+        if tk_alerts:
+            alerts.extend(tk_alerts)
+            _send_push(app_id, rest_key, f"Stock Alert: {tk}", " | ".join(tk_alerts[:3]), [{"field": "tag", "key": f"track_{tk}", "relation": "=", "value": "true"}])
+
+    return alerts
 
 
 def main():
