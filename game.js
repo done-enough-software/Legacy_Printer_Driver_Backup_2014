@@ -12,6 +12,63 @@ const DEFAULT_SIM = {
 };
 
 let simState = JSON.parse(localStorage.getItem("telemetry_sim_v1")) || structuredClone(DEFAULT_SIM);
+const DEFAULT_TRACKED_TICKERS = ["NVO", "GME", "SPCX", "DIS", "NFLX"];
+let trackedTickers = JSON.parse(localStorage.getItem("telemetry_tracked_v1")) || [...DEFAULT_TRACKED_TICKERS];
+
+function syncOneSignalTrackedTags() {
+  if (!window.OneSignalDeferred) return;
+  window.OneSignalDeferred.push(function(OneSignal) {
+    const tags = { telemetry: "true" };
+    DEFAULT_TRACKED_TICKERS.forEach(tk => { tags[`track_${tk}`] = ""; });
+    trackedTickers.forEach(tk => { tags[`track_${tk}`] = "true"; });
+    if (OneSignal.User && OneSignal.User.addTags) {
+      OneSignal.User.addTags(tags);
+    } else if (OneSignal.User && OneSignal.User.addTag) {
+      Object.entries(tags).forEach(([k, v]) => OneSignal.User.addTag(k, v));
+    }
+  });
+}
+
+function saveTracked() {
+  localStorage.setItem("telemetry_tracked_v1", JSON.stringify(trackedTickers));
+  syncOneSignalTrackedTags();
+  updateTrackBtnLabel();
+  renderWatchlist();
+}
+
+function removeTrackedTicker(tk, evt) {
+  if (evt) evt.stopPropagation();
+  trackedTickers = trackedTickers.filter(t => t !== tk);
+  saveTracked();
+}
+
+async function addTrackedTicker(tk) {
+  const clean = (tk || "").trim().toUpperCase();
+  const status = document.getElementById("lookupStatus");
+  if (!clean) return;
+  if (trackedTickers.includes(clean)) {
+    if (status) status.textContent = `${clean} is already in your 5 Tracked Holdings.`;
+    return;
+  }
+  if (trackedTickers.length >= 5) {
+    if (status) status.textContent = "All 5 alert slots are full. Click × on a tracked card first to swap it.";
+    return;
+  }
+  if (!liveCache[clean]) {
+    document.getElementById("tickerInput").value = clean;
+    await document.getElementById("btnLookup").click();
+  }
+  if (liveCache[clean]) {
+    trackedTickers.push(clean);
+    saveTracked();
+    if (status) status.textContent = `Added ${clean} to Tracked Holdings (${trackedTickers.length}/5) & synced phone alerts.`;
+  }
+}
+
+function updateTrackBtnLabel() {
+  const btn = document.getElementById("btnTrackTicker");
+  if (btn) btn.textContent = `+ Track Alert (${trackedTickers.length}/5)`;
+}
 
 function saveSim() {
   localStorage.setItem("telemetry_sim_v1", JSON.stringify(simState));
@@ -24,10 +81,21 @@ async function init() {
     if (!res.ok) throw new Error("data.json not generated yet");
     telemetry = await res.json();
     document.getElementById("lastUpdated").textContent = `Last synced: ${telemetry.updated_utc}`;
-    telemetry.watchlist.forEach(s => { liveCache[s.ticker] = s; });
+    (telemetry.tracked_watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
+    (telemetry.watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
     renderMacro();
     renderWatchlist();
-    if (telemetry.watchlist.length > 0) selectStock(telemetry.watchlist[0]);
+    syncOneSignalTrackedTags();
+    const firstStock = (telemetry.tracked_watchlist && telemetry.tracked_watchlist.at(0)) || (telemetry.watchlist && telemetry.watchlist.at(0));
+    if (firstStock) selectStock(firstStock);
+
+    for (const tk of trackedTickers) {
+      if (!liveCache[tk]) {
+        document.getElementById("tickerInput").value = tk;
+        await document.getElementById("btnLookup").click();
+        document.getElementById("tickerInput").value = "";
+      }
+    }
   } catch (err) {
     document.getElementById("lastUpdated").textContent = "Run the 'Sync Market Telemetry' GitHub Action once to generate data.json.";
   }
