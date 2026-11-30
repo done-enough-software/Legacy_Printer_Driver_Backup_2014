@@ -16,6 +16,7 @@ WATCHLIST = [
     "JPM", "BAC", "WFC", "C", "XOM", "CVX", "COP", "SLB", "JNJ", "PFE", "MRK", "ABBV",
     "KO", "PEP", "WMT", "DIS"
 ]
+DEFAULT_TRACKED = ["NVO", "GME", "SPCX", "DIS", "NFLX"]
 SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
 
 
@@ -437,12 +438,27 @@ def analyze_ticker(ticker: str, regime: str):
         "ohlcv": ohlcv_90d,
     }
 
-
-def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
+    def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
     rest_key = os.environ.get("ONESIGNAL_REST_KEY", "").strip()
     if not app_id or not rest_key:
         return []
+
+    def _send_push(headings: str, body: str, filters: list):
+        try:
+            requests.post(
+                "https://" + "api." + "onesignal.com" + "/notifications",
+                json={
+                    "app_id": app_id,
+                    "filters": filters,
+                    "headings": {"en": headings},
+                    "contents": {"en": body},
+                },
+                headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
+                timeout=10,
+            )
+        except Exception:
+            pass
 
     alerts = []
     prev_regime = prev_data.get("macro", {}).get("regime")
@@ -457,40 +473,44 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     elif fg >= 80 and prev_fg < 80:
         alerts.append(f"EXTREME GREED ({fg}/100): Market euphoria warning.")
 
-    prev_stocks = {s["ticker"]: s for s in prev_data.get("watchlist", [])}
-    for s in new_data["watchlist"]:
+    if alerts:
+        _send_push(
+            "Market Telemetry Macro Alert",
+            " | ".join(alerts[:4]),
+            [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
+        )
+
+    prev_map = {s["ticker"]: s for s in (prev_data.get("watchlist", []) + prev_data.get("tracked_watchlist", []))}
+    seen = set()
+    for s in (new_data.get("tracked_watchlist", []) + new_data.get("watchlist", [])):
         tk = s["ticker"]
-        old = prev_stocks.get(tk, {})
+        if tk in seen:
+            continue
+        seen.add(tk)
+        old = prev_map.get(tk, {})
+        tk_alerts = []
+
         if not s["safety"]["passed"] and old.get("safety", {}).get("passed", True):
-            alerts.append(f"SAFETY FLAG on {tk}: {', '.join(s['safety']['issues'])}")
+            tk_alerts.append(f"SAFETY FLAG on {tk}: {', '.join(s['safety']['issues'])}")
         if s["technicals"]["track_a"] == "BUY PULLBACK" and old.get("technicals", {}).get("track_a") != "BUY PULLBACK":
-            alerts.append(f"{tk} SIGNAL: Track A Pullback @ {s['price']} {s['currency']}")
+            tk_alerts.append(f"{tk} SIGNAL: Track A Pullback @ {s['price']} {s['currency']}")
         if s["technicals"]["track_b"] == "BREAKOUT BUY" and old.get("technicals", {}).get("track_b") != "BREAKOUT BUY":
-            alerts.append(f"{tk} SIGNAL: Track B Breakout @ {s['price']} {s['currency']}")
+            tk_alerts.append(f"{tk} SIGNAL: Track B Breakout @ {s['price']} {s['currency']}")
         d_ex = s["dividend"].get("days_to_ex_div")
         if d_ex is not None and 0 <= d_ex <= 2:
-            alerts.append(f"DIVIDEND ALERT: {tk} ex-div in {d_ex}d ({s['dividend']['ex_div_date']}).")
+            tk_alerts.append(f"DIVIDEND ALERT: {tk} ex-div in {d_ex}d ({s['dividend']['ex_div_date']}).")
         d_earn = s["catalysts"].get("days_to_earnings")
         if d_earn is not None and 0 <= d_earn <= 2:
-            alerts.append(f"EARNINGS ALERT: {tk} reports in {d_earn}d ({s['catalysts']['earnings_date']}).")
+            tk_alerts.append(f"EARNINGS ALERT: {tk} reports in {d_earn}d ({s['catalysts']['earnings_date']}).")
 
-    if not alerts:
-        return []
+        if tk_alerts:
+            alerts.extend(tk_alerts)
+            _send_push(
+                f"Stock Alert: {tk}",
+                " | ".join(tk_alerts[:3]),
+                [{"field": "tag", "key": f"track_{tk}", "relation": "=", "value": "true"}],
+            )
 
-    try:
-        requests.post(
-            "https://" + "api." + "onesignal.com" + "/notifications",
-            json={
-                "app_id": app_id,
-                "filters": [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
-                "headings": {"en": "Market Telemetry Alert"},
-                "contents": {"en": " | ".join(alerts[:4])},
-            },
-            headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
-            timeout=10,
-        )
-    except Exception:
-        pass
     return alerts
 
 
@@ -504,7 +524,20 @@ def main():
             prev_data = {}
 
     macro = build_macro_radar()
-    raw_candidates = [res for tk in WATCHLIST if (res := analyze_ticker(tk, macro["regime"])) is not None]
+
+    tracked_data = []
+    analyzed_map = {}
+    for tk in DEFAULT_TRACKED:
+        res = analyze_ticker(tk, macro["regime"])
+        if res is not None:
+            tracked_data.append(res)
+            analyzed_map[tk] = res
+
+    raw_candidates = []
+    for tk in WATCHLIST:
+        res = analyzed_map[tk] if tk in analyzed_map else analyze_ticker(tk, macro["regime"])
+        if res is not None:
+            raw_candidates.append(res)
 
     def _rank_top5(item):
         px = float(item.get("price") or 0)
@@ -538,12 +571,12 @@ def main():
     output = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "macro": macro,
+        "tracked_watchlist": tracked_data,
         "watchlist": watchlist_data,
     }
     output["last_alerts_sent"] = evaluate_and_send_alerts(prev_data, output)
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2)
-
 
 if __name__ == "__main__":
     main()
