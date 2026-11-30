@@ -1,34 +1,34 @@
 {
-  "updated_utc": "2026-11-30 04:54 UTC",
+  "updated_utc": "2026-11-30 17:27 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Range-bound tape. Breakouts LOCKED; Track A Support/Mean-Reversion favored.",
-    "spx": 7297.49,
-    "spx_200sma": 7354.27,
-    "tsx": 34839.9,
-    "vix": 23.81,
+    "spx": 7344.36,
+    "spx_200sma": 7356.83,
+    "tsx": 0.0,
+    "vix": 22.4,
     "fear_greed": {
-      "score": 38.5,
+      "score": 44.5,
       "label": "Fear",
       "components": {
-        "momentum": 28.0,
-        "volatility": 50.7,
-        "junk_credit": 36.1,
-        "safe_haven": 32.8,
-        "rsi_breadth": 44.9
+        "momentum": 31.9,
+        "volatility": 56.2,
+        "junk_credit": 46.9,
+        "safe_haven": 40.7,
+        "rsi_breadth": 46.9
       }
     },
     "bonds_credit": {
-      "hyg_ief_ratio": 0.8358,
-      "hyg_ief_20d_pct": -0.77,
-      "us_10y": 4.94,
-      "curve_10y_3m": 0.78,
+      "hyg_ief_ratio": 0.8389,
+      "hyg_ief_20d_pct": -0.17,
+      "us_10y": 4.97,
+      "curve_10y_3m": 0.8,
       "stock_bond_corr_60d": -0.07
     },
     "canada": {
-      "boc_overnight_rate": null,
-      "boc_date": null,
-      "usdcad": 1.4255
+      "boc_overnight_rate": 2.5,
+      "boc_date": "2026-11-27",
+      "usdcad": 1.428
     }
   },
   "watchlist": [
@@ -37,8 +37,8 @@
       "name": "QUALCOMM Incorporated",
       "currency": "USD",
       "sector": "Technology",
-      "price": 179.27,
-      "chg_pct": 6.29,
+      "price": 176.4,
+      "chg_pct": -1.6,
       "dividend": {
         "is_payer": true,
         "yield_pct": 2.05,
@@ -54,47 +54,44 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 5.88,
+        "altman_z": 5.81,
         "piotroski_f": 5,
         "beneish_flag": false,
         "sec_audit": {
-          "jurisdiction": "US",
+          "jurisdiction": "US (SEC EDGAR)",
           "flag": false,
-          "status": "CIK not matched",
-          "recent_filings": []
+          "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
+          "recent_filings": [
+            "8-K (2026-11-24)",
+            "8-K (2026-11-13)",
+            "10-K (2026-11-04)",
+            "8-K (2026-11-04)"
+          ]
         }
       },
       "valuation": {
-        "model": "Conservative 2-Stage FCF / Graham DCF",
-        "intrinsic_value": 100.25,
-        "margin_of_safety_pct": -78.8,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 181.59,
+        "margin_of_safety_pct": 2.9,
         "buffett_score": 100,
         "fisher_score": 43,
         "greenblatt_score": 100
       },
       "technicals": {
-        "sma50": 176.05,
-        "sma200": 171.16,
-        "rsi2": 93.5,
-        "rsi14": 56.3,
-        "atr14": 10.17,
+        "sma50": 176.02,
+        "sma200": 171.35,
+        "rsi2": 68.2,
+        "rsi14": 54.2,
+        "atr14": 9.7,
         "high_52w": 259.92,
         "low_52w": 121.99,
         "darvas_high": 183.4,
         "darvas_low": 148.25,
         "volume_poc": 176.59,
-        "track_a": "WAIT",
+        "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-23",
-          "o": 171.18,
-          "h": 173.95,
-          "l": 168.31,
-          "c": 171.11,
-          "v": 10827500
-        },
         {
           "d": "2026-07-24",
           "o": 169.69,
@@ -806,6 +803,14 @@
           "l": 170.37,
           "c": 179.27,
           "v": 9767700
+        },
+        {
+          "d": "2026-11-30",
+          "o": 181.46,
+          "h": 181.46,
+          "l": 175.1,
+          "c": 176.4,
+          "v": 3296999
         }
       ]
     },
@@ -814,8 +819,8 @@
       "name": "Pepsico, Inc.",
       "currency": "USD",
       "sector": "Consumer Defensive",
-      "price": 144.6,
-      "chg_pct": 0.47,
+      "price": 141.5,
+      "chg_pct": -2.14,
       "dividend": {
         "is_payer": true,
         "yield_pct": 4.09,
@@ -831,47 +836,45 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 3.48,
+        "altman_z": 3.45,
         "piotroski_f": 5,
         "beneish_flag": false,
         "sec_audit": {
-          "jurisdiction": "US",
+          "jurisdiction": "US (SEC EDGAR)",
           "flag": false,
-          "status": "CIK not matched",
-          "recent_filings": []
+          "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
+          "recent_filings": [
+            "8-K (2026-10-16)",
+            "8-K (2026-10-08)",
+            "10-Q (2026-10-08)",
+            "8-K (2026-09-17)",
+            "8-K (2026-07-09)"
+          ]
         }
       },
       "valuation": {
-        "model": "Conservative 2-Stage FCF / Graham DCF",
-        "intrinsic_value": 82.9,
-        "margin_of_safety_pct": -74.4,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 150.02,
+        "margin_of_safety_pct": 5.7,
         "buffett_score": 100,
         "fisher_score": 75,
         "greenblatt_score": 100
       },
       "technicals": {
-        "sma50": 134.75,
-        "sma200": 144.77,
-        "rsi2": 92.3,
-        "rsi14": 60.4,
-        "atr14": 3.19,
+        "sma50": 134.99,
+        "sma200": 144.64,
+        "rsi2": 24.1,
+        "rsi14": 53.0,
+        "atr14": 3.2,
         "high_52w": 171.48,
         "low_52w": 123.47,
         "darvas_high": 148.25,
-        "darvas_low": 135.8,
+        "darvas_low": 137.09,
         "volume_poc": 142.47,
-        "track_a": "WAIT",
+        "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-23",
-          "o": 134.7,
-          "h": 135.34,
-          "l": 133.73,
-          "c": 134.95,
-          "v": 7755700
-        },
         {
           "d": "2026-07-24",
           "o": 135.53,
@@ -1583,6 +1586,14 @@
           "l": 143.56,
           "c": 144.6,
           "v": 3085600
+        },
+        {
+          "d": "2026-11-30",
+          "o": 143.75,
+          "h": 143.91,
+          "l": 141.49,
+          "c": 141.5,
+          "v": 1805538
         }
       ]
     },
@@ -1591,8 +1602,8 @@
       "name": "CDN NATURAL RES",
       "currency": "CAD",
       "sector": "Energy",
-      "price": 66.38,
-      "chg_pct": 0.45,
+      "price": 67.03,
+      "chg_pct": 0.98,
       "dividend": {
         "is_payer": true,
         "yield_pct": 3.77,
@@ -1621,34 +1632,26 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 84.75,
-        "margin_of_safety_pct": 21.7,
+        "margin_of_safety_pct": 20.9,
         "buffett_score": 100,
         "fisher_score": 100,
-        "greenblatt_score": 96
+        "greenblatt_score": 95
       },
       "technicals": {
-        "sma50": 70.26,
-        "sma200": 65.45,
-        "rsi2": 92.3,
-        "rsi14": 42.7,
-        "atr14": 1.76,
+        "sma50": 70.22,
+        "sma200": 65.52,
+        "rsi2": 96.0,
+        "rsi14": 45.3,
+        "atr14": 1.66,
         "high_52w": 78.6,
         "low_52w": 41.68,
-        "darvas_high": 76.81,
+        "darvas_high": 75.59,
         "darvas_low": 62.58,
         "volume_poc": 67.06,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-22",
-          "o": 63.88,
-          "h": 64.67,
-          "l": 63.88,
-          "c": 64.45,
-          "v": 5396800
-        },
         {
           "d": "2026-07-23",
           "o": 65.61,
@@ -2360,6 +2363,14 @@
           "l": 65.82,
           "c": 66.38,
           "v": 4975000
+        },
+        {
+          "d": "2026-11-30",
+          "o": 66.74,
+          "h": 67.3,
+          "l": 66.62,
+          "c": 67.03,
+          "v": 1301473
         }
       ]
     },
@@ -2368,8 +2379,8 @@
       "name": "BARRICK MINING CORPORATION",
       "currency": "CAD",
       "sector": "Basic Materials",
-      "price": 51.98,
-      "chg_pct": 4.29,
+      "price": 51.51,
+      "chg_pct": -0.9,
       "dividend": {
         "is_payer": true,
         "yield_pct": 1.92,
@@ -2385,7 +2396,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 4.28,
+        "altman_z": 4.25,
         "piotroski_f": 9,
         "beneish_flag": false,
         "sec_audit": {
@@ -2398,17 +2409,17 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 67.88,
-        "margin_of_safety_pct": 23.4,
+        "margin_of_safety_pct": 24.1,
         "buffett_score": 100,
         "fisher_score": 100,
         "greenblatt_score": 89
       },
       "technicals": {
-        "sma50": 55.27,
-        "sma200": 57.14,
-        "rsi2": 92.8,
-        "rsi14": 48.6,
-        "atr14": 2.27,
+        "sma50": 55.1,
+        "sma200": 57.09,
+        "rsi2": 72.0,
+        "rsi14": 47.5,
+        "atr14": 2.09,
         "high_52w": 74.0,
         "low_52w": 44.96,
         "darvas_high": 60.53,
@@ -2418,14 +2429,6 @@
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-22",
-          "o": 52.06,
-          "h": 53.4,
-          "l": 51.98,
-          "c": 52.78,
-          "v": 2556200
-        },
         {
           "d": "2026-07-23",
           "o": 51.52,
@@ -3137,6 +3140,14 @@
           "l": 50.91,
           "c": 51.98,
           "v": 3586700
+        },
+        {
+          "d": "2026-11-30",
+          "o": 51.03,
+          "h": 51.7,
+          "l": 51.03,
+          "c": 51.51,
+          "v": 739765
         }
       ]
     },
@@ -3145,8 +3156,8 @@
       "name": "SUNCOR ENERGY INC.",
       "currency": "CAD",
       "sector": "Energy",
-      "price": 93.55,
-      "chg_pct": -0.18,
+      "price": 93.88,
+      "chg_pct": 0.35,
       "dividend": {
         "is_payer": true,
         "yield_pct": 2.82,
@@ -3175,34 +3186,26 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 117.62,
-        "margin_of_safety_pct": 20.5,
+        "margin_of_safety_pct": 20.2,
         "buffett_score": 100,
         "fisher_score": 100,
         "greenblatt_score": 71
       },
       "technicals": {
-        "sma50": 100.28,
-        "sma200": 90.39,
-        "rsi2": 80.6,
-        "rsi14": 40.6,
-        "atr14": 2.27,
+        "sma50": 100.22,
+        "sma200": 90.49,
+        "rsi2": 86.3,
+        "rsi14": 41.6,
+        "atr14": 2.15,
         "high_52w": 112.8,
         "low_52w": 57.95,
-        "darvas_high": 108.93,
+        "darvas_high": 106.35,
         "darvas_low": 90.17,
         "volume_poc": 77.38,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-22",
-          "o": 90.75,
-          "h": 91.8,
-          "l": 90.54,
-          "c": 91.22,
-          "v": 2082900
-        },
         {
           "d": "2026-07-23",
           "o": 92.58,
@@ -3914,6 +3917,14 @@
           "l": 92.28,
           "c": 93.55,
           "v": 4099900
+        },
+        {
+          "d": "2026-11-30",
+          "o": 94.72,
+          "h": 95.12,
+          "l": 93.39,
+          "c": 93.88,
+          "v": 7993033
         }
       ]
     }
