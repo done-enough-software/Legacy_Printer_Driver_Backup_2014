@@ -155,41 +155,16 @@ function renderMacro() {
 
 }
 
-function renderWatchlist() {
-  const divOnly = document.getElementById("divOnlyToggle").checked;
-  const items = Object.values(liveCache).filter(s => !divOnly || s.dividend.is_payer);
-
-  document.getElementById("watchlistGrid").innerHTML = items.map(s => {
-    const safeBadge = s.safety.passed
-      ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">SAFE</span>`
-      : `<span class="bg-rose-950 text-rose-400 border border-rose-700/50 px-2 py-0.5 rounded text-[10px] font-bold">FLAG</span>`;
-    const chgColor = s.chg_pct >= 0 ? "text-emerald-400" : "text-rose-400";
-    return `
-      <div onclick="selectStockByTicker('${s.ticker}')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border border-slate-800 rounded-xl p-4 transition space-y-2">
-        <div class="flex justify-between items-start">
-          <div>
-            <div class="font-bold text-white text-base">${s.ticker} ${safeBadge}</div>
-            <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
-          </div>
-          <div class="text-right">
-            <div class="font-bold text-white">${Number(s.price).toFixed(2)} ${s.currency}</div>
-            <div class="text-xs ${chgColor}">${s.chg_pct >= 0 ? "+" : ""}${Number(s.chg_pct).toFixed(2)}%</div>
-
-          </div>
-        </div>
-        <div class="flex justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-800/80">
-          <span>MoS: <strong class="${s.valuation.margin_of_safety_pct >= 0 ? "text-emerald-400" : "text-slate-300"}">${s.valuation.margin_of_safety_pct}%</strong></span>
-          <span>Div: <strong>${s.dividend.yield_pct}%</strong></span>
-          <span>F-Score: <strong>${s.safety.piotroski_f}/9</strong></span>
-        </div>
-        <div class="flex justify-between text-[10px] pt-1">
-          <span class="px-2 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">Track A: ${s.technicals.track_a}</span>
-          <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-800">Track B: ${s.technicals.track_b}</span>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
+document.getElementById("btnEnablePush").addEventListener("click", () => {
+  if (window.OneSignalDeferred) {
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.Notifications.requestPermission();
+      await OneSignal.User.PushSubscription.optIn();
+      syncOneSignalTrackedTags();
+      alert("Push Status: " + OneSignal.User.PushSubscription.optedIn + "\nAlerting on: " + trackedTickers.join(", "));
+    });
+  }
+});
 
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
@@ -577,14 +552,13 @@ document.getElementById("btnEnablePush").addEventListener("click", () => {
   if (window.OneSignalDeferred) {
     window.OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.Notifications.requestPermission();
-await OneSignal.User.PushSubscription.optIn();
-      OneSignal.User.addTag("telemetry", "true");
-      
-alert("Push Status: " + OneSignal.User.PushSubscription.optedIn);
-      
+      await OneSignal.User.PushSubscription.optIn();
+      syncOneSignalTrackedTags();
+      alert("Push Status: " + OneSignal.User.PushSubscription.optedIn + "\nAlerting on: " + trackedTickers.join(", "));
     });
   }
 });
+
 
 init();
 
