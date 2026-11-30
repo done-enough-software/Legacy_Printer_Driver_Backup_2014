@@ -438,7 +438,7 @@ def analyze_ticker(ticker: str, regime: str):
         "ohlcv": ohlcv_90d,
     }
 
-    def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
+def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
         app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
         rest_key = os.environ.get("ONESIGNAL_REST_KEY", "").strip()
         if not app_id or not rest_key:
