@@ -104,8 +104,9 @@ function renderWatchlist() {
             <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
           </div>
           <div class="text-right">
-            <div class="font-bold text-white">${s.price} ${s.currency}</div>
-            <div class="text-xs ${chgColor}">${s.chg_pct >= 0 ? "+" : ""}${s.chg_pct}%</div>
+            <div class="font-bold text-white">${Number(s.price).toFixed(2)} ${s.currency}</div>
+            <div class="text-xs ${chgColor}">${s.chg_pct >= 0 ? "+" : ""}${Number(s.chg_pct).toFixed(2)}%</div>
+
           </div>
         </div>
         <div class="flex justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-800/80">
@@ -132,7 +133,7 @@ function selectStock(s) {
 
   document.getElementById("detTitle").textContent = `${s.ticker} — ${s.name}`;
   document.getElementById("detSub").textContent = `${s.sector} • ${s.safety.sec_audit.jurisdiction} • Ex-Div: ${s.dividend.ex_div_date ?? "N/A"} • Earnings: ${s.catalysts.earnings_date ?? "N/A"}`;
-  document.getElementById("detPrice").textContent = `${s.price} ${s.currency}`;
+    document.getElementById("detPrice").textContent = `${Number(s.price).toFixed(2)} ${s.currency}`;
   document.getElementById("detIntrinsic").textContent = `Intrinsic (${s.valuation.model}): ${s.valuation.intrinsic_value} ${s.currency} (MoS: ${s.valuation.margin_of_safety_pct}%)`;
 
   const badge = document.getElementById("detSafetyBadge");
