@@ -79,7 +79,8 @@ def build_macro_radar():
     mom_pct = ((spx_last / spx_125) - 1) * 100 if spx_125 else 0
     c_mom = np.clip(50 + mom_pct * 6, 0, 100)
 
-    vix_last = safe_float(vix.iloc[-1], 18.0)
+    vix_last = safe_float(vix.iloc[-1], 18.0) if len(vix) > 0 else 18.0
+
     c_vix = np.clip(100 - ((vix_last - 11) * (100 / 26)), 0, 100)
 
     credit_ratio = (hyg / ief).dropna()
