@@ -474,7 +474,8 @@ def main():
             prev_data = {}
 
     macro = build_macro_radar()
-    raw_candidates = [res for tk in WATCHLIST if (res := YOUR_FUNC(tk)) is not None]
+    raw_candidates = [res for tk in WATCHLIST if (res := analyze_ticker(tk, macro["regime"])) is not None]
+
     def _rank_top5(item):
         px = float(item.get("price") or 0)
         if px < 5.0 or px > 200.0:
