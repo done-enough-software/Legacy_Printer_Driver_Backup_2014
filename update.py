@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-WATCHLIST = ["RY.TO", "ENB.TO", "FTS.TO", "AAPL", "MSFT"]
+WATCHLIST = ["TD.TO", "BNS.TO", "BMO.TO", "CM.TO", "ENB.TO", "TRP.TO", "CNQ.TO", "SU.TO", "FTS.TO", "EMA.TO", "H.TO", "AQN.TO", "BCE.TO", "T.TO", "RCI-B.TO", "SHOP.TO", "OTEX.TO", "GIB-A.TO", "ATD.TO", "DOL.TO", "MRU.TO", "L.TO", "NTR.TO", "AEM.TO", "ABX.TO", "NVDA", "AMD", "INTC", "QCOM", "CSCO", "ORCL", "CRM", "PLTR", "PYPL", "JPM", "BAC", "WFC", "C", "XOM", "CVX", "COP", "SLB", "JNJ", "PFE", "MRK", "ABBV", "KO", "PEP", "WMT", "DIS"]
 SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
 
 
