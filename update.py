@@ -355,7 +355,7 @@ def analyze_ticker(ticker: str, regime: str):
     elif "Real Estate" in sector and div_rate > 0:
         model_used = "REIT P/FFO & Cap Rate Model"
         intrinsic_value = round(div_rate / 0.055, 2)
-        else:
+    else:
         model_used = "Normalized FCF & Earnings Graham DCF"
         fcf_ttm = safe_float(info.get("freeCashflow"))
         fcf_stmt = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
