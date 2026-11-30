@@ -511,7 +511,7 @@ for s in (new_data.get("tracked_watchlist", []) + new_data.get("watchlist", []))
             [{"field": "tag", "key": f"track_{tk}", "relation": "=", "value": "true"}],
             )
 
-    return alerts
+        return alerts
 
 
 def main():
