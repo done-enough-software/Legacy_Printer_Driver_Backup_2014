@@ -155,16 +155,100 @@ function renderMacro() {
 
 }
 
-document.getElementById("btnEnablePush").addEventListener("click", () => {
-  if (window.OneSignalDeferred) {
-    window.OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.Notifications.requestPermission();
-      await OneSignal.User.PushSubscription.optIn();
-      syncOneSignalTrackedTags();
-      alert("Push Status: " + OneSignal.User.PushSubscription.optedIn + "\nAlerting on: " + trackedTickers.join(", "));
-    });
+function buildStockCard(s, isTracked = false) {
+  const safeBadge = s.safety.passed
+    ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">SAFE</span>`
+    : `<span class="bg-rose-950 text-rose-400 border border-rose-700/50 px-2 py-0.5 rounded text-[10px] font-bold">FLAG</span>`;
+  const chgColor = s.chg_pct >= 0 ? "text-emerald-400" : "text-rose-400";
+  const mosVal = typeof s.valuation.margin_of_safety_pct === "number"
+    ? `${s.valuation.margin_of_safety_pct}%`
+    : "N/A";
+  const removeBtn = isTracked
+    ? `<button onclick="removeTrackedTicker('${s.ticker}', event)" title="Remove from Tracked Alerts" class="ml-1.5 text-slate-400 hover:text-rose-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded text-[10px] font-bold">×</button>`
+    : "";
+
+  return `
+    <div onclick="selectStockByTicker('${s.ticker}')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isTracked ? "border-indigo-900/70" : "border-slate-800"} rounded-xl p-4 transition space-y-2">
+      <div class="flex justify-between items-start">
+        <div>
+          <div class="font-bold text-white text-base flex items-center gap-1">${s.ticker} ${safeBadge}${removeBtn}</div>
+          <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
+        </div>
+        <div class="text-right">
+          <div class="font-bold text-white">${Number(s.price).toFixed(2)} ${s.currency}</div>
+          <div class="text-xs ${chgColor}">${s.chg_pct >= 0 ? "+" : ""}${Number(s.chg_pct).toFixed(2)}%</div>
+        </div>
+      </div>
+      <div class="flex justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-800/80">
+        <span>MoS: <strong class="${typeof s.valuation.margin_of_safety_pct === "number" && s.valuation.margin_of_safety_pct >= 0 ? "text-emerald-400" : "text-slate-300"}">${mosVal}</strong></span>
+        <span>Div: <strong>${s.dividend.yield_pct}%</strong></span>
+        <span>F-Score: <strong>${s.safety.piotroski_f}/9</strong></span>
+      </div>
+      <div class="flex justify-between text-[10px] pt-1">
+        <span class="px-2 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">Track A: ${s.technicals.track_a}</span>
+        <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-800">Track B: ${s.technicals.track_b}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderWatchlist() {
+  const divOnly = document.getElementById("divOnlyToggle").checked;
+  const mainGrid = document.getElementById("watchlistGrid");
+
+  let trackedWrap = document.getElementById("trackedSectionWrap");
+  if (!trackedWrap && mainGrid) {
+    trackedWrap = document.createElement("div");
+    trackedWrap.id = "trackedSectionWrap";
+    trackedWrap.className = "mb-8";
+    trackedWrap.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">MY TRACKED HOLDINGS</h2>
+          <span id="trackedCountBadge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60">PHONE ALERTS ACTIVE • ${trackedTickers.length}/5</span>
+        </div>
+        <button onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="text-[11px] text-slate-400 hover:text-white underline">Reset Default 5</button>
+      </div>
+      <div id="trackedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    `;
+    const headerRow = mainGrid.previousElementSibling;
+    mainGrid.parentNode.insertBefore(trackedWrap, headerRow || mainGrid);
   }
-});
+
+  const lookupBtn = document.getElementById("btnLookup");
+  if (lookupBtn && !document.getElementById("btnTrackTicker")) {
+    const trackBtn = document.createElement("button");
+    trackBtn.id = "btnTrackTicker";
+    trackBtn.type = "button";
+    trackBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition whitespace-nowrap";
+    trackBtn.textContent = `+ Track Alert (${trackedTickers.length}/5)`;
+    trackBtn.addEventListener("click", () => addTrackedTicker(document.getElementById("tickerInput").value));
+    lookupBtn.parentNode.insertBefore(trackBtn, lookupBtn.nextSibling);
+  }
+
+  const badge = document.getElementById("trackedCountBadge");
+  if (badge) badge.textContent = `PHONE ALERTS ACTIVE • ${trackedTickers.length}/5`;
+  updateTrackBtnLabel();
+
+  const trackedItems = trackedTickers
+    .map(tk => liveCache[tk])
+    .filter(s => s && (!divOnly || s.dividend.is_payer));
+
+  const trackedGrid = document.getElementById("trackedGrid");
+  if (trackedGrid) {
+    trackedGrid.innerHTML = trackedItems.length > 0
+      ? trackedItems.map(s => buildStockCard(s, true)).join("")
+      : `<div class="col-span-full text-xs text-slate-500 bg-slate-900/60 border border-slate-800 rounded-xl p-4">No tracked stocks match current filter (or 0/5 slots used). Search a ticker above and click <strong>+ Track Alert</strong>.</div>`;
+  }
+
+  const dailyTickers = new Set((telemetry?.watchlist || []).map(s => s.ticker));
+  const dailyItems = Object.values(liveCache).filter(s =>
+    (dailyTickers.has(s.ticker) || !trackedTickers.includes(s.ticker)) &&
+    (!divOnly || s.dividend.is_payer)
+  );
+
+  mainGrid.innerHTML = dailyItems.map(s => buildStockCard(s, false)).join("");
+}
 
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
