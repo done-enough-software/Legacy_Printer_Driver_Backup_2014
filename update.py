@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import math
 import datetime as dt
@@ -7,7 +8,14 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-WATCHLIST = ["TD.TO", "BNS.TO", "BMO.TO", "CM.TO", "ENB.TO", "TRP.TO", "CNQ.TO", "SU.TO", "FTS.TO", "EMA.TO", "H.TO", "AQN.TO", "BCE.TO", "T.TO", "RCI-B.TO", "SHOP.TO", "OTEX.TO", "GIB-A.TO", "ATD.TO", "DOL.TO", "MRU.TO", "L.TO", "NTR.TO", "AEM.TO", "ABX.TO", "NVDA", "AMD", "INTC", "QCOM", "CSCO", "ORCL", "CRM", "PLTR", "PYPL", "JPM", "BAC", "WFC", "C", "XOM", "CVX", "COP", "SLB", "JNJ", "PFE", "MRK", "ABBV", "KO", "PEP", "WMT", "DIS"]
+WATCHLIST = [
+    "TD.TO", "BNS.TO", "BMO.TO", "CM.TO", "ENB.TO", "TRP.TO", "CNQ.TO", "SU.TO",
+    "FTS.TO", "EMA.TO", "H.TO", "AQN.TO", "BCE.TO", "T.TO", "RCI-B.TO", "SHOP.TO",
+    "OTEX.TO", "GIB-A.TO", "ATD.TO", "DOL.TO", "MRU.TO", "L.TO", "NTR.TO", "AEM.TO",
+    "ABX.TO", "NVDA", "AMD", "INTC", "QCOM", "CSCO", "ORCL", "CRM", "PLTR", "PYPL",
+    "JPM", "BAC", "WFC", "C", "XOM", "CVX", "COP", "SLB", "JNJ", "PFE", "MRK", "ABBV",
+    "KO", "PEP", "WMT", "DIS"
+]
 SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
 
 
@@ -46,6 +54,8 @@ def get_boc_rate():
     except Exception:
         pass
     return {"rate": None, "date": None}
+
+
 def build_macro_radar():
     tickers = ["^GSPC", "^GSPTSE", "^VIX", "HYG", "IEF", "TLT", "^TNX", "^IRX", "CAD=X"]
     hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker")
@@ -80,7 +90,6 @@ def build_macro_radar():
     c_mom = np.clip(50 + mom_pct * 6, 0, 100)
 
     vix_last = safe_float(vix.iloc[-1], 18.0) if len(vix) > 0 else 18.0
-
     c_vix = np.clip(100 - ((vix_last - 11) * (100 / 26)), 0, 100)
 
     credit_ratio = (hyg / ief).dropna()
@@ -95,7 +104,13 @@ def build_macro_radar():
     c_rsi = np.clip(spx_rsi, 0, 100)
 
     fg_score = round(float(np.mean([c_mom, c_vix, c_credit, c_haven, c_rsi])), 1)
-    fg_label = "Extreme Fear" if fg_score <= 25 else "Fear" if fg_score <= 45 else "Neutral" if fg_score <= 55 else "Greed" if fg_score <= 75 else "Extreme Greed"
+    fg_label = (
+        "Extreme Fear" if fg_score <= 25
+        else "Fear" if fg_score <= 45
+        else "Neutral" if fg_score <= 55
+        else "Greed" if fg_score <= 75
+        else "Extreme Greed"
+    )
 
     y10 = safe_float(tnx.iloc[-1]) if len(tnx) else None
     y3m = safe_float(irx.iloc[-1]) if len(irx) else None
@@ -113,7 +128,6 @@ def build_macro_radar():
         "spx": round(spx_last, 2),
         "spx_200sma": round(spx_200, 2),
         "tsx": round(safe_float(tsx.iloc[-1] if len(tsx) > 0 else 0), 2),
-        
         "vix": round(vix_last, 2),
         "fear_greed": {
             "score": fg_score,
@@ -139,7 +153,8 @@ def build_macro_radar():
             "usdcad": fx_rate,
         },
     }
-    
+
+
 _SEC_CIK_MAP = None
 
 
@@ -199,8 +214,6 @@ def check_sec_audit_flags(ticker: str):
         }
     except Exception:
         return {"jurisdiction": "US (SEC EDGAR)", "flag": False, "status": "EDGAR timeout", "recent_filings": []}
-
-
 def analyze_ticker(ticker: str, regime: str):
     tk = yf.Ticker(ticker)
     hist = tk.history(period="1y", interval="1d", auto_adjust=False)
@@ -241,13 +254,14 @@ def analyze_ticker(ticker: str, regime: str):
 
     altman_z = None
     if all(v is not None for v in [tot_assets, tot_liab, curr_assets, curr_liab, retained_earn, ebit, revenue, mkt_cap]) and tot_assets > 0 and tot_liab > 0:
-            if not any(s in sector for s in ("Financial", "Energy", "Utilities", "Real Estate")):
-                x1 = (curr_assets - curr_liab) / tot_assets
-                x2 = retained_earn / tot_assets
-                x3 = ebit / tot_assets
-                x4 = mkt_cap / tot_liab
-                x5 = revenue / tot_assets
-                altman_z = round(1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5, 2)
+        if not any(s in sector for s in ("Financial", "Energy", "Utilities", "Real Estate")):
+            x1 = (curr_assets - curr_liab) / tot_assets
+            x2 = retained_earn / tot_assets
+            x3 = ebit / tot_assets
+            x4 = mkt_cap / tot_liab
+            x5 = revenue / tot_assets
+            altman_z = round(1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5, 2)
+
     f_score = 0
     if net_inc is not None and net_inc > 0:
         f_score += 1
@@ -288,11 +302,11 @@ def analyze_ticker(ticker: str, regime: str):
         if ((net_inc - ocf) / tot_assets) > 0.08:
             beneish_flag = True
 
-    raw_dy = safe_float(info.get("dividendYield"))
+    raw_dy = safe_float(info.get("dividendYield"), 0.0)
     div_yield = round(raw_dy if raw_dy > 1 else raw_dy * 100, 2)
-    payout_ratio = round(safe_float(info.get("payoutRatio")) * 100, 1)
-    div_rate = safe_float(info.get("dividendRate"))
-    shares_out = safe_float(info.get("sharesOutstanding"))
+    payout_ratio = round(safe_float(info.get("payoutRatio"), 0.0) * 100, 1)
+    div_rate = safe_float(info.get("dividendRate"), 0.0)
+    shares_out = safe_float(info.get("sharesOutstanding"), 0.0)
     if any(s in sector for s in ("Energy", "Utilities", "Real Estate")) and ocf and ocf > 0 and div_rate > 0 and shares_out > 0:
         payout_ratio = round((div_rate * shares_out / ocf) * 100, 1)
     is_dividend_payer = div_yield > 0.2
@@ -302,7 +316,6 @@ def analyze_ticker(ticker: str, regime: str):
             div_stress = True
         if ocf is not None and ocf < 0:
             div_stress = True
-            
 
     sec_audit = check_sec_audit_flags(ticker)
 
@@ -319,18 +332,16 @@ def analyze_ticker(ticker: str, regime: str):
         safety_issues.append(sec_audit["status"])
 
     safety_passed = len(safety_issues) == 0
-
     roe = safe_float(info.get("returnOnEquity"), 0.0)
     rev_growth = safe_float(info.get("revenueGrowth"), 0.0)
     gross_margin = safe_float(info.get("grossMargins"), 0.0)
-    buffett_score = min(100, int((roe * 250) + (gross_margin * 60) + (f_score * 4)))
-    fisher_score = min(100, int((rev_growth * 220) + (gross_margin * 70) + 25))
+    buffett_score = min(100, max(0, int((roe * 250) + (gross_margin * 60) + (f_score * 4))))
+    fisher_score = min(100, max(0, int((rev_growth * 220) + (gross_margin * 70) + 25)))
     earn_yield = (ebit / mkt_cap) if (ebit and mkt_cap and mkt_cap > 0) else 0.05
-    greenblatt_score = min(100, int((earn_yield * 450) + (roe * 150)))
+    greenblatt_score = min(100, max(0, int((earn_yield * 450) + (roe * 150))))
 
     eps = safe_float(info.get("trailingEps"), 0.0)
     bvps = safe_float(info.get("bookValue"), 0.0)
-    div_rate = safe_float(info.get("dividendRate"), 0.0)
 
     if "Financial" in sector and bvps > 0:
         model_used = "Bank P/B & ROE Excess Return"
@@ -454,9 +465,13 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
 
     try:
         requests.post(
-            "https://onesignal.com/api/v1/notifications",
-            json={"app_id": app_id, "filters": [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
-                  "headings": {"en": "Market Telemetry Alert"}, "contents": {"en": " | ".join(alerts[:4])}},
+            "https://onesignal.com",
+            json={
+                "app_id": app_id,
+                "filters": [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
+                "headings": {"en": "Market Telemetry Alert"},
+                "contents": {"en": " | ".join(alerts[:4])},
+            },
             headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
             timeout=10,
         )
@@ -484,28 +499,26 @@ def main():
         val = item.get("valuation") or {}
         tech = item.get("technicals") or {}
         saf = item.get("safety") or {}
-        b_str = str(val.get("buffett_score") or "")
-        g_str = str(val.get("greenblatt_score") or "")
-        roe_nums = [float(x) for x in __import__("re").findall(r"-?\d+\.?\d*", b_str)]
-        ey_nums = [float(x) for x in __import__("re").findall(r"-?\d+\.?\d*", g_str)]
-        roe = roe_nums[0] if roe_nums else 0.0
-        ey = ey_nums[0] if ey_nums else 0.0
+        b_score = float(val.get("buffett_score") or 0)
+        g_score = float(val.get("greenblatt_score") or 0)
+        mos = val.get("margin_of_safety_pct")
         hi, lo = float(tech.get("high_52w") or 0), float(tech.get("low_52w") or 0)
         rng = ((px - lo) / (hi - lo) * 100.0) if hi > lo else 50.0
         sma50 = float(tech.get("sma50") or 0)
         pts = 0
         if saf.get("passed"):
             pts += 1
-        if ("ROE" in b_str and roe >= 15.0) or ("ROE" not in b_str and roe >= 60.0):
+        if b_score >= 60.0:
             pts += 1
-        if ey > 4.94 or (isinstance(val.get("margin_of_safety_pct"), (int, float)) and val["margin_of_safety_pct"] > 0):
+        if g_score >= 65.0 or (isinstance(mos, (int, float)) and mos > 0):
             pts += 1
         if (sma50 > 0 and px < sma50) or rng <= 50.0:
             pts += 1
         if rng <= 15.0:
             pts -= 2
-        return (pts, round(roe + ey * 5.0, 2))
-    eligible = [x for x in raw_candidates if _rank_top5(x)[0] > -900]
+        return (pts, round(b_score + g_score, 2))
+
+    eligible = [x for x in raw_candidates if _rank_top5(x) > -900]
     watchlist_data = sorted(eligible, key=_rank_top5, reverse=True)[:5]
 
     output = {
@@ -520,4 +533,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-  
