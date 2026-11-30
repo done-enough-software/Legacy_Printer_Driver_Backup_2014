@@ -442,7 +442,7 @@ def analyze_ticker(ticker: str, regime: str):
         app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
         rest_key = os.environ.get("ONESIGNAL_REST_KEY", "").strip()
         if not app_id or not rest_key:
-        return []
+            return []
 
     def _send_push(headings: str, body: str, filters: list):
         try:
