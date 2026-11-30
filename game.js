@@ -62,10 +62,29 @@ function renderMacro() {
     </div>
     <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
       <div class="text-[11px] uppercase text-slate-400">Canada / BoC & FX</div>
-      <div class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate ?? "N/A"}%</div>
+      <div id="bocRateDisplay" class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate != null ? `${Number(ca.boc_overnight_rate).toFixed(2)}%` : "Loading..."}</div>
       <p class="text-[11px] text-slate-400 mt-1">USD/CAD: ${ca.usdcad} • TSX: ${m.tsx}</p>
     </div>
   `;
+
+  if (ca.boc_overnight_rate == null) {
+    const bocUrl = "https://" + "www.bankofcanada.ca/valet/observations/V39079/json?recent=1";
+    fetch(bocUrl)
+      .then(r => r.json())
+      .then(d => {
+        const obs = d && d.observations ? d.observations.at(0) : null;
+        const rate = obs && obs.V39079 ? obs.V39079.v : null;
+        const el = document.getElementById("bocRateDisplay");
+        if (el) el.textContent = `BoC Overnight: ${rate ? `${Number(rate).toFixed(2)}%` : "N/A"}`;
+      })
+      .catch(() => {
+        const el = document.getElementById("bocRateDisplay");
+        if (el) el.textContent = "BoC Overnight: N/A";
+      });
+  }
+
+
+
 }
 
 function renderWatchlist() {
