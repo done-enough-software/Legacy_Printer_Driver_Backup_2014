@@ -73,7 +73,9 @@ function updateTrackBtnLabel() {
 function saveSim() {
   localStorage.setItem("telemetry_sim_v1", JSON.stringify(simState));
   renderSimulator();
+  if (selectedStock) selectStock(selectedStock);
 }
+
 
 async function init() {
   try {
@@ -118,8 +120,8 @@ function renderMacro() {
 
   document.getElementById("macroBar").innerHTML = `
     <div class="bg-slate-900 border ${regimeColor} rounded-xl p-3.5">
-      <div class="text-[11px] uppercase text-slate-400">Market Regime</div>
-      <div class="text-lg font-extrabold mt-0.5">${m.regime}</div>
+      <div class="text-[11px] uppercase text-slate-400">Market Regime & Moody Cycle</div>
+      <div class="text-lg font-extrabold mt-0.5">${m.regime} <span class="text-xs font-semibold text-indigo-300">• ${m.moody_cycle || "EXPANSION"}</span></div>
       <p class="text-[11px] text-slate-300 mt-1 leading-snug">${m.regime_note}</p>
     </div>
     <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
@@ -266,7 +268,7 @@ function buildOptionsStrategyCard(s) {
   const rng = hi > lo ? ((px - lo) / (hi - lo)) * 100 : 50;
   const regime = (telemetry && telemetry.macro && telemetry.macro.regime) || "SIDEWAYS";
   const dEarn = s.catalysts && s.catalysts.days_to_earnings;
-  const isTFSA = typeof simState !== "undefined" ? simState.tfsaMode : true;
+  const isTFSA = typeof simState !== "undefined" ? simState.mode === "TFSA" : true;
   const safe = s.safety && s.safety.passed;
 
   const snapStrike = (val) => {
@@ -370,6 +372,7 @@ function selectStock(s) {
     <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
       <div class="font-bold text-white text-sm">1. Defense & Audit Gate</div>
       <div>Altman Z-Score: <strong>${s.safety.altman_z ?? "N/A (Financial/Bank)"}</strong></div>
+      <div>Interest Coverage (Moody): <strong>${s.safety.interest_coverage != null ? `${s.safety.interest_coverage}x EBIT` : "N/A"}</strong></div>
       <div>Piotroski F-Score: <strong>${s.safety.piotroski_f} / 9</strong></div>
       <div>Beneish Accrual Flag: <strong>${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong></div>
       <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
@@ -381,6 +384,7 @@ function selectStock(s) {
       <div>Fisher Growth Score: <strong>${s.valuation.fisher_score} / 100</strong></div>
       <div>Greenblatt Magic Score: <strong>${s.valuation.greenblatt_score} / 100</strong></div>
       <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong></div>
+      <div>Moody Earning Power: <strong>${s.valuation.moody_stability || "N/A"}</strong></div>
     <div class="pt-1.5 font-bold text-emerald-400">System Verdict: ${(() => { const v = s.valuation || {}; const t = s.technicals || {}; const bStr = String(v.buffett_score || ""); const gStr = String(v.greenblatt_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); const ey = gStr.includes("EY") ? parseFloat(gStr.replace(/[^0-9.-]/g, "")) : 0; const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; let pts = 0; if (s.safety && s.safety.passed) pts++; if ((!isNaN(roe) && (bStr.includes("ROE") ? roe >= 15 : roe >= 60))) pts++; if (ey > 4.94 || (typeof v.margin_of_safety_pct === "number" && v.margin_of_safety_pct > 0)) pts++; if ((t.sma50 && s.price < t.sma50) || rng <= 50) pts++; if (rng <= 15) return "WAIT FOR BASE / REVERSAL (" + pts + "/4 • Knife Guard)"; return (pts === 4 ? "ACCUMULATE" : (pts >= 2 ? "HOLD / WATCH" : "AVOID / TRIM")) + " (" + pts + "/4 Pillars)"; })()}</div>  
       <div class="text-slate-300 pt-1">School Group Role: <strong>${(() => { const v = s.valuation || {}; const bStr = String(v.buffett_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); if (!isNaN(roe) && (bStr.includes("ROE") ? roe >= 20 : roe >= 70)) return "SECTOR LEADER (High Capital Efficiency)"; if (!isNaN(roe) && (bStr.includes("ROE") ? roe >= 12 : roe >= 50)) return "CONTENDER (Solid Peer)"; return "SECTOR LAGGARD (School Rule: Avoid Laggards)"; })()}</strong></div>
     </div>
