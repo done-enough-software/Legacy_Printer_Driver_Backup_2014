@@ -97,8 +97,10 @@ async function init() {
       }
     }
   } catch (err) {
-    document.getElementById("lastUpdated").textContent = "Run the 'Sync Market Telemetry' GitHub Action once to generate data.json.";
+    console.error("Init error:", err);
+    document.getElementById("lastUpdated").textContent = "Sync/Render error: " + (err && err.message ? err.message : err);
   }
+
   renderSimulator();
 }
 
@@ -166,12 +168,15 @@ function buildStockCard(s, isTracked = false) {
   const removeBtn = isTracked
     ? `<button onclick="removeTrackedTicker('${s.ticker}', event)" title="Remove from Tracked Alerts" class="ml-1.5 text-slate-400 hover:text-rose-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded text-[10px] font-bold">×</button>`
     : "";
+  const daysBadge = !isTracked
+    ? `<span title="Consecutive days in Top 6 Best Stocks (since ${s.first_seen_utc || "today"})" class="ml-1 bg-amber-950/90 text-amber-300 border border-amber-700/50 px-2 py-0.5 rounded text-[10px] font-bold">Day ${s.days_on_list || 1}</span>`
+    : "";
 
   return `
     <div onclick="selectStockByTicker('${s.ticker}')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isTracked ? "border-indigo-900/70" : "border-slate-800"} rounded-xl p-4 transition space-y-2">
       <div class="flex justify-between items-start">
         <div>
-          <div class="font-bold text-white text-base flex items-center gap-1">${s.ticker} ${safeBadge}${removeBtn}</div>
+          <div class="font-bold text-white text-base flex items-center gap-1">${s.ticker} ${safeBadge}${daysBadge}${removeBtn}</div>
           <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
         </div>
         <div class="text-right">
