@@ -598,7 +598,10 @@ def main():
     ca_eligible = [x for x in eligible if str(x.get("currency") or "").upper() == "CAD" or str(x.get("ticker") or "").endswith(".TO")]
 
     def _pick_diverse_top3(items):
-        ranked = sorted(items, key=_rank_best, reverse=True)
+        safe_items = [it for it in items if (it.get("safety") or {}).get("passed")]
+        pool = safe_items if len(safe_items) >= 3 else items
+        ranked = sorted(pool, key=_rank_best, reverse=True)
+
         picked, seen_sectors = [], set()
         for it in ranked:
             sec = str(it.get("sector") or "General")
