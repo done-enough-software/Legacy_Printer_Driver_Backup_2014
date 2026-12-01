@@ -172,9 +172,10 @@ function buildStockCard(s, isTracked = false) {
   const removeBtn = isTracked
     ? `<button onclick="removeTrackedTicker('${s.ticker}', event)" title="Remove from Tracked Alerts" class="ml-1.5 text-slate-400 hover:text-rose-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded text-[10px] font-bold">×</button>`
     : "";
-  const daysBadge = !isTracked
-    ? `<span title="Consecutive days in Top 6 Best Stocks (since ${s.first_seen_utc || "today"})" class="ml-1 bg-amber-950/90 text-amber-300 border border-amber-700/50 px-2 py-0.5 rounded text-[10px] font-bold">Day ${s.days_on_list || 1}</span>`
+  const daysBadge = (!isTracked && typeof s.days_on_list === "number")
+    ? `<span title="Consecutive days in Top 6 Best Stocks (since ${s.first_seen_utc || "today"})" class="ml-1 bg-amber-950/90 text-amber-300 border border-amber-700/50 px-2 py-0.5 rounded text-[10px] font-bold">Day ${s.days_on_list}</span>`
     : "";
+
 
   return `
     <div onclick="selectStockByTicker('${s.ticker}')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isTracked ? "border-indigo-900/70" : "border-slate-800"} rounded-xl p-4 transition space-y-2">
