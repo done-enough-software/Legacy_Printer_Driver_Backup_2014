@@ -79,7 +79,9 @@ async function init() {
   try {
     const res = await fetch(`data.json?t=${Date.now()}`);
     if (!res.ok) throw new Error("data.json not generated yet");
-    telemetry = await res.json();
+    const rawText = await res.text();
+    telemetry = JSON.parse(rawText.replace(/:\s*NaN\b/g, ": null"));
+
     document.getElementById("lastUpdated").textContent = `Last synced: ${telemetry.updated_utc}`;
     (telemetry.tracked_watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
     (telemetry.watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
