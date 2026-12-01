@@ -122,10 +122,20 @@ def build_macro_radar():
 
     boc = get_boc_rate()
     fx_rate = round(safe_float(usdcad.iloc[-1], 1.38), 4)
+    if curve_10_3m is not None and curve_10_3m < 0 and cr_chg < -0.5:
+        moody_cycle = "CONTRACTION / LIQUIDATION"
+    elif curve_10_3m is not None and curve_10_3m < 0.25 and cr_chg <= 0:
+        moody_cycle = "LATE-CYCLE TIGHTENING"
+    elif spx_last > spx_200 and cr_chg >= 0:
+        moody_cycle = "EXPANSION (CREDIT HEALTHY)"
+    else:
+        moody_cycle = "RECOVERY / BASE BUILDING"
 
+    
     return {
         "regime": regime,
         "regime_note": regime_note,
+        "moody_cycle": moody_cycle,
         "spx": round(spx_last, 2),
         "spx_200sma": round(spx_200, 2),
         "tsx": round(safe_float(tsx.iloc[-1] if len(tsx) > 0 else yf.Ticker("^GSPTSE").history(period="5d")["Close"].iloc[-1]), 2),
@@ -218,7 +228,7 @@ def check_sec_audit_flags(ticker: str):
 def analyze_ticker(ticker: str, regime: str):
     tk = yf.Ticker(ticker)
     hist = tk.history(period="1y", interval="1d", auto_adjust=False)
-    if hist.empty or len(hist) < 50:
+    if hist.empty or len(hist) < 15:
         return None
 
     info = tk.info or {}
@@ -303,6 +313,30 @@ def analyze_ticker(ticker: str, regime: str):
         if ((net_inc - ocf) / tot_assets) > 0.08:
             beneish_flag = True
 
+    int_exp = get_row(fin, ["Interest Expense", "Interest Expense Non Operating"])
+    interest_coverage = None
+    if ebit is not None and int_exp is not None and abs(int_exp) > 0:
+        interest_coverage = round(ebit / abs(int_exp), 2)
+
+    op_margins = []
+    for col_i in range(3):
+        r_i = get_row(fin, ["Total Revenue"], col_i)
+        e_i = get_row(fin, ["Operating Income", "EBIT"], col_i)
+        if r_i and e_i is not None and r_i > 0:
+            op_margins.append((e_i / r_i) * 100.0)
+    if len(op_margins) >= 2:
+        margin_spread = max(op_margins) - min(op_margins)
+        avg_op_margin = sum(op_margins) / len(op_margins)
+        op_ratio = round(100.0 - avg_op_margin, 1)
+        moody_stability = (
+            f"STEADY ({round(avg_op_margin, 1)}% OpM • OpRatio {op_ratio}%)"
+            if margin_spread <= 6.0 and avg_op_margin > 0
+            else f"CYCLICAL ({round(min(op_margins), 1)}%–{round(max(op_margins), 1)}% OpM swing)"
+        )
+    else:
+        moody_stability = "N/A (<2Y Statements)"
+
+
     raw_dy = safe_float(info.get("dividendYield"), 0.0)
     div_yield = round(raw_dy if raw_dy > 1 else raw_dy * 100, 2)
     payout_ratio = round(safe_float(info.get("payoutRatio"), 0.0) * 100, 1)
@@ -382,7 +416,7 @@ def analyze_ticker(ticker: str, regime: str):
 
 
     margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
-    sma50 = float(close.rolling(50).mean().iloc[-1])
+    sma50 = float(close.rolling(min(50, len(close))).mean().iloc[-1])
     sma200 = float(close.rolling(200).mean().iloc[-1]) if len(close) >= 200 else sma50
     rsi2 = round(float(calc_rsi(close, 2).iloc[-1]), 1)
     rsi14 = round(float(calc_rsi(close, 14).iloc[-1]), 1)
@@ -429,9 +463,10 @@ def analyze_ticker(ticker: str, regime: str):
                      "payout_ratio": payout_ratio, "ex_div_date": ex_div_str, "days_to_ex_div": days_to_ex_div},
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
         "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z,
-                   "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
+                     "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
         "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "margin_of_safety_pct": margin_of_safety,
-                      "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score},
+                     "moody_stability": moody_stability, "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score},
+
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
                        "darvas_low": darvas_box_low, "volume_poc": poc_price, "track_a": track_a_signal, "track_b": track_b_signal},
@@ -565,6 +600,12 @@ def main():
     top3_us = sorted(us_eligible, key=_rank_best, reverse=True)[:3]
     top3_ca = sorted(ca_eligible, key=_rank_best, reverse=True)[:3]
     watchlist_data = top3_us + top3_ca
+
+    if not watchlist_data and prev_data.get("watchlist"):
+        watchlist_data = prev_data["watchlist"]
+    if (not tracked_data or all(float(x.get("price") or 0) <= 0 for x in tracked_data)) and prev_data.get("tracked_watchlist"):
+        tracked_data = prev_data["tracked_watchlist"]
+
     
     today_utc = dt.datetime.now(dt.timezone.utc).date()
     prev_best = {s["ticker"]: s for s in prev_data.get("watchlist", [])}
