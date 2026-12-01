@@ -565,7 +565,23 @@ def main():
     top3_us = sorted(us_eligible, key=_rank_best, reverse=True)[:3]
     top3_ca = sorted(ca_eligible, key=_rank_best, reverse=True)[:3]
     watchlist_data = top3_us + top3_ca
+    
+    today_utc = dt.datetime.now(dt.timezone.utc).date()
+    prev_best = {s["ticker"]: s for s in prev_data.get("watchlist", [])}
+    for s in watchlist_data:
+        old = prev_best.get(s["ticker"], {})
+        first_seen_str = old.get("first_seen_utc")
+        if first_seen_str:
+            try:
+                first_date = dt.date.fromisoformat(first_seen_str)
+            except Exception:
+                first_date = today_utc
+        else:
+            first_date = today_utc
+        s["first_seen_utc"] = first_date.isoformat()
+        s["days_on_list"] = max(1, (today_utc - first_date).days + 1)
 
+    
     output = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "macro": macro,
