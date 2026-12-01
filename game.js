@@ -332,15 +332,17 @@ function buildOptionsStrategyCard(s) {
   }
 
   return `
-    <div class="bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5 space-y-1.5">
+    <div class="md:col-span-3 bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5 space-y-1.5">
       <div class="flex items-center justify-between gap-2">
         <div class="font-bold text-white text-sm">4. Optimal Options & ATR Playbook</div>
         <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeClass}">${isTFSA ? "TFSA" : "MARGIN"}</span>
       </div>
       <div class="font-bold text-indigo-300 text-xs">${strategy} <span class="text-slate-400 font-normal">(${dte})</span></div>
-      <div>Leg / Entry: <strong>${leg1}</strong></div>
-      <div>Scale / Hedge: <strong>${leg2}</strong></div>
-      <div class="text-slate-300 pt-1 border-t border-slate-800/80">${plan}</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-xs">
+        <div>Leg / Entry: <strong>${leg1}</strong></div>
+        <div>Scale / Hedge: <strong>${leg2}</strong></div>
+        <div class="text-slate-300">${plan}</div>
+      </div>
     </div>
   `;
 }
@@ -481,6 +483,28 @@ document.getElementById("btnRunBacktest").addEventListener("click", () => {
   `;
 });
 
+function computeLiveRSI(closes, period) {
+  if (!closes || closes.length <= period) return 50;
+  let avgGain = 0, avgLoss = 0;
+  for (let i = 1; i <= period; i++) {
+    const diff = closes[i] - closes[i - 1];
+    if (diff >= 0) avgGain += diff;
+    else avgLoss -= diff;
+  }
+  avgGain /= period;
+  avgLoss /= period;
+  for (let i = period + 1; i < closes.length; i++) {
+    const diff = closes[i] - closes[i - 1];
+    const gain = diff > 0 ? diff : 0;
+    const loss = diff < 0 ? -diff : 0;
+    avgGain = ((avgGain * (period - 1)) + gain) / period;
+    avgLoss = ((avgLoss * (period - 1)) + loss) / period;
+  }
+  if (avgLoss === 0) return 100;
+  const rs = avgGain / avgLoss;
+  return +(100 - (100 / (1 + rs))).toFixed(1);
+}
+
 document.getElementById("btnLookup").addEventListener("click", async () => {
   const raw = document.getElementById("tickerInput").value.trim().toUpperCase();
   const status = document.getElementById("lookupStatus");
@@ -490,64 +514,202 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     status.textContent = `Loaded ${raw} from cache.`;
     return;
   }
-  status.textContent = `Fetching live OHLCV for ${raw}...`;
+  status.textContent = `Fetching live OHLCV & audit metrics for ${raw}...`;
   try {
-          const fk = "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0";
+    const fk = "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0";
     const base = "https://" + "finnhub" + ".io/api/v1";
     const sym = encodeURIComponent(raw);
-    const [qRes, mRes, pRes] = await Promise.all([
-      fetch(base + "/quote?symbol=" + sym + "&token=" + fk),
-      fetch(base + "/stock/metric?symbol=" + sym + "&metric=all&token=" + fk),
-      fetch(base + "/stock/profile2?symbol=" + sym + "&token=" + fk)
+    const nowSec = Math.floor(Date.now() / 1000);
+    const fromSec = nowSec - (300 * 86400);
+
+    const [qRes, mRes, pRes, cRes] = await Promise.all([
+      fetch(`${base}/quote?symbol=${sym}&token=${fk}`),
+      fetch(`${base}/stock/metric?symbol=${sym}&metric=all&token=${fk}`),
+      fetch(`${base}/stock/profile2?symbol=${sym}&token=${fk}`),
+      fetch(`${base}/stock/candle?symbol=${sym}&resolution=D&from=${fromSec}&to=${nowSec}&token=${fk}`).catch(() => null)
     ]);
-    const [q, mJson, prof] = await Promise.all([qRes.json(), mRes.json(), pRes.json()]);
+    const [q, mJson, prof, cJson] = await Promise.all([
+      qRes.json(),
+      mRes.json(),
+      pRes.json(),
+      cRes ? cRes.json().catch(() => null) : null
+    ]);
+
     if (!q || !q.c || q.c <= 0) throw new Error("Ticker not found");
+
     const m = (mJson && mJson.metric) ? mJson.metric : {};
     const last = +q.c.toFixed(2);
     const prev = +(q.pc || q.c).toFixed(2);
     const eps = m.epsTTM || m.epsAnnual || 0;
     const ey = (eps > 0 && last > 0) ? +((eps / last) * 100).toFixed(2) : null;
     const divY = +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
-    const h52 = +(m["52WeekHigh"] || q.h || last).toFixed(2);
-    const l52 = +(m["52WeekLow"] || q.l || last).toFixed(2);
-    const rangePct = (h52 > l52) ? +(((last - l52) / (h52 - l52)) * 100).toFixed(1) : 50;
-    const sma50 = +(m["50DayMovingAverage"] || last).toFixed(2);
-    const sma200 = +(m["200DayMovingAverage"] || sma50).toFixed(2);
+    const payout = +(m.payoutRatioTTM || m.payoutRatioAnnual || 0).toFixed(1);
     const cur = (prof && prof.currency) ? prof.currency : (raw.endsWith(".TO") ? "CAD" : "USD");
-    const ohlcv = Array.from({ length: 30 }, (_, i) => {
-      const val = +(prev + ((last - prev) * i) / 29).toFixed(2);
-      return { d: new Date(Date.now() - (29 - i) * 86400000).toISOString().slice(0, 10), o: val, h: +(q.h || val).toFixed(2), l: +(q.l || val).toFixed(2), c: val, v: 0 };
-    });
+    const sector = (prof && prof.finnhubIndustry) ? prof.finnhubIndustry : "US Equity";
+
+    const safetyIssues = [];
+    const intCovRaw = m.interestCoverageTTM ?? m.interestCoverageAnnual ?? null;
+    const intCov = typeof intCovRaw === "number" && isFinite(intCovRaw) ? +intCovRaw.toFixed(2) : null;
+    const roe = typeof m.roeTTM === "number" ? m.roeTTM : (typeof m.roeRfy === "number" ? m.roeRfy : null);
+    const netMargin = typeof m.netProfitMarginTTM === "number" ? m.netProfitMarginTTM : (typeof m.netProfitMarginAnnual === "number" ? m.netProfitMarginAnnual : null);
+    const opMargin = typeof m.operatingMarginTTM === "number" ? m.operatingMarginTTM : (typeof m.operatingMarginAnnual === "number" ? m.operatingMarginAnnual : null);
+    const debtEq = m["totalDebt/totalEquityAnnual"] ?? m["totalDebt/totalEquityQuarterly"] ?? null;
+    const currRatio = m.currentRatioAnnual ?? m.currentRatioQuarterly ?? null;
+
+    if (intCov !== null && intCov < 1.5) {
+      safetyIssues.push(`Low Interest Coverage (${intCov}x EBIT)`);
+    }
+    if (roe !== null && roe < 0) {
+      safetyIssues.push(`Negative ROE (${roe.toFixed(1)}%)`);
+    }
+    if (netMargin !== null && netMargin < 0) {
+      safetyIssues.push(`Unprofitable Net Margin (${netMargin.toFixed(1)}%)`);
+    }
+    if (typeof debtEq === "number" && debtEq > 2.5 && !sector.toLowerCase().includes("bank")) {
+      safetyIssues.push(`High Debt/Equity (${debtEq.toFixed(2)}x)`);
+    }
+    if (typeof currRatio === "number" && currRatio < 0.85 && !sector.toLowerCase().includes("bank") && !sector.toLowerCase().includes("utility")) {
+      safetyIssues.push(`Weak Current Ratio (${currRatio.toFixed(2)})`);
+    }
+    if (divY > 0.1 && payout > 95) {
+      safetyIssues.push(`Dividend payout stress (${payout}%)`);
+    }
+    const hasCoreMetrics = [intCov, roe, netMargin, debtEq, currRatio].some(v => v !== null);
+    if (!hasCoreMetrics) {
+      safetyIssues.push("Incomplete live audit fundamentals");
+    }
+
+    const safetyPassed = safetyIssues.length === 0;
+
+    let bars = [];
+    if (cJson && cJson.s === "ok" && Array.isArray(cJson.c) && cJson.c.length >= 15) {
+      bars = cJson.c.map((closeVal, idx) => ({
+        d: new Date(cJson.t[idx] * 1000).toISOString().slice(0, 10),
+        o: +(cJson.o[idx] || closeVal).toFixed(2),
+        h: +(cJson.h[idx] || closeVal).toFixed(2),
+        l: +(cJson.l[idx] || closeVal).toFixed(2),
+        c: +closeVal.toFixed(2),
+        v: Number(cJson.v[idx] || 0)
+      }));
+    } else {
+      bars = Array.from({ length: 30 }, (_, i) => {
+        const val = +(prev + ((last - prev) * i) / 29).toFixed(2);
+        return { d: new Date(Date.now() - (29 - i) * 86400000).toISOString().slice(0, 10), o: val, h: +(q.h || val).toFixed(2), l: +(q.l || val).toFixed(2), c: val, v: 0 };
+      });
+    }
+
+    const closes = bars.map(b => b.c);
+    const sma50Slice = closes.slice(-50);
+    const sma200Slice = closes.slice(-200);
+    const sma50 = +(sma50Slice.reduce((a, b) => a + b, 0) / sma50Slice.length).toFixed(2);
+    const sma200 = +(sma200Slice.reduce((a, b) => a + b, 0) / sma200Slice.length).toFixed(2);
+    const rsi2 = computeLiveRSI(closes, 2);
+    const rsi14 = computeLiveRSI(closes, 14);
+
+    const trs = [];
+    for (let i = 1; i < bars.length; i++) {
+      const hl = bars[i].h - bars[i].l;
+      const hc = Math.abs(bars[i].h - bars[i - 1].c);
+      const lc = Math.abs(bars[i].l - bars[i - 1].c);
+      trs.push(Math.max(hl, hc, lc));
+    }
+    const atrSlice = trs.slice(-14);
+    const atr14 = atrSlice.length ? +(atrSlice.reduce((a, b) => a + b, 0) / atrSlice.length).toFixed(2) : +(last * 0.02).toFixed(2);
+
+    const h52 = +(m["52WeekHigh"] || Math.max(...bars.map(b => b.h), last)).toFixed(2);
+    const l52 = +(m["52WeekLow"] || Math.min(...bars.map(b => b.l), last)).toFixed(2);
+    const rangePct = (h52 > l52) ? +(((last - l52) / (h52 - l52)) * 100).toFixed(1) : 50;
+
+    const last20 = bars.slice(-20);
+    const darvasHigh = +Math.max(...last20.map(b => b.h)).toFixed(2);
+    const darvasLow = +Math.min(...last20.map(b => b.l)).toFixed(2);
+
+    let pocPrice = sma50;
+    if (bars.some(b => b.v > 0) && h52 > l52) {
+      const bins = 20;
+      const step = (h52 - l52) / bins;
+      const vols = new Array(bins).fill(0);
+      bars.forEach(b => {
+        const idx = Math.min(bins - 1, Math.max(0, Math.floor((b.c - l52) / step)));
+        vols[idx] += b.v;
+      });
+      const maxIdx = vols.indexOf(Math.max(...vols));
+      pocPrice = +(l52 + (maxIdx + 0.5) * step).toFixed(2);
+    }
+
+    const regime = (telemetry && telemetry.macro && telemetry.macro.regime) || "SIDEWAYS";
+    const trackA = (safetyPassed && last >= sma200 * 0.97 && (rsi2 <= 15 || last <= pocPrice * 1.01)) ? "BUY PULLBACK" : "WAIT";
+    const trackB = regime !== "BULL"
+      ? `LOCKED (${regime} REGIME)`
+      : (safetyPassed && last >= h52 * 0.97 && last >= sma50 ? "BREAKOUT BUY" : "WATCHING BOX");
+
+    const moodyStability = opMargin !== null
+      ? `${opMargin >= 12 ? "STEADY" : "THIN / CYCLICAL"} (${opMargin.toFixed(1)}% OpM • OpRatio ${(100 - opMargin).toFixed(1)}%)`
+      : (netMargin !== null ? `Net Margin ${netMargin.toFixed(1)}%` : "N/A (Live Metric)");
 
     const adhoc = {
-      ticker: raw, name: (prof && prof.name) ? prof.name : raw, sector: (prof && prof.finnhubIndustry) ? prof.finnhubIndustry : "US Equity", currency: cur,
-      price: last, chg_pct: +(((last / prev) - 1) * 100).toFixed(2),
-      dividend: { is_payer: divY > 0.1, yield_pct: divY, annual_rate: +((last * divY) / 100).toFixed(2), payout_ratio: +(m.payoutRatioTTM || 0).toFixed(1), stress: (m.payoutRatioTTM || 0) > 95 },
-      catalysts: { earnings_date: null },
-      safety: { passed: true, issues: [], altman_z: null, piotroski_f: "N/A",
-        sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB", last_filing: null, flags: [] } },
-      valuation: { model: "No Single Formula (52W Range: " + rangePct + "%)", intrinsic_value: "N/A", margin_of_safety_pct: "N/A",
-
-        buffett_score: m.roeTTM ? "ROE " + m.roeTTM.toFixed(1) + "%" : "-", fisher_score: "-", greenblatt_score: ey !== null ? "EY " + ey + "%" : "N/A" },
-      technicals: { sma50: sma50, sma200: sma200, rsi2: 50, rsi14: 50, atr14: +(last * 0.02).toFixed(2),
-        high_52w: h52, low_52w: l52, darvas_low: l52, darvas_high: h52,
-        volume_poc: sma50, track_a: last <= sma50 ? "BUY PULLBACK" : "WAIT", track_b: "LIVE LOOKUP" },
-      ohlcv
-
-
-      
+      ticker: raw,
+      name: (prof && prof.name) ? prof.name : raw,
+      sector,
+      currency: cur,
+      price: last,
+      chg_pct: +(((last / prev) - 1) * 100).toFixed(2),
+      dividend: {
+        is_payer: divY > 0.1,
+        yield_pct: divY,
+        annual_rate: +((last * divY) / 100).toFixed(2),
+        payout_ratio: payout,
+        stress: payout > 95
+      },
+      catalysts: { earnings_date: null, days_to_earnings: null },
+      safety: {
+        passed: safetyPassed,
+        issues: safetyIssues,
+        altman_z: null,
+        interest_coverage: intCov,
+        piotroski_f: "N/A",
+        beneish_flag: false,
+        sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB AUDIT", last_filing: null, flags: [] }
+      },
+      valuation: {
+        model: `No Single Formula (52W Range: ${rangePct}%)`,
+        intrinsic_value: "N/A",
+        margin_of_safety_pct: "N/A",
+        moody_stability: moodyStability,
+        buffett_score: roe !== null ? `ROE ${roe.toFixed(1)}%` : "-",
+        fisher_score: "-",
+        greenblatt_score: ey !== null ? `EY ${ey}%` : "N/A"
+      },
+      technicals: {
+        sma50,
+        sma200,
+        rsi2,
+        rsi14,
+        atr14,
+        high_52w: h52,
+        low_52w: l52,
+        darvas_low: darvasLow,
+        darvas_high: darvasHigh,
+        volume_poc: pocPrice,
+        track_a: trackA,
+        track_b: trackB
+      },
+      ohlcv: bars.slice(-90)
     };
-    
-    
+
     liveCache[raw] = adhoc;
     renderWatchlist();
     selectStock(adhoc);
-    status.textContent = `Loaded live chart & backtester for ${raw}.`;
+    status.textContent = `Loaded live chart & audit checks for ${raw}.`;
   } catch (e) {
     status.textContent = `Could not fetch ${raw}. Check ticker symbol (use .TO for TSX).`;
   }
 });
-          function renderSimulator() {
+
+
+
+
+function renderSimulator() {
   document.getElementById("acctMode").value = simState.mode;
   document.getElementById("dripToggle").checked = simState.drip;
 
