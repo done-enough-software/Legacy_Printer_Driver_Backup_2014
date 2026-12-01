@@ -257,6 +257,93 @@ function renderWatchlist() {
   mainGrid.innerHTML = dailyItems.map(s => buildStockCard(s, false)).join("");
 }
 
+function buildOptionsStrategyCard(s) {
+  const px = Number(s.price) || 0;
+  const t = s.technicals || {};
+  const atr = Number(t.atr14) > 0 ? Number(t.atr14) : px * 0.025;
+  const hi = Number(t.high_52w) || 0;
+  const lo = Number(t.low_52w) || 0;
+  const rng = hi > lo ? ((px - lo) / (hi - lo)) * 100 : 50;
+  const regime = (telemetry && telemetry.macro && telemetry.macro.regime) || "SIDEWAYS";
+  const dEarn = s.catalysts && s.catalysts.days_to_earnings;
+  const isTFSA = typeof simState !== "undefined" ? simState.tfsaMode : true;
+  const safe = s.safety && s.safety.passed;
+
+  const snapStrike = (val) => {
+    const step = px >= 100 ? 5 : (px >= 25 ? 2.5 : 1);
+    return (Math.round(val / step) * step).toFixed(step % 1 === 0 ? 0 : 1);
+  };
+
+  let strategy = "";
+  let badgeClass = "bg-indigo-950 text-indigo-300 border-indigo-700/60";
+  let dte = "60–120 DTE";
+  let leg1 = "";
+  let leg2 = "";
+  let plan = "";
+
+  if (typeof dEarn === "number" && dEarn >= 0 && dEarn <= 7) {
+    strategy = `WAIT — EARNINGS IN ${dEarn}D`;
+    badgeClass = "bg-amber-950 text-amber-300 border-amber-700/60";
+    dte = "Post-Earnings";
+    leg1 = "Avoid opening options across earnings (IV crush / gap risk).";
+    leg2 = `Re-evaluate after ${s.catalysts.earnings_date || "report"} if support holds.`;
+    plan = `Watch Dip-Buy #1 at ${(px - 1.5 * atr).toFixed(2)} ${s.currency} post-report.`;
+  } else if (!safe || regime === "BEAR") {
+    strategy = isTFSA ? "BUY PUT / STAND ASIDE" : "BEAR PUT SPREAD / BUY PUT";
+    badgeClass = "bg-rose-950 text-rose-300 border-rose-700/60";
+    dte = "45–60 DTE";
+    leg1 = `Buy ${snapStrike(px)} Put (~0.50 Delta ATM protection)`;
+    leg2 = isTFSA ? "TFSA: Long Put only (no naked/credit spreads)" : `Optional: Sell ${snapStrike(px - 2 * atr)} Put to cut cost`;
+    plan = `Downside target: ${(px - 2 * atr).toFixed(2)} | Stop above ${(px + 1.5 * atr).toFixed(2)}`;
+  } else if (t.track_a === "BUY PULLBACK" || rng <= 35 || (t.sma50 > 0 && px < t.sma50 && rng <= 50)) {
+    if (isTFSA) {
+      strategy = "BUY CALL + ATR SHARE SCALE-IN";
+      badgeClass = "bg-emerald-950 text-emerald-300 border-emerald-700/60";
+      dte = "60–120 DTE";
+      leg1 = `Buy 1× ${snapStrike(px - 1.0 * atr)} ITM Call (~0.70 Delta stock replacement)`;
+      leg2 = `Dip #1: Buy shares @ ${(px - 1.5 * atr).toFixed(2)} | Dip #2: @ ${(px - 3.0 * atr).toFixed(2)}`;
+      plan = `Sell shares @ ${(px + 1.5 * atr).toFixed(2)} for profit & hold Call; stop < ${(px - 4.0 * atr).toFixed(2)}`;
+    } else {
+      strategy = "BULLISH RISK REVERSAL (CALL + PUT)";
+      badgeClass = "bg-emerald-950 text-emerald-300 border-emerald-700/60";
+      dte = "60–90 DTE Call / 30–45 DTE Put";
+      leg1 = `Buy 1× ${snapStrike(px)} Call + Sell 1× ${snapStrike(px - 1.5 * atr)} Cash-Secured Put`;
+      leg2 = `Put credit offsets Call cost; assignment @ ${snapStrike(px - 1.5 * atr)} builds share position`;
+      plan = `Dip #2 shares @ ${(px - 3.0 * atr).toFixed(2)} | Sell shares @ ${(px + 1.5 * atr).toFixed(2)} & hold Call`;
+    }
+  } else if (t.track_b === "BREAKOUT BUY" || (regime === "BULL" && rng > 35 && rng < 75)) {
+    strategy = "BULL CALL DEBIT SPREAD";
+    badgeClass = "bg-sky-950 text-sky-300 border-sky-700/60";
+    dte = "45–60 DTE";
+    leg1 = `Buy ${snapStrike(px)} ATM Call (~0.50 Delta)`;
+    leg2 = `Sell ${snapStrike(px + 2.0 * atr)} OTM Call (~0.25 Delta resistance cap)`;
+    plan = `TFSA-eligible debit spread; cuts time decay while riding breakout to ${(px + 2.0 * atr).toFixed(2)}`;
+  } else {
+    strategy = isTFSA ? "SELL COVERED CALL" : "COVERED CALL / CASH-SECURED PUT";
+    badgeClass = "bg-amber-950 text-amber-300 border-amber-700/60";
+    dte = "30–45 DTE";
+    leg1 = `Sell ${snapStrike(px + 1.5 * atr)} OTM Call (~0.25 Delta) against 100 shares`;
+    leg2 = isTFSA
+      ? "TFSA: Covered Call only (short puts disabled in TFSA Mode)"
+      : `Or Sell ${snapStrike(px - 1.5 * atr)} Cash-Secured Put to enter on dip`;
+    plan = `Harvests Theta in ${regime} range (${Math.round(rng)}% of 52W range)`;
+  }
+
+  return `
+    <div class="bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="font-bold text-white text-sm">4. Optimal Options & ATR Playbook</div>
+        <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeClass}">${isTFSA ? "TFSA" : "MARGIN"}</span>
+      </div>
+      <div class="font-bold text-indigo-300 text-xs">${strategy} <span class="text-slate-400 font-normal">(${dte})</span></div>
+      <div>Leg / Entry: <strong>${leg1}</strong></div>
+      <div>Scale / Hedge: <strong>${leg2}</strong></div>
+      <div class="text-slate-300 pt-1 border-t border-slate-800/80">${plan}</div>
+    </div>
+  `;
+}
+
+
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
 }
@@ -308,7 +395,9 @@ function selectStock(s) {
       <div>School Risk Guardrail: <strong>Stop ${(s.price - 2 * (s.technicals.atr14 || s.price * 0.02)).toFixed(2)} | Move to Breakeven at ${(s.price + (s.technicals.atr14 || s.price * 0.02)).toFixed(2)}</strong></div>
       <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
     </div>
+    ${buildOptionsStrategyCard(s)}
   `;
+
 
   // Pre-fill simulator ticket for convenience
   document.getElementById("ordTicker").value = s.ticker;
