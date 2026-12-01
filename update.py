@@ -589,8 +589,18 @@ def main():
         "watchlist": watchlist_data,
     }
     output["last_alerts_sent"] = evaluate_and_send_alerts(prev_data, output)
+    def _clean_nan(obj):
+        if isinstance(obj, float) and (math.isnan(obj) or math.isinf(obj)):
+            return None
+        if isinstance(obj, dict):
+            return {k: _clean_nan(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [_clean_nan(v) for v in obj]
+        return obj
+
     with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2)
+        json.dump(_clean_nan(output), f, indent=2, allow_nan=False)
+
 
 if __name__ == "__main__":
     main()
