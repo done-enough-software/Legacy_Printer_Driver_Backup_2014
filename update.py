@@ -597,8 +597,27 @@ def main():
     us_eligible = [x for x in eligible if str(x.get("currency") or "").upper() == "USD" and not str(x.get("ticker") or "").endswith(".TO")]
     ca_eligible = [x for x in eligible if str(x.get("currency") or "").upper() == "CAD" or str(x.get("ticker") or "").endswith(".TO")]
 
-    top3_us = sorted(us_eligible, key=_rank_best, reverse=True)[:3]
-    top3_ca = sorted(ca_eligible, key=_rank_best, reverse=True)[:3]
+    def _pick_diverse_top3(items):
+        ranked = sorted(items, key=_rank_best, reverse=True)
+        picked, seen_sectors = [], set()
+        for it in ranked:
+            sec = str(it.get("sector") or "General")
+            if sec not in seen_sectors:
+                picked.append(it)
+                seen_sectors.add(sec)
+            if len(picked) == 3:
+                break
+        if len(picked) < 3:
+            for it in ranked:
+                if it not in picked:
+                    picked.append(it)
+                if len(picked) == 3:
+                    break
+        return picked
+
+    top3_us = _pick_diverse_top3(us_eligible)
+    top3_ca = _pick_diverse_top3(ca_eligible)
+
     watchlist_data = top3_us + top3_ca
 
     if not watchlist_data and prev_data.get("watchlist"):
