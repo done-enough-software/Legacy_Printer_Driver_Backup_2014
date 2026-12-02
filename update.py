@@ -250,7 +250,7 @@ def analyze_ticker(ticker: str, regime: str):
     close = hist["Close"]
     price = round(float(close.iloc[-1]), 2)
     prev_close = round(float(close.iloc[-2]), 2)
-    if price <= 0:
+    if not (price > 0):
         fb_p, fb_pc = _finnhub_quote_fallback(ticker)
         if fb_p > 0:
             price, prev_close = fb_p, fb_pc
