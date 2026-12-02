@@ -456,6 +456,104 @@ def analyze_ticker(ticker: str, regime: str):
         for idx, r in hist.tail(90).iterrows()
     ]
 
+    # --- 5-Pillar Management & Board Stewardship ---
+    gov_pts = 0
+    gov_flags = []
+
+    # 1. Cash Conversion (Operating Cash Flow / Net Income)
+    ocf_val = _get_val(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"])
+    ni_val = _get_val(inc, ["Net Income", "Net Income Common Stockholders"])
+    cash_conv = None
+    if ocf_val is not None and ni_val is not None and ni_val > 0:
+        cash_conv = round(ocf_val / ni_val, 2)
+        if cash_conv >= 0.90:
+            gov_pts += 1
+        elif cash_conv < 0.70:
+            gov_flags.append(f"Low cash conversion ({cash_conv}x)")
+
+    # 2. Capital Allocation Efficiency (ROE / ROIC)
+    roe_raw = info.get("returnOnEquity")
+    roe_pct = round(float(roe_raw) * 100, 1) if roe_raw is not None else None
+    if roe_pct is not None:
+        if roe_pct >= 12.0:
+            gov_pts += 1
+        elif roe_pct < 5.0:
+            gov_flags.append(f"Weak capital return (ROE {roe_pct}%)")
+
+    # 3. Share Discipline & SBC Dilution
+    sbc_val = _get_val(cf, ["Stock Based Compensation"])
+    fcf_val = _get_val(cf, ["Free Cash Flow"])
+    sbc_fcf_pct = None
+    if sbc_val is not None and fcf_val is not None and fcf_val > 0:
+        sbc_fcf_pct = round((sbc_val / fcf_val) * 100, 1)
+    shares_now = _get_val(bs, ["Ordinary Shares Number", "Share Issued"], 0)
+    shares_prev = _get_val(bs, ["Ordinary Shares Number", "Share Issued"], 1)
+    share_chg_pct = None
+    if shares_now and shares_prev and shares_prev > 0:
+        share_chg_pct = round(((shares_now - shares_prev) / shares_prev) * 100, 2)
+    if (share_chg_pct is not None and share_chg_pct <= 1.0) and (sbc_fcf_pct is None or sbc_fcf_pct <= 20.0):
+        gov_pts += 1
+    else:
+        if share_chg_pct is not None and share_chg_pct > 2.5:
+            gov_flags.append(f"Share dilution (+{share_chg_pct}% YoY)")
+        if sbc_fcf_pct is not None and sbc_fcf_pct > 25.0:
+            gov_flags.append(f"High SBC/FCF ({sbc_fcf_pct}%)")
+
+    # 4. Insider Ownership & Net Insider Activity
+    ins_pct_raw = info.get("heldPercentInsiders")
+    insider_own_pct = round(float(ins_pct_raw) * 100, 2) if ins_pct_raw is not None else None
+    net_insider_buys = 0
+    try:
+        ins_tx = tk.insider_transactions
+        if ins_tx is not None and not ins_tx.empty:
+            recent_tx = ins_tx.head(15)
+            txt_col = "Text" if "Text" in recent_tx.columns else ("Transaction" if "Transaction" in recent_tx.columns else None)
+            if txt_col:
+                for val in recent_tx[txt_col].astype(str):
+                    low_v = val.lower()
+                    if "purchase" in low_v or "buy" in low_v:
+                        net_insider_buys += 1
+                    elif "sale" in low_v or "sell" in low_v:
+                        net_insider_buys -= 1
+    except Exception:
+        pass
+    if (insider_own_pct is not None and insider_own_pct >= 2.0) or net_insider_buys > 0:
+        gov_pts += 1
+    elif net_insider_buys <= -4:
+        gov_flags.append(f"Heavy insider selling ({net_insider_buys} net)")
+
+    # 5. Board & Governance Risk (ISS 1-10 scale; <=5 = clean)
+    overall_risk = info.get("overallRisk")
+    board_risk = info.get("boardRisk")
+    audit_risk = info.get("auditRisk")
+    comp_risk = info.get("compensationRisk")
+    if overall_risk is not None:
+        if int(overall_risk) <= 5:
+            gov_pts += 1
+        elif int(overall_risk) >= 8:
+            gov_flags.append(f"High ISS Governance Risk ({overall_risk}/10)")
+    elif audit_risk is not None and int(audit_risk) <= 5:
+        gov_pts += 1
+
+    gov_label = "TRUSTED STEWARDS" if gov_pts >= 4 else ("SOLID / WATCH" if gov_pts >= 2 else "GOVERNANCE FLAG")
+    governance = {
+        "score": gov_pts,
+        "max_score": 5,
+        "label": gov_label,
+        "cash_conversion": cash_conv,
+        "roe_pct": roe_pct,
+        "share_chg_pct": share_chg_pct,
+        "sbc_fcf_pct": sbc_fcf_pct,
+        "insider_own_pct": insider_own_pct,
+        "net_insider_buys": net_insider_buys,
+        "overall_risk": overall_risk,
+        "board_risk": board_risk,
+        "audit_risk": audit_risk,
+        "comp_risk": comp_risk,
+        "flags": gov_flags
+    }
+
+    
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
         "price": price, "chg_pct": chg_pct,
@@ -471,6 +569,7 @@ def analyze_ticker(ticker: str, regime: str):
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
                        "darvas_low": darvas_box_low, "volume_poc": poc_price, "track_a": track_a_signal, "track_b": track_b_signal},
         "ohlcv": ohlcv_90d,
+        "governance": governance,
     }
 
 def _send_push(app_id: str, rest_key: str, headings: str, body: str, filters: list):
@@ -590,8 +689,15 @@ def main():
         if (sma50 > 0 and px < sma50) or rng <= 50.0:
             pts += 1
         if rng <= 15.0:
-            pts -= 2
-        return (pts, round(b_score + g_score, 2))
+            pts -= 2        
+        gov = item.get("governance") or {}
+        gov_score = int(gov.get("score") or 0)
+        if gov_score >= 4:
+            pts += 1
+        elif gov_score <= 1:
+            pts -= 1
+        return (pts, round(b_score + g_score + (gov_score * 5.0), 2))
+
 
     eligible = [x for x in raw_candidates if next(iter(_rank_best(x))) > -900]
     us_eligible = [x for x in eligible if str(x.get("currency") or "").upper() == "USD" and not str(x.get("ticker") or "").endswith(".TO")]
