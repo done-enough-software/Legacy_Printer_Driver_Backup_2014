@@ -338,6 +338,28 @@ function buildOptionsStrategyCard(s) {
     plan = `Harvests Theta in ${regime} range (${Math.round(rng)}% of 52W range)`;
   }
 
+    const oc = s.options_chain;
+  let chainHtml = "";
+  if (oc && oc.call && oc.put) {
+    const cMidCost = (oc.call.mid * 100).toFixed(0);
+    const pMidCost = (oc.put.mid * 100).toFixed(0);
+    const ivWarn = oc.call.iv_pct >= 55 ? `<span class="text-amber-400 font-semibold">(High IV — favors spreads/covered calls)</span>` : `<span class="text-emerald-400">(Moderate/Low IV)</span>`;
+    chainHtml = `
+      <div class="mt-2.5 pt-2.5 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Live ${oc.dte}DTE Call (${oc.expiry}) • $${oc.call.strike} Strike</div>
+          <div class="mt-0.5 text-slate-200 font-semibold">Bid $${oc.call.bid.toFixed(2)} / Ask $${oc.call.ask.toFixed(2)} • Mid $${oc.call.mid.toFixed(2)} <span class="text-indigo-300">($${cMidCost}/contract)</span></div>
+          <div class="text-[11px] text-slate-400 mt-0.5">IV: ${oc.call.iv_pct}% ${ivWarn} • OI: ${oc.call.oi.toLocaleString()}</div>
+                </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Live ${oc.dte}DTE Put (${oc.expiry}) • $${oc.put.strike} Strike</div>
+          <div class="mt-0.5 text-slate-200 font-semibold">Bid $${oc.put.bid.toFixed(2)} / Ask $${oc.put.ask.toFixed(2)} • Mid $${oc.put.mid.toFixed(2)} <span class="text-indigo-300">($${pMidCost}/contract)</span></div>
+          <div class="text-[11px] text-slate-400 mt-0.5">IV: ${oc.put.iv_pct}% • OI: ${oc.put.oi.toLocaleString()}</div>
+        </div>
+      </div>`;
+  }
+
+  
   return `
     <div class="md:col-span-3 bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5 space-y-1.5">
       <div class="flex items-center justify-between gap-2">
@@ -350,7 +372,11 @@ function buildOptionsStrategyCard(s) {
         <div>Scale / Hedge: <strong>${leg2}</strong></div>
         <div class="text-slate-300">${plan}</div>
       </div>
+          
+      ${chainHtml}
     </div>
+
+    
   `;
 }
 
