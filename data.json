@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-02 01:36 UTC",
+  "updated_utc": "2026-12-02 02:16 UTC",
   "macro": {
     "regime": "BULL",
     "regime_note": "Uptrend above rising 200-SMA. Track B Breakouts & Track A Pullbacks active.",
@@ -29,7 +29,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-11-30",
-      "usdcad": 1.4265
+      "usdcad": 1.4269
     }
   },
   "tracked_watchlist": [
@@ -68,7 +68,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 135.87,
+        "intrinsic_value": 135.97,
         "margin_of_safety_pct": null,
         "moody_stability": "STEADY (43.2% OpM \u2022 OpRatio 56.8%)",
         "buffett_score": 100,
@@ -869,7 +869,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 14.27,
+        "intrinsic_value": 13.61,
         "margin_of_safety_pct": null,
         "moody_stability": "CYCLICAL (-0.6%\u20137.9% OpM swing)",
         "buffett_score": 86,
@@ -1670,7 +1670,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 112.21,
+        "intrinsic_value": 105.58,
         "margin_of_safety_pct": null,
         "moody_stability": "CYCLICAL (-11.1%\u20135.3% OpM swing)",
         "buffett_score": 54,
@@ -5680,7 +5680,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 174.99,
+        "intrinsic_value": 180.27,
         "margin_of_safety_pct": null,
         "moody_stability": "CYCLICAL (20.1%\u201327.9% OpM swing)",
         "buffett_score": 100,
@@ -6480,8 +6480,8 @@
       },
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
-        "intrinsic_value": 84.75,
-        "margin_of_safety_pct": 20.3,
+        "intrinsic_value": 83.75,
+        "margin_of_safety_pct": 19.4,
         "moody_stability": "CYCLICAL (18.6%\u201325.6% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -8074,8 +8074,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 149.55,
-        "margin_of_safety_pct": 43.5,
+        "intrinsic_value": 150.9,
+        "margin_of_safety_pct": 44.0,
         "moody_stability": "STEADY (5.5% OpM \u2022 OpRatio 94.5%)",
         "buffett_score": 86,
         "fisher_score": 94,
@@ -8811,7 +8811,7 @@
         {
           "d": "2026-12-01",
           "o": 84.1,
-          "h": 84.83,
+          "h": 84.84,
           "l": 82.87,
           "c": 84.45,
           "v": 1322623
