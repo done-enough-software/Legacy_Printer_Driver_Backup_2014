@@ -478,7 +478,7 @@ def analyze_ticker(ticker: str, regime: str):
 
     # 1. Cash Conversion (Operating Cash Flow / Net Income)
     ocf_val = _get_val(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"])
-    ni_val = _get_val(inc, ["Net Income", "Net Income Common Stockholders"])
+    ni_val = _get_val(fin, ["Net Income", "Net Income Common Stockholders"])
     cash_conv = None
     if ocf_val is not None and ni_val is not None and ni_val > 0:
         cash_conv = round(ocf_val / ni_val, 2)
