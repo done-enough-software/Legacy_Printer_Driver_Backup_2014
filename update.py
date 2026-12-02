@@ -457,21 +457,21 @@ def analyze_ticker(ticker: str, regime: str):
     ]
 
     # --- 5-Pillar Management & Board Stewardship ---
-    def _get_val(df, keys, col_idx=0):
-    if df is None or getattr(df, "empty", True):
+        def _get_val(df, keys, col_idx=0):
+        if df is None or getattr(df, "empty", True):
+            return None
+        for k in keys:
+            if k in df.index:
+                row = df.loc[k]
+                try:
+                    val = row.iloc[col_idx] if hasattr(row, "iloc") else row
+                    if hasattr(val, "iloc"):
+                        val = val.iloc[0]
+                    if val is not None and not pd.isna(val):
+                        return float(val)
+                except Exception:
+                    pass
         return None
-    for k in keys:
-        if k in df.index:
-            row = df.loc[k]
-            try:
-                val = row.iloc[col_idx] if hasattr(row, "iloc") else row
-                if hasattr(val, "iloc"):
-                    val = val.iloc[0]
-                if val is not None and not pd.isna(val):
-                    return float(val)
-            except Exception:
-                pass
-    return None
 
     gov_pts = 0
     gov_flags = []
