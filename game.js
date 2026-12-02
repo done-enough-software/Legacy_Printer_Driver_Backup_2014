@@ -118,10 +118,16 @@ function renderMacro() {
     : m.regime === "BEAR" ? "text-rose-400 border-rose-700/60"
     : "text-amber-400 border-amber-700/60";
 
+  const dow = m.dow_theory || {};
+  const dowBadgeColor = dow.status === "CONFIRMED BULL" ? "text-emerald-400"
+    : dow.status === "CONFIRMED BEAR" ? "text-rose-400"
+    : "text-amber-400";
+
   document.getElementById("macroBar").innerHTML = `
     <div class="bg-slate-900 border ${regimeColor} rounded-xl p-3.5">
       <div class="text-[11px] uppercase text-slate-400">Market Regime & Moody Cycle</div>
       <div class="text-lg font-extrabold mt-0.5">${m.regime} <span class="text-xs font-semibold text-indigo-300">• ${m.moody_cycle || "EXPANSION"}</span></div>
+      <div class="text-[11px] font-semibold ${dowBadgeColor} mt-0.5">Dow Theory: ${dow.status || "N/A"} ${dow.dji ? `(DJI ${dow.dji} / DJT ${dow.djt})` : ""}</div>
       <p class="text-[11px] text-slate-300 mt-1 leading-snug">${m.regime_note}</p>
     </div>
     <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
@@ -441,6 +447,7 @@ function selectStock(s) {
       <div>50-SMA / 200-SMA: <strong>${s.technicals.sma50} / ${s.technicals.sma200}</strong></div>
       <div>RSI(2) / RSI(14) / ATR(14): <strong>${s.technicals.rsi2} / ${s.technicals.rsi14} / ${s.technicals.atr14}</strong></div>
       <div>Volume Profile POC: <strong class="text-amber-400">${s.technicals.volume_poc}</strong></div>
+      <div>Wyckoff Tape (20D): <strong class="${String(s.technicals.wyckoff_signal || "").startsWith("ACCUMULATION") ? "text-emerald-400" : (String(s.technicals.wyckoff_signal || "").startsWith("DISTRIBUTION") ? "text-rose-400" : "text-slate-200")}">${s.technicals.wyckoff_signal || "NEUTRAL TAPE"} ${s.technicals.wyckoff_vol_ratio ? `(${s.technicals.wyckoff_vol_ratio}x Up/Dn)` : ""}</strong></div>
       <div>Darvas 20D Box: <strong>${s.technicals.darvas_low} – ${s.technicals.darvas_high}</strong></div>
       <div>Gann 50% Swing Midpoint: <strong>${s.technicals.high_52w && s.technicals.low_52w ? ((s.technicals.high_52w + s.technicals.low_52w) / 2).toFixed(2) : "N/A"}</strong></div>
       <div>14-Methods Signal: <strong>${(() => { const t = s.technicals || {}; const v = s.valuation || {}; const bStr = String(v.buffett_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); const quality = !isNaN(roe) && (bStr.includes("ROE") ? roe >= 15 : roe >= 60); const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; if (rng <= 25 && quality && s.safety && s.safety.passed) return "PANIC / CAPITULATION ZONE (Quality Pullback)"; if (rng <= 25 && !quality) return "WEAK EARNINGS DROP (Avoid Catching Knife)"; if (t.darvas_low && s.price <= t.darvas_low * 1.02) return "SUPPORT TEST (Tight Stop Below Low)"; if (rng >= 80) return "EXTENDED RALLY (Trail Stop)"; return rng <= 45 ? "NORMAL REACTION (Watch Exhaustion)" : "MID-RANGE SWING"; })()}</strong></div>
@@ -732,11 +739,31 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       pocPrice = +(l52 + (maxIdx + 0.5) * step).toFixed(2);
     }
 
+        let upVol = 0, dnVol = 0;
+    last20.forEach(b => {
+      if (b.c >= b.o) upVol += b.v;
+      else dnVol += b.v;
+    });
+    const volRatio = +(upVol / Math.max(dnVol, 1)).toFixed(2);
+    const lastB = bars[bars.length - 1];
+    const avgVol20 = last20.reduce((acc, b) => acc + b.v, 0) / Math.max(last20.length, 1);
+    const barRng = lastB.h - lastB.l;
+    const closePos = barRng > 0 ? (lastB.c - lastB.l) / barRng : 0.5;
+    const relVol = avgVol20 > 0 ? lastB.v / avgVol20 : 1;
+
+    let wyckoffSignal = "NEUTRAL TAPE";
+    if (relVol >= 1.5 && closePos >= 0.65 && last <= pocPrice * 1.02) wyckoffSignal = "ACCUMULATION (SPRING)";
+    else if (relVol >= 1.5 && closePos <= 0.35 && last >= h52 * 0.94) wyckoffSignal = "DISTRIBUTION (UPTHRUST)";
+    else if (volRatio >= 1.25 && last >= sma50) wyckoffSignal = "ACCUMULATION";
+    else if (volRatio <= 0.80 && last < sma50) wyckoffSignal = "DISTRIBUTION";
+
+    const wyckoffPassed = !wyckoffSignal.startsWith("DISTRIBUTION");
     const regime = (telemetry && telemetry.macro && telemetry.macro.regime) || "SIDEWAYS";
     const trackA = (safetyPassed && last >= sma200 * 0.97 && (rsi2 <= 15 || last <= pocPrice * 1.01)) ? "BUY PULLBACK" : "WAIT";
     const trackB = regime !== "BULL"
       ? `LOCKED (${regime} REGIME)`
-      : (safetyPassed && last >= h52 * 0.97 && last >= sma50 ? "BREAKOUT BUY" : "WATCHING BOX");
+      : (!wyckoffPassed ? "LOCKED (WYCKOFF DIST)" : (safetyPassed && last >= h52 * 0.97 && last >= sma50 ? "BREAKOUT BUY" : "WATCHING BOX"));
+
 
     const moodyStability = opMargin !== null
       ? `${opMargin >= 12 ? "STEADY" : "THIN / CYCLICAL"} (${opMargin.toFixed(1)}% OpM • OpRatio ${(100 - opMargin).toFixed(1)}%)`
@@ -786,6 +813,8 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         darvas_low: darvasLow,
         darvas_high: darvasHigh,
         volume_poc: pocPrice,
+        wyckoff_signal: wyckoffSignal,
+        wyckoff_vol_ratio: volRatio,
         track_a: trackA,
         track_b: trackB
       },
