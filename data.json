@@ -1,41 +1,41 @@
 {
-  "updated_utc": "2026-12-02 19:42 UTC",
+  "updated_utc": "2026-12-02 21:50 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
     "dow_theory": {
       "status": "DIVERGENCE",
       "note": "DJT leads; non-confirmation",
-      "dji": 51319.36,
-      "djt": 21111.23
+      "dji": 51257.32,
+      "djt": 21139.99
     },
     "moody_cycle": "RECOVERY / BASE BUILDING",
-    "spx": 7414.16,
-    "spx_200sma": 7362.53,
-    "tsx": 35409.28,
-    "vix": 18.45,
+    "spx": 7401.26,
+    "spx_200sma": 7362.46,
+    "tsx": 35408.14,
+    "vix": 18.38,
     "fear_greed": {
-      "score": 49.8,
+      "score": 49.5,
       "label": "Neutral",
       "components": {
-        "momentum": 37.6,
-        "volatility": 71.3,
-        "junk_credit": 46.4,
-        "safe_haven": 44.0,
-        "rsi_breadth": 49.8
+        "momentum": 36.6,
+        "volatility": 71.6,
+        "junk_credit": 46.9,
+        "safe_haven": 43.3,
+        "rsi_breadth": 49.2
       }
     },
     "bonds_credit": {
-      "hyg_ief_ratio": 0.844,
-      "hyg_ief_20d_pct": -0.2,
-      "us_10y": 5.07,
+      "hyg_ief_ratio": 0.8443,
+      "hyg_ief_20d_pct": -0.17,
+      "us_10y": 5.08,
       "curve_10y_3m": 0.86,
       "stock_bond_corr_60d": -0.09
     },
     "canada": {
       "boc_overnight_rate": 2.5,
-      "boc_date": "2026-11-30",
-      "usdcad": 1.4232
+      "boc_date": "2026-12-01",
+      "usdcad": 1.4233
     }
   },
   "tracked_watchlist": [
@@ -44,8 +44,8 @@
       "name": "Novo Nordisk A/S",
       "currency": "USD",
       "sector": "Healthcare",
-      "price": 41.03,
-      "chg_pct": 0.61,
+      "price": 41.21,
+      "chg_pct": 1.05,
       "dividend": {
         "is_payer": true,
         "yield_pct": 4.41,
@@ -75,7 +75,7 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 135.87,
-        "margin_of_safety_pct": 69.8,
+        "margin_of_safety_pct": 69.7,
         "moody_stability": "STEADY (43.2% OpM \u2022 OpRatio 56.8%)",
         "buffett_score": 100,
         "fisher_score": 95,
@@ -84,8 +84,8 @@
       "technicals": {
         "sma50": 39.41,
         "sma200": 42.59,
-        "rsi2": 66.4,
-        "rsi14": 54.6,
+        "rsi2": 74.2,
+        "rsi14": 55.4,
         "atr14": 1.12,
         "high_52w": 64.16,
         "low_52w": 35.12,
@@ -93,7 +93,7 @@
         "darvas_low": 37.75,
         "volume_poc": 38.14,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.6,
+        "wyckoff_vol_ratio": 0.62,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -815,8 +815,8 @@
           "o": 40.58,
           "h": 41.28,
           "l": 40.47,
-          "c": 41.03,
-          "v": 4312618
+          "c": 41.21,
+          "v": 7328769
         }
       ],
       "governance": {
@@ -834,6 +834,26 @@
         "audit_risk": null,
         "comp_risk": null,
         "flags": []
+      },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 42.5,
+          "bid": 1.31,
+          "ask": 1.4,
+          "mid": 1.35,
+          "iv_pct": 33.8,
+          "oi": 10509
+        },
+        "put": {
+          "strike": 40.0,
+          "bid": 1.15,
+          "ask": 1.21,
+          "mid": 1.18,
+          "iv_pct": 30.8,
+          "oi": 24647
+        }
       }
     },
     {
@@ -841,8 +861,8 @@
       "name": "GameStop Corporation",
       "currency": "USD",
       "sector": "Consumer Cyclical",
-      "price": 25.61,
-      "chg_pct": 0.0,
+      "price": 25.69,
+      "chg_pct": 0.31,
       "dividend": {
         "is_payer": false,
         "yield_pct": 0.0,
@@ -878,7 +898,7 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 14.27,
-        "margin_of_safety_pct": -79.5,
+        "margin_of_safety_pct": -80.0,
         "moody_stability": "CYCLICAL (-0.6%\u20137.9% OpM swing)",
         "buffett_score": 86,
         "fisher_score": 10,
@@ -887,17 +907,17 @@
       "technicals": {
         "sma50": 25.44,
         "sma200": 22.93,
-        "rsi2": 11.5,
-        "rsi14": 49.0,
-        "atr14": 0.96,
+        "rsi2": 28.1,
+        "rsi14": 49.7,
+        "atr14": 0.97,
         "high_52w": 28.3,
         "low_52w": 17.79,
         "darvas_high": 27.74,
         "darvas_low": 23.85,
         "volume_poc": 24.14,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.93,
-        "track_a": "BUY PULLBACK",
+        "wyckoff_vol_ratio": 1.96,
+        "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
@@ -1616,10 +1636,10 @@
         {
           "d": "2026-12-02",
           "o": 25.5,
-          "h": 25.83,
+          "h": 25.85,
           "l": 25.49,
-          "c": 25.61,
-          "v": 1766516
+          "c": 25.69,
+          "v": 2933948
         }
       ],
       "governance": {
@@ -1637,6 +1657,26 @@
         "audit_risk": 8,
         "comp_risk": 6,
         "flags": []
+      },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 26.0,
+          "bid": 1.68,
+          "ask": 1.79,
+          "mid": 1.73,
+          "iv_pct": 52.1,
+          "oi": 4229
+        },
+        "put": {
+          "strike": 25.0,
+          "bid": 1.25,
+          "ask": 1.4,
+          "mid": 1.32,
+          "iv_pct": 48.6,
+          "oi": 15355
+        }
       }
     },
     {
@@ -1644,8 +1684,8 @@
       "name": "Space Exploration Technologies ",
       "currency": "USD",
       "sector": "Industrials",
-      "price": 139.78,
-      "chg_pct": 1.66,
+      "price": 139.87,
+      "chg_pct": 1.72,
       "dividend": {
         "is_payer": false,
         "yield_pct": 0.0,
@@ -1661,7 +1701,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 22.12,
+        "altman_z": 22.14,
         "interest_coverage": -1.17,
         "piotroski_f": 5,
         "beneish_flag": false,
@@ -1681,7 +1721,7 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 112.21,
-        "margin_of_safety_pct": -24.6,
+        "margin_of_safety_pct": -24.7,
         "moody_stability": "CYCLICAL (-11.1%\u20135.3% OpM swing)",
         "buffett_score": 54,
         "fisher_score": 100,
@@ -1690,16 +1730,16 @@
       "technicals": {
         "sma50": 145.29,
         "sma200": 145.29,
-        "rsi2": 88.7,
-        "rsi14": 51.1,
-        "atr14": 8.36,
+        "rsi2": 88.9,
+        "rsi14": 51.2,
+        "atr14": 8.38,
         "high_52w": 225.64,
         "low_52w": 104.83,
         "darvas_high": 147.6,
         "darvas_low": 112.93,
         "volume_poc": 147.62,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.05,
+        "wyckoff_vol_ratio": 1.06,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -2419,10 +2459,10 @@
         {
           "d": "2026-12-02",
           "o": 135.27,
-          "h": 140.06,
+          "h": 140.28,
           "l": 135.27,
-          "c": 139.78,
-          "v": 40835247
+          "c": 139.87,
+          "v": 56313169
         }
       ],
       "governance": {
@@ -2440,6 +2480,26 @@
         "audit_risk": null,
         "comp_risk": null,
         "flags": []
+      },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 145.0,
+          "bid": 7.3,
+          "ask": 7.5,
+          "mid": 7.4,
+          "iv_pct": 49.5,
+          "oi": 11161
+        },
+        "put": {
+          "strike": 135.0,
+          "bid": 6.8,
+          "ask": 7.05,
+          "mid": 6.92,
+          "iv_pct": 48.3,
+          "oi": 13383
+        }
       }
     },
     {
@@ -2447,8 +2507,8 @@
       "name": "Walt Disney Company (The)",
       "currency": "USD",
       "sector": "Communication Services",
-      "price": 130.69,
-      "chg_pct": -0.22,
+      "price": 131.35,
+      "chg_pct": 0.28,
       "dividend": {
         "is_payer": true,
         "yield_pct": 1.53,
@@ -2464,7 +2524,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 2.69,
+        "altman_z": 2.7,
         "interest_coverage": 8.46,
         "piotroski_f": 7,
         "beneish_flag": false,
@@ -2483,25 +2543,25 @@
       "valuation": {
         "model": "Dividend Discount Model (DDM)",
         "intrinsic_value": 46.0,
-        "margin_of_safety_pct": -184.1,
+        "margin_of_safety_pct": -185.5,
         "moody_stability": "STEADY (14.6% OpM \u2022 OpRatio 85.4%)",
         "buffett_score": 73,
         "fisher_score": 85,
         "greenblatt_score": 46
       },
       "technicals": {
-        "sma50": 113.54,
-        "sma200": 104.76,
-        "rsi2": 86.4,
-        "rsi14": 74.2,
-        "atr14": 3.39,
-        "high_52w": 131.59,
+        "sma50": 113.56,
+        "sma200": 104.77,
+        "rsi2": 98.9,
+        "rsi14": 75.5,
+        "atr14": 3.42,
+        "high_52w": 131.64,
         "low_52w": 92.19,
-        "darvas_high": 131.59,
+        "darvas_high": 131.64,
         "darvas_low": 113.79,
-        "volume_poc": 104.5,
+        "volume_poc": 104.52,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.83,
+        "wyckoff_vol_ratio": 2.08,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -3221,10 +3281,10 @@
         {
           "d": "2026-12-02",
           "o": 130.71,
-          "h": 131.25,
+          "h": 131.64,
           "l": 129.38,
-          "c": 130.69,
-          "v": 5236449
+          "c": 131.35,
+          "v": 10269268
         }
       ],
       "governance": {
@@ -3244,6 +3304,26 @@
         "flags": [
           "Heavy insider selling (-7 net)"
         ]
+      },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 135.0,
+          "bid": 2.38,
+          "ask": 2.5,
+          "mid": 2.44,
+          "iv_pct": 21.8,
+          "oi": 7127
+        },
+        "put": {
+          "strike": 125.0,
+          "bid": 1.77,
+          "ask": 1.9,
+          "mid": 1.83,
+          "iv_pct": 24.3,
+          "oi": 1184
+        }
       }
     },
     {
@@ -3251,8 +3331,8 @@
       "name": "Netflix, Inc.",
       "currency": "USD",
       "sector": "Communication Services",
-      "price": 60.22,
-      "chg_pct": -1.31,
+      "price": 60.2,
+      "chg_pct": -1.34,
       "dividend": {
         "is_payer": false,
         "yield_pct": 0.0,
@@ -3277,8 +3357,7 @@
           "flag": false,
           "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
           "recent_filings": [
-            "10-Q (2026-10-21)",
-            "8-K (2026-10-20)"
+            "10-Q (2026-10-21)"
           ]
         }
       },
@@ -3294,16 +3373,16 @@
       "technicals": {
         "sma50": 65.26,
         "sma200": 79.26,
-        "rsi2": 28.1,
-        "rsi14": 42.7,
+        "rsi2": 27.8,
+        "rsi14": 42.6,
         "atr14": 1.93,
-        "high_52w": 109.73,
+        "high_52w": 108.95,
         "low_52w": 56.56,
         "darvas_high": 67.49,
         "darvas_low": 56.56,
-        "volume_poc": 73.18,
+        "volume_poc": 70.75,
         "wyckoff_signal": "DISTRIBUTION",
-        "wyckoff_vol_ratio": 0.64,
+        "wyckoff_vol_ratio": 0.62,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -4025,8 +4104,8 @@
           "o": 61.1,
           "h": 61.29,
           "l": 59.65,
-          "c": 60.22,
-          "v": 19113915
+          "c": 60.2,
+          "v": 29731619
         }
       ],
       "governance": {
@@ -4046,6 +4125,26 @@
         "flags": [
           "Heavy insider selling (-8 net)"
         ]
+      },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 62.0,
+          "bid": 2.3,
+          "ask": 2.4,
+          "mid": 2.35,
+          "iv_pct": 37.6,
+          "oi": 5293
+        },
+        "put": {
+          "strike": 58.0,
+          "bid": 1.78,
+          "ask": 1.98,
+          "mid": 1.88,
+          "iv_pct": 35.7,
+          "oi": 7534
+        }
       }
     }
   ],
@@ -4055,8 +4154,8 @@
       "name": "Pepsico, Inc.",
       "currency": "USD",
       "sector": "Consumer Defensive",
-      "price": 141.98,
-      "chg_pct": 0.5,
+      "price": 141.37,
+      "chg_pct": 0.06,
       "dividend": {
         "is_payer": true,
         "yield_pct": 4.19,
@@ -4072,7 +4171,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 3.46,
+        "altman_z": 3.45,
         "interest_coverage": 10.14,
         "piotroski_f": 5,
         "beneish_flag": false,
@@ -4092,25 +4191,25 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 150.02,
-        "margin_of_safety_pct": 5.4,
+        "margin_of_safety_pct": 5.8,
         "moody_stability": "STEADY (14.2% OpM \u2022 OpRatio 85.8%)",
         "buffett_score": 100,
         "fisher_score": 75,
         "greenblatt_score": 100
       },
       "technicals": {
-        "sma50": 135.45,
+        "sma50": 135.44,
         "sma200": 144.42,
-        "rsi2": 46.8,
-        "rsi14": 53.8,
+        "rsi2": 24.1,
+        "rsi14": 52.5,
         "atr14": 3.07,
         "high_52w": 171.48,
         "low_52w": 123.47,
         "darvas_high": 148.25,
         "darvas_low": 137.33,
         "volume_poc": 142.47,
-        "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.28,
+        "wyckoff_signal": "NEUTRAL TAPE",
+        "wyckoff_vol_ratio": 1.23,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -4831,9 +4930,9 @@
           "d": "2026-12-02",
           "o": 142.76,
           "h": 143.33,
-          "l": 141.96,
-          "c": 141.98,
-          "v": 2772856
+          "l": 141.15,
+          "c": 141.37,
+          "v": 6053321
         }
       ],
       "governance": {
@@ -4852,6 +4951,26 @@
         "comp_risk": 5,
         "flags": []
       },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 145.0,
+          "bid": 1.95,
+          "ask": 2.6,
+          "mid": 2.27,
+          "iv_pct": 20.8,
+          "oi": 3897
+        },
+        "put": {
+          "strike": 135.0,
+          "bid": 1.72,
+          "ask": 2.03,
+          "mid": 1.88,
+          "iv_pct": 23.4,
+          "oi": 3636
+        }
+      },
       "first_seen_utc": "2026-12-01",
       "days_on_list": 2
     },
@@ -4860,8 +4979,8 @@
       "name": "PayPal Holdings, Inc.",
       "currency": "USD",
       "sector": "Financial Services",
-      "price": 59.49,
-      "chg_pct": -0.25,
+      "price": 58.99,
+      "chg_pct": -1.09,
       "dividend": {
         "is_payer": true,
         "yield_pct": 94.0,
@@ -4895,17 +5014,17 @@
       "valuation": {
         "model": "Bank P/B & ROE Excess Return",
         "intrinsic_value": 55.86,
-        "margin_of_safety_pct": -6.5,
+        "margin_of_safety_pct": -5.6,
         "moody_stability": "STEADY (18.0% OpM \u2022 OpRatio 82.0%)",
         "buffett_score": 100,
         "fisher_score": 57,
         "greenblatt_score": 97
       },
       "technicals": {
-        "sma50": 56.66,
+        "sma50": 56.65,
         "sma200": 51.04,
-        "rsi2": 75.5,
-        "rsi14": 57.3,
+        "rsi2": 45.7,
+        "rsi14": 55.2,
         "atr14": 1.67,
         "high_52w": 63.93,
         "low_52w": 38.46,
@@ -4913,7 +5032,7 @@
         "darvas_low": 53.1,
         "volume_poc": 44.3,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.43,
+        "wyckoff_vol_ratio": 1.33,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -5632,11 +5751,11 @@
         },
         {
           "d": "2026-12-02",
-          "o": 59.83,
+          "o": 59.66,
           "h": 60.65,
           "l": 58.6,
-          "c": 59.49,
-          "v": 8415099
+          "c": 58.99,
+          "v": 13799900
         }
       ],
       "governance": {
@@ -5657,6 +5776,26 @@
           "Heavy insider selling (-7 net)"
         ]
       },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 60.0,
+          "bid": 1.9,
+          "ask": 2.0,
+          "mid": 1.95,
+          "iv_pct": 29.7,
+          "oi": 29747
+        },
+        "put": {
+          "strike": 57.5,
+          "bid": 1.43,
+          "ask": 1.75,
+          "mid": 1.59,
+          "iv_pct": 29.7,
+          "oi": 4797
+        }
+      },
       "first_seen_utc": "2026-12-01",
       "days_on_list": 2
     },
@@ -5665,8 +5804,8 @@
       "name": "Cisco Systems, Inc.",
       "currency": "USD",
       "sector": "Technology",
-      "price": 101.51,
-      "chg_pct": -0.17,
+      "price": 101.44,
+      "chg_pct": -0.24,
       "dividend": {
         "is_payer": true,
         "yield_pct": 1.65,
@@ -5708,8 +5847,8 @@
       "technicals": {
         "sma50": 104.61,
         "sma200": 103.24,
-        "rsi2": 89.5,
-        "rsi14": 52.8,
+        "rsi2": 87.1,
+        "rsi14": 52.6,
         "atr14": 3.83,
         "high_52w": 130.37,
         "low_52w": 72.8,
@@ -5717,7 +5856,7 @@
         "darvas_low": 89.99,
         "volume_poc": 78.8,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.18,
+        "wyckoff_vol_ratio": 1.22,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -6439,8 +6578,8 @@
           "o": 101.2,
           "h": 101.95,
           "l": 100.63,
-          "c": 101.51,
-          "v": 5994258
+          "c": 101.44,
+          "v": 14766797
         }
       ],
       "governance": {
@@ -6462,6 +6601,26 @@
           "Heavy insider selling (-14 net)"
         ]
       },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 44,
+        "call": {
+          "strike": 105.0,
+          "bid": 2.47,
+          "ask": 2.97,
+          "mid": 2.72,
+          "iv_pct": 31.3,
+          "oi": 7221
+        },
+        "put": {
+          "strike": 97.5,
+          "bid": 2.18,
+          "ask": 3.05,
+          "mid": 2.62,
+          "iv_pct": 34.2,
+          "oi": 3594
+        }
+      },
       "first_seen_utc": "2026-12-02",
       "days_on_list": 1
     },
@@ -6470,8 +6629,8 @@
       "name": "CDN NATURAL RES",
       "currency": "CAD",
       "sector": "Energy",
-      "price": 68.21,
-      "chg_pct": 1.01,
+      "price": 68.02,
+      "chg_pct": 0.73,
       "dividend": {
         "is_payer": true,
         "yield_pct": 3.7,
@@ -6501,7 +6660,7 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 84.75,
-        "margin_of_safety_pct": 19.5,
+        "margin_of_safety_pct": 19.7,
         "moody_stability": "CYCLICAL (18.6%\u201325.6% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -6510,8 +6669,8 @@
       "technicals": {
         "sma50": 70.23,
         "sma200": 65.64,
-        "rsi2": 98.9,
-        "rsi14": 49.9,
+        "rsi2": 98.7,
+        "rsi14": 49.2,
         "atr14": 1.73,
         "high_52w": 78.6,
         "low_52w": 41.68,
@@ -6519,7 +6678,7 @@
         "darvas_low": 62.58,
         "volume_poc": 67.06,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.99,
+        "wyckoff_vol_ratio": 0.81,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -7240,9 +7399,9 @@
           "d": "2026-12-02",
           "o": 68.37,
           "h": 69.17,
-          "l": 68.18,
-          "c": 68.21,
-          "v": 2928140
+          "l": 67.89,
+          "c": 68.02,
+          "v": 31916099
         }
       ],
       "governance": {
@@ -7261,6 +7420,7 @@
         "comp_risk": 3,
         "flags": []
       },
+      "options_chain": null,
       "first_seen_utc": "2026-12-01",
       "days_on_list": 2
     },
@@ -7269,8 +7429,8 @@
       "name": "BARRICK MINING CORPORATION",
       "currency": "CAD",
       "sector": "Basic Materials",
-      "price": 51.85,
-      "chg_pct": 1.09,
+      "price": 51.71,
+      "chg_pct": 0.82,
       "dividend": {
         "is_payer": true,
         "yield_pct": 1.95,
@@ -7286,7 +7446,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 4.28,
+        "altman_z": 4.27,
         "interest_coverage": 25.59,
         "piotroski_f": 9,
         "beneish_flag": false,
@@ -7300,7 +7460,7 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 68.12,
-        "margin_of_safety_pct": 23.9,
+        "margin_of_safety_pct": 24.1,
         "moody_stability": "CYCLICAL (24.7%\u201347.2% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -7309,8 +7469,8 @@
       "technicals": {
         "sma50": 54.71,
         "sma200": 56.96,
-        "rsi2": 80.2,
-        "rsi14": 48.7,
+        "rsi2": 77.8,
+        "rsi14": 48.3,
         "atr14": 2.05,
         "high_52w": 74.0,
         "low_52w": 44.96,
@@ -7318,7 +7478,7 @@
         "darvas_low": 44.96,
         "volume_poc": 58.88,
         "wyckoff_signal": "DISTRIBUTION",
-        "wyckoff_vol_ratio": 0.79,
+        "wyckoff_vol_ratio": 0.74,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -8040,8 +8200,8 @@
           "o": 51.95,
           "h": 52.69,
           "l": 51.46,
-          "c": 51.85,
-          "v": 2113194
+          "c": 51.71,
+          "v": 5220227
         }
       ],
       "governance": {
@@ -8060,6 +8220,7 @@
         "comp_risk": 5,
         "flags": []
       },
+      "options_chain": null,
       "first_seen_utc": "2026-12-01",
       "days_on_list": 2
     },
@@ -8068,8 +8229,8 @@
       "name": "ALIMENTATION COUCHE-TARD INC",
       "currency": "CAD",
       "sector": "Consumer Cyclical",
-      "price": 84.06,
-      "chg_pct": -0.46,
+      "price": 84.46,
+      "chg_pct": 0.01,
       "dividend": {
         "is_payer": true,
         "yield_pct": 1.11,
@@ -8085,7 +8246,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 4.37,
+        "altman_z": 4.38,
         "interest_coverage": 6.75,
         "piotroski_f": 7,
         "beneish_flag": false,
@@ -8099,25 +8260,25 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 149.55,
-        "margin_of_safety_pct": 43.8,
+        "margin_of_safety_pct": 43.5,
         "moody_stability": "STEADY (5.5% OpM \u2022 OpRatio 94.5%)",
         "buffett_score": 86,
         "fisher_score": 94,
         "greenblatt_score": 56
       },
       "technicals": {
-        "sma50": 81.62,
-        "sma200": 82.92,
-        "rsi2": 22.6,
-        "rsi14": 52.8,
-        "atr14": 2.27,
+        "sma50": 81.63,
+        "sma200": 82.93,
+        "rsi2": 35.2,
+        "rsi14": 54.3,
+        "atr14": 2.28,
         "high_52w": 95.15,
         "low_52w": 70.48,
         "darvas_high": 87.92,
         "darvas_low": 79.92,
         "volume_poc": 78.19,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.97,
+        "wyckoff_vol_ratio": 0.92,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -8838,9 +8999,9 @@
           "d": "2026-12-02",
           "o": 84.6,
           "h": 85.04,
-          "l": 84.05,
-          "c": 84.06,
-          "v": 572645
+          "l": 83.93,
+          "c": 84.46,
+          "v": 1490543
         }
       ],
       "governance": {
@@ -8861,6 +9022,7 @@
           "High ISS Governance Risk (8/10)"
         ]
       },
+      "options_chain": null,
       "first_seen_utc": "2026-12-02",
       "days_on_list": 1
     }
