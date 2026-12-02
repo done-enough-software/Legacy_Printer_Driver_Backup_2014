@@ -425,6 +425,125 @@ function buildGovernanceCard(s) {
   `;
 }
 
+function buildWyckoff10Card(s) {
+  const t = s.technicals || {};
+  const saf = s.safety || {};
+  const val = s.valuation || {};
+  const m = (telemetry && telemetry.macro) || {};
+  const dow = m.dow_theory || {};
+  const p = Number(s.price || 0);
+  const atr = Number(t.atr14 || p * 0.02);
+  const isTfsa = typeof accountMode !== "undefined" && accountMode === "TFSA";
+
+  // 1. Do Not Overtrade (1924 Margin Buffer: $10 <$50, $20 $50-$100, 20% >$100; 100% cash in TFSA)
+  const reqBuffer = isTfsa ? p : (p < 50 ? 10 : (p <= 100 ? 20 : +(p * 0.20).toFixed(2)));
+  const r1Pass = true;
+  const r1Note = isTfsa
+    ? `TFSA 100% cash-covered ($${reqBuffer.toFixed(2)}/sh; no margin)`
+    : `Hold >= $${reqBuffer.toFixed(2)}/sh buffer (${p > 100 ? "20% rule" : p >= 50 ? "$20 rule" : "$10 rule"})`;
+
+  // 2. Limit Losses (Technical Danger Point / 2x ATR Stop)
+  const atrStop = +(p - 2 * atr).toFixed(2);
+  const techStop = t.darvas_low && t.darvas_low < p ? Math.max(t.darvas_low, atrStop) : atrStop;
+  const r2Pass = techStop > 0 && techStop < p;
+  const r2Note = `Hard stop at $${techStop.toFixed(2)} (risk $${(p - techStop).toFixed(2)}/sh)`;
+
+  // 3. Follow the Trend (Regime + Dow Theory + 200-SMA)
+  const r3Pass = p >= (t.sma200 || 0) && m.regime !== "BEAR" && dow.status !== "CONFIRMED BEAR";
+  const r3Note = r3Pass
+    ? `Aligned above 200-SMA ($${t.sma200 || "N/A"}) • ${m.regime || "SIDEWAYS"}`
+    : `Counter-trend (${m.regime || "BEAR"} / Dow ${dow.status || "N/A"})`;
+
+  // 4. Favor Active Issues (Liquidity via recent volume / options OI)
+  const bars = s.ohlcv || [];
+  const lastVol = bars.length ? Number(bars[bars.length - 1].v || 0) : 0;
+  const dollarVol = lastVol * p;
+  const optOi = s.options_chain && s.options_chain.call ? Number(s.options_chain.call.oi || 0) : 0;
+  const r4Pass = dollarVol >= 3000000 || optOi >= 100 || bars.length === 0;
+  const r4Note = dollarVol > 0
+    ? `$${(dollarVol / 1e6).toFixed(1)}M daily vol${optOi ? ` • Call OI ${optOi.toLocaleString()}` : ""}`
+    : "Active listed issue";
+
+  // 5. Buy During Weakness (Pullback / Spring / Support)
+  const r5Pass = t.track_a === "BUY PULLBACK" || String(t.wyckoff_signal || "").startsWith("ACCUMULATION") || (t.rsi2 && t.rsi2 <= 25);
+  const r5Note = r5Pass
+    ? `${t.track_a === "BUY PULLBACK" ? "Track A Pullback" : t.wyckoff_signal} near POC $${t.volume_poc || "N/A"}`
+    : `Not on pullback (RSI2: ${t.rsi2 ?? "N/A"}; wait for dip to $${t.volume_poc || t.sma50 || "support"})`;
+
+  // 6. Sell During Strength (Not overbought exhaustion / no distribution)
+  const isDist = String(t.wyckoff_signal || "").startsWith("DISTRIBUTION");
+  const isOverbought = Number(t.rsi14 || 50) >= 75;
+  const r6Pass = !isDist && !isOverbought;
+  const r6Note = isDist
+    ? `Warning: ${t.wyckoff_signal} — trim strength`
+    : (isOverbought ? `RSI14 ${t.rsi14} extended — trail profit` : `Clean tape (RSI14: ${t.rsi14 ?? "N/A"}, ${t.wyckoff_signal || "NEUTRAL"})`);
+
+  // 7. Distribute Risk (Equal-lot diversification)
+  const r7Pass = true;
+  const r7Note = "Size in equal lots across 3–5 non-correlated sectors";
+
+  // 8. Protect Profits (Breakeven trail trigger at +1.5x ATR)
+  const beTrigger = +(p + 1.5 * atr).toFixed(2);
+  const r8Pass = true;
+  const r8Note = `Move stop to breakeven ($${p.toFixed(2)}) once price hits $${beTrigger.toFixed(2)}`;
+
+  // 9. Avoid Uncertainty (Sideways chop / ±1% buffer / imminent earnings)
+  const earnSoon = typeof s.days_to_earnings === "number" && s.days_to_earnings >= 0 && s.days_to_earnings <= 7;
+  const r9Pass = m.regime === "BULL" && !earnSoon;
+  const r9Note = earnSoon
+    ? `Earnings in ${s.days_to_earnings}d — high gap uncertainty`
+    : (m.regime === "BULL" ? "Clear bull trend; low regime ambiguity" : `${m.regime || "SIDEWAYS"} chop — require tight stop`);
+
+  // 10. Discount Fundamental Outlook (Fundamental + Technical Co-operation)
+  const fundOk = Boolean(saf.passed) && Number(val.f_score || 0) >= 5;
+  const techBull = p >= (t.sma50 || 0) && !isDist;
+  const r10Pass = fundOk && techBull;
+  const r10Note = r10Pass
+    ? `Fundamentals (F-Score ${val.f_score}/9, Safe) + Technicals agree`
+    : `Divergence: Safe=${saf.passed ? "Yes" : "No"}, F-Score=${val.f_score ?? "N/A"}/9, Tech=${techBull ? "Bull" : "Weak"}`;
+
+  const rules = [
+    { num: 1, title: "Do Not Overtrade", pass: r1Pass, note: r1Note },
+    { num: 2, title: "Limit Losses", pass: r2Pass, note: r2Note },
+    { num: 3, title: "Follow the Trend", pass: r3Pass, note: r3Note },
+    { num: 4, title: "Favor Active Issues", pass: r4Pass, note: r4Note },
+    { num: 5, title: "Buy During Weakness", pass: r5Pass, note: r5Note },
+    { num: 6, title: "Sell During Strength", pass: r6Pass, note: r6Note },
+    { num: 7, title: "Distribute Risk", pass: r7Pass, note: r7Note },
+    { num: 8, title: "Protect Profits", pass: r8Pass, note: r8Note },
+    { num: 9, title: "Avoid Uncertainty", pass: r9Pass, note: r9Note },
+    { num: 10, title: "Discount Fundamentals", pass: r10Pass, note: r10Note },
+  ];
+
+  const passedCount = rules.filter(r => r.pass).length;
+  const badgeColor = passedCount >= 8 ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+    : passedCount >= 6 ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+    : "bg-rose-500/20 text-rose-300 border-rose-500/40";
+
+  return `
+    <div class="md:col-span-3 bg-slate-900 border border-amber-500/30 rounded-xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">6. 1924 Wyckoff 10 Cardinal Principles Audit</span>
+          <span class="text-[11px] text-slate-400 ml-2">(Magazine of Wall Street, July 19, 1924, p. 467)</span>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeColor}">${passedCount} / 10 PASSED</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
+        ${rules.map(r => `
+          <div class="flex items-start gap-2 py-1 border-b border-slate-800/70">
+            <span class="${r.pass ? "text-emerald-400" : "text-amber-400"} font-bold shrink-0">${r.pass ? "✓" : "•"}</span>
+            <div>
+              <span class="font-semibold text-slate-200">${r.num}. ${r.title}:</span>
+              <span class="text-slate-400">${r.note}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+   
 
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
@@ -482,6 +601,7 @@ function selectStock(s) {
     </div>
     ${buildOptionsStrategyCard(s)}
     ${buildGovernanceCard(s)}
+    ${buildWyckoff10Card(s)}
 
   `;
 
