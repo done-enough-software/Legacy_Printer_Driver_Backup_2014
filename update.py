@@ -281,6 +281,67 @@ def _finnhub_quote_fallback(ticker: str):
         pass
     return 0.0, 0.0
 
+def fetch_option_chain(ticker_sym: str, price: float):
+    if not ticker_sym or ticker_sym.endswith((".TO", ".V", ".CN")) or price <= 0:
+        return None
+    try:
+        tk = yf.Ticker(ticker_sym)
+        exps = tk.options
+        if not exps:
+            return None
+        today = dt.datetime.now(dt.timezone.utc).date()
+        target_exp = None
+        best_diff = 9999
+        for exp_str in exps:
+            try:
+                exp_dt = dt.date.fromisoformat(exp_str)
+                dte = (exp_dt - today).days
+                if 21 <= dte <= 75 and abs(dte - 45) < best_diff:
+                    best_diff = abs(dte - 45)
+                    target_exp = exp_str
+            except Exception:
+                continue
+        if not target_exp:
+            target_exp = exps[min(1, len(exps) - 1)]
+
+        dte_final = max((dt.date.fromisoformat(target_exp) - today).days, 1)
+        chain = tk.option_chain(target_exp)
+        calls, puts = chain.calls, chain.puts
+        if calls.empty or puts.empty:
+            return None
+
+        calls = calls.copy()
+        puts = puts.copy()
+        calls["dist"] = (calls["strike"] - price * 1.03).abs()
+        puts["dist"] = (puts["strike"] - price * 0.97).abs()
+        c_row = calls.sort_values("dist").iloc[0]
+        p_row = puts.sort_values("dist").iloc[0]
+
+        def fmt_leg(row):
+            bid = round(safe_float(row.get("bid")), 2)
+            ask = round(safe_float(row.get("ask")), 2)
+            last = round(safe_float(row.get("lastPrice")), 2)
+            mid = round((bid + ask) / 2, 2) if (bid > 0 and ask > 0) else (ask or last)
+            iv = round(safe_float(row.get("impliedVolatility")) * 100, 1)
+            return {
+                "strike": round(safe_float(row.get("strike")), 2),
+                "bid": bid,
+                "ask": ask,
+                "mid": mid,
+                "iv_pct": iv,
+                "oi": int(safe_float(row.get("openInterest")))
+            }
+
+        return {
+            "expiry": target_exp,
+            "dte": dte_final,
+            "call": fmt_leg(c_row),
+            "put": fmt_leg(p_row),
+        }
+    except Exception:
+        return None
+
+
 def analyze_ticker(ticker: str, regime: str):
     tk = yf.Ticker(ticker)
     hist = tk.history(period="1y", interval="1d", auto_adjust=False)
@@ -674,6 +735,8 @@ def analyze_ticker(ticker: str, regime: str):
                        "track_a": track_a_signal, "track_b": track_b_signal},
         "ohlcv": ohlcv_90d,
         "governance": governance,
+        "options_chain": fetch_option_chain(ticker, price),
+
     }
 
 def _send_push(app_id: str, rest_key: str, headings: str, body: str, filters: list):
