@@ -251,9 +251,9 @@ def analyze_ticker(ticker: str, regime: str):
     price = round(float(close.iloc[-1]), 2)
     prev_close = round(float(close.iloc[-2]), 2)
     if price <= 0:
-    fb_p, fb_pc = _finnhub_quote_fallback(ticker)
-    if fb_p > 0:
-        price, prev_close = fb_p, fb_pc
+        fb_p, fb_pc = _finnhub_quote_fallback(ticker)
+        if fb_p > 0:
+            price, prev_close = fb_p, fb_pc
     chg_pct = round(((price / prev_close) - 1) * 100, 2)
 
     currency = info.get("currency", "CAD" if ticker.endswith(".TO") else "USD")
