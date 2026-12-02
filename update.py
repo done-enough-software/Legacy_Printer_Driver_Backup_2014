@@ -881,7 +881,44 @@ def main():
             pts += 1
         elif gov_score <= 1:
             pts -= 1
-        return (pts, round(b_score + g_score + (gov_score * 5.0), 2))
+
+        # --- 1924 Wyckoff / Wolf 10 Cardinal Principles Gate for Top 6 ---
+        tech = item.get("technicals") or {}
+        cat = item.get("catalysts") or {}
+        sma200 = safe_float(tech.get("sma200"))
+        atr14 = safe_float(tech.get("atr14"))
+        rsi2 = safe_float(tech.get("rsi2"), 50.0)
+        rsi14 = safe_float(tech.get("rsi14"), 50.0)
+        wyck = str(tech.get("wyckoff_signal") or "")
+        dte_earn = cat.get("days_to_earnings")
+        ohlcv = item.get("ohlcv") or []
+        last_vol = safe_float(ohlcv[-1].get("v")) if ohlcv else 0.0
+
+        w10 = 0
+        if px > 0 and atr14 > 0:
+            w10 += 2  # #1 Margin buffer + #2 Technical ATR stop
+        if px >= sma200 and macro.get("regime") != "BEAR":
+            w10 += 1  # #3 Follow the trend
+        if (last_vol * px) >= 3_000_000:
+            w10 += 1  # #4 Favor active/liquid issues
+        if tech.get("track_a") == "BUY PULLBACK" or wyck.startswith("ACCUMULATION") or rsi2 <= 25:
+            w10 += 1  # #5 Buy during weakness / support
+        if not wyck.startswith("DISTRIBUTION") and rsi14 < 75:
+            w10 += 1  # #6 Avoid distribution / overbought exhaustion
+        w10 += 2      # #7 Sector-diverse equal lot + #8 +1.5x ATR profit protection
+        if macro.get("regime") == "BULL" and not (isinstance(dte_earn, int) and 0 <= dte_earn <= 7):
+            w10 += 1  # #9 Avoid earnings/chop uncertainty
+        if saf.get("passed") and px >= sma50 and not wyck.startswith("DISTRIBUTION"):
+            w10 += 1  # #10 Fundamental + technical co-operation
+
+        item["wyckoff10_score"] = w10
+        if w10 >= 8:
+            pts += 2
+        elif w10 <= 5:
+            pts -= 2
+
+        return (pts, round(b_score + g_score + (gov_score * 5.0) + (w10 * 3.0), 2))
+
 
 
     eligible = [x for x in raw_candidates if next(iter(_rank_best(x))) > -900]
