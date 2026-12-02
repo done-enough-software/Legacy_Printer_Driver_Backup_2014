@@ -348,6 +348,51 @@ function buildOptionsStrategyCard(s) {
   `;
 }
 
+function buildGovernanceCard(s) {
+  const g = s.governance || {};
+  const score = typeof g.score === "number" ? g.score : null;
+  const maxScore = g.max_score || 5;
+  const label = g.label || "N/A (Sync Pending)";
+  const badgeClass = score === null
+    ? "bg-slate-900 text-slate-300 border-slate-700"
+    : (score >= 4
+      ? "bg-emerald-950 text-emerald-300 border-emerald-700/60"
+      : (score >= 2
+        ? "bg-amber-950 text-amber-300 border-amber-700/60"
+        : "bg-rose-950 text-rose-300 border-rose-700/60"));
+
+  const cashConv = g.cash_conversion != null ? `${g.cash_conversion}x OCF/NI` : "N/A";
+  const roeStr = g.roe_pct != null ? `${g.roe_pct}%` : "N/A";
+  const shareStr = g.share_chg_pct != null ? `${g.share_chg_pct > 0 ? "+" : ""}${g.share_chg_pct}% YoY` : "N/A";
+  const sbcStr = g.sbc_fcf_pct != null ? `${g.sbc_fcf_pct}% SBC/FCF` : "N/A";
+  const insOwn = g.insider_own_pct != null ? `${g.insider_own_pct}% held` : "N/A";
+  const insAct = typeof g.net_insider_buys === "number"
+    ? (g.net_insider_buys > 0 ? `+${g.net_insider_buys} net buys` : (g.net_insider_buys < 0 ? `${g.net_insider_buys} net sales` : "Neutral"))
+    : (g.insider_mspr != null ? `MSPR ${g.insider_mspr}` : "N/A");
+  const issStr = g.overall_risk != null
+    ? `Overall ${g.overall_risk}/10 (Board ${g.board_risk ?? "-"} • Audit ${g.audit_risk ?? "-"} • Comp ${g.comp_risk ?? "-"})`
+    : "N/A (Non-ISS / Live)";
+  const flags = Array.isArray(g.flags) && g.flags.length > 0 ? g.flags.join(" | ") : "No governance red flags";
+
+  return `
+    <div class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="font-bold text-white text-sm">5. Management & Board Stewardship</div>
+        <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeClass}">${score !== null ? `${score} / ${maxScore} • ` : ""}${label}</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-xs">
+        <div>Cash Conversion & ROE: <strong>${cashConv} • ROE ${roeStr}</strong></div>
+        <div>Share Discipline: <strong>${shareStr} • ${sbcStr}</strong></div>
+        <div>Insider Alignment: <strong>${insOwn} (${insAct})</strong></div>
+      </div>
+      <div class="flex flex-wrap justify-between gap-2 text-[11px] text-slate-400 pt-1 border-t border-slate-900">
+        <span>ISS Governance Risk: <strong class="text-slate-300">${issStr}</strong></span>
+        <span class="${Array.isArray(g.flags) && g.flags.length ? "text-rose-400 font-semibold" : "text-emerald-400"}">${flags}</span>
+      </div>
+    </div>
+  `;
+}
+
 
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
@@ -403,6 +448,8 @@ function selectStock(s) {
       <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
     </div>
     ${buildOptionsStrategyCard(s)}
+    ${buildGovernanceCard(s)}
+
   `;
 
 
@@ -695,7 +742,35 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         track_a: trackA,
         track_b: trackB
       },
-      ohlcv: bars.slice(-90)
+      ohlcv: bars.slice(-90),
+      governance: (() => {
+        const gFlags = [];
+        let gPts = 0;
+        const roePct = roe !== null ? +roe.toFixed(1) : null;
+        if (roePct !== null) {
+          if (roePct >= 12) gPts += 1;
+          else if (roePct < 5) gFlags.push(`Weak capital return (ROE ${roePct}%)`);
+        }
+        if (typeof debtEq === "number" && debtEq <= 1.2) gPts += 1;
+        else if (typeof debtEq === "number" && debtEq > 2.5) gFlags.push(`High leverage (${debtEq.toFixed(2)}x D/E)`);
+        if (netMargin !== null && netMargin >= 8) gPts += 1;
+        else if (netMargin !== null && netMargin < 0) gFlags.push(`Unprofitable (${netMargin.toFixed(1)}% margin)`);
+        const gLabel = gPts >= 2 && gFlags.length === 0 ? "SOLID STEWARDS (LIVE)" : (gFlags.length ? "GOVERNANCE WATCH" : "PARTIAL LIVE DATA");
+        return {
+          score: gPts,
+          max_score: 3,
+          label: gLabel,
+          cash_conversion: null,
+          roe_pct: roePct,
+          share_chg_pct: null,
+          sbc_fcf_pct: null,
+          insider_own_pct: null,
+          net_insider_buys: null,
+          overall_risk: null,
+          flags: gFlags
+        };
+      })()
+
     };
 
     liveCache[raw] = adhoc;
