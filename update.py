@@ -457,7 +457,7 @@ def analyze_ticker(ticker: str, regime: str):
     ]
 
     # --- 5-Pillar Management & Board Stewardship ---
-        def _get_val(df, keys, col_idx=0):
+    def _get_val(df, keys, col_idx=0):
         if df is None or getattr(df, "empty", True):
             return None
         for k in keys:
