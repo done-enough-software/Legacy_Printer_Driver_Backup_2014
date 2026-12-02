@@ -613,12 +613,14 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     if (netMargin !== null && netMargin < 0) {
       safetyIssues.push(`Unprofitable Net Margin (${netMargin.toFixed(1)}%)`);
     }
-    if (typeof debtEq === "number" && debtEq > 2.5 && !sector.toLowerCase().includes("bank")) {
-      safetyIssues.push(`High Debt/Equity (${debtEq.toFixed(2)}x)`);
-    }
-    if (typeof currRatio === "number" && currRatio < 0.85 && !sector.toLowerCase().includes("bank") && !sector.toLowerCase().includes("utility")) {
-      safetyIssues.push(`Weak Current Ratio (${currRatio.toFixed(2)})`);
-    }
+      const isFinOrUtil = /bank|financ|insur|utilit|reit/i.test(sector);
+      if (typeof debtEq === "number" && debtEq > 2.5 && !isFinOrUtil) {
+        safetyIssues.push(`High Debt/Equity (${debtEq.toFixed(2)}x)`);
+      }
+      if (typeof currRatio === "number" && currRatio < 0.85 && !isFinOrUtil) {
+        safetyIssues.push(`Weak Current Ratio (${currRatio.toFixed(2)})`);
+      }
+
     if (divY > 0.1 && payout > 95) {
       safetyIssues.push(`Dividend payout stress (${payout}%)`);
     }
