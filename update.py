@@ -58,7 +58,7 @@ def get_boc_rate():
 
 
 def build_macro_radar():
-    tickers = ["^GSPC", "^GSPTSE", "^VIX", "HYG", "IEF", "TLT", "^TNX", "^IRX", "CAD=X"]
+    tickers = ["^GSPC", "^GSPTSE", "^VIX", "HYG", "IEF", "TLT", "^TNX", "^IRX", "CAD=X", "^DJI", "^DJT", "IYT"]
     hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker")
 
     def close_series(sym):
@@ -70,21 +70,55 @@ def build_macro_radar():
     spx, tsx, vix = close_series("^GSPC"), close_series("^GSPTSE"), close_series("^VIX")
     hyg, ief, tlt = close_series("HYG"), close_series("IEF"), close_series("TLT")
     tnx, irx, usdcad = close_series("^TNX"), close_series("^IRX"), close_series("CAD=X")
+    dji = close_series("^DJI")
+    djt = close_series("^DJT") if len(close_series("^DJT")) >= 50 else close_series("IYT")
 
     spx_last = safe_float(spx.iloc[-1]) if len(spx) else 0
     spx_200 = safe_float(spx.rolling(200).mean().iloc[-1]) if len(spx) >= 200 else spx_last
     spx_50 = safe_float(spx.rolling(50).mean().iloc[-1]) if len(spx) >= 50 else spx_last
     spx_200_prev = safe_float(spx.rolling(200).mean().iloc[-20]) if len(spx) >= 220 else spx_200
 
-    if spx_last > spx_200 and spx_50 > spx_200 and spx_200 >= spx_200_prev:
-        regime = "BULL"
-        regime_note = "Uptrend above rising 200-SMA. Track B Breakouts & Track A Pullbacks active."
-    elif spx_last < spx_200 and spx_50 < spx_200:
+    dji_last = safe_float(dji.iloc[-1]) if len(dji) else 0
+    dji_50 = safe_float(dji.rolling(50).mean().iloc[-1]) if len(dji) >= 50 else dji_last
+    dji_200 = safe_float(dji.rolling(200).mean().iloc[-1]) if len(dji) >= 200 else dji_last
+    djt_last = safe_float(djt.iloc[-1]) if len(djt) else 0
+    djt_50 = safe_float(djt.rolling(50).mean().iloc[-1]) if len(djt) >= 50 else djt_last
+    djt_200 = safe_float(djt.rolling(200).mean().iloc[-1]) if len(djt) >= 200 else djt_last
+
+    ind_bull = dji_last > dji_50 and dji_last > dji_200
+    trn_bull = djt_last > djt_50 and djt_last > djt_200
+    ind_bear = dji_last < dji_50 and dji_last < dji_200
+    trn_bear = djt_last < djt_50 and djt_last < djt_200
+
+    if ind_bull and trn_bull:
+        dow_status = "CONFIRMED BULL"
+        dow_note = "Industrials & Transports above 50/200-SMA"
+    elif ind_bear and trn_bear:
+        dow_status = "CONFIRMED BEAR"
+        dow_note = "Industrials & Transports below 50/200-SMA"
+    elif ind_bull != trn_bull:
+        dow_status = "DIVERGENCE"
+        dow_note = f"{'DJI' if ind_bull else 'DJT'} leads; non-confirmation"
+    else:
+        dow_status = "TRANSITION"
+        dow_note = "Mixed 50/200-SMA alignment"
+
+    upper_buf = spx_200 * 1.01
+    lower_buf = spx_200 * 0.99
+
+    if spx_last > upper_buf and spx_50 > spx_200 and spx_200 >= spx_200_prev:
+        if dow_status == "CONFIRMED BULL":
+            regime = "BULL"
+            regime_note = "Above +1% 200-SMA buffer & Dow-confirmed. Track B Breakouts active."
+        else:
+            regime = "SIDEWAYS"
+            regime_note = f"SPX above +1% buffer, but Dow {dow_status}. Breakouts gated."
+    elif spx_last < lower_buf and spx_50 < spx_200:
         regime = "BEAR"
-        regime_note = "Downtrend below 200-SMA. Breakouts LOCKED; strict safety + defensive mode only."
+        regime_note = f"Below -1% 200-SMA buffer ({dow_status}). Breakouts LOCKED; defensive mode."
     else:
         regime = "SIDEWAYS"
-        regime_note = "Range-bound tape. Breakouts LOCKED; Track A Support/Mean-Reversion favored."
+        regime_note = "Inside ±1% 200-SMA buffer or mixed trend. Track A Support favored."
 
     spx_125 = safe_float(spx.rolling(125).mean().iloc[-1]) if len(spx) >= 125 else spx_last
     mom_pct = ((spx_last / spx_125) - 1) * 100 if spx_125 else 0
@@ -135,6 +169,13 @@ def build_macro_radar():
     return {
         "regime": regime,
         "regime_note": regime_note,
+        "dow_theory": {
+            "status": dow_status,
+            "note": dow_note,
+            "dji": round(dji_last, 2),
+            "djt": round(djt_last, 2),
+        },
+
         "moody_cycle": moody_cycle,
         "spx": round(spx_last, 2),
         "spx_200sma": round(spx_200, 2),
@@ -450,12 +491,38 @@ def analyze_ticker(ticker: str, regime: str):
     poc_idx = int(np.argmax(vol_profile))
     poc_price = round(float((bin_edges[poc_idx] + bin_edges[poc_idx + 1]) / 2), 2)
 
+    recent20 = hist.tail(20)
+    up_vol = float(recent20.loc[recent20["Close"] >= recent20["Open"], "Volume"].sum())
+    dn_vol = float(recent20.loc[recent20["Close"] < recent20["Open"], "Volume"].sum())
+    vol_ratio = round(up_vol / max(dn_vol, 1.0), 2)
+
+    last_bar = hist.iloc[-1]
+    avg_vol20 = float(recent20["Volume"].mean()) if len(recent20) else 0.0
+    bar_range = float(last_bar["High"] - last_bar["Low"])
+    close_pos = ((float(last_bar["Close"]) - float(last_bar["Low"])) / bar_range) if bar_range > 0 else 0.5
+    rel_vol = round(float(last_bar["Volume"]) / avg_vol20, 2) if avg_vol20 > 0 else 1.0
+
+    if rel_vol >= 1.5 and close_pos >= 0.65 and price <= poc_price * 1.02:
+        wyckoff_signal = "ACCUMULATION (SPRING)"
+    elif rel_vol >= 1.5 and close_pos <= 0.35 and price >= high_52w * 0.94:
+        wyckoff_signal = "DISTRIBUTION (UPTHRUST)"
+    elif vol_ratio >= 1.25 and price >= sma50:
+        wyckoff_signal = "ACCUMULATION"
+    elif vol_ratio <= 0.80 and price < sma50:
+        wyckoff_signal = "DISTRIBUTION"
+    else:
+        wyckoff_signal = "NEUTRAL TAPE"
+
+    wyckoff_passed = not wyckoff_signal.startswith("DISTRIBUTION")
+
     track_a_signal = "WAIT"
     if safety_passed and price >= sma200 * 0.97 and (rsi2 <= 15 or price <= poc_price * 1.01):
         track_a_signal = "BUY PULLBACK"
 
     if regime != "BULL":
         track_b_signal = f"LOCKED ({regime} REGIME)"
+    elif not wyckoff_passed:
+        track_b_signal = "LOCKED (WYCKOFF DIST)"
     elif safety_passed and price >= high_52w * 0.97 and price >= sma50:
         track_b_signal = "BREAKOUT BUY"
     else:
@@ -602,7 +669,9 @@ def analyze_ticker(ticker: str, regime: str):
 
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
-                       "darvas_low": darvas_box_low, "volume_poc": poc_price, "track_a": track_a_signal, "track_b": track_b_signal},
+                       "darvas_low": darvas_box_low, "volume_poc": poc_price,
+                       "wyckoff_signal": wyckoff_signal, "wyckoff_vol_ratio": vol_ratio,
+                       "track_a": track_a_signal, "track_b": track_b_signal},
         "ohlcv": ohlcv_90d,
         "governance": governance,
     }
@@ -706,7 +775,7 @@ def main():
                     "safety": {"passed": True, "issues": [], "altman_z": None, "interest_coverage": None, "piotroski_f": "N/A", "beneish_flag": False, "sec_audit": {"jurisdiction": "US", "status": "FINNHUB FALLBACK", "flag": False}},
                     "valuation": {"model": "Live Quote Fallback", "intrinsic_value": "N/A", "margin_of_safety_pct": "N/A", "moody_stability": "N/A", "buffett_score": "-", "fisher_score": "-", "greenblatt_score": "N/A"},
                     "technicals": {"sma50": fb_p, "sma200": fb_p, "rsi2": 50.0, "rsi14": 50.0, "atr14": round(fb_p * 0.02, 2), "high_52w": fb_p, "low_52w": fb_p, "darvas_low": fb_p, "darvas_high": fb_p, "volume_poc": fb_p, "track_a": "WAIT", "track_b": "WATCHING BOX"},
-                    "ohlcv": [{"d": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "o": fb_pc, "h": max(fb_p, fb_pc), "l": min(fb_p, fb_pc), "c": fb_p, "v": 0}],
+                    "ohlcv": [{"d": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "o": fb_pc, "h": max(fb_p, fb_pc), "l": min(fb_p, fb_pc), "c": fb_p, "v": 0}],
                     "governance": {"score": 0, "max_score": 5, "label": "N/A (Quote Fallback)", "flags": []}
                 }
         if res is not None:
