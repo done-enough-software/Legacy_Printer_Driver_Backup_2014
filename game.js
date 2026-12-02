@@ -566,22 +566,67 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   try {
     const fk = "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0";
     const base = "https://" + "finnhub" + ".io/api/v1";
-    const sym = encodeURIComponent(raw);
+    const isCaTicker = /\.(TO|V|CN)$/i.test(raw);
+    const finnhubRaw = isCaTicker ? raw.replace(/\.(TO|V|CN)$/i, "").replace(/-/g, ".") : raw;
+    const sym = encodeURIComponent(finnhubRaw);
     const nowSec = Math.floor(Date.now() / 1000);
     const fromSec = nowSec - (300 * 86400);
 
-    const [qRes, mRes, pRes, cRes] = await Promise.all([
-      fetch(`${base}/quote?symbol=${sym}&token=${fk}`),
-      fetch(`${base}/stock/metric?symbol=${sym}&metric=all&token=${fk}`),
-      fetch(`${base}/stock/profile2?symbol=${sym}&token=${fk}`),
-      fetch(`${base}/stock/candle?symbol=${sym}&resolution=D&from=${fromSec}&to=${nowSec}&token=${fk}`).catch(() => null)
+    const yhPromise = isCaTicker
+      ? fetch(["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(["https:", "", "query1" + ".finance" + ".yahoo.com", "v8", "finance", "chart", raw].join("/") + "?range=1y&interval=1d"))
+          .then(r => r.ok ? r.json() : null)
+          .catch(() => null)
+      : Promise.resolve(null);
+
+    const [qRes, mRes, pRes, cRes, yhJson] = await Promise.all([
+      fetch(`${base}/quote?symbol=${sym}&token=${fk}`).catch(() => null),
+      fetch(`${base}/stock/metric?symbol=${sym}&metric=all&token=${fk}`).catch(() => null),
+      fetch(`${base}/stock/profile2?symbol=${sym}&token=${fk}`).catch(() => null),
+      fetch(`${base}/stock/candle?symbol=${sym}&resolution=D&from=${fromSec}&to=${nowSec}&token=${fk}`).catch(() => null),
+      yhPromise
     ]);
-    const [q, mJson, prof, cJson] = await Promise.all([
-      qRes.json(),
-      mRes.json(),
-      pRes.json(),
+    let [q, mJson, prof, cJson] = await Promise.all([
+      qRes ? qRes.json().catch(() => ({})) : {},
+      mRes ? mRes.json().catch(() => ({})) : {},
+      pRes ? pRes.json().catch(() => ({})) : {},
       cRes ? cRes.json().catch(() => null) : null
     ]);
+
+    const yhRes = yhJson?.chart?.result?.[0];
+    if (isCaTicker && yhRes?.meta?.regularMarketPrice) {
+      const m = yhRes.meta;
+      const qQuote = yhRes.indicators?.quote?.[0] || {};
+      const ts = yhRes.timestamp || [];
+      const validBars = [];
+      for (let i = 0; i < ts.length; i++) {
+        const c = qQuote.close?.[i];
+        if (c != null && !Number.isNaN(c)) {
+          validBars.push({
+            t: ts[i],
+            o: qQuote.open?.[i] ?? c,
+            h: qQuote.high?.[i] ?? c,
+            l: qQuote.low?.[i] ?? c,
+            c,
+            v: qQuote.volume?.[i] ?? 0
+          });
+        }
+      }
+      const prevClose = m.chartPreviousClose || m.previousClose || (validBars.length > 1 ? validBars[validBars.length - 2].c : m.regularMarketPrice);
+      q = { c: m.regularMarketPrice, pc: prevClose };
+      if (!prof?.name) prof = { name: m.longName || m.shortName || raw, finnhubIndustry: "Canadian Equities", currency: "CAD" };
+      if (validBars.length > 5) {
+        cJson = {
+          s: "ok",
+          t: validBars.map(b => b.t),
+          o: validBars.map(b => b.o),
+          h: validBars.map(b => b.h),
+          l: validBars.map(b => b.l),
+          c: validBars.map(b => b.c),
+          v: validBars.map(b => b.v)
+        };
+      }
+    }
+
 
     if (!q || !q.c || q.c <= 0) throw new Error("Ticker not found");
 
