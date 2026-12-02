@@ -225,6 +225,21 @@ def check_sec_audit_flags(ticker: str):
         }
     except Exception:
         return {"jurisdiction": "US (SEC EDGAR)", "flag": False, "status": "EDGAR timeout", "recent_filings": []}
+def _finnhub_quote_fallback(ticker: str):
+    try:
+        fk = os.environ.get("FINNHUB_API_KEY", "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0")
+        url = f"https://finnhub.io/api/v1/quote?symbol={requests.utils.quote(ticker)}&token={fk}"
+        r = requests.get(url, timeout=8)
+        if r.ok:
+            q = r.json()
+            c = float(q.get("c") or 0)
+            pc = float(q.get("pc") or c)
+            if c > 0:
+                return round(c, 2), round(pc if pc > 0 else c, 2)
+    except Exception:
+        pass
+    return 0.0, 0.0
+
 def analyze_ticker(ticker: str, regime: str):
     tk = yf.Ticker(ticker)
     hist = tk.history(period="1y", interval="1d", auto_adjust=False)
@@ -235,6 +250,10 @@ def analyze_ticker(ticker: str, regime: str):
     close = hist["Close"]
     price = round(float(close.iloc[-1]), 2)
     prev_close = round(float(close.iloc[-2]), 2)
+    if price <= 0:
+    fb_p, fb_pc = _finnhub_quote_fallback(ticker)
+    if fb_p > 0:
+        price, prev_close = fb_p, fb_pc
     chg_pct = round(((price / prev_close) - 1) * 100, 2)
 
     currency = info.get("currency", "CAD" if ticker.endswith(".TO") else "USD")
@@ -672,6 +691,24 @@ def main():
     analyzed_map = {}
     for tk in DEFAULT_TRACKED:
         res = analyze_ticker(tk, macro["regime"])
+        if res is None:
+            fb_p, fb_pc = _finnhub_quote_fallback(tk)
+            if fb_p > 0:
+                res = {
+                    "ticker": tk,
+                    "name": tk,
+                    "sector": "Tracked Holding",
+                    "currency": "CAD" if tk.endswith(".TO") else "USD",
+                    "price": fb_p,
+                    "chg_pct": round(((fb_p / fb_pc) - 1) * 100, 2) if fb_pc > 0 else 0.0,
+                    "dividend": {"is_payer": False, "yield_pct": 0.0, "annual_rate": 0.0, "payout_ratio": 0.0, "stress": False},
+                    "catalysts": {"earnings_date": None, "days_to_earnings": None},
+                    "safety": {"passed": True, "issues": [], "altman_z": None, "interest_coverage": None, "piotroski_f": "N/A", "beneish_flag": False, "sec_audit": {"jurisdiction": "US", "status": "FINNHUB FALLBACK", "flag": False}},
+                    "valuation": {"model": "Live Quote Fallback", "intrinsic_value": "N/A", "margin_of_safety_pct": "N/A", "moody_stability": "N/A", "buffett_score": "-", "fisher_score": "-", "greenblatt_score": "N/A"},
+                    "technicals": {"sma50": fb_p, "sma200": fb_p, "rsi2": 50.0, "rsi14": 50.0, "atr14": round(fb_p * 0.02, 2), "high_52w": fb_p, "low_52w": fb_p, "darvas_low": fb_p, "darvas_high": fb_p, "volume_poc": fb_p, "track_a": "WAIT", "track_b": "WATCHING BOX"},
+                    "ohlcv": [{"d": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "o": fb_pc, "h": max(fb_p, fb_pc), "l": min(fb_p, fb_pc), "c": fb_p, "v": 0}],
+                    "governance": {"score": 0, "max_score": 5, "label": "N/A (Quote Fallback)", "flags": []}
+                }
         if res is not None:
             tracked_data.append(res)
             analyzed_map[tk] = res
