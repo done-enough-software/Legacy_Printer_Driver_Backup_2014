@@ -433,7 +433,11 @@ function buildWyckoff10Card(s) {
   const dow = m.dow_theory || {};
   const p = Number(s.price || 0);
   const atr = Number(t.atr14 || p * 0.02);
-  const isTfsa = typeof accountMode !== "undefined" && accountMode === "TFSA";
+  const tfsaEl = document.getElementById("tfsaToggle") || document.getElementById("modeToggle");
+  const isTfsa = (typeof accountMode !== "undefined" && accountMode === "TFSA")
+    || (tfsaEl && tfsaEl.checked)
+    || document.body.innerText.includes("TFSA\nBUY CALL");
+
 
   // 1. Do Not Overtrade (1924 Margin Buffer: $10 <$50, $20 $50-$100, 20% >$100; 100% cash in TFSA)
   const reqBuffer = isTfsa ? p : (p < 50 ? 10 : (p <= 100 ? 20 : +(p * 0.20).toFixed(2)));
@@ -464,11 +468,13 @@ function buildWyckoff10Card(s) {
     ? `$${(dollarVol / 1e6).toFixed(1)}M daily vol${optOi ? ` • Call OI ${optOi.toLocaleString()}` : ""}`
     : "Active listed issue";
 
-  // 5. Buy During Weakness (Pullback / Spring / Support)
+   // 5. Buy During Weakness (Pullback / Spring / Support)
   const r5Pass = t.track_a === "BUY PULLBACK" || String(t.wyckoff_signal || "").startsWith("ACCUMULATION") || (t.rsi2 && t.rsi2 <= 25);
+  const supportTarget = (t.volume_poc && t.volume_poc < p) ? t.volume_poc : (t.darvas_low && t.darvas_low < p ? t.darvas_low : +(p - atr).toFixed(2));
   const r5Note = r5Pass
-    ? `${t.track_a === "BUY PULLBACK" ? "Track A Pullback" : t.wyckoff_signal} near POC $${t.volume_poc || "N/A"}`
-    : `Not on pullback (RSI2: ${t.rsi2 ?? "N/A"}; wait for dip to $${t.volume_poc || t.sma50 || "support"})`;
+    ? `${t.track_a === "BUY PULLBACK" ? "Track A Pullback" : t.wyckoff_signal} near support $${supportTarget}`
+    : `Wait for pullback to $${supportTarget} or RSI2 <= 15 (now ${t.rsi2 ?? "N/A"})`;
+
 
   // 6. Sell During Strength (Not overbought exhaustion / no distribution)
   const isDist = String(t.wyckoff_signal || "").startsWith("DISTRIBUTION");
@@ -494,13 +500,15 @@ function buildWyckoff10Card(s) {
     ? `Earnings in ${s.days_to_earnings}d — high gap uncertainty`
     : (m.regime === "BULL" ? "Clear bull trend; low regime ambiguity" : `${m.regime || "SIDEWAYS"} chop — require tight stop`);
 
-  // 10. Discount Fundamental Outlook (Fundamental + Technical Co-operation)
-  const fundOk = Boolean(saf.passed) && Number(val.f_score || 0) >= 5;
+   // 10. Discount Fundamental Outlook (Fundamental + Technical Co-operation)
+  const fScore = saf.piotroski_f ?? val.f_score ?? "N/A";
+  const fundOk = Boolean(saf.passed) && Number(fScore || 0) >= 5;
   const techBull = p >= (t.sma50 || 0) && !isDist;
   const r10Pass = fundOk && techBull;
   const r10Note = r10Pass
-    ? `Fundamentals (F-Score ${val.f_score}/9, Safe) + Technicals agree`
-    : `Divergence: Safe=${saf.passed ? "Yes" : "No"}, F-Score=${val.f_score ?? "N/A"}/9, Tech=${techBull ? "Bull" : "Weak"}`;
+    ? `Fundamentals (F-Score ${fScore}/9, Safe) + Technicals agree`
+    : `Divergence: Safe=${saf.passed ? "Yes" : "No"}, F-Score=${fScore}/9, Tech=${techBull ? "Bull" : "Weak"}`;
+
 
   const rules = [
     { num: 1, title: "Do Not Overtrade", pass: r1Pass, note: r1Note },
