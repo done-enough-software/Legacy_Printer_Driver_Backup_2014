@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-02 23:22 UTC",
+  "updated_utc": "2026-12-03 02:46 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-01",
-      "usdcad": 1.4234
+      "usdcad": 1.4252
     }
   },
   "tracked_watchlist": [
@@ -52,11 +52,11 @@
         "annual_rate": 1.8,
         "payout_ratio": 45.4,
         "ex_div_date": "2026-08-17",
-        "days_to_ex_div": -107
+        "days_to_ex_div": -108
       },
       "catalysts": {
         "earnings_date": "2027-02-03",
-        "days_to_earnings": 63
+        "days_to_earnings": 62
       },
       "safety": {
         "passed": true,
@@ -816,7 +816,7 @@
           "h": 41.28,
           "l": 40.47,
           "c": 41.21,
-          "v": 7362496
+          "v": 7402400
         }
       ],
       "governance": {
@@ -837,13 +837,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 42.5,
           "bid": 1.31,
           "ask": 1.4,
           "mid": 1.35,
-          "iv_pct": 33.8,
+          "iv_pct": 34.1,
           "oi": 10509
         },
         "put": {
@@ -851,7 +851,7 @@
           "bid": 1.15,
           "ask": 1.21,
           "mid": 1.18,
-          "iv_pct": 30.8,
+          "iv_pct": 31.1,
           "oi": 24647
         }
       }
@@ -869,11 +869,11 @@
         "annual_rate": 0.0,
         "payout_ratio": 0.0,
         "ex_div_date": "2019-03-14",
-        "days_to_ex_div": -2820
+        "days_to_ex_div": -2821
       },
       "catalysts": {
         "earnings_date": "2026-09-08",
-        "days_to_earnings": -85
+        "days_to_earnings": -86
       },
       "safety": {
         "passed": true,
@@ -1639,7 +1639,7 @@
           "h": 25.85,
           "l": 25.49,
           "c": 25.69,
-          "v": 2936614
+          "v": 2938000
         }
       ],
       "governance": {
@@ -1660,13 +1660,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 26.0,
           "bid": 1.68,
           "ask": 1.79,
           "mid": 1.73,
-          "iv_pct": 52.1,
+          "iv_pct": 52.7,
           "oi": 4229
         },
         "put": {
@@ -1674,7 +1674,7 @@
           "bid": 1.25,
           "ask": 1.4,
           "mid": 1.32,
-          "iv_pct": 48.6,
+          "iv_pct": 49.1,
           "oi": 15355
         }
       }
@@ -1696,7 +1696,7 @@
       },
       "catalysts": {
         "earnings_date": "2026-10-20",
-        "days_to_earnings": -43
+        "days_to_earnings": -44
       },
       "safety": {
         "passed": true,
@@ -2458,11 +2458,11 @@
         },
         {
           "d": "2026-12-02",
-          "o": 135.27,
+          "o": 135.25,
           "h": 140.28,
-          "l": 135.27,
+          "l": 135.25,
           "c": 139.87,
-          "v": 56907149
+          "v": 57854700
         }
       ],
       "governance": {
@@ -2483,13 +2483,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 145.0,
           "bid": 7.3,
           "ask": 7.5,
           "mid": 7.4,
-          "iv_pct": 49.5,
+          "iv_pct": 50.0,
           "oi": 11161
         },
         "put": {
@@ -2497,7 +2497,7 @@
           "bid": 6.8,
           "ask": 7.05,
           "mid": 6.92,
-          "iv_pct": 48.3,
+          "iv_pct": 48.8,
           "oi": 13383
         }
       }
@@ -2515,11 +2515,11 @@
         "annual_rate": 2.0,
         "payout_ratio": 26.6,
         "ex_div_date": "2026-12-16",
-        "days_to_ex_div": 14
+        "days_to_ex_div": 13
       },
       "catalysts": {
         "earnings_date": "2026-11-17",
-        "days_to_earnings": -15
+        "days_to_earnings": -16
       },
       "safety": {
         "passed": true,
@@ -3280,11 +3280,11 @@
         },
         {
           "d": "2026-12-02",
-          "o": 130.71,
+          "o": 130.72,
           "h": 131.64,
           "l": 129.38,
           "c": 131.35,
-          "v": 11999366
+          "v": 12002000
         }
       ],
       "governance": {
@@ -3307,13 +3307,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 135.0,
           "bid": 2.38,
           "ask": 2.5,
           "mid": 2.44,
-          "iv_pct": 21.8,
+          "iv_pct": 22.0,
           "oi": 7127
         },
         "put": {
@@ -3321,7 +3321,7 @@
           "bid": 1.77,
           "ask": 1.9,
           "mid": 1.83,
-          "iv_pct": 24.3,
+          "iv_pct": 24.6,
           "oi": 1184
         }
       },
@@ -3344,7 +3344,7 @@
       },
       "catalysts": {
         "earnings_date": "2026-10-20",
-        "days_to_earnings": -43
+        "days_to_earnings": -44
       },
       "safety": {
         "passed": true,
@@ -4102,11 +4102,11 @@
         },
         {
           "d": "2026-12-02",
-          "o": 61.1,
+          "o": 61.0,
           "h": 61.29,
           "l": 59.65,
           "c": 60.2,
-          "v": 31841773
+          "v": 33278200
         }
       ],
       "governance": {
@@ -4129,13 +4129,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 62.0,
           "bid": 2.3,
           "ask": 2.4,
           "mid": 2.35,
-          "iv_pct": 37.6,
+          "iv_pct": 38.1,
           "oi": 5293
         },
         "put": {
@@ -4143,7 +4143,7 @@
           "bid": 1.78,
           "ask": 1.98,
           "mid": 1.88,
-          "iv_pct": 35.7,
+          "iv_pct": 36.1,
           "oi": 7534
         }
       }
@@ -4163,11 +4163,11 @@
         "annual_rate": 5.92,
         "payout_ratio": 73.0,
         "ex_div_date": "2026-12-04",
-        "days_to_ex_div": 2
+        "days_to_ex_div": 1
       },
       "catalysts": {
         "earnings_date": "2026-10-08",
-        "days_to_earnings": -55
+        "days_to_earnings": -56
       },
       "safety": {
         "passed": true,
@@ -4929,11 +4929,11 @@
         },
         {
           "d": "2026-12-02",
-          "o": 142.76,
+          "o": 142.89,
           "h": 143.33,
-          "l": 141.2,
+          "l": 141.15,
           "c": 141.37,
-          "v": 6327849
+          "v": 6348200
         }
       ],
       "governance": {
@@ -4954,13 +4954,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 145.0,
           "bid": 1.95,
           "ask": 2.6,
           "mid": 2.27,
-          "iv_pct": 20.8,
+          "iv_pct": 21.0,
           "oi": 3897
         },
         "put": {
@@ -4968,13 +4968,13 @@
           "bid": 1.72,
           "ask": 2.03,
           "mid": 1.88,
-          "iv_pct": 23.4,
+          "iv_pct": 23.6,
           "oi": 3636
         }
       },
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-01",
-      "days_on_list": 2
+      "days_on_list": 3
     },
     {
       "ticker": "PYPL",
@@ -4989,11 +4989,11 @@
         "annual_rate": 0.56,
         "payout_ratio": 10.7,
         "ex_div_date": "2026-12-04",
-        "days_to_ex_div": 2
+        "days_to_ex_div": 1
       },
       "catalysts": {
         "earnings_date": "2027-02-02",
-        "days_to_earnings": 62
+        "days_to_earnings": 61
       },
       "safety": {
         "passed": true,
@@ -5753,11 +5753,11 @@
         },
         {
           "d": "2026-12-02",
-          "o": 59.83,
+          "o": 59.66,
           "h": 60.65,
           "l": 58.6,
           "c": 58.99,
-          "v": 13808838
+          "v": 13811900
         }
       ],
       "governance": {
@@ -5780,13 +5780,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 60.0,
           "bid": 1.9,
           "ask": 2.0,
           "mid": 1.95,
-          "iv_pct": 29.7,
+          "iv_pct": 30.0,
           "oi": 29747
         },
         "put": {
@@ -5794,13 +5794,13 @@
           "bid": 1.43,
           "ask": 1.75,
           "mid": 1.59,
-          "iv_pct": 29.7,
+          "iv_pct": 30.1,
           "oi": 4797
         }
       },
       "wyckoff10_score": 9,
       "first_seen_utc": "2026-12-01",
-      "days_on_list": 2
+      "days_on_list": 3
     },
     {
       "ticker": "COP",
@@ -5815,11 +5815,11 @@
         "annual_rate": 3.72,
         "payout_ratio": 22.2,
         "ex_div_date": "2026-11-16",
-        "days_to_ex_div": -16
+        "days_to_ex_div": -17
       },
       "catalysts": {
         "earnings_date": "2026-11-05",
-        "days_to_earnings": -27
+        "days_to_earnings": -28
       },
       "safety": {
         "passed": true,
@@ -6582,10 +6582,10 @@
         {
           "d": "2026-12-02",
           "o": 141.36,
-          "h": 142.74,
+          "h": 142.8,
           "l": 139.81,
           "c": 140.68,
-          "v": 6050082
+          "v": 6145400
         }
       ],
       "governance": {
@@ -6608,13 +6608,13 @@
       },
       "options_chain": {
         "expiry": "2027-01-15",
-        "dte": 44,
+        "dte": 43,
         "call": {
           "strike": 145.0,
           "bid": 3.6,
           "ask": 4.1,
           "mid": 3.85,
-          "iv_pct": 30.1,
+          "iv_pct": 30.4,
           "oi": 4580
         },
         "put": {
@@ -6622,13 +6622,13 @@
           "bid": 2.87,
           "ask": 3.05,
           "mid": 2.96,
-          "iv_pct": 28.1,
+          "iv_pct": 28.4,
           "oi": 2381
         }
       },
       "wyckoff10_score": 9,
       "first_seen_utc": "2026-12-02",
-      "days_on_list": 1
+      "days_on_list": 2
     },
     {
       "ticker": "ATD.TO",
@@ -6643,11 +6643,11 @@
         "annual_rate": 0.94,
         "payout_ratio": 18.1,
         "ex_div_date": "2026-12-03",
-        "days_to_ex_div": 1
+        "days_to_ex_div": 0
       },
       "catalysts": {
         "earnings_date": "2026-11-24",
-        "days_to_earnings": -8
+        "days_to_earnings": -9
       },
       "safety": {
         "passed": true,
@@ -7431,7 +7431,7 @@
       "options_chain": null,
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-02",
-      "days_on_list": 1
+      "days_on_list": 2
     },
     {
       "ticker": "CNQ.TO",
@@ -7446,11 +7446,11 @@
         "annual_rate": 2.5,
         "payout_ratio": 33.7,
         "ex_div_date": "2026-12-15",
-        "days_to_ex_div": 13
+        "days_to_ex_div": 12
       },
       "catalysts": {
         "earnings_date": "2026-11-05",
-        "days_to_earnings": -27
+        "days_to_earnings": -28
       },
       "safety": {
         "passed": true,
@@ -8232,7 +8232,7 @@
       "options_chain": null,
       "wyckoff10_score": 7,
       "first_seen_utc": "2026-12-01",
-      "days_on_list": 2
+      "days_on_list": 3
     },
     {
       "ticker": "L.TO",
@@ -8247,11 +8247,11 @@
         "annual_rate": 0.62,
         "payout_ratio": 25.7,
         "ex_div_date": "2026-12-15",
-        "days_to_ex_div": 13
+        "days_to_ex_div": 12
       },
       "catalysts": {
         "earnings_date": "2026-11-19",
-        "days_to_earnings": -13
+        "days_to_earnings": -14
       },
       "safety": {
         "passed": true,
@@ -9033,7 +9033,7 @@
       "options_chain": null,
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-02",
-      "days_on_list": 1
+      "days_on_list": 2
     }
   ],
   "last_alerts_sent": []
