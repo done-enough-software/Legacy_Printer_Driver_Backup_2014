@@ -495,6 +495,14 @@ def analyze_ticker(ticker: str, regime: str):
     fisher_score = min(100, max(0, int((rev_growth * 220) + (gross_margin * 70) + 25)))
     earn_yield = (ebit / mkt_cap) if (ebit and mkt_cap and mkt_cap > 0) else 0.05
     greenblatt_score = min(100, max(0, int((earn_yield * 450) + (roe * 150))))
+    q_eps_g = round(safe_float(info.get("earningsQuarterlyGrowth"), 0.0) * 100, 1)
+    ann_eps_g = round(safe_float(info.get("earningsGrowth"), 0.0) * 100, 1)
+    q_rev_g = round(rev_growth * 100, 1)
+    roe_pct = round(roe * 100, 1)
+    canslim_c_pass = q_eps_g >= 25.0 or (q_eps_g >= 18.0 and q_rev_g >= 20.0)
+    canslim_a_pass = (ann_eps_g >= 25.0 or roe_pct >= 17.0)
+    canslim_score = min(100, max(0, int((max(q_eps_g, 0) * 1.4) + (max(ann_eps_g, 0) * 1.1) + (max(roe_pct, 0) * 1.2))))
+
 
     eps = safe_float(info.get("trailingEps"), 0.0)
     bvps = safe_float(info.get("bookValue"), 0.0)
@@ -502,7 +510,7 @@ def analyze_ticker(ticker: str, regime: str):
     if "Financial" in sector and bvps > 0:
         model_used = "Bank P/B & ROE Excess Return"
         intrinsic_value = round(bvps * max(0.9, min(2.4, roe / 0.085)), 2)
-    elif ("Utilities" in sector or "Communication" in sector) and div_rate > 0:
+    elif ("Utilities" in sector or "Communication" in sector) and div_rate >= 2.5:
         model_used = "Dividend Discount Model (DDM)"
         intrinsic_value = round((div_rate * 1.035) / (0.08 - 0.035), 2)
     elif ("Energy" in sector or "Basic Materials" in sector) and eps > 0:
@@ -726,7 +734,9 @@ def analyze_ticker(ticker: str, regime: str):
         "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z,
                      "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
         "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "margin_of_safety_pct": margin_of_safety,
-                     "moody_stability": moody_stability, "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score},
+                     "moody_stability": moody_stability, "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score,
+                              "canslim_score": canslim_score, "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass, "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
+
 
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
