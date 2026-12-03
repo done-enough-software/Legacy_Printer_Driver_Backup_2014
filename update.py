@@ -767,7 +767,13 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     curr_regime = new_data["macro"]["regime"]
     if prev_regime and prev_regime != curr_regime:
         alerts.append(f"REGIME SHIFT: {prev_regime} -> {curr_regime}. {new_data['macro']['regime_note']}")
+    prev_dow = prev_data.get("macro", {}).get("dow_theory", {}).get("status")
+    curr_dow = new_data.get("macro", {}).get("dow_theory", {}).get("status")
+    if curr_regime == "BULL" and curr_dow == "CONFIRMED BULL" and (prev_regime != "BULL" or prev_dow != "CONFIRMED BULL"):
+        dow_obj = new_data.get("macro", {}).get("dow_theory", {})
+        alerts.append(f"CONFIRMED BULL UNLOCKED: SPX > +1% 200-SMA & Dow Confirmed (DJI {dow_obj.get('dji')} / DJT {dow_obj.get('djt')}). Track B Breakouts active.")
 
+    
     fg = new_data["macro"]["fear_greed"]["score"]
     prev_fg = prev_data.get("macro", {}).get("fear_greed", {}).get("score", 50)
     if fg <= 20 and prev_fg > 20:
@@ -794,6 +800,11 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
             tk_alerts.append(f"{tk} SIGNAL: Track A Pullback @ {s['price']} {s['currency']}")
         if s["technicals"]["track_b"] == "BREAKOUT BUY" and old.get("technicals", {}).get("track_b") != "BREAKOUT BUY":
             tk_alerts.append(f"{tk} SIGNAL: Track B Breakout @ {s['price']} {s['currency']}")
+        curr_wyck = s.get("technicals", {}).get("wyckoff_signal", "")
+        prev_wyck = old.get("technicals", {}).get("wyckoff_signal", "")
+        if curr_wyck == "ACCUMULATION (SPRING)" and prev_wyck != "ACCUMULATION (SPRING)":
+            tk_alerts.append(f"{tk} WYCKOFF SPRING @ {s['price']} {s['currency']} (Support shakeout + snapback; POC {s['technicals'].get('volume_poc')})")
+
         d_ex = s["dividend"].get("days_to_ex_div")
         if d_ex is not None and 0 <= d_ex <= 2:
             tk_alerts.append(f"DIVIDEND ALERT: {tk} ex-div in {d_ex}d ({s['dividend']['ex_div_date']}).")
