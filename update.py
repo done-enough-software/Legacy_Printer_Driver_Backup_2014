@@ -72,6 +72,8 @@ def build_macro_radar():
     tnx, irx, usdcad = close_series("^TNX"), close_series("^IRX"), close_series("CAD=X")
     dji = close_series("^DJI")
     djt = close_series("^DJT") if len(close_series("^DJT")) >= 50 else close_series("IYT")
+    if len(spx) < 50:
+        spx = close_series("SPY") * 10.0
 
     spx_last = safe_float(spx.iloc[-1]) if len(spx) else 0
     spx_200 = safe_float(spx.rolling(200).mean().iloc[-1]) if len(spx) >= 200 else spx_last
