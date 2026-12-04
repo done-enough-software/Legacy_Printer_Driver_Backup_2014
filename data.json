@@ -1,41 +1,41 @@
 {
-  "updated_utc": "2026-12-04 04:53 UTC",
+  "updated_utc": "2026-12-04 17:42 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
     "dow_theory": {
       "status": "DIVERGENCE",
       "note": "DJT leads; non-confirmation",
-      "dji": 51156.9,
-      "djt": 21256.2
+      "dji": 50993.53,
+      "djt": 21218.01
     },
-    "moody_cycle": "EXPANSION (CREDIT HEALTHY)",
-    "spx": 7405.98,
-    "spx_200sma": 7365.08,
-    "tsx": 35471.63,
-    "vix": 18.46,
+    "moody_cycle": "RECOVERY / BASE BUILDING",
+    "spx": 7310.25,
+    "spx_200sma": 7367.33,
+    "tsx": 35512.24,
+    "vix": 20.07,
     "fear_greed": {
-      "score": 56.6,
-      "label": "Greed",
+      "score": 48.3,
+      "label": "Neutral",
       "components": {
-        "momentum": 37.0,
-        "volatility": 71.3,
-        "junk_credit": 58.9,
-        "safe_haven": 66.1,
-        "rsi_breadth": 49.5
+        "momentum": 29.4,
+        "volatility": 65.1,
+        "junk_credit": 48.1,
+        "safe_haven": 53.5,
+        "rsi_breadth": 45.2
       }
     },
     "bonds_credit": {
-      "hyg_ief_ratio": 0.8445,
-      "hyg_ief_20d_pct": 0.5,
-      "us_10y": 5.08,
-      "curve_10y_3m": 0.86,
-      "stock_bond_corr_60d": -0.1
+      "hyg_ief_ratio": 0.8399,
+      "hyg_ief_20d_pct": -0.1,
+      "us_10y": 5.01,
+      "curve_10y_3m": 0.79,
+      "stock_bond_corr_60d": -0.13
     },
     "canada": {
       "boc_overnight_rate": 2.5,
-      "boc_date": "2026-12-02",
-      "usdcad": 1.4264
+      "boc_date": "2026-12-03",
+      "usdcad": 1.4211
     }
   },
   "tracked_watchlist": [
@@ -44,8 +44,8 @@
       "name": "Novo Nordisk A/S",
       "currency": "USD",
       "sector": "Healthcare",
-      "price": 41.58,
-      "chg_pct": 0.9,
+      "price": 41.47,
+      "chg_pct": -0.26,
       "dividend": {
         "is_payer": true,
         "yield_pct": 4.32,
@@ -74,8 +74,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 135.87,
-        "margin_of_safety_pct": 69.4,
+        "intrinsic_value": 135.97,
+        "margin_of_safety_pct": 69.5,
         "moody_stability": "STEADY (43.2% OpM \u2022 OpRatio 56.8%)",
         "buffett_score": 100,
         "fisher_score": 95,
@@ -88,30 +88,22 @@
         "roe_pct": 58.4
       },
       "technicals": {
-        "sma50": 39.48,
-        "sma200": 42.55,
-        "rsi2": 87.0,
-        "rsi14": 57.3,
-        "atr14": 1.12,
+        "sma50": 39.54,
+        "sma200": 42.52,
+        "rsi2": 67.2,
+        "rsi14": 56.6,
+        "atr14": 1.1,
         "high_52w": 64.16,
         "low_52w": 35.12,
         "darvas_high": 42.3,
         "darvas_low": 37.75,
         "volume_poc": 38.14,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.68,
+        "wyckoff_vol_ratio": 0.83,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-29",
-          "o": 51.0,
-          "h": 52.12,
-          "l": 50.92,
-          "c": 51.58,
-          "v": 8713000
-        },
         {
           "d": "2026-07-30",
           "o": 50.71,
@@ -823,6 +815,14 @@
           "l": 41.5,
           "c": 41.58,
           "v": 10495500
+        },
+        {
+          "d": "2026-12-04",
+          "o": 41.38,
+          "h": 42.13,
+          "l": 41.32,
+          "c": 41.47,
+          "v": 5140936
         }
       ],
       "governance": {
@@ -849,16 +849,26 @@
           "bid": 1.52,
           "ask": 1.59,
           "mid": 1.56,
-          "iv_pct": 35.1,
-          "oi": 10555
+          "iv_pct": 35.9,
+          "oi": 10926
         },
         "put": {
           "strike": 40.0,
-          "bid": 1.05,
-          "ask": 1.1,
-          "mid": 1.08,
-          "iv_pct": 31.9,
-          "oi": 24730
+          "bid": 1.07,
+          "ask": 1.11,
+          "mid": 1.09,
+          "iv_pct": 31.3,
+          "oi": 25051
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "HOLD",
+          "reason": "MoS +69.5% \u2022 F-Score 4/9"
+        },
+        "technical": {
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
         }
       }
     },
@@ -867,8 +877,8 @@
       "name": "GameStop Corporation",
       "currency": "USD",
       "sector": "Consumer Cyclical",
-      "price": 25.43,
-      "chg_pct": -1.01,
+      "price": 25.27,
+      "chg_pct": -0.63,
       "dividend": {
         "is_payer": false,
         "yield_pct": 0.0,
@@ -878,13 +888,13 @@
         "days_to_ex_div": -2822
       },
       "catalysts": {
-        "earnings_date": "2026-09-08",
-        "days_to_earnings": -87
+        "earnings_date": "2026-12-08",
+        "days_to_earnings": 4
       },
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 3.11,
+        "altman_z": 3.1,
         "interest_coverage": null,
         "piotroski_f": 6,
         "beneish_flag": false,
@@ -903,8 +913,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 14.27,
-        "margin_of_safety_pct": -78.2,
+        "intrinsic_value": 13.61,
+        "margin_of_safety_pct": -85.7,
         "moody_stability": "CYCLICAL (-0.6%\u20137.9% OpM swing)",
         "buffett_score": 86,
         "fisher_score": 10,
@@ -917,30 +927,22 @@
         "roe_pct": 15.8
       },
       "technicals": {
-        "sma50": 25.46,
+        "sma50": 25.47,
         "sma200": 22.94,
-        "rsi2": 12.6,
-        "rsi14": 47.5,
-        "atr14": 0.96,
+        "rsi2": 7.5,
+        "rsi14": 46.1,
+        "atr14": 0.94,
         "high_52w": 28.3,
         "low_52w": 17.79,
         "darvas_high": 27.74,
         "darvas_low": 23.85,
         "volume_poc": 24.14,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.93,
+        "wyckoff_vol_ratio": 2.17,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-29",
-          "o": 22.17,
-          "h": 22.18,
-          "l": 21.78,
-          "c": 21.84,
-          "v": 2637500
-        },
         {
           "d": "2026-07-30",
           "o": 21.76,
@@ -1652,6 +1654,14 @@
           "l": 24.93,
           "c": 25.43,
           "v": 5371800
+        },
+        {
+          "d": "2026-12-04",
+          "o": 25.43,
+          "h": 25.74,
+          "l": 25.16,
+          "c": 25.27,
+          "v": 2062901
         }
       ],
       "governance": {
@@ -1675,19 +1685,29 @@
         "dte": 42,
         "call": {
           "strike": 26.0,
-          "bid": 1.45,
-          "ask": 1.69,
-          "mid": 1.57,
-          "iv_pct": 52.3,
-          "oi": 4514
+          "bid": 1.47,
+          "ask": 1.61,
+          "mid": 1.54,
+          "iv_pct": 53.7,
+          "oi": 4663
         },
         "put": {
           "strike": 25.0,
-          "bid": 1.42,
-          "ask": 1.7,
-          "mid": 1.56,
-          "iv_pct": 51.2,
-          "oi": 15379
+          "bid": 1.45,
+          "ask": 1.53,
+          "mid": 1.49,
+          "iv_pct": 48.3,
+          "oi": 15436
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "SELL",
+          "reason": "MoS -85.7% \u2022 F-Score 6/9"
+        },
+        "technical": {
+          "signal": "BUY",
+          "reason": "NEUTRAL TAPE \u2022 Above 200-SMA"
         }
       }
     },
@@ -1696,8 +1716,8 @@
       "name": "Space Exploration Technologies ",
       "currency": "USD",
       "sector": "Industrials",
-      "price": 138.74,
-      "chg_pct": -0.81,
+      "price": 131.78,
+      "chg_pct": -5.02,
       "dividend": {
         "is_payer": false,
         "yield_pct": 0.0,
@@ -1713,7 +1733,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 21.96,
+        "altman_z": 20.84,
         "interest_coverage": -1.17,
         "piotroski_f": 5,
         "beneish_flag": false,
@@ -1732,8 +1752,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 112.21,
-        "margin_of_safety_pct": -23.6,
+        "intrinsic_value": 105.58,
+        "margin_of_safety_pct": -24.8,
         "moody_stability": "CYCLICAL (-11.1%\u20135.3% OpM swing)",
         "buffett_score": 54,
         "fisher_score": 100,
@@ -1746,30 +1766,22 @@
         "roe_pct": null
       },
       "technicals": {
-        "sma50": 145.1,
-        "sma200": 145.1,
-        "rsi2": 61.1,
-        "rsi14": 50.2,
-        "atr14": 7.89,
+        "sma50": 144.77,
+        "sma200": 144.77,
+        "rsi2": 12.6,
+        "rsi14": 44.3,
+        "atr14": 8.07,
         "high_52w": 225.64,
         "low_52w": 104.83,
         "darvas_high": 147.6,
         "darvas_low": 112.93,
         "volume_poc": 147.62,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.0,
+        "wyckoff_vol_ratio": 1.15,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-29",
-          "o": 114.4,
-          "h": 117.59,
-          "l": 110.35,
-          "c": 112.55,
-          "v": 53995200
-        },
         {
           "d": "2026-07-30",
           "o": 115.14,
@@ -2481,6 +2493,14 @@
           "l": 137.71,
           "c": 138.74,
           "v": 68495000
+        },
+        {
+          "d": "2026-12-04",
+          "o": 136.03,
+          "h": 137.68,
+          "l": 130.69,
+          "c": 131.78,
+          "v": 42207030
         }
       ],
       "governance": {
@@ -2503,20 +2523,30 @@
         "expiry": "2027-01-15",
         "dte": 42,
         "call": {
-          "strike": 145.0,
-          "bid": 6.8,
-          "ask": 7.05,
-          "mid": 6.92,
-          "iv_pct": 50.2,
-          "oi": 10804
+          "strike": 135.0,
+          "bid": 8.2,
+          "ask": 8.4,
+          "mid": 8.3,
+          "iv_pct": 53.9,
+          "oi": 5949
         },
         "put": {
-          "strike": 135.0,
-          "bid": 7.45,
-          "ask": 7.65,
-          "mid": 7.55,
+          "strike": 130.0,
+          "bid": 8.05,
+          "ask": 8.2,
+          "mid": 8.12,
           "iv_pct": 50.2,
-          "oi": 13183
+          "oi": 20788
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "SELL",
+          "reason": "MoS -24.8% \u2022 F-Score 5/9"
+        },
+        "technical": {
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
         }
       }
     },
@@ -2525,11 +2555,11 @@
       "name": "Walt Disney Company (The)",
       "currency": "USD",
       "sector": "Communication Services",
-      "price": 129.95,
-      "chg_pct": -1.07,
+      "price": 130.65,
+      "chg_pct": 0.54,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 1.52,
+        "yield_pct": 1.54,
         "annual_rate": 2.0,
         "payout_ratio": 26.6,
         "ex_div_date": "2026-12-16",
@@ -2542,7 +2572,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 2.68,
+        "altman_z": 2.69,
         "interest_coverage": 8.46,
         "piotroski_f": 7,
         "beneish_flag": false,
@@ -2562,7 +2592,7 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 248.8,
-        "margin_of_safety_pct": 47.8,
+        "margin_of_safety_pct": 47.5,
         "moody_stability": "STEADY (14.6% OpM \u2022 OpRatio 85.4%)",
         "buffett_score": 73,
         "fisher_score": 85,
@@ -2575,30 +2605,22 @@
         "roe_pct": 9.1
       },
       "technicals": {
-        "sma50": 114.09,
-        "sma200": 104.88,
-        "rsi2": 46.1,
-        "rsi14": 71.0,
-        "atr14": 3.39,
+        "sma50": 114.59,
+        "sma200": 105.0,
+        "rsi2": 64.8,
+        "rsi14": 71.9,
+        "atr14": 3.4,
         "high_52w": 131.64,
         "low_52w": 92.19,
         "darvas_high": 131.64,
         "darvas_low": 113.79,
         "volume_poc": 104.52,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 2.09,
+        "wyckoff_vol_ratio": 2.33,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-29",
-          "o": 98.34,
-          "h": 99.41,
-          "l": 97.99,
-          "c": 98.48,
-          "v": 11070100
-        },
         {
           "d": "2026-07-30",
           "o": 97.41,
@@ -3310,6 +3332,14 @@
           "l": 129.36,
           "c": 129.95,
           "v": 12281600
+        },
+        {
+          "d": "2026-12-04",
+          "o": 130.95,
+          "h": 131.63,
+          "l": 130.38,
+          "c": 130.65,
+          "v": 3569526
         }
       ],
       "governance": {
@@ -3335,19 +3365,29 @@
         "dte": 42,
         "call": {
           "strike": 135.0,
-          "bid": 1.83,
-          "ask": 1.97,
-          "mid": 1.9,
-          "iv_pct": 22.0,
-          "oi": 6701
+          "bid": 2.05,
+          "ask": 2.13,
+          "mid": 2.09,
+          "iv_pct": 21.6,
+          "oi": 6703
         },
         "put": {
           "strike": 125.0,
-          "bid": 2.11,
-          "ask": 2.26,
-          "mid": 2.18,
-          "iv_pct": 24.6,
-          "oi": 1273
+          "bid": 1.89,
+          "ask": 2.02,
+          "mid": 1.96,
+          "iv_pct": 24.4,
+          "oi": 1723
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "BUY",
+          "reason": "MoS +47.5% \u2022 F-Score 7/9"
+        },
+        "technical": {
+          "signal": "BUY",
+          "reason": "ACCUMULATION \u2022 Above 200-SMA"
         }
       },
       "wyckoff10_score": 9
@@ -3357,8 +3397,8 @@
       "name": "Netflix, Inc.",
       "currency": "USD",
       "sector": "Communication Services",
-      "price": 59.78,
-      "chg_pct": -0.7,
+      "price": 59.12,
+      "chg_pct": -1.1,
       "dividend": {
         "is_payer": false,
         "yield_pct": 0.0,
@@ -3374,7 +3414,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 7.8,
+        "altman_z": 7.75,
         "interest_coverage": 17.38,
         "piotroski_f": 7,
         "beneish_flag": false,
@@ -3390,7 +3430,7 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 160.06,
-        "margin_of_safety_pct": 62.7,
+        "margin_of_safety_pct": 63.1,
         "moody_stability": "CYCLICAL (20.6%\u201329.5% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 86,
@@ -3403,30 +3443,22 @@
         "roe_pct": 53.5
       },
       "technicals": {
-        "sma50": 65.03,
-        "sma200": 79.17,
-        "rsi2": 18.1,
-        "rsi14": 41.4,
-        "atr14": 1.9,
+        "sma50": 64.78,
+        "sma200": 79.08,
+        "rsi2": 8.6,
+        "rsi14": 39.4,
+        "atr14": 1.86,
         "high_52w": 108.95,
         "low_52w": 56.56,
-        "darvas_high": 67.49,
+        "darvas_high": 64.56,
         "darvas_low": 56.56,
         "volume_poc": 70.75,
         "wyckoff_signal": "DISTRIBUTION",
-        "wyckoff_vol_ratio": 0.58,
+        "wyckoff_vol_ratio": 0.62,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-29",
-          "o": 72.19,
-          "h": 73.74,
-          "l": 71.75,
-          "c": 73.63,
-          "v": 43737600
-        },
         {
           "d": "2026-07-30",
           "o": 71.48,
@@ -4138,6 +4170,14 @@
           "l": 58.72,
           "c": 59.78,
           "v": 32909800
+        },
+        {
+          "d": "2026-12-04",
+          "o": 60.0,
+          "h": 60.42,
+          "l": 59.06,
+          "c": 59.12,
+          "v": 16669685
         }
       ],
       "governance": {
@@ -4162,20 +4202,30 @@
         "expiry": "2027-01-15",
         "dte": 42,
         "call": {
-          "strike": 62.0,
-          "bid": 1.95,
-          "ask": 2.24,
-          "mid": 2.1,
-          "iv_pct": 38.8,
-          "oi": 5397
+          "strike": 61.0,
+          "bid": 2.24,
+          "ask": 2.34,
+          "mid": 2.29,
+          "iv_pct": 39.0,
+          "oi": 3730
         },
         "put": {
-          "strike": 58.0,
-          "bid": 2.02,
-          "ask": 2.22,
-          "mid": 2.12,
-          "iv_pct": 37.6,
-          "oi": 7566
+          "strike": 57.0,
+          "bid": 1.73,
+          "ask": 1.78,
+          "mid": 1.75,
+          "iv_pct": 34.0,
+          "oi": 9151
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "BUY",
+          "reason": "MoS +63.1% \u2022 F-Score 7/9"
+        },
+        "technical": {
+          "signal": "SELL",
+          "reason": "DISTRIBUTION \u2022 Below 200-SMA"
         }
       }
     }
@@ -4186,8 +4236,8 @@
       "name": "Pepsico, Inc.",
       "currency": "USD",
       "sector": "Consumer Defensive",
-      "price": 139.51,
-      "chg_pct": -1.32,
+      "price": 138.21,
+      "chg_pct": -0.93,
       "dividend": {
         "is_payer": true,
         "yield_pct": 4.24,
@@ -4203,7 +4253,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 3.43,
+        "altman_z": 3.42,
         "interest_coverage": 10.14,
         "piotroski_f": 5,
         "beneish_flag": false,
@@ -4221,8 +4271,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 150.02,
-        "margin_of_safety_pct": 7.0,
+        "intrinsic_value": 150.0,
+        "margin_of_safety_pct": 7.9,
         "moody_stability": "STEADY (14.2% OpM \u2022 OpRatio 85.8%)",
         "buffett_score": 100,
         "fisher_score": 75,
@@ -4235,30 +4285,22 @@
         "roe_pct": 52.2
       },
       "technicals": {
-        "sma50": 135.62,
-        "sma200": 144.29,
-        "rsi2": 6.7,
-        "rsi14": 48.1,
-        "atr14": 3.08,
+        "sma50": 135.83,
+        "sma200": 144.16,
+        "rsi2": 3.3,
+        "rsi14": 45.3,
+        "atr14": 2.99,
         "high_52w": 171.48,
         "low_52w": 123.47,
         "darvas_high": 148.25,
         "darvas_low": 137.33,
         "volume_poc": 142.47,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.0,
+        "wyckoff_vol_ratio": 1.13,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-29",
-          "o": 143.28,
-          "h": 145.23,
-          "l": 142.58,
-          "c": 143.5,
-          "v": 8390800
-        },
         {
           "d": "2026-07-30",
           "o": 141.1,
@@ -4970,6 +5012,14 @@
           "l": 138.8,
           "c": 139.51,
           "v": 7231300
+        },
+        {
+          "d": "2026-12-04",
+          "o": 139.46,
+          "h": 140.24,
+          "l": 138.01,
+          "c": 138.21,
+          "v": 2244650
         }
       ],
       "governance": {
@@ -4992,20 +5042,30 @@
         "expiry": "2027-01-15",
         "dte": 42,
         "call": {
-          "strike": 145.0,
-          "bid": 1.61,
-          "ask": 1.85,
-          "mid": 1.73,
-          "iv_pct": 20.6,
-          "oi": 3965
+          "strike": 140.0,
+          "bid": 3.6,
+          "ask": 3.7,
+          "mid": 3.65,
+          "iv_pct": 23.8,
+          "oi": 8314
         },
         "put": {
           "strike": 135.0,
-          "bid": 2.3,
-          "ask": 2.82,
-          "mid": 2.56,
-          "iv_pct": 25.2,
-          "oi": 3647
+          "bid": 2.36,
+          "ask": 2.41,
+          "mid": 2.38,
+          "iv_pct": 20.3,
+          "oi": 3642
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "HOLD",
+          "reason": "MoS +7.9% \u2022 F-Score 5/9"
+        },
+        "technical": {
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
         }
       },
       "wyckoff10_score": 8,
@@ -5017,11 +5077,11 @@
       "name": "PayPal Holdings, Inc.",
       "currency": "USD",
       "sector": "Financial Services",
-      "price": 58.03,
-      "chg_pct": -1.63,
+      "price": 57.93,
+      "chg_pct": -0.17,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 95.0,
+        "yield_pct": 97.0,
         "annual_rate": 0.56,
         "payout_ratio": 10.7,
         "ex_div_date": "2026-12-04",
@@ -5052,7 +5112,7 @@
       "valuation": {
         "model": "Bank P/B & ROE Excess Return",
         "intrinsic_value": 55.86,
-        "margin_of_safety_pct": -3.9,
+        "margin_of_safety_pct": -3.7,
         "moody_stability": "STEADY (18.0% OpM \u2022 OpRatio 82.0%)",
         "buffett_score": 100,
         "fisher_score": 57,
@@ -5065,30 +5125,22 @@
         "roe_pct": 23.8
       },
       "technicals": {
-        "sma50": 56.76,
-        "sma200": 51.12,
-        "rsi2": 18.1,
-        "rsi14": 51.3,
-        "atr14": 1.71,
+        "sma50": 56.86,
+        "sma200": 51.2,
+        "rsi2": 16.0,
+        "rsi14": 50.9,
+        "atr14": 1.68,
         "high_52w": 62.94,
         "low_52w": 38.46,
-        "darvas_high": 60.78,
+        "darvas_high": 60.65,
         "darvas_low": 53.1,
         "volume_poc": 45.09,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.27,
+        "wyckoff_vol_ratio": 1.42,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-29",
-          "o": 58.1,
-          "h": 59.47,
-          "l": 58.0,
-          "c": 58.35,
-          "v": 18759500
-        },
         {
           "d": "2026-07-30",
           "o": 57.4,
@@ -5800,6 +5852,14 @@
           "l": 57.27,
           "c": 58.03,
           "v": 8647500
+        },
+        {
+          "d": "2026-12-04",
+          "o": 58.33,
+          "h": 58.55,
+          "l": 57.76,
+          "c": 57.93,
+          "v": 2306499
         }
       ],
       "governance": {
@@ -5810,14 +5870,14 @@
         "roe_pct": 23.8,
         "share_chg_pct": -7.35,
         "sbc_fcf_pct": 18.0,
-        "insider_own_pct": 0.72,
-        "net_insider_buys": -6,
+        "insider_own_pct": 0.73,
+        "net_insider_buys": -5,
         "overall_risk": 2,
         "board_risk": 4,
         "audit_risk": 1,
         "comp_risk": 3,
         "flags": [
-          "Heavy insider selling (-6 net)"
+          "Heavy insider selling (-5 net)"
         ]
       },
       "options_chain": {
@@ -5825,19 +5885,29 @@
         "dte": 42,
         "call": {
           "strike": 60.0,
-          "bid": 1.5,
-          "ask": 1.8,
-          "mid": 1.65,
-          "iv_pct": 33.1,
-          "oi": 29754
+          "bid": 1.44,
+          "ask": 1.56,
+          "mid": 1.5,
+          "iv_pct": 30.4,
+          "oi": 29984
         },
         "put": {
-          "strike": 57.5,
-          "bid": 1.66,
-          "ask": 2.34,
-          "mid": 2.0,
-          "iv_pct": 32.8,
-          "oi": 4816
+          "strike": 55.0,
+          "bid": 1.03,
+          "ask": 1.15,
+          "mid": 1.09,
+          "iv_pct": 30.1,
+          "oi": 12886
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "HOLD",
+          "reason": "MoS -3.7% \u2022 F-Score 8/9"
+        },
+        "technical": {
+          "signal": "BUY",
+          "reason": "ACCUMULATION \u2022 Above 200-SMA"
         }
       },
       "wyckoff10_score": 9,
@@ -5845,29 +5915,29 @@
       "days_on_list": 4
     },
     {
-      "ticker": "CSCO",
-      "name": "Cisco Systems, Inc.",
+      "ticker": "COP",
+      "name": "ConocoPhillips",
       "currency": "USD",
-      "sector": "Technology",
-      "price": 109.06,
-      "chg_pct": 7.51,
+      "sector": "Energy",
+      "price": 137.12,
+      "chg_pct": -0.28,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 1.54,
-        "annual_rate": 1.68,
-        "payout_ratio": 44.4,
-        "ex_div_date": "2027-01-04",
-        "days_to_ex_div": 31
+        "yield_pct": 2.71,
+        "annual_rate": 3.72,
+        "payout_ratio": 22.2,
+        "ex_div_date": "2026-11-16",
+        "days_to_ex_div": -18
       },
       "catalysts": {
-        "earnings_date": "2027-02-10",
-        "days_to_earnings": 68
+        "earnings_date": "2026-11-05",
+        "days_to_earnings": -29
       },
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 4.17,
-        "interest_coverage": 11.89,
+        "altman_z": null,
+        "interest_coverage": 11.26,
         "piotroski_f": 7,
         "beneish_flag": false,
         "sec_audit": {
@@ -5875,814 +5945,826 @@
           "flag": false,
           "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
           "recent_filings": [
-            "10-Q (2026-11-17)",
-            "8-K (2026-11-12)"
+            "10-Q (2026-11-05)",
+            "8-K (2026-11-05)",
+            "8-K (2026-08-11)",
+            "10-Q (2026-08-06)",
+            "8-K (2026-08-06)"
           ]
         }
       },
       "valuation": {
-        "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 167.43,
-        "margin_of_safety_pct": 34.9,
-        "moody_stability": "STEADY (23.8% OpM \u2022 OpRatio 76.2%)",
+        "model": "Cyclical Normalized EV/EBITDA",
+        "intrinsic_value": 118.62,
+        "margin_of_safety_pct": -15.6,
+        "moody_stability": "CYCLICAL (19.2%\u201326.8% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
-        "greenblatt_score": 63,
+        "greenblatt_score": 65,
         "canslim_score": 100,
         "canslim_c_pass": true,
         "canslim_a_pass": true,
-        "q_eps_growth": 59.2,
-        "ann_eps_growth": 58.3,
-        "roe_pct": 30.4
+        "q_eps_growth": 131.8,
+        "ann_eps_growth": 141.9,
+        "roe_pct": 17.7
       },
       "technicals": {
-        "sma50": 104.66,
-        "sma200": 103.39,
-        "rsi2": 98.0,
-        "rsi14": 62.1,
-        "atr14": 4.3,
-        "high_52w": 130.37,
-        "low_52w": 72.8,
-        "darvas_high": 111.72,
-        "darvas_low": 89.99,
-        "volume_poc": 78.8,
-        "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.62,
+        "sma50": 138.33,
+        "sma200": 125.35,
+        "rsi2": 21.6,
+        "rsi14": 47.8,
+        "atr14": 3.51,
+        "high_52w": 154.28,
+        "low_52w": 90.75,
+        "darvas_high": 143.55,
+        "darvas_low": 131.12,
+        "volume_poc": 115.9,
+        "wyckoff_signal": "NEUTRAL TAPE",
+        "wyckoff_vol_ratio": 2.14,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
         {
-          "d": "2026-07-29",
-          "o": 117.02,
-          "h": 117.28,
-          "l": 112.35,
-          "c": 112.48,
-          "v": 22761500
-        },
-        {
           "d": "2026-07-30",
-          "o": 112.69,
-          "h": 114.33,
-          "l": 111.66,
-          "c": 113.56,
-          "v": 25570000
+          "o": 116.2,
+          "h": 119.12,
+          "l": 116.2,
+          "c": 119.03,
+          "v": 6496700
         },
         {
           "d": "2026-07-31",
-          "o": 115.33,
-          "h": 117.25,
-          "l": 113.89,
-          "c": 115.99,
-          "v": 18812000
+          "o": 119.45,
+          "h": 120.84,
+          "l": 117.83,
+          "c": 120.48,
+          "v": 5801900
         },
         {
           "d": "2026-08-03",
-          "o": 114.6,
-          "h": 116.27,
-          "l": 113.82,
-          "c": 115.86,
-          "v": 17712400
+          "o": 118.54,
+          "h": 119.28,
+          "l": 117.14,
+          "c": 119.16,
+          "v": 6555200
         },
         {
           "d": "2026-08-04",
-          "o": 119.39,
-          "h": 121.9,
-          "l": 118.73,
-          "c": 121.74,
-          "v": 26637900
+          "o": 117.64,
+          "h": 118.47,
+          "l": 116.08,
+          "c": 117.94,
+          "v": 7115400
         },
         {
           "d": "2026-08-05",
-          "o": 124.0,
-          "h": 124.21,
-          "l": 114.88,
-          "c": 121.5,
-          "v": 18468700
+          "o": 118.8,
+          "h": 119.15,
+          "l": 114.71,
+          "c": 115.04,
+          "v": 7905100
         },
         {
           "d": "2026-08-06",
-          "o": 121.48,
-          "h": 122.19,
-          "l": 119.9,
-          "c": 120.88,
-          "v": 14049700
+          "o": 120.0,
+          "h": 120.05,
+          "l": 115.43,
+          "c": 116.76,
+          "v": 8648300
         },
         {
           "d": "2026-08-07",
-          "o": 121.88,
-          "h": 122.59,
-          "l": 119.45,
-          "c": 121.43,
-          "v": 15964600
+          "o": 115.61,
+          "h": 118.52,
+          "l": 114.89,
+          "c": 117.61,
+          "v": 7866000
         },
         {
           "d": "2026-08-10",
-          "o": 123.05,
-          "h": 124.71,
-          "l": 122.27,
-          "c": 122.57,
-          "v": 21131900
+          "o": 119.23,
+          "h": 123.26,
+          "l": 119.17,
+          "c": 123.03,
+          "v": 7267300
         },
         {
           "d": "2026-08-11",
-          "o": 123.0,
-          "h": 123.16,
-          "l": 120.12,
-          "c": 120.43,
-          "v": 16377800
+          "o": 122.75,
+          "h": 126.05,
+          "l": 122.57,
+          "c": 125.92,
+          "v": 5922800
         },
         {
           "d": "2026-08-12",
-          "o": 122.75,
-          "h": 124.45,
-          "l": 122.26,
-          "c": 123.88,
-          "v": 36223000
+          "o": 125.0,
+          "h": 127.34,
+          "l": 124.81,
+          "c": 127.3,
+          "v": 6063400
         },
         {
           "d": "2026-08-13",
-          "o": 113.93,
-          "h": 115.95,
-          "l": 111.48,
-          "c": 113.47,
-          "v": 61560400
+          "o": 125.72,
+          "h": 126.39,
+          "l": 124.12,
+          "c": 124.52,
+          "v": 7248000
         },
         {
           "d": "2026-08-14",
-          "o": 112.8,
-          "h": 113.68,
-          "l": 110.06,
-          "c": 111.68,
-          "v": 29415200
+          "o": 125.56,
+          "h": 127.4,
+          "l": 125.37,
+          "c": 126.78,
+          "v": 5626200
         },
         {
           "d": "2026-08-17",
-          "o": 110.96,
-          "h": 113.85,
-          "l": 110.81,
-          "c": 112.9,
-          "v": 22793800
+          "o": 126.15,
+          "h": 127.86,
+          "l": 125.14,
+          "c": 127.56,
+          "v": 6963700
         },
         {
           "d": "2026-08-18",
-          "o": 111.75,
-          "h": 112.75,
-          "l": 110.36,
-          "c": 111.61,
-          "v": 20060500
+          "o": 129.0,
+          "h": 130.12,
+          "l": 128.1,
+          "c": 129.72,
+          "v": 5339300
         },
         {
           "d": "2026-08-19",
-          "o": 112.3,
-          "h": 112.38,
-          "l": 110.51,
-          "c": 110.55,
-          "v": 18019600
+          "o": 130.21,
+          "h": 132.38,
+          "l": 129.86,
+          "c": 130.58,
+          "v": 7845500
         },
         {
           "d": "2026-08-20",
-          "o": 110.13,
-          "h": 111.58,
-          "l": 109.23,
-          "c": 109.59,
-          "v": 12637900
+          "o": 132.5,
+          "h": 135.87,
+          "l": 132.23,
+          "c": 134.89,
+          "v": 9358400
         },
         {
           "d": "2026-08-21",
-          "o": 110.85,
-          "h": 112.19,
-          "l": 110.45,
-          "c": 111.04,
-          "v": 18407800
+          "o": 134.89,
+          "h": 135.88,
+          "l": 134.45,
+          "c": 134.87,
+          "v": 8696600
         },
         {
           "d": "2026-08-24",
-          "o": 109.97,
-          "h": 111.22,
-          "l": 109.3,
-          "c": 110.23,
-          "v": 12632700
+          "o": 134.09,
+          "h": 135.63,
+          "l": 132.93,
+          "c": 133.35,
+          "v": 6137400
         },
         {
           "d": "2026-08-25",
-          "o": 112.23,
-          "h": 112.5,
-          "l": 110.61,
-          "c": 111.11,
-          "v": 11818200
+          "o": 131.09,
+          "h": 132.92,
+          "l": 130.17,
+          "c": 131.84,
+          "v": 6044500
         },
         {
           "d": "2026-08-26",
-          "o": 111.51,
-          "h": 112.95,
-          "l": 111.19,
-          "c": 112.36,
-          "v": 10311500
+          "o": 130.09,
+          "h": 132.72,
+          "l": 130.08,
+          "c": 130.61,
+          "v": 5820200
         },
         {
           "d": "2026-08-27",
-          "o": 112.15,
-          "h": 112.57,
-          "l": 111.61,
-          "c": 112.15,
-          "v": 13545800
+          "o": 130.0,
+          "h": 130.2,
+          "l": 128.0,
+          "c": 129.52,
+          "v": 6677700
         },
         {
           "d": "2026-08-28",
-          "o": 112.31,
-          "h": 112.5,
-          "l": 109.71,
-          "c": 109.93,
-          "v": 13040600
+          "o": 129.95,
+          "h": 130.84,
+          "l": 129.37,
+          "c": 130.35,
+          "v": 4651300
         },
         {
           "d": "2026-08-31",
-          "o": 110.28,
-          "h": 111.38,
-          "l": 109.61,
-          "c": 110.49,
-          "v": 20842200
+          "o": 132.78,
+          "h": 134.29,
+          "l": 131.1,
+          "c": 132.49,
+          "v": 8844800
         },
         {
           "d": "2026-09-01",
-          "o": 110.05,
-          "h": 110.72,
-          "l": 108.93,
-          "c": 109.74,
-          "v": 14168800
+          "o": 135.0,
+          "h": 136.3,
+          "l": 133.64,
+          "c": 136.19,
+          "v": 6414000
         },
         {
           "d": "2026-09-02",
-          "o": 110.32,
-          "h": 110.51,
-          "l": 108.4,
-          "c": 109.46,
-          "v": 11367100
+          "o": 134.96,
+          "h": 137.37,
+          "l": 134.65,
+          "c": 137.2,
+          "v": 6019800
         },
         {
           "d": "2026-09-03",
-          "o": 108.8,
-          "h": 109.67,
-          "l": 107.6,
-          "c": 108.61,
-          "v": 14215100
+          "o": 136.39,
+          "h": 137.42,
+          "l": 135.44,
+          "c": 135.72,
+          "v": 4985200
         },
         {
           "d": "2026-09-04",
-          "o": 109.64,
-          "h": 110.36,
-          "l": 109.0,
-          "c": 109.2,
-          "v": 12374300
+          "o": 134.6,
+          "h": 135.42,
+          "l": 132.57,
+          "c": 134.26,
+          "v": 5496100
         },
         {
           "d": "2026-09-08",
-          "o": 109.37,
-          "h": 109.64,
-          "l": 108.48,
-          "c": 109.17,
-          "v": 14683500
+          "o": 136.15,
+          "h": 137.53,
+          "l": 134.14,
+          "c": 135.04,
+          "v": 5175600
         },
         {
           "d": "2026-09-09",
-          "o": 109.28,
-          "h": 110.43,
-          "l": 108.98,
-          "c": 109.43,
-          "v": 10834200
+          "o": 137.01,
+          "h": 137.87,
+          "l": 136.15,
+          "c": 136.53,
+          "v": 5549700
         },
         {
           "d": "2026-09-10",
-          "o": 108.74,
-          "h": 109.89,
-          "l": 107.36,
-          "c": 107.44,
-          "v": 11544000
+          "o": 138.75,
+          "h": 138.89,
+          "l": 134.7,
+          "c": 137.04,
+          "v": 5596700
         },
         {
           "d": "2026-09-11",
-          "o": 108.89,
-          "h": 112.22,
-          "l": 108.36,
-          "c": 112.13,
-          "v": 14156800
+          "o": 136.44,
+          "h": 137.66,
+          "l": 135.53,
+          "c": 137.35,
+          "v": 5524200
         },
         {
           "d": "2026-09-14",
-          "o": 109.97,
-          "h": 111.74,
-          "l": 109.39,
-          "c": 110.06,
-          "v": 12540800
+          "o": 138.89,
+          "h": 139.82,
+          "l": 136.05,
+          "c": 136.67,
+          "v": 6580400
         },
         {
           "d": "2026-09-15",
-          "o": 110.92,
-          "h": 111.69,
-          "l": 109.62,
-          "c": 110.07,
-          "v": 15604300
+          "o": 137.57,
+          "h": 141.62,
+          "l": 136.32,
+          "c": 141.22,
+          "v": 6560900
         },
         {
           "d": "2026-09-16",
-          "o": 110.66,
-          "h": 110.99,
-          "l": 107.55,
-          "c": 107.74,
-          "v": 15554800
+          "o": 138.42,
+          "h": 139.19,
+          "l": 132.38,
+          "c": 132.54,
+          "v": 9045900
         },
         {
           "d": "2026-09-17",
-          "o": 109.72,
-          "h": 111.44,
-          "l": 109.32,
-          "c": 110.24,
-          "v": 16153200
+          "o": 131.3,
+          "h": 133.4,
+          "l": 130.97,
+          "c": 133.19,
+          "v": 7329300
         },
         {
           "d": "2026-09-18",
-          "o": 110.35,
-          "h": 110.81,
-          "l": 108.09,
-          "c": 109.51,
-          "v": 41295900
+          "o": 132.84,
+          "h": 133.33,
+          "l": 131.48,
+          "c": 131.83,
+          "v": 18510100
         },
         {
           "d": "2026-09-21",
-          "o": 109.81,
-          "h": 111.5,
-          "l": 108.83,
-          "c": 111.46,
-          "v": 21567200
+          "o": 130.28,
+          "h": 130.95,
+          "l": 127.24,
+          "c": 127.53,
+          "v": 6155300
         },
         {
           "d": "2026-09-22",
-          "o": 110.28,
-          "h": 110.43,
-          "l": 104.51,
-          "c": 106.44,
-          "v": 32892700
+          "o": 125.98,
+          "h": 127.26,
+          "l": 124.47,
+          "c": 125.27,
+          "v": 9068500
         },
         {
           "d": "2026-09-23",
-          "o": 106.22,
-          "h": 106.88,
-          "l": 105.91,
-          "c": 106.43,
-          "v": 17630900
+          "o": 126.2,
+          "h": 129.5,
+          "l": 125.85,
+          "c": 128.09,
+          "v": 5059800
         },
         {
           "d": "2026-09-24",
-          "o": 105.65,
-          "h": 107.06,
-          "l": 105.06,
-          "c": 106.97,
-          "v": 32360400
+          "o": 129.6,
+          "h": 130.97,
+          "l": 128.67,
+          "c": 129.34,
+          "v": 5361600
         },
         {
           "d": "2026-09-25",
-          "o": 106.99,
-          "h": 108.64,
-          "l": 106.53,
-          "c": 106.7,
-          "v": 19950000
+          "o": 127.4,
+          "h": 128.56,
+          "l": 126.97,
+          "c": 127.3,
+          "v": 5083000
         },
         {
           "d": "2026-09-28",
-          "o": 106.52,
-          "h": 107.68,
-          "l": 105.98,
-          "c": 106.74,
-          "v": 19356400
+          "o": 129.36,
+          "h": 129.36,
+          "l": 125.82,
+          "c": 126.04,
+          "v": 6196900
         },
         {
           "d": "2026-09-29",
-          "o": 107.27,
-          "h": 107.4,
-          "l": 106.06,
-          "c": 106.94,
-          "v": 11743600
+          "o": 123.63,
+          "h": 126.18,
+          "l": 123.46,
+          "c": 125.44,
+          "v": 7506600
         },
         {
           "d": "2026-09-30",
-          "o": 107.03,
-          "h": 108.67,
-          "l": 107.02,
-          "c": 107.63,
-          "v": 17001600
+          "o": 125.93,
+          "h": 126.56,
+          "l": 124.95,
+          "c": 125.15,
+          "v": 6490800
         },
         {
           "d": "2026-10-01",
-          "o": 108.04,
-          "h": 109.08,
-          "l": 106.92,
-          "c": 108.76,
-          "v": 12758100
+          "o": 124.35,
+          "h": 127.34,
+          "l": 124.23,
+          "c": 127.06,
+          "v": 6070400
         },
         {
           "d": "2026-10-02",
-          "o": 109.83,
-          "h": 112.23,
-          "l": 109.0,
-          "c": 112.2,
-          "v": 17495000
+          "o": 125.01,
+          "h": 127.13,
+          "l": 125.01,
+          "c": 126.75,
+          "v": 5245200
         },
         {
           "d": "2026-10-05",
-          "o": 111.98,
-          "h": 113.19,
-          "l": 111.54,
-          "c": 112.82,
-          "v": 18540800
+          "o": 127.0,
+          "h": 128.85,
+          "l": 124.81,
+          "c": 128.4,
+          "v": 5707100
         },
         {
           "d": "2026-10-06",
-          "o": 113.53,
-          "h": 118.4,
-          "l": 113.31,
-          "c": 117.94,
-          "v": 21037900
+          "o": 128.19,
+          "h": 130.07,
+          "l": 127.78,
+          "c": 129.35,
+          "v": 5839200
         },
         {
           "d": "2026-10-07",
-          "o": 117.07,
-          "h": 118.39,
-          "l": 116.58,
-          "c": 117.39,
-          "v": 17258600
+          "o": 131.29,
+          "h": 132.12,
+          "l": 128.68,
+          "c": 129.84,
+          "v": 4791500
         },
         {
           "d": "2026-10-08",
-          "o": 116.66,
-          "h": 117.18,
-          "l": 114.69,
-          "c": 114.89,
-          "v": 12978500
+          "o": 132.76,
+          "h": 134.77,
+          "l": 132.14,
+          "c": 134.19,
+          "v": 6073900
         },
         {
           "d": "2026-10-09",
-          "o": 116.64,
-          "h": 118.65,
-          "l": 115.36,
-          "c": 118.39,
-          "v": 11418500
+          "o": 133.85,
+          "h": 135.56,
+          "l": 132.94,
+          "c": 134.1,
+          "v": 3838300
         },
         {
           "d": "2026-10-12",
-          "o": 118.21,
-          "h": 118.27,
-          "l": 114.13,
-          "c": 115.34,
-          "v": 14496000
+          "o": 136.01,
+          "h": 137.63,
+          "l": 135.76,
+          "c": 137.56,
+          "v": 4418600
         },
         {
           "d": "2026-10-13",
-          "o": 114.28,
-          "h": 115.37,
-          "l": 112.76,
-          "c": 115.07,
-          "v": 12319400
+          "o": 138.47,
+          "h": 141.06,
+          "l": 138.0,
+          "c": 140.9,
+          "v": 6523800
         },
         {
           "d": "2026-10-14",
-          "o": 115.15,
-          "h": 116.23,
-          "l": 113.25,
-          "c": 113.64,
-          "v": 16736800
+          "o": 142.0,
+          "h": 142.55,
+          "l": 140.9,
+          "c": 142.34,
+          "v": 5668300
         },
         {
           "d": "2026-10-15",
-          "o": 112.17,
-          "h": 112.41,
-          "l": 108.45,
-          "c": 109.85,
-          "v": 20956400
+          "o": 143.0,
+          "h": 143.13,
+          "l": 140.81,
+          "c": 141.73,
+          "v": 8340500
         },
         {
           "d": "2026-10-16",
-          "o": 109.96,
-          "h": 110.0,
-          "l": 107.14,
-          "c": 107.39,
-          "v": 15881900
+          "o": 142.69,
+          "h": 146.59,
+          "l": 142.24,
+          "c": 146.51,
+          "v": 7766500
         },
         {
           "d": "2026-10-19",
-          "o": 109.24,
-          "h": 109.47,
-          "l": 106.41,
-          "c": 106.5,
-          "v": 14181300
+          "o": 145.73,
+          "h": 146.7,
+          "l": 144.27,
+          "c": 145.24,
+          "v": 4342300
         },
         {
           "d": "2026-10-20",
-          "o": 106.11,
-          "h": 107.06,
-          "l": 105.3,
-          "c": 106.71,
-          "v": 10762600
+          "o": 147.15,
+          "h": 147.15,
+          "l": 142.8,
+          "c": 145.95,
+          "v": 5316600
         },
         {
           "d": "2026-10-21",
-          "o": 107.23,
-          "h": 107.9,
-          "l": 106.69,
-          "c": 107.26,
-          "v": 11474100
+          "o": 145.61,
+          "h": 147.42,
+          "l": 143.94,
+          "c": 145.67,
+          "v": 6294700
         },
         {
           "d": "2026-10-22",
-          "o": 106.77,
-          "h": 106.77,
-          "l": 103.58,
-          "c": 104.89,
-          "v": 18569500
+          "o": 146.85,
+          "h": 147.55,
+          "l": 143.31,
+          "c": 145.63,
+          "v": 5575200
         },
         {
           "d": "2026-10-23",
-          "o": 104.32,
-          "h": 106.96,
-          "l": 104.04,
-          "c": 106.5,
-          "v": 13560400
+          "o": 147.11,
+          "h": 152.77,
+          "l": 146.11,
+          "c": 150.8,
+          "v": 7253200
         },
         {
           "d": "2026-10-26",
-          "o": 108.15,
-          "h": 111.01,
-          "l": 107.5,
-          "c": 110.24,
-          "v": 20455000
+          "o": 149.24,
+          "h": 152.0,
+          "l": 149.24,
+          "c": 151.37,
+          "v": 5278300
         },
         {
           "d": "2026-10-27",
-          "o": 110.91,
-          "h": 112.7,
-          "l": 110.28,
-          "c": 111.38,
-          "v": 14153400
+          "o": 150.23,
+          "h": 151.56,
+          "l": 147.47,
+          "c": 147.96,
+          "v": 5696100
         },
         {
           "d": "2026-10-28",
-          "o": 111.95,
-          "h": 112.12,
-          "l": 109.44,
-          "c": 110.29,
-          "v": 11959900
+          "o": 148.79,
+          "h": 150.44,
+          "l": 148.23,
+          "c": 149.06,
+          "v": 5425300
         },
         {
           "d": "2026-10-29",
-          "o": 110.67,
-          "h": 111.1,
-          "l": 108.28,
-          "c": 108.59,
-          "v": 13562100
+          "o": 149.91,
+          "h": 150.58,
+          "l": 148.36,
+          "c": 150.03,
+          "v": 5130700
         },
         {
           "d": "2026-10-30",
-          "o": 108.77,
-          "h": 108.77,
-          "l": 103.14,
-          "c": 104.51,
-          "v": 24702900
+          "o": 152.48,
+          "h": 154.28,
+          "l": 151.28,
+          "c": 154.03,
+          "v": 7030500
         },
         {
           "d": "2026-11-02",
-          "o": 105.42,
-          "h": 105.42,
-          "l": 101.41,
-          "c": 101.61,
-          "v": 26009700
+          "o": 151.76,
+          "h": 152.6,
+          "l": 146.54,
+          "c": 146.84,
+          "v": 9208900
         },
         {
           "d": "2026-11-03",
-          "o": 101.96,
-          "h": 103.92,
-          "l": 101.7,
-          "c": 102.97,
-          "v": 20143200
+          "o": 145.18,
+          "h": 146.9,
+          "l": 143.6,
+          "c": 144.4,
+          "v": 9274400
         },
         {
           "d": "2026-11-04",
-          "o": 104.08,
-          "h": 105.08,
-          "l": 101.82,
-          "c": 103.61,
-          "v": 29518000
+          "o": 143.28,
+          "h": 143.28,
+          "l": 134.72,
+          "c": 136.94,
+          "v": 11371700
         },
         {
           "d": "2026-11-05",
-          "o": 100.21,
-          "h": 102.14,
-          "l": 95.43,
-          "c": 95.72,
-          "v": 37459200
+          "o": 139.72,
+          "h": 140.79,
+          "l": 135.34,
+          "c": 135.46,
+          "v": 9227400
         },
         {
           "d": "2026-11-06",
-          "o": 96.63,
-          "h": 97.52,
-          "l": 93.35,
-          "c": 93.85,
-          "v": 23092400
+          "o": 135.13,
+          "h": 138.39,
+          "l": 134.19,
+          "c": 136.27,
+          "v": 7656200
         },
         {
           "d": "2026-11-09",
-          "o": 95.5,
-          "h": 99.38,
-          "l": 94.97,
-          "c": 98.65,
-          "v": 20355800
+          "o": 134.2,
+          "h": 136.6,
+          "l": 133.4,
+          "c": 134.47,
+          "v": 10566400
         },
         {
           "d": "2026-11-10",
-          "o": 97.33,
-          "h": 99.0,
-          "l": 96.42,
-          "c": 98.15,
-          "v": 17764000
+          "o": 132.97,
+          "h": 136.29,
+          "l": 131.12,
+          "c": 135.59,
+          "v": 9144600
         },
         {
           "d": "2026-11-11",
-          "o": 99.77,
-          "h": 102.3,
-          "l": 99.63,
-          "c": 100.76,
-          "v": 19113100
+          "o": 136.43,
+          "h": 137.94,
+          "l": 135.43,
+          "c": 137.86,
+          "v": 5000100
         },
         {
           "d": "2026-11-12",
-          "o": 99.61,
-          "h": 103.18,
-          "l": 99.37,
-          "c": 102.01,
-          "v": 26714000
+          "o": 138.65,
+          "h": 140.91,
+          "l": 137.38,
+          "c": 140.06,
+          "v": 4676000
         },
         {
           "d": "2026-11-13",
-          "o": 100.47,
-          "h": 100.75,
-          "l": 95.26,
-          "c": 95.64,
-          "v": 28656500
+          "o": 141.6,
+          "h": 142.58,
+          "l": 140.49,
+          "c": 142.28,
+          "v": 5869100
         },
         {
           "d": "2026-11-16",
-          "o": 94.49,
-          "h": 96.22,
-          "l": 93.9,
-          "c": 94.52,
-          "v": 20244800
+          "o": 140.11,
+          "h": 141.24,
+          "l": 138.83,
+          "c": 140.52,
+          "v": 9387600
         },
         {
           "d": "2026-11-17",
-          "o": 96.81,
-          "h": 96.97,
-          "l": 93.66,
-          "c": 95.11,
-          "v": 19507900
+          "o": 141.13,
+          "h": 143.55,
+          "l": 139.22,
+          "c": 139.48,
+          "v": 7825600
         },
         {
           "d": "2026-11-18",
-          "o": 95.77,
-          "h": 97.83,
-          "l": 94.22,
-          "c": 97.18,
-          "v": 21150000
+          "o": 138.92,
+          "h": 139.84,
+          "l": 134.15,
+          "c": 134.4,
+          "v": 7770400
         },
         {
           "d": "2026-11-19",
-          "o": 99.26,
-          "h": 99.26,
-          "l": 94.38,
-          "c": 94.7,
-          "v": 19329400
+          "o": 135.25,
+          "h": 136.15,
+          "l": 133.4,
+          "c": 134.99,
+          "v": 4969800
         },
         {
           "d": "2026-11-20",
-          "o": 93.75,
-          "h": 95.17,
-          "l": 89.99,
-          "c": 90.64,
-          "v": 31486900
+          "o": 135.21,
+          "h": 137.73,
+          "l": 134.41,
+          "c": 136.12,
+          "v": 8467500
         },
         {
           "d": "2026-11-23",
-          "o": 96.7,
-          "h": 97.24,
-          "l": 94.61,
-          "c": 96.8,
-          "v": 27468500
+          "o": 134.61,
+          "h": 135.79,
+          "l": 131.76,
+          "c": 132.19,
+          "v": 7563500
         },
         {
           "d": "2026-11-24",
-          "o": 95.7,
-          "h": 96.0,
-          "l": 92.67,
-          "c": 93.99,
-          "v": 22790500
+          "o": 132.75,
+          "h": 135.69,
+          "l": 132.41,
+          "c": 134.64,
+          "v": 5723100
         },
         {
           "d": "2026-11-25",
-          "o": 91.2,
-          "h": 94.46,
-          "l": 91.03,
-          "c": 94.2,
-          "v": 18532700
+          "o": 133.95,
+          "h": 136.38,
+          "l": 133.0,
+          "c": 135.02,
+          "v": 5852900
         },
         {
           "d": "2026-11-27",
-          "o": 96.87,
-          "h": 97.1,
-          "l": 95.3,
-          "c": 97.04,
-          "v": 8646900
+          "o": 136.37,
+          "h": 138.45,
+          "l": 135.73,
+          "c": 136.8,
+          "v": 3098100
         },
         {
           "d": "2026-11-30",
-          "o": 97.93,
-          "h": 98.5,
-          "l": 96.94,
-          "c": 98.13,
-          "v": 39160500
+          "o": 138.22,
+          "h": 139.79,
+          "l": 138.22,
+          "c": 138.48,
+          "v": 9176900
         },
         {
           "d": "2026-12-01",
-          "o": 99.24,
-          "h": 102.01,
-          "l": 98.75,
-          "c": 101.68,
-          "v": 25111900
+          "o": 141.0,
+          "h": 142.26,
+          "l": 139.71,
+          "c": 140.0,
+          "v": 6350700
         },
         {
           "d": "2026-12-02",
-          "o": 101.2,
-          "h": 101.95,
-          "l": 100.63,
-          "c": 101.44,
-          "v": 17599600
+          "o": 141.36,
+          "h": 142.8,
+          "l": 139.81,
+          "c": 140.68,
+          "v": 6145400
         },
         {
           "d": "2026-12-03",
-          "o": 106.41,
-          "h": 111.72,
-          "l": 104.93,
-          "c": 109.06,
-          "v": 34209200
+          "o": 137.51,
+          "h": 139.86,
+          "l": 137.36,
+          "c": 137.51,
+          "v": 5483600
+        },
+        {
+          "d": "2026-12-04",
+          "o": 138.01,
+          "h": 138.33,
+          "l": 136.53,
+          "c": 137.12,
+          "v": 1438482
         }
       ],
       "governance": {
         "score": 3,
         "max_score": 5,
         "label": "SOLID / WATCH",
-        "cash_conversion": 1.07,
-        "roe_pct": 30.4,
-        "share_chg_pct": -0.35,
-        "sbc_fcf_pct": 30.0,
-        "insider_own_pct": 0.08,
-        "net_insider_buys": -14,
-        "overall_risk": 2,
-        "board_risk": 6,
-        "audit_risk": 6,
-        "comp_risk": 6,
+        "cash_conversion": 2.48,
+        "roe_pct": 17.7,
+        "share_chg_pct": -3.97,
+        "sbc_fcf_pct": null,
+        "insider_own_pct": 0.1,
+        "net_insider_buys": -9,
+        "overall_risk": 7,
+        "board_risk": 5,
+        "audit_risk": 9,
+        "comp_risk": 3,
         "flags": [
-          "High SBC/FCF (30.0%)",
-          "Heavy insider selling (-14 net)"
+          "Heavy insider selling (-9 net)"
         ]
       },
       "options_chain": {
         "expiry": "2027-01-15",
         "dte": 42,
         "call": {
-          "strike": 110.0,
-          "bid": 4.65,
-          "ask": 5.05,
-          "mid": 4.85,
-          "iv_pct": 36.7,
-          "oi": 7678
+          "strike": 140.0,
+          "bid": 4.15,
+          "ask": 4.35,
+          "mid": 4.25,
+          "iv_pct": 29.8,
+          "oi": 3543
         },
         "put": {
-          "strike": 105.0,
-          "bid": 2.95,
-          "ask": 3.55,
-          "mid": 3.25,
-          "iv_pct": 36.4,
-          "oi": 6798
+          "strike": 135.0,
+          "bid": 4.0,
+          "ask": 4.1,
+          "mid": 4.05,
+          "iv_pct": 27.4,
+          "oi": 2520
         }
       },
-      "wyckoff10_score": 9,
-      "first_seen_utc": "2026-12-03",
-      "days_on_list": 2
+      "signals": {
+        "value": {
+          "signal": "HOLD",
+          "reason": "MoS -15.6% \u2022 F-Score 7/9"
+        },
+        "technical": {
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Above 200-SMA"
+        }
+      },
+      "wyckoff10_score": 8,
+      "first_seen_utc": "2026-12-04",
+      "days_on_list": 1
     },
     {
       "ticker": "CNQ.TO",
       "name": "CDN NATURAL RES",
       "currency": "CAD",
       "sector": "Energy",
-      "price": 67.19,
-      "chg_pct": -1.22,
+      "price": 66.71,
+      "chg_pct": -0.71,
       "dividend": {
         "is_payer": true,
         "yield_pct": 3.72,
@@ -6712,7 +6794,7 @@
       "valuation": {
         "model": "Cyclical Normalized EV/EBITDA",
         "intrinsic_value": 84.75,
-        "margin_of_safety_pct": 20.7,
+        "margin_of_safety_pct": 21.3,
         "moody_stability": "CYCLICAL (18.6%\u201325.6% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -6725,30 +6807,22 @@
         "roe_pct": 32.4
       },
       "technicals": {
-        "sma50": 70.23,
-        "sma200": 65.69,
-        "rsi2": 38.2,
-        "rsi14": 46.1,
-        "atr14": 1.73,
+        "sma50": 70.21,
+        "sma200": 65.73,
+        "rsi2": 22.3,
+        "rsi14": 44.3,
+        "atr14": 1.63,
         "high_52w": 78.6,
         "low_52w": 41.68,
         "darvas_high": 70.99,
         "darvas_low": 62.58,
         "volume_poc": 67.06,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.05,
+        "wyckoff_vol_ratio": 1.09,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-28",
-          "o": 63.06,
-          "h": 63.94,
-          "l": 62.2,
-          "c": 62.43,
-          "v": 5318300
-        },
         {
           "d": "2026-07-29",
           "o": 64.17,
@@ -7459,7 +7533,15 @@
           "h": 68.12,
           "l": 67.1,
           "c": 67.19,
-          "v": 27551446
+          "v": 27551500
+        },
+        {
+          "d": "2026-12-04",
+          "o": 67.06,
+          "h": 67.28,
+          "l": 66.24,
+          "c": 66.71,
+          "v": 1657036
         }
       ],
       "governance": {
@@ -7479,6 +7561,16 @@
         "flags": []
       },
       "options_chain": null,
+      "signals": {
+        "value": {
+          "signal": "BUY",
+          "reason": "MoS +21.3% \u2022 F-Score 7/9"
+        },
+        "technical": {
+          "signal": "BUY",
+          "reason": "NEUTRAL TAPE \u2022 Above 200-SMA"
+        }
+      },
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-01",
       "days_on_list": 4
@@ -7488,8 +7580,8 @@
       "name": "ALIMENTATION COUCHE-TARD INC",
       "currency": "CAD",
       "sector": "Consumer Cyclical",
-      "price": 83.3,
-      "chg_pct": -1.37,
+      "price": 84.67,
+      "chg_pct": 1.64,
       "dividend": {
         "is_payer": true,
         "yield_pct": 1.13,
@@ -7505,7 +7597,7 @@
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 4.36,
+        "altman_z": 4.39,
         "interest_coverage": 6.75,
         "piotroski_f": 7,
         "beneish_flag": false,
@@ -7518,12 +7610,12 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 149.55,
-        "margin_of_safety_pct": 44.3,
+        "intrinsic_value": 150.9,
+        "margin_of_safety_pct": 43.9,
         "moody_stability": "STEADY (5.5% OpM \u2022 OpRatio 94.5%)",
         "buffett_score": 86,
         "fisher_score": 94,
-        "greenblatt_score": 57,
+        "greenblatt_score": 56,
         "canslim_score": 23,
         "canslim_c_pass": false,
         "canslim_a_pass": true,
@@ -7532,10 +7624,10 @@
         "roe_pct": 19.2
       },
       "technicals": {
-        "sma50": 81.73,
+        "sma50": 81.85,
         "sma200": 82.93,
-        "rsi2": 8.7,
-        "rsi14": 49.7,
+        "rsi2": 67.1,
+        "rsi14": 54.6,
         "atr14": 2.32,
         "high_52w": 95.15,
         "low_52w": 70.48,
@@ -7543,19 +7635,11 @@
         "darvas_low": 79.92,
         "volume_poc": 83.33,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.92,
-        "track_a": "BUY PULLBACK",
+        "wyckoff_vol_ratio": 0.88,
+        "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
-        {
-          "d": "2026-07-28",
-          "o": 90.55,
-          "h": 92.83,
-          "l": 90.5,
-          "c": 91.93,
-          "v": 1938800
-        },
         {
           "d": "2026-07-29",
           "o": 91.85,
@@ -8266,7 +8350,15 @@
           "h": 84.09,
           "l": 82.8,
           "c": 83.3,
-          "v": 1151739
+          "v": 1160600
+        },
+        {
+          "d": "2026-12-04",
+          "o": 84.0,
+          "h": 84.84,
+          "l": 83.26,
+          "c": 84.67,
+          "v": 400566
         }
       ],
       "governance": {
@@ -8288,34 +8380,44 @@
         ]
       },
       "options_chain": null,
-      "wyckoff10_score": 9,
+      "signals": {
+        "value": {
+          "signal": "BUY",
+          "reason": "MoS +43.9% \u2022 F-Score 7/9"
+        },
+        "technical": {
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Above 200-SMA"
+        }
+      },
+      "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-02",
       "days_on_list": 3
     },
     {
-      "ticker": "MRU.TO",
-      "name": "METRO INC",
+      "ticker": "H.TO",
+      "name": "HYDRO ONE LIMITED",
       "currency": "CAD",
-      "sector": "Consumer Defensive",
-      "price": 94.72,
-      "chg_pct": -0.6,
+      "sector": "Utilities",
+      "price": 58.7,
+      "chg_pct": 1.47,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 1.72,
-        "annual_rate": 1.63,
-        "payout_ratio": 38.1,
-        "ex_div_date": "2026-10-22",
-        "days_to_ex_div": -43
+        "yield_pct": 2.44,
+        "annual_rate": 1.41,
+        "payout_ratio": 31.4,
+        "ex_div_date": "2026-12-09",
+        "days_to_ex_div": 5
       },
       "catalysts": {
-        "earnings_date": "2026-11-18",
-        "days_to_earnings": -16
+        "earnings_date": "2026-11-10",
+        "days_to_earnings": -24
       },
       "safety": {
         "passed": true,
         "issues": [],
-        "altman_z": 3.91,
-        "interest_coverage": 8.16,
+        "altman_z": null,
+        "interest_coverage": 3.33,
         "piotroski_f": 6,
         "beneish_flag": false,
         "sec_audit": {
@@ -8327,777 +8429,787 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 79.33,
-        "margin_of_safety_pct": -19.4,
-        "moody_stability": "STEADY (6.5% OpM \u2022 OpRatio 93.5%)",
-        "buffett_score": 67,
-        "fisher_score": 41,
-        "greenblatt_score": 49,
-        "canslim_score": 15,
+        "intrinsic_value": 60.69,
+        "margin_of_safety_pct": 3.3,
+        "moody_stability": "STEADY (25.6% OpM \u2022 OpRatio 74.4%)",
+        "buffett_score": 72,
+        "fisher_score": 68,
+        "greenblatt_score": 44,
+        "canslim_score": 13,
         "canslim_c_pass": false,
         "canslim_a_pass": false,
-        "q_eps_growth": -7.0,
-        "ann_eps_growth": -3.2,
-        "roe_pct": 12.7
+        "q_eps_growth": -1.9,
+        "ann_eps_growth": -2.9,
+        "roe_pct": 10.9
       },
       "technicals": {
-        "sma50": 95.43,
-        "sma200": 92.86,
-        "rsi2": 24.3,
-        "rsi14": 41.2,
-        "atr14": 2.01,
-        "high_52w": 101.62,
-        "low_52w": 86.63,
-        "darvas_high": 101.62,
-        "darvas_low": 93.71,
-        "volume_poc": 90.07,
+        "sma50": 54.82,
+        "sma200": 56.53,
+        "rsi2": 94.9,
+        "rsi14": 67.0,
+        "atr14": 0.88,
+        "high_52w": 60.57,
+        "low_52w": 50.14,
+        "darvas_high": 59.07,
+        "darvas_low": 55.97,
+        "volume_poc": 56.88,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.15,
+        "wyckoff_vol_ratio": 0.6,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
         {
-          "d": "2026-07-28",
-          "o": 93.89,
-          "h": 95.5,
-          "l": 93.75,
-          "c": 94.82,
-          "v": 589300
-        },
-        {
           "d": "2026-07-29",
-          "o": 94.79,
-          "h": 95.92,
-          "l": 94.74,
-          "c": 95.36,
-          "v": 323200
+          "o": 59.54,
+          "h": 59.62,
+          "l": 58.29,
+          "c": 58.71,
+          "v": 1248700
         },
         {
           "d": "2026-07-30",
-          "o": 94.74,
-          "h": 95.0,
-          "l": 92.6,
-          "c": 93.71,
-          "v": 401300
+          "o": 58.58,
+          "h": 58.64,
+          "l": 57.87,
+          "c": 58.26,
+          "v": 749600
         },
         {
           "d": "2026-07-31",
-          "o": 93.25,
-          "h": 94.58,
-          "l": 92.95,
-          "c": 93.18,
-          "v": 324900
+          "o": 58.16,
+          "h": 59.09,
+          "l": 57.94,
+          "c": 58.4,
+          "v": 1166000
         },
         {
           "d": "2026-08-04",
-          "o": 93.23,
-          "h": 94.0,
-          "l": 92.08,
-          "c": 92.78,
-          "v": 550000
+          "o": 58.2,
+          "h": 58.35,
+          "l": 57.51,
+          "c": 57.98,
+          "v": 1065200
         },
         {
           "d": "2026-08-05",
-          "o": 93.43,
-          "h": 93.59,
-          "l": 91.14,
-          "c": 91.64,
-          "v": 488500
+          "o": 58.04,
+          "h": 58.05,
+          "l": 56.97,
+          "c": 57.08,
+          "v": 887400
         },
         {
           "d": "2026-08-06",
-          "o": 92.13,
-          "h": 92.13,
-          "l": 89.84,
-          "c": 90.31,
-          "v": 613700
+          "o": 57.55,
+          "h": 57.65,
+          "l": 55.92,
+          "c": 56.42,
+          "v": 1223800
         },
         {
           "d": "2026-08-07",
-          "o": 89.94,
-          "h": 90.9,
-          "l": 89.4,
-          "c": 90.35,
-          "v": 861000
+          "o": 56.43,
+          "h": 56.6,
+          "l": 56.0,
+          "c": 56.54,
+          "v": 1179300
         },
         {
           "d": "2026-08-10",
-          "o": 90.33,
-          "h": 90.35,
-          "l": 89.65,
-          "c": 89.81,
-          "v": 1135100
+          "o": 56.63,
+          "h": 56.7,
+          "l": 54.8,
+          "c": 54.83,
+          "v": 1907300
         },
         {
           "d": "2026-08-11",
-          "o": 89.87,
-          "h": 90.37,
-          "l": 89.57,
-          "c": 89.78,
-          "v": 601600
+          "o": 54.92,
+          "h": 56.21,
+          "l": 54.9,
+          "c": 56.0,
+          "v": 1828700
         },
         {
           "d": "2026-08-12",
-          "o": 89.0,
-          "h": 91.27,
-          "l": 87.85,
-          "c": 89.98,
-          "v": 848400
+          "o": 56.69,
+          "h": 57.38,
+          "l": 55.87,
+          "c": 56.75,
+          "v": 1331500
         },
         {
           "d": "2026-08-13",
-          "o": 90.43,
-          "h": 91.24,
-          "l": 89.19,
-          "c": 89.49,
-          "v": 637000
+          "o": 57.14,
+          "h": 57.66,
+          "l": 56.33,
+          "c": 56.45,
+          "v": 1456400
         },
         {
           "d": "2026-08-14",
-          "o": 89.47,
-          "h": 89.74,
-          "l": 88.02,
-          "c": 88.05,
-          "v": 750300
+          "o": 56.43,
+          "h": 56.56,
+          "l": 56.05,
+          "c": 56.42,
+          "v": 795300
         },
         {
           "d": "2026-08-17",
-          "o": 87.9,
-          "h": 87.96,
-          "l": 86.9,
-          "c": 87.9,
-          "v": 672600
+          "o": 56.33,
+          "h": 56.66,
+          "l": 55.4,
+          "c": 55.44,
+          "v": 1609800
         },
         {
           "d": "2026-08-18",
-          "o": 88.0,
-          "h": 88.66,
-          "l": 87.58,
-          "c": 87.61,
-          "v": 566900
+          "o": 55.64,
+          "h": 56.12,
+          "l": 55.63,
+          "c": 55.82,
+          "v": 1092400
         },
         {
           "d": "2026-08-19",
-          "o": 87.5,
-          "h": 89.43,
-          "l": 87.2,
-          "c": 89.31,
-          "v": 697000
+          "o": 55.83,
+          "h": 55.83,
+          "l": 54.71,
+          "c": 55.06,
+          "v": 1392700
         },
         {
           "d": "2026-08-20",
-          "o": 89.0,
-          "h": 89.92,
-          "l": 88.95,
-          "c": 89.71,
-          "v": 775800
+          "o": 54.89,
+          "h": 55.24,
+          "l": 54.62,
+          "c": 55.1,
+          "v": 852700
         },
         {
           "d": "2026-08-21",
-          "o": 89.62,
-          "h": 89.89,
-          "l": 89.04,
-          "c": 89.4,
-          "v": 798500
+          "o": 55.13,
+          "h": 55.13,
+          "l": 53.16,
+          "c": 53.25,
+          "v": 1804100
         },
         {
           "d": "2026-08-24",
-          "o": 89.66,
-          "h": 90.64,
-          "l": 89.02,
-          "c": 90.21,
-          "v": 271600
+          "o": 53.17,
+          "h": 53.6,
+          "l": 52.97,
+          "c": 53.4,
+          "v": 1783900
         },
         {
           "d": "2026-08-25",
-          "o": 90.02,
-          "h": 90.25,
-          "l": 89.67,
-          "c": 89.96,
-          "v": 502600
+          "o": 53.5,
+          "h": 53.89,
+          "l": 53.25,
+          "c": 53.47,
+          "v": 789900
         },
         {
           "d": "2026-08-26",
-          "o": 89.96,
-          "h": 90.34,
-          "l": 89.47,
-          "c": 90.21,
-          "v": 360900
+          "o": 53.4,
+          "h": 53.92,
+          "l": 53.4,
+          "c": 53.55,
+          "v": 689400
         },
         {
           "d": "2026-08-27",
-          "o": 90.1,
-          "h": 90.1,
-          "l": 88.89,
-          "c": 89.01,
-          "v": 859600
+          "o": 53.3,
+          "h": 53.34,
+          "l": 52.58,
+          "c": 52.99,
+          "v": 1143000
         },
         {
           "d": "2026-08-28",
-          "o": 89.13,
-          "h": 89.59,
-          "l": 88.08,
-          "c": 88.26,
-          "v": 281900
+          "o": 53.03,
+          "h": 53.31,
+          "l": 52.79,
+          "c": 53.21,
+          "v": 2078000
         },
         {
           "d": "2026-08-31",
-          "o": 88.0,
-          "h": 88.48,
-          "l": 87.39,
-          "c": 88.02,
-          "v": 740900
+          "o": 52.75,
+          "h": 53.36,
+          "l": 52.74,
+          "c": 53.36,
+          "v": 2716600
         },
         {
           "d": "2026-09-01",
-          "o": 88.33,
-          "h": 89.5,
-          "l": 88.14,
-          "c": 88.58,
-          "v": 347200
+          "o": 53.45,
+          "h": 53.55,
+          "l": 52.87,
+          "c": 53.16,
+          "v": 1345400
         },
         {
           "d": "2026-09-02",
-          "o": 88.74,
-          "h": 89.03,
-          "l": 88.0,
-          "c": 88.82,
-          "v": 521500
+          "o": 53.05,
+          "h": 53.09,
+          "l": 52.18,
+          "c": 52.64,
+          "v": 4313900
         },
         {
           "d": "2026-09-03",
-          "o": 88.7,
-          "h": 89.86,
-          "l": 88.66,
-          "c": 89.69,
-          "v": 527900
+          "o": 52.67,
+          "h": 53.07,
+          "l": 52.52,
+          "c": 52.91,
+          "v": 1649900
         },
         {
           "d": "2026-09-04",
-          "o": 89.6,
-          "h": 90.68,
-          "l": 89.55,
-          "c": 90.05,
-          "v": 260400
+          "o": 53.51,
+          "h": 53.52,
+          "l": 52.92,
+          "c": 53.11,
+          "v": 3854300
         },
         {
           "d": "2026-09-08",
-          "o": 89.75,
-          "h": 90.2,
-          "l": 89.15,
-          "c": 90.1,
-          "v": 652900
+          "o": 52.98,
+          "h": 53.69,
+          "l": 52.82,
+          "c": 53.38,
+          "v": 1659900
         },
         {
           "d": "2026-09-09",
-          "o": 89.88,
-          "h": 90.49,
-          "l": 89.15,
-          "c": 90.15,
-          "v": 1108600
+          "o": 53.19,
+          "h": 53.28,
+          "l": 52.47,
+          "c": 52.73,
+          "v": 3814800
         },
         {
           "d": "2026-09-10",
-          "o": 90.24,
-          "h": 90.45,
-          "l": 87.63,
-          "c": 88.64,
-          "v": 1547500
+          "o": 52.82,
+          "h": 52.82,
+          "l": 51.58,
+          "c": 51.7,
+          "v": 1535400
         },
         {
           "d": "2026-09-11",
-          "o": 88.88,
-          "h": 89.09,
-          "l": 88.07,
-          "c": 88.16,
-          "v": 629100
+          "o": 51.89,
+          "h": 51.89,
+          "l": 50.91,
+          "c": 50.97,
+          "v": 1234200
         },
         {
           "d": "2026-09-14",
-          "o": 88.75,
-          "h": 91.86,
-          "l": 88.75,
-          "c": 91.55,
-          "v": 839100
+          "o": 50.15,
+          "h": 51.58,
+          "l": 50.14,
+          "c": 51.13,
+          "v": 3978900
         },
         {
           "d": "2026-09-15",
-          "o": 91.1,
-          "h": 91.59,
-          "l": 89.58,
-          "c": 89.84,
-          "v": 592600
+          "o": 51.14,
+          "h": 51.18,
+          "l": 50.58,
+          "c": 50.64,
+          "v": 1228600
         },
         {
           "d": "2026-09-16",
-          "o": 89.96,
-          "h": 91.61,
-          "l": 89.96,
-          "c": 91.4,
-          "v": 377600
+          "o": 50.77,
+          "h": 51.7,
+          "l": 50.74,
+          "c": 51.64,
+          "v": 1605700
         },
         {
           "d": "2026-09-17",
-          "o": 91.48,
-          "h": 92.1,
-          "l": 91.27,
-          "c": 91.8,
-          "v": 928200
+          "o": 51.64,
+          "h": 52.42,
+          "l": 51.64,
+          "c": 51.96,
+          "v": 1042400
         },
         {
           "d": "2026-09-18",
-          "o": 91.48,
-          "h": 91.67,
-          "l": 90.97,
-          "c": 91.46,
-          "v": 2572700
+          "o": 51.58,
+          "h": 51.95,
+          "l": 51.51,
+          "c": 51.9,
+          "v": 4020400
         },
         {
           "d": "2026-09-21",
-          "o": 91.25,
-          "h": 92.03,
-          "l": 91.0,
-          "c": 91.44,
-          "v": 447100
+          "o": 51.94,
+          "h": 52.14,
+          "l": 51.18,
+          "c": 51.25,
+          "v": 1990900
         },
         {
           "d": "2026-09-22",
-          "o": 91.96,
-          "h": 93.17,
-          "l": 91.62,
-          "c": 91.62,
-          "v": 660500
+          "o": 51.28,
+          "h": 51.74,
+          "l": 51.04,
+          "c": 51.61,
+          "v": 1775800
         },
         {
           "d": "2026-09-23",
-          "o": 91.54,
-          "h": 91.64,
-          "l": 90.18,
-          "c": 90.2,
-          "v": 693100
+          "o": 51.33,
+          "h": 51.6,
+          "l": 50.66,
+          "c": 51.14,
+          "v": 959400
         },
         {
           "d": "2026-09-24",
-          "o": 90.39,
-          "h": 91.12,
-          "l": 89.47,
-          "c": 89.69,
-          "v": 919400
+          "o": 51.15,
+          "h": 51.21,
+          "l": 50.75,
+          "c": 50.95,
+          "v": 1549000
         },
         {
           "d": "2026-09-25",
-          "o": 89.7,
-          "h": 90.9,
-          "l": 89.69,
-          "c": 90.6,
-          "v": 402100
+          "o": 50.95,
+          "h": 51.06,
+          "l": 50.55,
+          "c": 50.83,
+          "v": 1284100
         },
         {
           "d": "2026-09-28",
-          "o": 90.59,
-          "h": 91.09,
-          "l": 89.99,
-          "c": 90.51,
-          "v": 1025000
+          "o": 50.93,
+          "h": 51.19,
+          "l": 50.28,
+          "c": 50.86,
+          "v": 980900
         },
         {
           "d": "2026-09-29",
-          "o": 91.5,
-          "h": 91.5,
-          "l": 89.67,
-          "c": 90.53,
-          "v": 537800
+          "o": 50.75,
+          "h": 51.14,
+          "l": 50.42,
+          "c": 51.06,
+          "v": 1416200
         },
         {
           "d": "2026-09-30",
-          "o": 91.1,
-          "h": 91.1,
-          "l": 89.95,
-          "c": 89.95,
-          "v": 536400
+          "o": 51.16,
+          "h": 51.36,
+          "l": 50.66,
+          "c": 50.71,
+          "v": 1156500
         },
         {
           "d": "2026-10-01",
-          "o": 90.28,
-          "h": 90.32,
-          "l": 89.1,
-          "c": 89.78,
-          "v": 462800
+          "o": 50.67,
+          "h": 51.09,
+          "l": 50.33,
+          "c": 51.05,
+          "v": 865300
         },
         {
           "d": "2026-10-02",
-          "o": 89.82,
-          "h": 90.12,
-          "l": 88.88,
-          "c": 89.09,
-          "v": 861300
+          "o": 51.22,
+          "h": 51.67,
+          "l": 50.6,
+          "c": 50.83,
+          "v": 1555600
         },
         {
           "d": "2026-10-05",
-          "o": 88.8,
-          "h": 89.85,
-          "l": 88.65,
-          "c": 89.65,
-          "v": 341200
+          "o": 50.88,
+          "h": 51.14,
+          "l": 50.59,
+          "c": 50.93,
+          "v": 1202000
         },
         {
           "d": "2026-10-06",
-          "o": 89.68,
-          "h": 89.82,
-          "l": 88.61,
-          "c": 88.98,
-          "v": 574600
+          "o": 50.96,
+          "h": 51.28,
+          "l": 50.64,
+          "c": 51.26,
+          "v": 1502400
         },
         {
           "d": "2026-10-07",
-          "o": 88.91,
-          "h": 90.78,
-          "l": 88.83,
-          "c": 89.51,
-          "v": 517900
+          "o": 51.22,
+          "h": 51.43,
+          "l": 50.59,
+          "c": 50.83,
+          "v": 1331900
         },
         {
           "d": "2026-10-08",
-          "o": 89.46,
-          "h": 91.42,
-          "l": 89.46,
-          "c": 90.72,
-          "v": 306500
+          "o": 50.93,
+          "h": 51.41,
+          "l": 50.5,
+          "c": 50.89,
+          "v": 1865000
         },
         {
           "d": "2026-10-09",
-          "o": 90.68,
-          "h": 91.02,
-          "l": 89.76,
-          "c": 90.38,
-          "v": 453700
+          "o": 50.84,
+          "h": 50.94,
+          "l": 50.4,
+          "c": 50.78,
+          "v": 896900
         },
         {
           "d": "2026-10-13",
-          "o": 91.26,
-          "h": 92.24,
-          "l": 90.91,
-          "c": 91.27,
-          "v": 357300
+          "o": 50.97,
+          "h": 51.53,
+          "l": 50.58,
+          "c": 51.46,
+          "v": 1562100
         },
         {
           "d": "2026-10-14",
-          "o": 91.7,
-          "h": 93.13,
-          "l": 91.5,
-          "c": 92.83,
-          "v": 538200
+          "o": 51.42,
+          "h": 52.27,
+          "l": 51.23,
+          "c": 52.24,
+          "v": 1349500
         },
         {
           "d": "2026-10-15",
-          "o": 93.46,
-          "h": 96.33,
-          "l": 93.46,
-          "c": 95.09,
-          "v": 964000
+          "o": 52.73,
+          "h": 53.56,
+          "l": 52.64,
+          "c": 52.76,
+          "v": 1456300
         },
         {
           "d": "2026-10-16",
-          "o": 95.44,
-          "h": 97.3,
-          "l": 95.07,
-          "c": 97.14,
-          "v": 450100
+          "o": 52.8,
+          "h": 53.65,
+          "l": 52.66,
+          "c": 53.52,
+          "v": 833800
         },
         {
           "d": "2026-10-19",
-          "o": 96.54,
-          "h": 96.63,
-          "l": 95.31,
-          "c": 95.68,
-          "v": 647800
+          "o": 53.33,
+          "h": 53.37,
+          "l": 52.2,
+          "c": 52.55,
+          "v": 944000
         },
         {
           "d": "2026-10-20",
-          "o": 96.04,
-          "h": 97.48,
-          "l": 95.94,
-          "c": 96.03,
-          "v": 477000
+          "o": 52.64,
+          "h": 53.26,
+          "l": 52.64,
+          "c": 52.78,
+          "v": 1426600
         },
         {
           "d": "2026-10-21",
-          "o": 96.05,
-          "h": 96.44,
-          "l": 95.36,
-          "c": 95.87,
-          "v": 625500
+          "o": 52.89,
+          "h": 53.12,
+          "l": 52.65,
+          "c": 52.91,
+          "v": 1061600
         },
         {
           "d": "2026-10-22",
-          "o": 96.42,
-          "h": 98.47,
-          "l": 96.01,
-          "c": 97.93,
-          "v": 712200
+          "o": 53.09,
+          "h": 54.69,
+          "l": 53.09,
+          "c": 54.38,
+          "v": 1817100
         },
         {
           "d": "2026-10-23",
-          "o": 97.88,
-          "h": 97.88,
-          "l": 95.47,
-          "c": 96.33,
-          "v": 1198800
+          "o": 54.31,
+          "h": 54.8,
+          "l": 54.04,
+          "c": 54.45,
+          "v": 1690400
         },
         {
           "d": "2026-10-26",
-          "o": 96.28,
-          "h": 96.59,
-          "l": 95.38,
-          "c": 96.5,
-          "v": 521800
+          "o": 54.28,
+          "h": 54.78,
+          "l": 54.13,
+          "c": 54.43,
+          "v": 1482700
         },
         {
           "d": "2026-10-27",
-          "o": 96.31,
-          "h": 96.31,
-          "l": 95.04,
-          "c": 95.34,
-          "v": 460800
+          "o": 54.32,
+          "h": 54.65,
+          "l": 54.21,
+          "c": 54.56,
+          "v": 1305800
         },
         {
           "d": "2026-10-28",
-          "o": 95.0,
-          "h": 95.77,
-          "l": 94.6,
-          "c": 94.79,
-          "v": 424900
+          "o": 54.49,
+          "h": 54.51,
+          "l": 53.82,
+          "c": 53.91,
+          "v": 1095200
         },
         {
           "d": "2026-10-29",
-          "o": 95.25,
-          "h": 95.63,
-          "l": 94.16,
-          "c": 95.35,
-          "v": 217700
+          "o": 54.15,
+          "h": 55.0,
+          "l": 54.08,
+          "c": 54.74,
+          "v": 754400
         },
         {
           "d": "2026-10-30",
-          "o": 96.04,
-          "h": 97.32,
-          "l": 95.05,
-          "c": 97.04,
-          "v": 595800
+          "o": 55.18,
+          "h": 55.45,
+          "l": 54.76,
+          "c": 55.24,
+          "v": 1234100
         },
         {
           "d": "2026-11-02",
-          "o": 97.05,
-          "h": 99.59,
-          "l": 96.45,
-          "c": 98.25,
-          "v": 747500
+          "o": 55.07,
+          "h": 56.11,
+          "l": 54.82,
+          "c": 55.89,
+          "v": 2165900
         },
         {
           "d": "2026-11-03",
-          "o": 97.77,
-          "h": 98.72,
-          "l": 97.35,
-          "c": 98.18,
-          "v": 518700
+          "o": 55.77,
+          "h": 56.28,
+          "l": 55.34,
+          "c": 56.03,
+          "v": 1002200
         },
         {
           "d": "2026-11-04",
-          "o": 98.83,
-          "h": 100.84,
-          "l": 97.76,
-          "c": 99.96,
-          "v": 531400
+          "o": 56.22,
+          "h": 57.28,
+          "l": 55.98,
+          "c": 57.18,
+          "v": 1310500
         },
         {
           "d": "2026-11-05",
-          "o": 100.47,
-          "h": 100.97,
-          "l": 98.99,
-          "c": 99.47,
-          "v": 968600
+          "o": 57.25,
+          "h": 57.98,
+          "l": 56.91,
+          "c": 57.6,
+          "v": 1290500
         },
         {
           "d": "2026-11-06",
-          "o": 98.8,
-          "h": 99.47,
-          "l": 98.0,
-          "c": 98.61,
-          "v": 532300
+          "o": 57.2,
+          "h": 57.92,
+          "l": 56.74,
+          "c": 57.68,
+          "v": 2054500
         },
         {
           "d": "2026-11-09",
-          "o": 98.63,
-          "h": 98.63,
-          "l": 97.5,
-          "c": 98.2,
-          "v": 314000
+          "o": 57.87,
+          "h": 57.97,
+          "l": 57.05,
+          "c": 57.09,
+          "v": 2371900
         },
         {
           "d": "2026-11-10",
-          "o": 98.34,
-          "h": 99.4,
-          "l": 97.36,
-          "c": 98.55,
-          "v": 445600
+          "o": 56.44,
+          "h": 57.68,
+          "l": 56.19,
+          "c": 57.43,
+          "v": 1410100
         },
         {
           "d": "2026-11-11",
-          "o": 98.23,
-          "h": 98.95,
-          "l": 97.92,
-          "c": 98.49,
-          "v": 831200
+          "o": 57.22,
+          "h": 57.62,
+          "l": 56.93,
+          "c": 57.04,
+          "v": 860600
         },
         {
           "d": "2026-11-12",
-          "o": 98.55,
-          "h": 99.66,
-          "l": 97.9,
-          "c": 98.59,
-          "v": 429600
+          "o": 57.46,
+          "h": 57.64,
+          "l": 56.97,
+          "c": 57.08,
+          "v": 1032800
         },
         {
           "d": "2026-11-13",
-          "o": 98.59,
-          "h": 99.88,
-          "l": 98.58,
-          "c": 99.56,
-          "v": 449700
+          "o": 57.05,
+          "h": 57.78,
+          "l": 56.96,
+          "c": 57.23,
+          "v": 1293200
         },
         {
           "d": "2026-11-16",
-          "o": 100.0,
-          "h": 101.56,
-          "l": 99.81,
-          "c": 101.49,
-          "v": 520700
+          "o": 57.57,
+          "h": 58.05,
+          "l": 57.23,
+          "c": 57.98,
+          "v": 2268200
         },
         {
           "d": "2026-11-17",
-          "o": 100.98,
-          "h": 101.62,
-          "l": 100.14,
-          "c": 100.92,
-          "v": 554200
+          "o": 57.59,
+          "h": 58.15,
+          "l": 57.09,
+          "c": 57.24,
+          "v": 3578900
         },
         {
           "d": "2026-11-18",
-          "o": 100.05,
-          "h": 101.12,
-          "l": 97.57,
-          "c": 97.58,
-          "v": 669600
+          "o": 57.03,
+          "h": 57.28,
+          "l": 56.86,
+          "c": 56.94,
+          "v": 2325900
         },
         {
           "d": "2026-11-19",
-          "o": 96.29,
-          "h": 97.39,
-          "l": 95.47,
-          "c": 96.72,
-          "v": 689900
+          "o": 56.54,
+          "h": 57.0,
+          "l": 56.11,
+          "c": 56.95,
+          "v": 1070000
         },
         {
           "d": "2026-11-20",
-          "o": 96.92,
-          "h": 99.53,
-          "l": 96.92,
-          "c": 98.48,
-          "v": 1015400
+          "o": 57.19,
+          "h": 57.74,
+          "l": 56.81,
+          "c": 57.38,
+          "v": 1881900
         },
         {
           "d": "2026-11-23",
-          "o": 98.18,
-          "h": 98.96,
-          "l": 96.79,
-          "c": 98.27,
-          "v": 684400
+          "o": 56.82,
+          "h": 57.84,
+          "l": 56.32,
+          "c": 57.22,
+          "v": 2521900
         },
         {
           "d": "2026-11-24",
-          "o": 98.91,
-          "h": 99.77,
-          "l": 98.6,
-          "c": 99.41,
-          "v": 624800
+          "o": 57.29,
+          "h": 57.93,
+          "l": 57.1,
+          "c": 57.56,
+          "v": 1774400
         },
         {
           "d": "2026-11-25",
-          "o": 99.77,
-          "h": 99.99,
-          "l": 96.52,
-          "c": 98.5,
-          "v": 1063900
+          "o": 57.78,
+          "h": 57.92,
+          "l": 57.18,
+          "c": 57.76,
+          "v": 1502300
         },
         {
           "d": "2026-11-26",
-          "o": 98.51,
-          "h": 98.64,
-          "l": 97.98,
-          "c": 98.38,
-          "v": 150100
+          "o": 57.62,
+          "h": 57.74,
+          "l": 57.42,
+          "c": 57.56,
+          "v": 291300
         },
         {
           "d": "2026-11-27",
-          "o": 98.21,
-          "h": 98.48,
-          "l": 97.28,
-          "c": 97.38,
-          "v": 261000
+          "o": 57.52,
+          "h": 57.55,
+          "l": 57.1,
+          "c": 57.14,
+          "v": 658500
         },
         {
           "d": "2026-11-30",
-          "o": 97.43,
-          "h": 97.48,
-          "l": 94.81,
-          "c": 95.49,
-          "v": 1052900
+          "o": 57.22,
+          "h": 57.45,
+          "l": 55.97,
+          "c": 56.32,
+          "v": 3595300
         },
         {
           "d": "2026-12-01",
-          "o": 94.98,
-          "h": 95.19,
-          "l": 94.02,
-          "c": 94.6,
-          "v": 473500
+          "o": 56.21,
+          "h": 56.85,
+          "l": 56.09,
+          "c": 56.85,
+          "v": 1684900
         },
         {
           "d": "2026-12-02",
-          "o": 94.65,
-          "h": 95.82,
-          "l": 94.31,
-          "c": 95.29,
-          "v": 400000
+          "o": 57.0,
+          "h": 57.58,
+          "l": 56.89,
+          "c": 57.52,
+          "v": 1519500
         },
         {
           "d": "2026-12-03",
-          "o": 94.8,
-          "h": 95.25,
-          "l": 93.71,
-          "c": 94.72,
-          "v": 237586
+          "o": 57.95,
+          "h": 58.2,
+          "l": 57.29,
+          "c": 57.85,
+          "v": 4877000
+        },
+        {
+          "d": "2026-12-04",
+          "o": 58.73,
+          "h": 59.07,
+          "l": 58.4,
+          "c": 58.7,
+          "v": 4675730
         }
       ],
       "governance": {
-        "score": 5,
+        "score": 4,
         "max_score": 5,
         "label": "TRUSTED STEWARDS",
-        "cash_conversion": 1.77,
-        "roe_pct": 12.7,
-        "share_chg_pct": -3.39,
-        "sbc_fcf_pct": 1.3,
-        "insider_own_pct": 0.16,
-        "net_insider_buys": 1,
-        "overall_risk": 5,
-        "board_risk": 8,
-        "audit_risk": 5,
-        "comp_risk": 1,
+        "cash_conversion": 2.01,
+        "roe_pct": 10.9,
+        "share_chg_pct": 0.06,
+        "sbc_fcf_pct": null,
+        "insider_own_pct": 47.06,
+        "net_insider_buys": 10,
+        "overall_risk": 1,
+        "board_risk": 1,
+        "audit_risk": 6,
+        "comp_risk": 2,
         "flags": []
       },
       "options_chain": null,
+      "signals": {
+        "value": {
+          "signal": "HOLD",
+          "reason": "MoS +3.3% \u2022 F-Score 6/9"
+        },
+        "technical": {
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Above 200-SMA"
+        }
+      },
       "wyckoff10_score": 8,
-      "first_seen_utc": "2026-12-03",
-      "days_on_list": 2
+      "first_seen_utc": "2026-12-04",
+      "days_on_list": 1
     }
   ],
   "last_alerts_sent": []
