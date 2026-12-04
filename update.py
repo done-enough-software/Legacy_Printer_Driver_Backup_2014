@@ -343,6 +343,35 @@ def fetch_option_chain(ticker_sym: str, price: float):
     except Exception:
         return None
 
+def compute_dual_signals(safety_passed: bool, f_score: int, mos: float,
+                       wyckoff_signal: str, price: float, sma50: float,
+                       sma200: float, track_a: str, track_b: str,
+                       regime: str) -> dict:
+    # 1. Value Investing Traffic Light
+    if not safety_passed or f_score <= 3 or mos <= -20.0:
+        val_sig = "SELL"
+    elif mos >= 15.0 and f_score >= 6:
+        val_sig = "BUY"
+    else:
+        val_sig = "HOLD"
+    val_reason = f"MoS {mos:+.1f}% • F-Score {f_score}/9" + ("" if safety_passed else " • Safety Flag")
+
+    # 2. Technical Analysis Traffic Light
+    is_accum = wyckoff_signal.startswith("ACCUMULATION")
+    is_dist = wyckoff_signal.startswith("DISTRIBUTION")
+    if is_dist or (price < sma200 and regime == "BEAR"):
+        tech_sig = "SELL"
+    elif (track_a == "BUY PULLBACK" or track_b == "BREAKOUT BUY" or (is_accum and price >= sma50)) and regime != "BEAR":
+        tech_sig = "BUY"
+    else:
+        tech_sig = "HOLD"
+    tech_reason = f"{wyckoff_signal} • {'Above' if price >= sma200 else 'Below'} 200-SMA"
+
+    return {
+        "value": {"signal": val_sig, "reason": val_reason},
+        "technical": {"signal": tech_sig, "reason": tech_reason},
+    }
+
 
 def analyze_ticker(ticker: str, regime: str):
     tk = yf.Ticker(ticker)
@@ -749,6 +778,9 @@ def analyze_ticker(ticker: str, regime: str):
         "governance": governance,
         "options_chain": fetch_option_chain(ticker, price),
 
+        "signals": compute_dual_signals(safety_passed, f_score, margin_of_safety, wyckoff_signal, price, round(sma50, 2), round(sma200, 2), track_a_signal, track_b_signal, regime),
+
+        
     }
 
 def _send_push(app_id: str, rest_key: str, headings: str, body: str, filters: list):
