@@ -167,6 +167,80 @@ function renderMacro() {
 
 }
 
+function getDualSignals(s) {
+  if (s && s.signals && s.signals.value && s.signals.technical) {
+    return s.signals;
+  }
+  const v = s.valuation || {};
+  const t = s.technicals || {};
+  const saf = s.safety || {};
+  const regime = (telemetry && telemetry.macro && telemetry.macro.regime) || "SIDEWAYS";
+  const px = Number(s.price || 0);
+  const mos = typeof v.margin_of_safety_pct === "number" ? v.margin_of_safety_pct : null;
+  const fScore = typeof saf.piotroski_f === "number" ? saf.piotroski_f : null;
+
+  let valSig = "HOLD";
+  if (!saf.passed || (fScore !== null && fScore <= 3) || (mos !== null && mos <= -20)) {
+    valSig = "SELL";
+  } else if (mos !== null && mos >= 15 && (fScore === null || fScore >= 6)) {
+    valSig = "BUY";
+  }
+  const valReason = `${mos !== null ? `MoS ${mos >= 0 ? "+" : ""}${mos}%` : "Live Quote"} • F: ${fScore ?? "N/A"}/9`;
+
+  const wyck = String(t.wyckoff_signal || "NEUTRAL TAPE");
+  const isAccum = wyck.startsWith("ACCUMULATION");
+  const isDist = wyck.startsWith("DISTRIBUTION");
+  let techSig = "HOLD";
+  if (isDist || (t.sma200 && px < t.sma200 && regime === "BEAR")) {
+    techSig = "SELL";
+  } else if ((t.track_a === "BUY PULLBACK" || t.track_b === "BREAKOUT BUY" || (isAccum && px >= (t.sma50 || 0))) && regime !== "BEAR") {
+    techSig = "BUY";
+  }
+  const techReason = `${wyck} • ${t.sma200 && px >= t.sma200 ? "Above" : "Below"} 200-SMA`;
+
+  return {
+    value: { signal: valSig, reason: valReason },
+    technical: { signal: techSig, reason: techReason }
+  };
+}
+
+function renderDualTrafficLights(s) {
+  const sigs = getDualSignals(s);
+  const palette = {
+    BUY:  { bg: "bg-emerald-950/50", border: "border-emerald-500/60", text: "text-emerald-300" },
+    HOLD: { bg: "bg-amber-950/40",   border: "border-amber-500/50",   text: "text-amber-300" },
+    SELL: { bg: "bg-rose-950/50",    border: "border-rose-500/60",    text: "text-rose-300" }
+  };
+
+  const buildLightBox = (label, item) => {
+    const state = (item?.signal || "HOLD").toUpperCase();
+    const p = palette[state] || palette.HOLD;
+    const bulb = (target, emoji) => {
+      const on = state === target;
+      return `<span class="text-sm transition ${on ? "opacity-100 scale-110" : "opacity-20 grayscale"}">${emoji}</span>`;
+    };
+    return `
+      <div class="rounded-lg border ${p.border} ${p.bg} p-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">${label}</span>
+          <div class="flex items-center gap-1">${bulb("BUY", "🟢")}${bulb("HOLD", "🟡")}${bulb("SELL", "🔴")}</div>
+        </div>
+        <div class="text-sm font-extrabold ${p.text} mt-0.5">${state}</div>
+        <div class="text-[11px] text-slate-300/90 mt-0.5">${item?.reason || ""}</div>
+      </div>
+    `;
+  };
+
+  return `
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+      ${buildLightBox("Value Investing", sigs.value)}
+      ${buildLightBox("Technical Analysis", sigs.technical)}
+    </div>
+  `;
+}
+
+
+
 function buildStockCard(s, isTracked = false) {
   const safeBadge = s.safety.passed
     ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">SAFE</span>`
@@ -200,10 +274,11 @@ function buildStockCard(s, isTracked = false) {
         <span>Div: <strong>${s.dividend.yield_pct}%</strong></span>
         <span>F-Score: <strong>${s.safety.piotroski_f}/9</strong></span>
       </div>
-      <div class="flex justify-between text-[10px] pt-1">
-        <span class="px-2 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">Track A: ${s.technicals.track_a}</span>
-        <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-800">Track B: ${s.technicals.track_b}</span>
+        <div class="flex justify-between text-[10px] pt-1 gap-1.5">
+        <span class="px-2 py-0.5 rounded bg-slate-950 text-slate-200 border border-slate-800 font-semibold">${getDualSignals(s).value.signal === "BUY" ? "🟢" : getDualSignals(s).value.signal === "SELL" ? "🔴" : "🟡"} Value: ${getDualSignals(s).value.signal}</span>
+        <span class="px-2 py-0.5 rounded bg-slate-950 text-slate-200 border border-slate-800 font-semibold">${getDualSignals(s).technical.signal === "BUY" ? "🟢" : getDualSignals(s).technical.signal === "SELL" ? "🔴" : "🟡"} Tech: ${getDualSignals(s).technical.signal}</span>
       </div>
+
     </div>
   `;
 }
@@ -630,8 +705,10 @@ function selectStock(s) {
       <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
       <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
     </div>
-    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
       <div class="font-bold text-white text-sm">2. Quality & Intrinsic Value</div>
+        ${renderDualTrafficLights(s)}
+
       <div>Buffett Quality Score: <strong>${s.valuation.buffett_score} / 100</strong></div>
       <div>Fisher Growth Score: <strong>${s.valuation.fisher_score} / 100</strong></div>
       <div>Greenblatt Magic Score: <strong>${s.valuation.greenblatt_score} / 100</strong></div>
