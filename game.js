@@ -358,7 +358,52 @@ function buildOptionsStrategyCard(s) {
         </div>
       </div>`;
   }
+  // --- Ed Thorp Beat-the-Market Volatility Edge (IV vs. 20D Realized Vol) & Quarter-Kelly Sizer ---
+  let hv20 = null;
+  const bars = s.ohlcv || [];
+  if (bars.length >= 15) {
+    const slice = bars.slice(-21);
+    const rets = [];
+    for (let i = 1; i < slice.length; i++) {
+      if (slice[i - 1].c > 0 && slice[i].c > 0) rets.push(Math.log(slice[i].c / slice[i - 1].c));
+    }
+    if (rets.length >= 10) {
+      const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
+      const variance = rets.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (rets.length - 1);
+      hv20 = +(Math.sqrt(variance * 252) * 100).toFixed(1);
+    }
+  }
+  const liveIv = oc && oc.call ? Number(oc.call.iv_pct || 0) : null;
+  let volEdgeText = hv20 !== null ? `20D Realized Vol (HV20): ${hv20}%` : "HV20: N/A";
+  if (liveIv !== null && hv20 !== null) {
+    const diff = +(liveIv - hv20).toFixed(1);
+    volEdgeText = diff <= -3
+      ? `IV ${liveIv}% vs HV20 ${hv20}% (${diff}% discount — options mathematically cheap)`
+      : diff >= 5
+      ? `IV ${liveIv}% vs HV20 ${hv20}% (+${diff}% premium — favors covered calls/spreads)`
+      : `IV ${liveIv}% vs HV20 ${hv20}% (fairly priced volatility)`;
+  }
 
+  // Quarter-Kelly Position Size using Win Prob (from safety + trend + Wyckoff) & 2.5:1 Reward/Risk
+  const winProb = Math.min(0.68, Math.max(0.38,
+    0.45
+    + (s.safety && s.safety.passed ? 0.08 : -0.08)
+    + (px >= (t.sma200 || 0) ? 0.05 : -0.04)
+    + (String(t.wyckoff_signal || "").startsWith("ACCUMULATION") ? 0.05 : String(t.wyckoff_signal || "").startsWith("DISTRIBUTION") ? -0.05 : 0)
+  ));
+  const rewardRisk = 2.25; // +4.5x ATR target vs -2.0x ATR hard stop
+  const fullKelly = Math.max(0, winProb - ((1 - winProb) / rewardRisk));
+  const quarterKellyPct = +(Math.min(10, fullKelly * 0.25 * 100)).toFixed(1);
+  const stopDist = +(2 * atr).toFixed(2);
+
+  const thorpHtml = `
+    <div class="mt-2 pt-2 border-t border-indigo-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div><span class="text-indigo-300 font-semibold">Ed Thorp Vol Edge:</span> <span class="text-slate-300">${volEdgeText}</span></div>
+      <div><span class="text-emerald-300 font-semibold">¼-Kelly Allocation:</span> <span class="text-slate-200 font-bold">${quarterKellyPct}% of portfolio</span> <span class="text-slate-400">(p=${Math.round(winProb * 100)}%, 2×ATR stop -$${stopDist}/sh)</span></div>
+    </div>
+  `;
+
+  
   
   return `
     <div class="md:col-span-3 bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5 space-y-1.5">
@@ -374,7 +419,9 @@ function buildOptionsStrategyCard(s) {
       </div>
           
       ${chainHtml}
+      ${thorpHtml}
     </div>
+
 
     
   `;
@@ -433,10 +480,8 @@ function buildWyckoff10Card(s) {
   const dow = m.dow_theory || {};
   const p = Number(s.price || 0);
   const atr = Number(t.atr14 || p * 0.02);
-  const tfsaEl = document.getElementById("tfsaToggle") || document.getElementById("modeToggle");
-  const isTfsa = (typeof accountMode !== "undefined" && accountMode === "TFSA")
-    || (tfsaEl && tfsaEl.checked)
-    || document.body.innerText.includes("TFSA\nBUY CALL");
+   const isTfsa = typeof isTFSA !== "undefined" && Boolean(isTFSA);
+
 
 
   // 1. Do Not Overtrade (1924 Margin Buffer: $10 <$50, $20 $50-$100, 20% >$100; 100% cash in TFSA)
