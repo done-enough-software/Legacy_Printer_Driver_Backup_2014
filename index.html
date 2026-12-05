@@ -168,7 +168,9 @@ serviceWorkerPath: "/Legacy_Printer_Driver_Backup_2014/OneSignalSDKWorker.js"
 
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
       <div>
-        <h1 class="text-xl font-bold tracking-tight text-white">Market Telemetry & Sandbox</h1>
+        <h1 id="topSectorBanner" class="text-xl font-bold tracking-tight text-white">🔥 Most Active Sector: Scanning...</h1>
+        <p id="topSectorSub" class="text-xs text-emerald-400 font-medium">Calculating U.S. & Canadian sector flow...</p>
+
         <p id="lastUpdated" class="text-xs text-slate-400">Loading telemetry...</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -237,70 +239,21 @@ serviceWorkerPath: "/Legacy_Printer_Driver_Backup_2014/OneSignalSDKWorker.js"
       </div>
     </section>
 
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+       <section class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
         <div>
-          <h2 class="text-lg font-bold text-white">CAD / USD Paper-Trading Simulator</h2>
-          <p class="text-xs text-slate-400">Dual-currency ledger • Auto dividends/DRIP • Stock splits • TFSA vs Margin rules</p>
+          <h2 class="text-lg font-bold text-white">Jesse Livermore 11-Sector Tandem Signal Radar</h2>
+          <p class="text-xs text-slate-400">Combined Key Confirmation: Buy only when BOTH the Sector Leader & Sister Stock confirm upward pivotal strength</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <select id="acctMode" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-semibold">
-            <option value="TFSA">TFSA Mode (Long & Covered Only)</option>
-            <option value="MARGIN">Margin Mode (Shorting & Options Allowed)</option>
-          </select>
-          <label class="flex items-center gap-1.5 bg-slate-950 border border-slate-700 px-2.5 py-1.5 rounded-lg cursor-pointer">
-            <input id="dripToggle" type="checkbox" checked class="accent-emerald-500" />
-            <span>DRIP</span>
-          </label>
-          <button id="btnExportSim" class="bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg">Export JSON</button>
-          <label class="bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg cursor-pointer">
-            Import JSON <input id="importSimFile" type="file" accept=".json" class="hidden" />
-          </label>
-          <button id="btnResetSim" class="bg-rose-900/60 hover:bg-rose-800 text-rose-200 px-2.5 py-1.5 rounded-lg">Reset</button>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="btnLivAll" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold">All 22</button>
+          <button id="btnLivBuy" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">🟢 Buy Signals Only</button>
         </div>
       </div>
-
-      <div id="simBalances" class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs"></div>
-
-      <div class="grid grid-cols-1 md:grid-cols-6 gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs">
-        <input id="ordTicker" type="text" placeholder="Ticker (e.g. RY.TO)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 uppercase text-white" />
-        <select id="ordType" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
-          <option value="BUY_STOCK">Buy Stock (Long)</option>
-          <option value="SELL_STOCK">Sell Stock</option>
-          <option value="SHORT_STOCK">Short Stock (Margin)</option>
-          <option value="BUY_CALL">Buy Call Option (100x)</option>
-          <option value="BUY_PUT">Buy Put Option (100x)</option>
-        </select>
-        <input id="ordQty" type="number" min="1" value="10" placeholder="Qty / Contracts" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
-        <input id="ordPrice" type="number" step="0.01" placeholder="Price / Premium" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white" />
-        <select id="ordCurrency" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
-          <option value="CAD">CAD Account</option>
-          <option value="USD">USD Account</option>
-        </select>
-        <button id="btnPlaceOrder" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg py-2">
-          Execute Trade
-        </button>
-      </div>
-      <p id="ordMsg" class="text-xs text-amber-400"></p>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 text-slate-400">
-              <th class="py-2">Asset</th>
-              <th class="py-2">Side</th>
-              <th class="py-2">Qty</th>
-              <th class="py-2">Avg Cost</th>
-              <th class="py-2">Last</th>
-              <th class="py-2">P&L</th>
-              <th class="py-2">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="positionsBody" class="divide-y divide-slate-800/60"></tbody>
-        </table>
-      </div>
+      <div id="livermoreGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
     </section>
-  </div>
+      
+      </div>
 
   <script src="game.js?v=58"></script>
   
