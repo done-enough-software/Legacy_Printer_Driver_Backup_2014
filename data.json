@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-04 22:27 UTC",
+  "updated_utc": "2026-12-05 12:59 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -12,7 +12,7 @@
     "moody_cycle": "RECOVERY / BASE BUILDING",
     "spx": 7297.07,
     "spx_200sma": 7367.26,
-    "tsx": 35458.83,
+    "tsx": 35458.8,
     "vix": 21.67,
     "fear_greed": {
       "score": 46.8,
@@ -48,15 +48,15 @@
       "chg_pct": -0.84,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 4.32,
+        "yield_pct": 4.36,
         "annual_rate": 1.8,
         "payout_ratio": 45.4,
         "ex_div_date": "2026-08-17",
-        "days_to_ex_div": -109
+        "days_to_ex_div": -110
       },
       "catalysts": {
         "earnings_date": "2027-02-03",
-        "days_to_earnings": 61
+        "days_to_earnings": 60
       },
       "safety": {
         "passed": true,
@@ -74,7 +74,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 135.87,
+        "intrinsic_value": 135.97,
         "margin_of_safety_pct": 69.7,
         "moody_stability": "STEADY (43.2% OpM \u2022 OpRatio 56.8%)",
         "buffett_score": 100,
@@ -820,9 +820,9 @@
           "d": "2026-12-04",
           "o": 41.38,
           "h": 42.13,
-          "l": 41.12,
+          "l": 41.13,
           "c": 41.23,
-          "v": 9445414
+          "v": 9452500
         }
       ],
       "governance": {
@@ -842,23 +842,23 @@
         "flags": []
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
-          "strike": 42.5,
-          "bid": 1.36,
-          "ask": 1.45,
-          "mid": 1.41,
-          "iv_pct": 35.3,
-          "oi": 10926
+          "strike": 43.0,
+          "bid": 1.15,
+          "ask": 1.59,
+          "mid": 1.37,
+          "iv_pct": 38.6,
+          "oi": 1
         },
         "put": {
-          "strike": 40.0,
-          "bid": 1.17,
-          "ask": 1.24,
-          "mid": 1.21,
-          "iv_pct": 32.2,
-          "oi": 25051
+          "strike": 42.0,
+          "bid": 1.89,
+          "ask": 2.67,
+          "mid": 2.28,
+          "iv_pct": 37.3,
+          "oi": 2
         }
       },
       "signals": {
@@ -885,11 +885,11 @@
         "annual_rate": 0.0,
         "payout_ratio": 0.0,
         "ex_div_date": "2019-03-14",
-        "days_to_ex_div": -2822
+        "days_to_ex_div": -2823
       },
       "catalysts": {
         "earnings_date": "2026-12-08",
-        "days_to_earnings": 4
+        "days_to_earnings": 3
       },
       "safety": {
         "passed": true,
@@ -913,8 +913,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 14.27,
-        "margin_of_safety_pct": -76.6,
+        "intrinsic_value": 13.61,
+        "margin_of_safety_pct": -85.2,
         "moody_stability": "CYCLICAL (-0.6%\u20137.9% OpM swing)",
         "buffett_score": 86,
         "fisher_score": 10,
@@ -1661,7 +1661,7 @@
           "h": 25.74,
           "l": 24.75,
           "c": 25.2,
-          "v": 5517342
+          "v": 5536400
         }
       ],
       "governance": {
@@ -1681,29 +1681,29 @@
         "flags": []
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
           "strike": 26.0,
-          "bid": 1.42,
-          "ask": 1.51,
-          "mid": 1.46,
-          "iv_pct": 52.5,
-          "oi": 4663
+          "bid": 1.28,
+          "ask": 1.8,
+          "mid": 1.54,
+          "iv_pct": 51.2,
+          "oi": 259
         },
         "put": {
           "strike": 24.0,
-          "bid": 1.03,
-          "ask": 1.13,
-          "mid": 1.08,
-          "iv_pct": 49.4,
-          "oi": 2900
+          "bid": 0.56,
+          "ask": 1.84,
+          "mid": 1.2,
+          "iv_pct": 66.7,
+          "oi": 0
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -76.6% \u2022 F-Score 6/9"
+          "reason": "MoS -85.2% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -1728,7 +1728,7 @@
       },
       "catalysts": {
         "earnings_date": "2026-10-20",
-        "days_to_earnings": -45
+        "days_to_earnings": -46
       },
       "safety": {
         "passed": true,
@@ -1752,8 +1752,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 112.21,
-        "margin_of_safety_pct": -17.6,
+        "intrinsic_value": 105.58,
+        "margin_of_safety_pct": -25.0,
         "moody_stability": "CYCLICAL (-11.1%\u20135.3% OpM swing)",
         "buffett_score": 54,
         "fisher_score": 100,
@@ -2496,11 +2496,11 @@
         },
         {
           "d": "2026-12-04",
-          "o": 136.03,
+          "o": 136.11,
           "h": 137.68,
           "l": 130.69,
           "c": 132.01,
-          "v": 70233237
+          "v": 71082300
         }
       ],
       "governance": {
@@ -2520,29 +2520,29 @@
         "flags": []
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
           "strike": 135.0,
-          "bid": 8.45,
-          "ask": 8.7,
-          "mid": 8.57,
-          "iv_pct": 54.8,
-          "oi": 5949
+          "bid": 8.6,
+          "ask": 9.65,
+          "mid": 9.12,
+          "iv_pct": 54.2,
+          "oi": 1
         },
         "put": {
           "strike": 130.0,
-          "bid": 8.3,
-          "ask": 8.6,
-          "mid": 8.45,
-          "iv_pct": 52.6,
-          "oi": 20788
+          "bid": 8.75,
+          "ask": 9.25,
+          "mid": 9.0,
+          "iv_pct": 52.2,
+          "oi": 11
         }
       },
       "signals": {
         "value": {
-          "signal": "HOLD",
-          "reason": "MoS -17.6% \u2022 F-Score 5/9"
+          "signal": "SELL",
+          "reason": "MoS -25.0% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -2563,11 +2563,11 @@
         "annual_rate": 2.0,
         "payout_ratio": 26.6,
         "ex_div_date": "2026-12-16",
-        "days_to_ex_div": 12
+        "days_to_ex_div": 11
       },
       "catalysts": {
         "earnings_date": "2026-11-17",
-        "days_to_earnings": -17
+        "days_to_earnings": -18
       },
       "safety": {
         "passed": true,
@@ -2616,7 +2616,7 @@
         "darvas_low": 113.79,
         "volume_poc": 104.52,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 2.16,
+        "wyckoff_vol_ratio": 2.14,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -3339,7 +3339,7 @@
           "h": 131.63,
           "l": 129.62,
           "c": 130.03,
-          "v": 9134822
+          "v": 9799200
         }
       ],
       "governance": {
@@ -3361,23 +3361,23 @@
         ]
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
-          "strike": 135.0,
-          "bid": 1.86,
-          "ask": 2.04,
-          "mid": 1.95,
-          "iv_pct": 22.3,
-          "oi": 6703
+          "strike": 134.0,
+          "bid": 2.37,
+          "ask": 3.6,
+          "mid": 2.99,
+          "iv_pct": 27.7,
+          "oi": 0
         },
         "put": {
           "strike": 125.0,
-          "bid": 2.2,
-          "ask": 2.33,
-          "mid": 2.27,
-          "iv_pct": 25.2,
-          "oi": 1723
+          "bid": 2.03,
+          "ask": 2.78,
+          "mid": 2.4,
+          "iv_pct": 26.2,
+          "oi": 5
         }
       },
       "signals": {
@@ -3409,7 +3409,7 @@
       },
       "catalysts": {
         "earnings_date": "2026-10-20",
-        "days_to_earnings": -45
+        "days_to_earnings": -46
       },
       "safety": {
         "passed": true,
@@ -4173,11 +4173,11 @@
         },
         {
           "d": "2026-12-04",
-          "o": 60.0,
+          "o": 59.98,
           "h": 60.42,
-          "l": 57.94,
+          "l": 57.93,
           "c": 57.98,
-          "v": 39843997
+          "v": 40016300
         }
       ],
       "governance": {
@@ -4199,23 +4199,23 @@
         ]
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
           "strike": 60.0,
-          "bid": 2.06,
-          "ask": 2.25,
-          "mid": 2.16,
-          "iv_pct": 39.1,
-          "oi": 8991
+          "bid": 2.61,
+          "ask": 3.8,
+          "mid": 3.21,
+          "iv_pct": 55.1,
+          "oi": 53
         },
         "put": {
           "strike": 56.0,
-          "bid": 1.8,
-          "ask": 2.03,
-          "mid": 1.92,
-          "iv_pct": 37.4,
-          "oi": 5111
+          "bid": 1.07,
+          "ask": 4.45,
+          "mid": 2.76,
+          "iv_pct": 64.8,
+          "oi": 7
         }
       },
       "signals": {
@@ -4240,15 +4240,15 @@
       "chg_pct": -0.96,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 4.24,
+        "yield_pct": 4.28,
         "annual_rate": 5.92,
         "payout_ratio": 73.0,
         "ex_div_date": "2026-12-04",
-        "days_to_ex_div": 0
+        "days_to_ex_div": -1
       },
       "catalysts": {
         "earnings_date": "2026-10-08",
-        "days_to_earnings": -57
+        "days_to_earnings": -58
       },
       "safety": {
         "passed": true,
@@ -5015,11 +5015,11 @@
         },
         {
           "d": "2026-12-04",
-          "o": 139.46,
-          "h": 140.24,
+          "o": 139.5,
+          "h": 140.26,
           "l": 137.58,
           "c": 138.17,
-          "v": 7015170
+          "v": 7197400
         }
       ],
       "governance": {
@@ -5039,23 +5039,23 @@
         "flags": []
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
-          "strike": 140.0,
-          "bid": 3.15,
-          "ask": 3.8,
-          "mid": 3.47,
-          "iv_pct": 24.5,
-          "oi": 8314
+          "strike": 142.0,
+          "bid": 1.5,
+          "ask": 4.65,
+          "mid": 3.08,
+          "iv_pct": 31.2,
+          "oi": 0
         },
         "put": {
-          "strike": 135.0,
-          "bid": 2.31,
-          "ask": 2.85,
-          "mid": 2.58,
-          "iv_pct": 22.7,
-          "oi": 3642
+          "strike": 134.0,
+          "bid": 1.05,
+          "ask": 4.25,
+          "mid": 2.65,
+          "iv_pct": 30.7,
+          "oi": 0
         }
       },
       "signals": {
@@ -5070,7 +5070,7 @@
       },
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-01",
-      "days_on_list": 4
+      "days_on_list": 5
     },
     {
       "ticker": "PYPL",
@@ -5085,11 +5085,11 @@
         "annual_rate": 0.56,
         "payout_ratio": 10.7,
         "ex_div_date": "2026-12-04",
-        "days_to_ex_div": 0
+        "days_to_ex_div": -1
       },
       "catalysts": {
         "earnings_date": "2027-02-02",
-        "days_to_earnings": 60
+        "days_to_earnings": 59
       },
       "safety": {
         "passed": true,
@@ -5855,11 +5855,11 @@
         },
         {
           "d": "2026-12-04",
-          "o": 58.33,
+          "o": 58.13,
           "h": 58.55,
           "l": 56.98,
           "c": 57.51,
-          "v": 7619899
+          "v": 7623500
         }
       ],
       "governance": {
@@ -5881,23 +5881,23 @@
         ]
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
-          "strike": 60.0,
-          "bid": 1.39,
-          "ask": 1.56,
-          "mid": 1.48,
-          "iv_pct": 32.6,
-          "oi": 29984
+          "strike": 59.0,
+          "bid": 1.0,
+          "ask": 3.0,
+          "mid": 2.0,
+          "iv_pct": 43.5,
+          "oi": 0
         },
         "put": {
           "strike": 55.0,
-          "bid": 1.35,
-          "ask": 1.56,
-          "mid": 1.46,
-          "iv_pct": 34.1,
-          "oi": 12886
+          "bid": 1.43,
+          "ask": 1.9,
+          "mid": 1.67,
+          "iv_pct": 36.4,
+          "oi": 3
         }
       },
       "signals": {
@@ -5912,7 +5912,7 @@
       },
       "wyckoff10_score": 9,
       "first_seen_utc": "2026-12-01",
-      "days_on_list": 4
+      "days_on_list": 5
     },
     {
       "ticker": "CSCO",
@@ -5923,15 +5923,15 @@
       "chg_pct": 0.37,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 1.54,
+        "yield_pct": 1.53,
         "annual_rate": 1.68,
         "payout_ratio": 44.4,
         "ex_div_date": "2027-01-04",
-        "days_to_ex_div": 31
+        "days_to_ex_div": 30
       },
       "catalysts": {
         "earnings_date": "2027-02-10",
-        "days_to_earnings": 68
+        "days_to_earnings": 67
       },
       "safety": {
         "passed": true,
@@ -5952,7 +5952,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 167.43,
+        "intrinsic_value": 167.28,
         "margin_of_safety_pct": 34.6,
         "moody_stability": "STEADY (23.8% OpM \u2022 OpRatio 76.2%)",
         "buffett_score": 100,
@@ -5977,7 +5977,7 @@
         "darvas_low": 89.99,
         "volume_poc": 78.8,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 2.19,
+        "wyckoff_vol_ratio": 2.2,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -6696,11 +6696,11 @@
         },
         {
           "d": "2026-12-04",
-          "o": 108.33,
+          "o": 108.34,
           "h": 109.65,
           "l": 107.21,
           "c": 109.46,
-          "v": 21353578
+          "v": 23067200
         }
       ],
       "governance": {
@@ -6723,23 +6723,23 @@
         ]
       },
       "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 42,
+        "expiry": "2027-01-22",
+        "dte": 48,
         "call": {
-          "strike": 115.0,
-          "bid": 2.85,
-          "ask": 3.05,
-          "mid": 2.95,
-          "iv_pct": 35.0,
-          "oi": 12926
+          "strike": 113.0,
+          "bid": 2.05,
+          "ask": 5.9,
+          "mid": 3.98,
+          "iv_pct": 46.4,
+          "oi": 1
         },
         "put": {
-          "strike": 105.0,
-          "bid": 2.91,
-          "ask": 3.45,
-          "mid": 3.18,
-          "iv_pct": 36.7,
-          "oi": 7389
+          "strike": 107.0,
+          "bid": 2.69,
+          "ask": 6.45,
+          "mid": 4.57,
+          "iv_pct": 48.2,
+          "oi": 2
         }
       },
       "signals": {
@@ -6754,7 +6754,7 @@
       },
       "wyckoff10_score": 9,
       "first_seen_utc": "2026-12-04",
-      "days_on_list": 1
+      "days_on_list": 2
     },
     {
       "ticker": "CNQ.TO",
@@ -6765,15 +6765,15 @@
       "chg_pct": -0.28,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 3.72,
+        "yield_pct": 3.73,
         "annual_rate": 2.5,
         "payout_ratio": 33.7,
         "ex_div_date": "2026-12-15",
-        "days_to_ex_div": 11
+        "days_to_ex_div": 10
       },
       "catalysts": {
         "earnings_date": "2026-11-05",
-        "days_to_earnings": -29
+        "days_to_earnings": -30
       },
       "safety": {
         "passed": true,
@@ -7539,7 +7539,7 @@
           "h": 67.28,
           "l": 66.24,
           "c": 67.0,
-          "v": 25349571
+          "v": 25371800
         }
       ],
       "governance": {
@@ -7571,7 +7571,7 @@
       },
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-01",
-      "days_on_list": 4
+      "days_on_list": 5
     },
     {
       "ticker": "ATD.TO",
@@ -7582,15 +7582,15 @@
       "chg_pct": 2.14,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 1.13,
+        "yield_pct": 1.1,
         "annual_rate": 0.94,
         "payout_ratio": 18.1,
         "ex_div_date": "2026-12-03",
-        "days_to_ex_div": -1
+        "days_to_ex_div": -2
       },
       "catalysts": {
         "earnings_date": "2026-11-24",
-        "days_to_earnings": -10
+        "days_to_earnings": -11
       },
       "safety": {
         "passed": true,
@@ -7608,8 +7608,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 149.55,
-        "margin_of_safety_pct": 43.1,
+        "intrinsic_value": 150.9,
+        "margin_of_safety_pct": 43.6,
         "moody_stability": "STEADY (5.5% OpM \u2022 OpRatio 94.5%)",
         "buffett_score": 86,
         "fisher_score": 94,
@@ -8353,10 +8353,10 @@
         {
           "d": "2026-12-04",
           "o": 84.0,
-          "h": 85.25,
+          "h": 85.27,
           "l": 83.26,
           "c": 85.08,
-          "v": 1300463
+          "v": 1308600
         }
       ],
       "governance": {
@@ -8381,7 +8381,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +43.1% \u2022 F-Score 7/9"
+          "reason": "MoS +43.6% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -8390,7 +8390,7 @@
       },
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-02",
-      "days_on_list": 3
+      "days_on_list": 4
     },
     {
       "ticker": "H.TO",
@@ -8401,15 +8401,15 @@
       "chg_pct": 1.38,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.44,
+        "yield_pct": 2.41,
         "annual_rate": 1.41,
         "payout_ratio": 31.4,
         "ex_div_date": "2026-12-09",
-        "days_to_ex_div": 5
+        "days_to_ex_div": 4
       },
       "catalysts": {
         "earnings_date": "2026-11-10",
-        "days_to_earnings": -24
+        "days_to_earnings": -25
       },
       "safety": {
         "passed": true,
@@ -9175,7 +9175,7 @@
           "h": 59.07,
           "l": 58.4,
           "c": 58.65,
-          "v": 6133766
+          "v": 6143600
         }
       ],
       "governance": {
@@ -9207,8 +9207,372 @@
       },
       "wyckoff10_score": 8,
       "first_seen_utc": "2026-12-04",
-      "days_on_list": 1
+      "days_on_list": 2
     }
   ],
+  "livermore": {
+    "top_us": {
+      "market": "US",
+      "sector": "Industrials",
+      "etf": "XLI",
+      "etf_5d_pct": 3.07,
+      "etf_vol_ratio": 0.97,
+      "leader": "CAT",
+      "leader_5d_pct": 4.4,
+      "leader_ok": false,
+      "sister": "GE",
+      "sister_5d_pct": 3.98,
+      "sister_ok": true,
+      "signal": "WATCH",
+      "activity_score": 8.68
+    },
+    "top_ca": {
+      "market": "CA",
+      "sector": "Utilities",
+      "etf": "XUT.TO",
+      "etf_5d_pct": 4.88,
+      "etf_vol_ratio": 0.33,
+      "leader": "FTS.TO",
+      "leader_5d_pct": 2.46,
+      "leader_ok": true,
+      "sister": "BIP-UN.TO",
+      "sister_5d_pct": 9.29,
+      "sister_ok": true,
+      "signal": "BUY",
+      "activity_score": 10.52
+    },
+    "pairs": [
+      {
+        "market": "US",
+        "sector": "Technology",
+        "etf": "XLK",
+        "etf_5d_pct": 0.41,
+        "etf_vol_ratio": 0.83,
+        "leader": "NVDA",
+        "leader_5d_pct": -7.61,
+        "leader_ok": false,
+        "sister": "AAPL",
+        "sister_5d_pct": -3.53,
+        "sister_ok": false,
+        "signal": "AVOID",
+        "activity_score": -5.63
+      },
+      {
+        "market": "US",
+        "sector": "Financials",
+        "etf": "XLF",
+        "etf_5d_pct": -1.24,
+        "etf_vol_ratio": 0.87,
+        "leader": "JPM",
+        "leader_5d_pct": -1.58,
+        "leader_ok": false,
+        "sister": "GS",
+        "sister_5d_pct": 1.41,
+        "sister_ok": false,
+        "signal": "AVOID",
+        "activity_score": -2.46
+      },
+      {
+        "market": "US",
+        "sector": "Energy",
+        "etf": "XLE",
+        "etf_5d_pct": 2.01,
+        "etf_vol_ratio": 0.7,
+        "leader": "XOM",
+        "leader_5d_pct": 1.32,
+        "leader_ok": false,
+        "sister": "CVX",
+        "sister_5d_pct": -0.07,
+        "sister_ok": false,
+        "signal": "AVOID",
+        "activity_score": 2.44
+      },
+      {
+        "market": "US",
+        "sector": "Materials",
+        "etf": "XLB",
+        "etf_5d_pct": 0.84,
+        "etf_vol_ratio": 0.98,
+        "leader": "LIN",
+        "leader_5d_pct": -0.39,
+        "leader_ok": false,
+        "sister": "SHW",
+        "sister_5d_pct": -0.2,
+        "sister_ok": false,
+        "signal": "WATCH",
+        "activity_score": 0.88
+      },
+      {
+        "market": "US",
+        "sector": "Industrials",
+        "etf": "XLI",
+        "etf_5d_pct": 3.07,
+        "etf_vol_ratio": 0.97,
+        "leader": "CAT",
+        "leader_5d_pct": 4.4,
+        "leader_ok": false,
+        "sister": "GE",
+        "sister_5d_pct": 3.98,
+        "sister_ok": true,
+        "signal": "WATCH",
+        "activity_score": 8.68
+      },
+      {
+        "market": "US",
+        "sector": "Consumer Discretionary",
+        "etf": "XLY",
+        "etf_5d_pct": -0.02,
+        "etf_vol_ratio": 0.72,
+        "leader": "AMZN",
+        "leader_5d_pct": 0.16,
+        "leader_ok": false,
+        "sister": "TSLA",
+        "sister_5d_pct": 2.66,
+        "sister_ok": true,
+        "signal": "WATCH",
+        "activity_score": 0.26
+      },
+      {
+        "market": "US",
+        "sector": "Consumer Staples",
+        "etf": "XLP",
+        "etf_5d_pct": -0.06,
+        "etf_vol_ratio": 0.71,
+        "leader": "WMT",
+        "leader_5d_pct": -4.78,
+        "leader_ok": false,
+        "sister": "COST",
+        "sister_5d_pct": 0.66,
+        "sister_ok": true,
+        "signal": "WATCH",
+        "activity_score": -3.31
+      },
+      {
+        "market": "US",
+        "sector": "Communication Services",
+        "etf": "XLC",
+        "etf_5d_pct": 0.51,
+        "etf_vol_ratio": 0.86,
+        "leader": "GOOGL",
+        "leader_5d_pct": 3.79,
+        "leader_ok": false,
+        "sister": "META",
+        "sister_5d_pct": -0.52,
+        "sister_ok": false,
+        "signal": "AVOID",
+        "activity_score": 1.84
+      },
+      {
+        "market": "US",
+        "sector": "Utilities",
+        "etf": "XLU",
+        "etf_5d_pct": 1.55,
+        "etf_vol_ratio": 0.82,
+        "leader": "NEE",
+        "leader_5d_pct": 2.93,
+        "leader_ok": true,
+        "sister": "SO",
+        "sister_5d_pct": 0.82,
+        "sister_ok": true,
+        "signal": "BUY",
+        "activity_score": 3.48
+      },
+      {
+        "market": "US",
+        "sector": "Health Care",
+        "etf": "XLV",
+        "etf_5d_pct": 0.64,
+        "etf_vol_ratio": 0.85,
+        "leader": "LLY",
+        "leader_5d_pct": 2.28,
+        "leader_ok": true,
+        "sister": "JNJ",
+        "sister_5d_pct": -2.62,
+        "sister_ok": false,
+        "signal": "WATCH",
+        "activity_score": 0.19
+      },
+      {
+        "market": "US",
+        "sector": "Real Estate",
+        "etf": "XLRE",
+        "etf_5d_pct": 0.5,
+        "etf_vol_ratio": 0.7,
+        "leader": "PLD",
+        "leader_5d_pct": 1.12,
+        "leader_ok": true,
+        "sister": "AMT",
+        "sister_5d_pct": 1.54,
+        "sister_ok": true,
+        "signal": "BUY",
+        "activity_score": 0.88
+      },
+      {
+        "market": "CA",
+        "sector": "Technology",
+        "etf": "XIT.TO",
+        "etf_5d_pct": 0.93,
+        "etf_vol_ratio": 2.57,
+        "leader": "SHOP.TO",
+        "leader_5d_pct": -0.65,
+        "leader_ok": false,
+        "sister": "CSU.TO",
+        "sister_5d_pct": 1.89,
+        "sister_ok": false,
+        "signal": "AVOID",
+        "activity_score": 8.29
+      },
+      {
+        "market": "CA",
+        "sector": "Financials",
+        "etf": "ZEB.TO",
+        "etf_5d_pct": 0.79,
+        "etf_vol_ratio": 2.81,
+        "leader": "RY.TO",
+        "leader_5d_pct": 0.57,
+        "leader_ok": false,
+        "sister": "TD.TO",
+        "sister_5d_pct": -3.63,
+        "sister_ok": false,
+        "signal": "AVOID",
+        "activity_score": 6.9
+      },
+      {
+        "market": "CA",
+        "sector": "Energy",
+        "etf": "XEG.TO",
+        "etf_5d_pct": 2.17,
+        "etf_vol_ratio": 0.55,
+        "leader": "CNQ.TO",
+        "leader_5d_pct": 0.93,
+        "leader_ok": false,
+        "sister": "SU.TO",
+        "sister_5d_pct": 3.91,
+        "sister_ok": false,
+        "signal": "AVOID",
+        "activity_score": 3.88
+      },
+      {
+        "market": "CA",
+        "sector": "Materials",
+        "etf": "XMA.TO",
+        "etf_5d_pct": 4.39,
+        "etf_vol_ratio": 0.37,
+        "leader": "AEM.TO",
+        "leader_5d_pct": 6.06,
+        "leader_ok": true,
+        "sister": "ABX.TO",
+        "sister_5d_pct": 4.37,
+        "sister_ok": false,
+        "signal": "WATCH",
+        "activity_score": 9.28
+      },
+      {
+        "market": "CA",
+        "sector": "Industrials",
+        "etf": "XIN.TO",
+        "etf_5d_pct": 2.21,
+        "etf_vol_ratio": 0.22,
+        "leader": "CNR.TO",
+        "leader_5d_pct": 1.92,
+        "leader_ok": true,
+        "sister": "CP.TO",
+        "sister_5d_pct": 2.03,
+        "sister_ok": true,
+        "signal": "BUY",
+        "activity_score": 2.17
+      },
+      {
+        "market": "CA",
+        "sector": "Consumer Discretionary",
+        "etf": "XCD.TO",
+        "etf_5d_pct": 0.11,
+        "etf_vol_ratio": 0.28,
+        "leader": "DOL.TO",
+        "leader_5d_pct": 0.47,
+        "leader_ok": false,
+        "sister": "QSR.TO",
+        "sister_5d_pct": 5.63,
+        "sister_ok": true,
+        "signal": "WATCH",
+        "activity_score": 0.33
+      },
+      {
+        "market": "CA",
+        "sector": "Consumer Staples",
+        "etf": "XST.TO",
+        "etf_5d_pct": -0.66,
+        "etf_vol_ratio": 1.23,
+        "leader": "L.TO",
+        "leader_5d_pct": -0.66,
+        "leader_ok": false,
+        "sister": "ATD.TO",
+        "sister_5d_pct": -0.19,
+        "sister_ok": false,
+        "signal": "WATCH",
+        "activity_score": -0.5
+      },
+      {
+        "market": "CA",
+        "sector": "Communication Services",
+        "etf": "XTC.TO",
+        "etf_5d_pct": 0.72,
+        "etf_vol_ratio": 0.48,
+        "leader": "BCE.TO",
+        "leader_5d_pct": -2.5,
+        "leader_ok": false,
+        "sister": "T.TO",
+        "sister_5d_pct": -2.95,
+        "sister_ok": false,
+        "signal": "WATCH",
+        "activity_score": -3.73
+      },
+      {
+        "market": "CA",
+        "sector": "Utilities",
+        "etf": "XUT.TO",
+        "etf_5d_pct": 4.88,
+        "etf_vol_ratio": 0.33,
+        "leader": "FTS.TO",
+        "leader_5d_pct": 2.46,
+        "leader_ok": true,
+        "sister": "BIP-UN.TO",
+        "sister_5d_pct": 9.29,
+        "sister_ok": true,
+        "signal": "BUY",
+        "activity_score": 10.52
+      },
+      {
+        "market": "CA",
+        "sector": "Health Care",
+        "etf": "XHC.TO",
+        "etf_5d_pct": -0.05,
+        "etf_vol_ratio": 0.43,
+        "leader": "BHC.TO",
+        "leader_5d_pct": 6.12,
+        "leader_ok": true,
+        "sister": "SIA.TO",
+        "sister_5d_pct": 6.61,
+        "sister_ok": true,
+        "signal": "BUY",
+        "activity_score": 4.01
+      },
+      {
+        "market": "CA",
+        "sector": "Real Estate",
+        "etf": "XRE.TO",
+        "etf_5d_pct": 1.44,
+        "etf_vol_ratio": 0.97,
+        "leader": "CAR-UN.TO",
+        "leader_5d_pct": 1.92,
+        "leader_ok": true,
+        "sister": "REI-UN.TO",
+        "sister_5d_pct": 2.72,
+        "sister_ok": true,
+        "signal": "BUY",
+        "activity_score": 4.36
+      }
+    ]
+  },
   "last_alerts_sent": []
 }
