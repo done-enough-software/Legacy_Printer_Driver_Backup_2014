@@ -563,46 +563,108 @@ def analyze_ticker(ticker: str, regime: str):
 
 
     eps = safe_float(info.get("trailingEps"), 0.0)
+    fwd_eps = safe_float(info.get("forwardEps"), 0.0)
     bvps = safe_float(info.get("bookValue"), 0.0)
+    sh = shares_out if (shares_out and shares_out > 0) else shares
 
+    # --- Balance Sheet Cash, Debt & Enterprise Value Inputs ---
+    tot_cash = safe_float(info.get("totalCash"))
+    if tot_cash is None:
+        c_eq = get_row(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"]) or 0.0
+        st_inv = get_row(bs, ["Other Short Term Investments"]) or 0.0
+        tot_cash = (c_eq + st_inv) if (c_eq > 0 or st_inv > 0) else 0.0
+
+    tot_debt = safe_float(info.get("totalDebt"))
+    if tot_debt is None:
+        tot_debt = get_row(bs, ["Total Debt"]) or 0.0
+
+    fcf_ttm = safe_float(info.get("freeCashflow"))
+    fcf_stmt = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
+    fcf = fcf_ttm if (fcf_ttm is not None) else fcf_stmt
+
+    net_cash = tot_cash - tot_debt
+    # Deduct 1 year of FCF burn if cash-flow negative so shrinking treasuries aren't over-credited
+    eff_net_cash = max(0.0, net_cash + fcf) if (net_cash > 0 and fcf is not None and fcf < 0) else max(0.0, net_cash)
+    net_cash_ps = round(eff_net_cash / sh, 2) if (sh and sh > 0 and eff_net_cash > 0) else 0.0
+    net_cash_ratio = (net_cash_ps / price) if price > 0 else 0.0
+
+    # Strip non-operating interest income from earnings when valuing core operations separately
+    int_income = get_row(fin, ["Interest Income", "Interest Income Non Operating"]) or 0.0
+    ops_net_inc = (net_inc - (int_income * 0.75)) if (net_inc is not None and int_income > 0) else net_inc
+    ops_eps = (ops_net_inc / sh) if (ops_net_inc is not None and sh and sh > 0) else eps
+
+    # Multi-year normalized EBIT for cyclicals
+    ebit_hist = [get_row(fin, ["EBIT", "Operating Income"], c_i) for c_i in range(3)]
+    ebit_hist = [x for x in ebit_hist if x is not None]
+    norm_ebit = (sum(ebit_hist) / len(ebit_hist)) if ebit_hist else ebit
+
+    # --- 7-Archetype Precision Valuation Router ---
     if "Financial" in sector and bvps > 0:
         model_used = "Bank P/B & ROE Excess Return"
-        intrinsic_value = round(bvps * max(0.9, min(2.4, roe / 0.085)), 2)
-    elif ("Utilities" in sector or "Communication" in sector) and div_rate >= 2.5:
-        model_used = "Dividend Discount Model (DDM)"
-        intrinsic_value = round((div_rate * 1.035) / (0.08 - 0.035), 2)
-    elif ("Energy" in sector or "Basic Materials" in sector) and eps > 0:
-        model_used = "Cyclical Normalized EV/EBITDA"
-        intrinsic_value = round(eps * 12.5, 2)
-    elif "Real Estate" in sector and div_rate > 0:
-        model_used = "REIT P/FFO & Cap Rate Model"
-        intrinsic_value = round(div_rate / 0.055, 2)
+        eff_roe = max(0.04, min(0.25, roe if roe > 0 else 0.09))
+        justified_pb = max(0.65, min(2.6, (eff_roe - 0.03) / (0.095 - 0.03)))
+        intrinsic_value = round(bvps * justified_pb, 2)
+
+    elif "Real Estate" in sector and (div_rate > 0 or (ocf and ocf > 0)):
+        model_used = "REIT P/AFFO & Cap Rate Model"
+        ffo_ps = ((ocf * 0.85) / sh) if (ocf and ocf > 0 and sh and sh > 0) else (div_rate * 1.25)
+        cap_rate = 0.062 if currency == "CAD" else 0.060
+        intrinsic_value = round(ffo_ps / cap_rate, 2)
+
+    elif ("Utilities" in sector or "Communication" in sector or (div_yield >= 3.5 and 0 < payout_ratio <= 85.0)) and div_rate > 0:
+        model_used = "Two-Stage Dividend Discount (DDM)"
+        g_div = min(0.045, max(0.02, roe * max(0.0, 1.0 - (payout_ratio / 100.0)))) if roe > 0 else 0.025
+        ke_div = 0.078 if "Utilities" in sector else 0.085
+        intrinsic_value = round((div_rate * (1.0 + g_div)) / max(0.03, ke_div - g_div), 2)
+
+    elif any(s in sector for s in ("Energy", "Basic Materials")) and norm_ebit and norm_ebit > 0 and sh and sh > 0:
+        model_used = "Mid-Cycle Normalized EV/EBIT"
+        ev_mult = 8.5 if "Energy" in sector else 9.5
+        fair_ev = norm_ebit * ev_mult
+        fair_equity = max(0.0, fair_ev + net_cash)
+        intrinsic_value = round(fair_equity / sh, 2)
+
+    elif rev_growth >= 0.20 and (eps <= 0 or (fcf is not None and fcf <= 0)) and revenue and revenue > 0 and sh and sh > 0:
+        model_used = "Rule-of-40 Growth EV/Sales"
+        fcf_margin = (fcf / revenue) if fcf is not None else 0.0
+        rule_of_40 = (rev_growth * 100.0) + (fcf_margin * 100.0)
+        target_ev_sales = max(1.5, min(12.0, (rule_of_40 / 10.0) * max(0.5, gross_margin * 1.4)))
+        fair_equity = max(0.0, (revenue * target_ev_sales) + net_cash)
+        intrinsic_value = round(fair_equity / sh, 2)
+
     else:
         model_used = "Normalized FCF & Earnings Graham DCF"
-        fcf_ttm = safe_float(info.get("freeCashflow"))
-        fcf_stmt = (ocf - abs(capex)) if (ocf is not None and capex is not None) else None
-        fcf = fcf_ttm if (fcf_ttm and fcf_ttm > 0) else fcf_stmt
-        sh = shares_out if (shares_out and shares_out > 0) else shares
-        fwd_eps = safe_float(info.get("forwardEps"), 0.0)
-        eff_eps = max(eps, fwd_eps) if (eps > 0 or fwd_eps > 0) else 0.0
-
-        g_rate = min(0.15, max(0.04, rev_growth))
-        mult = 8.5 + 2 * (g_rate * 100)
+        eff_eps = max(ops_eps, fwd_eps * 0.9) if (ops_eps > 0 or fwd_eps > 0) else 0.0
+        g_rate = min(0.15, max(0.03, rev_growth))
+        mult = (8.5 + 2.0 * (g_rate * 100.0)) * (4.4 / 5.0)
 
         iv_fcf = (fcf / sh) * mult if (fcf and sh and sh > 0 and fcf > 0) else None
         iv_eps = eff_eps * mult if eff_eps > 0 else None
 
         if iv_fcf and iv_eps:
-            intrinsic_value = round((iv_fcf * 0.5) + (iv_eps * 0.5), 2)
+            ops_iv = round((iv_fcf * 0.5) + (iv_eps * 0.5), 2)
         elif iv_fcf:
-            intrinsic_value = round(iv_fcf, 2)
+            ops_iv = round(iv_fcf, 2)
         elif iv_eps:
-            intrinsic_value = round(iv_eps, 2)
+            ops_iv = round(iv_eps, 2)
         else:
-            intrinsic_value = price
+            ops_iv = 0.0
 
+        # Net-Cash-Adjusted Fair Value Floor (triggers when Net Cash >= 25% of share price)
+        if net_cash_ratio >= 0.25:
+            floor_iv = round(max(0.0, ops_iv * 0.50) + net_cash_ps, 2)
+            if floor_iv >= ops_iv:
+                intrinsic_value = floor_iv
+                model_used = "Net-Cash-Adjusted Fair Value Floor"
+            else:
+                intrinsic_value = ops_iv
+        else:
+            intrinsic_value = ops_iv if ops_iv > 0 else (round(bvps * 0.85, 2) if bvps > 0 else price)
+            if ops_iv <= 0 and bvps > 0:
+                model_used = "Tangible Book Liquidation Floor"
 
     margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
+
     sma50 = float(close.rolling(min(50, len(close))).mean().iloc[-1])
     sma200 = float(close.rolling(200).mean().iloc[-1]) if len(close) >= 200 else sma50
     rsi2 = round(float(calc_rsi(close, 2).iloc[-1]), 1)
