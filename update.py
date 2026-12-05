@@ -19,6 +19,33 @@ WATCHLIST = [
 DEFAULT_TRACKED = ["NVO", "GME", "SPCX", "DIS", "NFLX"]
 SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
 
+LIVERMORE_SISTER_PAIRS = [
+    # --- 11 U.S. GICS Sector Pairs (Leader + Sister) ---
+    {"market": "US", "sector": "Technology", "etf": "XLK", "leader": "NVDA", "sister": "AAPL"},
+    {"market": "US", "sector": "Financials", "etf": "XLF", "leader": "JPM", "sister": "GS"},
+    {"market": "US", "sector": "Energy", "etf": "XLE", "leader": "XOM", "sister": "CVX"},
+    {"market": "US", "sector": "Materials", "etf": "XLB", "leader": "LIN", "sister": "SHW"},
+    {"market": "US", "sector": "Industrials", "etf": "XLI", "leader": "CAT", "sister": "GE"},
+    {"market": "US", "sector": "Consumer Discretionary", "etf": "XLY", "leader": "AMZN", "sister": "TSLA"},
+    {"market": "US", "sector": "Consumer Staples", "etf": "XLP", "leader": "WMT", "sister": "COST"},
+    {"market": "US", "sector": "Communication Services", "etf": "XLC", "leader": "GOOGL", "sister": "META"},
+    {"market": "US", "sector": "Utilities", "etf": "XLU", "leader": "NEE", "sister": "SO"},
+    {"market": "US", "sector": "Health Care", "etf": "XLV", "leader": "LLY", "sister": "JNJ"},
+    {"market": "US", "sector": "Real Estate", "etf": "XLRE", "leader": "PLD", "sister": "AMT"},
+    # --- 11 Canadian GICS Sector Pairs (Leader + Sister) ---
+    {"market": "CA", "sector": "Technology", "etf": "XIT.TO", "leader": "SHOP.TO", "sister": "CSU.TO"},
+    {"market": "CA", "sector": "Financials", "etf": "ZEB.TO", "leader": "RY.TO", "sister": "TD.TO"},
+    {"market": "CA", "sector": "Energy", "etf": "XEG.TO", "leader": "CNQ.TO", "sister": "SU.TO"},
+    {"market": "CA", "sector": "Materials", "etf": "XMA.TO", "leader": "AEM.TO", "sister": "ABX.TO"},
+    {"market": "CA", "sector": "Industrials", "etf": "XIN.TO", "leader": "CNR.TO", "sister": "CP.TO"},
+    {"market": "CA", "sector": "Consumer Discretionary", "etf": "XCD.TO", "leader": "DOL.TO", "sister": "QSR.TO"},
+    {"market": "CA", "sector": "Consumer Staples", "etf": "XST.TO", "leader": "L.TO", "sister": "ATD.TO"},
+    {"market": "CA", "sector": "Communication Services", "etf": "XTC.TO", "leader": "BCE.TO", "sister": "T.TO"},
+    {"market": "CA", "sector": "Utilities", "etf": "XUT.TO", "leader": "FTS.TO", "sister": "BIP-UN.TO"},
+    {"market": "CA", "sector": "Health Care", "etf": "XHC.TO", "leader": "BHC.TO", "sister": "SIA.TO"},
+    {"market": "CA", "sector": "Real Estate", "etf": "XRE.TO", "leader": "CAR-UN.TO", "sister": "REI-UN.TO"},
+]
+
 
 def safe_float(val, default=None):
     try:
@@ -862,6 +889,93 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
 
     return alerts
 
+def scan_livermore_sectors() -> dict:
+    """Scans all 11 U.S. + 11 Canadian sector ETFs & Livermore Leader/Sister pairs."""
+    tickers = set()
+    for p in LIVERMORE_SISTER_PAIRS:
+        tickers.update([p["etf"], p["leader"], p["sister"]])
+
+    stats = {}
+    try:
+        raw = yf.download(list(tickers), period="3mo", interval="1d", group_by="ticker", progress=False, threads=True)
+        for tk in tickers:
+            try:
+                df = raw[tk].dropna() if len(tickers) > 1 else raw.dropna()
+                if len(df) < 25:
+                    continue
+                close = df["Close"]
+                vol = df["Volume"]
+                px = float(close.iloc[-1])
+                prev_5d = float(close.iloc[-6])
+                sma20 = float(close.rolling(20).mean().iloc[-1])
+                sma50 = float(close.rolling(50).mean().iloc[-1]) if len(df) >= 50 else sma20
+                high_20d = float(df["High"].iloc[-21:-1].max())
+                ret_5d = ((px - prev_5d) / prev_5d) * 100.0 if prev_5d else 0.0
+                avg_vol_20 = float(vol.iloc[-21:-1].mean()) or 1.0
+                vol_ratio = float(vol.iloc[-1]) / avg_vol_20
+                pivotal_up = (px > sma20 and px >= sma50 and ret_5d > 0.5) or (px >= high_20d * 0.995 and vol_ratio >= 1.1)
+                stats[tk] = {
+                    "price": round(px, 2),
+                    "ret_5d": round(ret_5d, 2),
+                    "vol_ratio": round(vol_ratio, 2),
+                    "pivotal_up": pivotal_up,
+                    "above_sma50": px >= sma50,
+                }
+            except Exception:
+                continue
+    except Exception:
+        pass
+
+    results = []
+    for p in LIVERMORE_SISTER_PAIRS:
+        etf_s = stats.get(p["etf"], {})
+        ldr_s = stats.get(p["leader"], {})
+        sis_s = stats.get(p["sister"], {})
+
+        ldr_ok = bool(ldr_s.get("pivotal_up"))
+        sis_ok = bool(sis_s.get("pivotal_up"))
+
+        if ldr_ok and sis_ok:
+            signal = "BUY"
+        elif ldr_ok or sis_ok or (ldr_s.get("above_sma50") and sis_s.get("above_sma50")):
+            signal = "WATCH"
+        else:
+            signal = "AVOID"
+
+        activity_score = round(
+            (etf_s.get("ret_5d", 0) * 1.5)
+            + (ldr_s.get("ret_5d", 0) + sis_s.get("ret_5d", 0)) * 0.5
+            + (etf_s.get("vol_ratio", 1.0) - 1.0) * 4.0,
+            2,
+        )
+        results.append({
+            "market": p["market"],
+            "sector": p["sector"],
+            "etf": p["etf"],
+            "etf_5d_pct": etf_s.get("ret_5d", 0.0),
+            "etf_vol_ratio": etf_s.get("vol_ratio", 1.0),
+            "leader": p["leader"],
+            "leader_5d_pct": ldr_s.get("ret_5d", 0.0),
+            "leader_ok": ldr_ok,
+            "sister": p["sister"],
+            "sister_5d_pct": sis_s.get("ret_5d", 0.0),
+            "sister_ok": sis_ok,
+            "signal": signal,
+            "activity_score": activity_score,
+        })
+
+    us_list = [r for r in results if r["market"] == "US"]
+    ca_list = [r for r in results if r["market"] == "CA"]
+    top_us = max(us_list, key=lambda x: x["activity_score"], default=None)
+    top_ca = max(ca_list, key=lambda x: x["activity_score"], default=None)
+
+    return {
+        "top_us": top_us,
+        "top_ca": top_ca,
+        "pairs": results,
+    }
+
+
 
 def main():
     prev_data = {}
@@ -1033,6 +1147,8 @@ def main():
         "macro": macro,
         "tracked_watchlist": tracked_data,
         "watchlist": watchlist_data,
+        "livermore": scan_livermore_sectors(),
+
     }
     output["last_alerts_sent"] = evaluate_and_send_alerts(prev_data, output)
     def _clean_nan(obj):
