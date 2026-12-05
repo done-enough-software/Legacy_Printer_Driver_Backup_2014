@@ -1242,3 +1242,4 @@ document.getElementById("btnLivBuy")?.addEventListener("click", () => {
   document.getElementById("btnLivAll").className = "px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold";
   renderLivermoreAndHeader();
 });
+init();
