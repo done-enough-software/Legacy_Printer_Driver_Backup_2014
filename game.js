@@ -852,6 +852,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   const status = document.getElementById("lookupStatus");
   if (!raw) return;
   if (liveCache[raw]) {
+    pushRollingWatchedTicker(raw);
     selectStock(liveCache[raw]);
     status.textContent = `Loaded ${raw} from cache.`;
     return;
