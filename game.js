@@ -1156,210 +1156,89 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
 
 
 
+let livFilterBuyOnly = false;
+
 function renderSimulator() {
-  document.getElementById("acctMode").value = simState.mode;
-  document.getElementById("dripToggle").checked = simState.drip;
+  renderLivermoreAndHeader();
+}
 
-  let mktValCAD = 0, mktValUSD = 0;
-  simState.positions.forEach(p => {
-    const live = liveCache[p.ticker]?.price ?? p.avgCost;
-    const mult = (p.side === "BUY_CALL" || p.side === "BUY_PUT") ? 100 : 1;
-    const val = p.side === "SHORT_STOCK" ? (p.avgCost - live) * p.qty : live * p.qty * mult;
-    if (p.currency === "CAD") mktValCAD += val;
-    else mktValUSD += val;
-  });
+function renderLivermoreAndHeader() {
+  const liv = (telemetry && telemetry.livermore) || {};
+  const banner = document.getElementById("topSectorBanner");
+  const sub = document.getElementById("topSectorSub");
+  const grid = document.getElementById("livermoreGrid");
 
-  document.getElementById("simBalances").innerHTML = `
-    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-      <div class="text-slate-400">Cash (CAD)</div>
-      <div class="text-base font-bold text-white">$${simState.cashCAD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-    </div>
-    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-      <div class="text-slate-400">Cash (USD)</div>
-      <div class="text-base font-bold text-white">$${simState.cashUSD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-    </div>
-    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-      <div class="text-slate-400">Positions Value (CAD)</div>
-      <div class="text-base font-bold text-emerald-400">$${mktValCAD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-    </div>
-    <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-      <div class="text-slate-400">Positions Value (USD)</div>
-      <div class="text-base font-bold text-sky-400">$${mktValUSD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-    </div>
-  `;
+  const topUs = liv.top_us;
+  const topCa = liv.top_ca;
+  if (banner) {
+    if (topUs || topCa) {
+      const winner = (topUs && (!topCa || topUs.activity_score >= topCa.activity_score)) ? topUs : topCa;
+      banner.textContent = `🔥 Most Active & Popular Sector: ${winner.sector} (${winner.market === "CA" ? "TSX" : "U.S."} • ${winner.etf} ${winner.etf_5d_pct >= 0 ? "+" : ""}${winner.etf_5d_pct}%)`;
+    } else {
+      banner.textContent = "🔥 Most Active & Popular Sector: Run update.py to refresh";
+    }
+  }
+  if (sub && (topUs || topCa)) {
+    const usTxt = topUs ? `🇺🇸 U.S. Leader: ${topUs.sector} (${topUs.etf} ${topUs.etf_5d_pct >= 0 ? "+" : ""}${topUs.etf_5d_pct}% • Vol ${topUs.etf_vol_ratio}x)` : "";
+    const caTxt = topCa ? `🇨🇦 Canada Leader: ${topCa.sector} (${topCa.etf} ${topCa.etf_5d_pct >= 0 ? "+" : ""}${topCa.etf_5d_pct}% • Vol ${topCa.etf_vol_ratio}x)` : "";
+    sub.textContent = [usTxt, caTxt].filter(Boolean).join("   |   ");
+  }
 
-  const tbody = document.getElementById("positionsBody");
-  if (simState.positions.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" class="py-3 text-slate-500 text-center">No open positions yet. Select a stock above or enter a trade.</td></tr>`;
+  if (!grid) return;
+  const pairs = Array.isArray(liv.pairs) ? liv.pairs : [];
+  const filtered = livFilterBuyOnly ? pairs.filter(p => p.signal === "BUY") : pairs;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-lg p-3">${
+      pairs.length
+        ? "No sectors currently have a double Leader + Sister confirmation. Click 'All 22' to inspect every sector."
+        : "No Livermore sector telemetry loaded yet — run update.py once to populate all 11 U.S. & 11 Canadian sector pairs."
+    }</div>`;
     return;
   }
 
-  tbody.innerHTML = simState.positions.map((p, idx) => {
-    const live = liveCache[p.ticker]?.price ?? p.avgCost;
-    const mult = (p.side === "BUY_CALL" || p.side === "BUY_PUT") ? 100 : 1;
-    const pnl = p.side === "SHORT_STOCK"
-      ? (p.avgCost - live) * p.qty
-      : (live - p.avgCost) * p.qty * mult;
-    const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
+  grid.innerHTML = filtered.map(p => {
+    const isBuy = p.signal === "BUY";
+    const isWatch = p.signal === "WATCH";
+    const cardBorder = isBuy ? "border-emerald-500/70 bg-emerald-950/30" : isWatch ? "border-amber-500/40 bg-slate-950" : "border-slate-800 bg-slate-950/70";
+    const badge = isBuy
+      ? `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50">🟢 LIVERMORE BUY</span>`
+      : isWatch
+      ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40">🟡 WATCH</span>`
+      : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40">🔴 AVOID</span>`;
+
+    const legBadge = (tk, pct, ok) => `
+      <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ${ok ? "bg-emerald-950 text-emerald-300 border border-emerald-700/60" : "bg-slate-900 text-slate-400 border border-slate-800"}">
+        ${ok ? "✓" : "·"} ${tk} (${pct >= 0 ? "+" : ""}${pct}%)
+      </span>
+    `;
+
     return `
-      <tr>
-        <td class="py-2 font-bold text-white">${p.ticker} <span class="text-[10px] text-slate-400">(${p.currency})</span></td>
-        <td class="py-2">${p.side.replace("_", " ")}</td>
-        <td class="py-2">${p.qty}</td>
-        <td class="py-2">${p.avgCost.toFixed(2)}</td>
-        <td class="py-2">${live.toFixed(2)}</td>
-        <td class="py-2 font-bold ${pnlColor}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}</td>
-        <td class="py-2 space-x-1">
-          ${p.side === "BUY_STOCK" ? `<button onclick="payDiv(${idx})" class="bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 px-2 py-0.5 rounded text-[10px]">+Div</button>` : ""}
-          ${p.side === "BUY_STOCK" ? `<button onclick="splitStock(${idx})" class="bg-sky-900/60 hover:bg-sky-800 text-sky-200 px-2 py-0.5 rounded text-[10px]">2:1 Split</button>` : ""}
-          <button onclick="closePos(${idx})" class="bg-slate-800 hover:bg-slate-700 text-white px-2 py-0.5 rounded text-[10px]">Close</button>
-        </td>
-      </tr>
+      <div class="rounded-lg border ${cardBorder} p-3 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-bold text-white">${p.market === "CA" ? "🇨🇦" : "🇺🇸"} ${p.sector} <span class="text-slate-400 font-normal">(${p.etf})</span></div>
+          ${badge}
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+          ${legBadge(p.leader, p.leader_5d_pct, p.leader_ok)}
+          <span class="text-[10px] text-slate-500">+</span>
+          ${legBadge(p.sister, p.sister_5d_pct, p.sister_ok)}
+        </div>
+      </div>
     `;
   }).join("");
 }
 
-document.getElementById("btnPlaceOrder").addEventListener("click", () => {
-  const ticker = document.getElementById("ordTicker").value.trim().toUpperCase();
-  const type = document.getElementById("ordType").value;
-  const qty = parseFloat(document.getElementById("ordQty").value);
-  const price = parseFloat(document.getElementById("ordPrice").value);
-  const currency = document.getElementById("ordCurrency").value;
-  const msg = document.getElementById("ordMsg");
-
-  if (!ticker || isNaN(qty) || qty <= 0 || isNaN(price) || price <= 0) {
-    msg.textContent = "Enter a valid ticker, quantity, and price.";
-    return;
-  }
-  if (simState.mode === "TFSA" && (type === "SHORT_STOCK" || type === "BUY_CALL" || type === "BUY_PUT")) {
-    msg.textContent = "TFSA Rule Block: Short selling & speculative options are restricted in TFSA mode. Switch to Margin Mode.";
-    return;
-  }
-
-  const mult = (type === "BUY_CALL" || type === "BUY_PUT") ? 100 : 1;
-  const total = qty * price * mult;
-  const cashKey = currency === "CAD" ? "cashCAD" : "cashUSD";
-
-  if (type === "SELL_STOCK") {
-    const pos = simState.positions.find(p => p.ticker === ticker && p.side === "BUY_STOCK" && p.currency === currency);
-    if (!pos || pos.qty < qty) {
-      msg.textContent = `Not enough ${ticker} shares in ${currency} account to sell.`;
-      return;
-    }
-    pos.qty -= qty;
-    simState[cashKey] += total;
-    if (pos.qty === 0) simState.positions = simState.positions.filter(p => p !== pos);
-    msg.textContent = `Sold ${qty} ${ticker} @ ${price} ${currency}.`;
-  } else {
-    if (simState[cashKey] < total) {
-      msg.textContent = `Insufficient ${currency} cash ($${simState[cashKey].toFixed(2)} available).`;
-      return;
-    }
-    simState[cashKey] -= total;
-    const existing = simState.positions.find(p => p.ticker === ticker && p.side === type && p.currency === currency);
-    if (existing) {
-      existing.avgCost = ((existing.avgCost * existing.qty) + (price * qty)) / (existing.qty + qty);
-      existing.qty += qty;
-    } else {
-      simState.positions.push({ ticker, side: type, qty, avgCost: price, currency });
-    }
-    msg.textContent = `Executed ${type.replace("_", " ")} ${qty} ${ticker} @ ${price} ${currency}.`;
-  }
-  saveSim();
+document.getElementById("btnLivAll")?.addEventListener("click", () => {
+  livFilterBuyOnly = false;
+  document.getElementById("btnLivAll").className = "px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold";
+  document.getElementById("btnLivBuy").className = "px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold";
+  renderLivermoreAndHeader();
 });
 
-function closePos(idx) {
-  const p = simState.positions[idx];
-  const live = liveCache[p.ticker]?.price ?? p.avgCost;
-  const mult = (p.side === "BUY_CALL" || p.side === "BUY_PUT") ? 100 : 1;
-  const cashKey = p.currency === "CAD" ? "cashCAD" : "cashUSD";
-
-  if (p.side === "SHORT_STOCK") {
-    simState[cashKey] += (p.avgCost * p.qty) + ((p.avgCost - live) * p.qty);
-  } else {
-    simState[cashKey] += live * p.qty * mult;
-  }
-  simState.positions.splice(idx, 1);
-  saveSim();
-}
-
-function payDiv(idx) {
-  const p = simState.positions[idx];
-  const live = liveCache[p.ticker]?.price ?? p.avgCost;
-  const annual = liveCache[p.ticker]?.dividend?.annual_rate || (live * 0.04);
-  const qtrDiv = (annual / 4) * p.qty;
-  if (simState.drip) {
-    const newShares = qtrDiv / live;
-    p.qty = +(p.qty + newShares).toFixed(4);
-    document.getElementById("ordMsg").textContent = `DRIP: Reinvested $${qtrDiv.toFixed(2)} into +${newShares.toFixed(4)} shares of ${p.ticker}.`;
-  } else {
-    const cashKey = p.currency === "CAD" ? "cashCAD" : "cashUSD";
-    simState[cashKey] += qtrDiv;
-    document.getElementById("ordMsg").textContent = `Dividend Cash: Credited +$${qtrDiv.toFixed(2)} ${p.currency} from ${p.ticker}.`;
-  }
-  saveSim();
-}
-
-function splitStock(idx) {
-  const p = simState.positions[idx];
-  p.qty = +(p.qty * 2).toFixed(4);
-  p.avgCost = +(p.avgCost / 2).toFixed(4);
-  document.getElementById("ordMsg").textContent = `2:1 Stock Split applied to ${p.ticker}.`;
-  saveSim();
-}
-
-document.getElementById("acctMode").addEventListener("change", e => { simState.mode = e.target.value; saveSim(); });
-document.getElementById("dripToggle").addEventListener("change", e => { simState.drip = e.target.checked; saveSim(); });
-document.getElementById("divOnlyToggle").addEventListener("change", renderWatchlist);
-
-document.getElementById("btnResetSim").addEventListener("click", () => {
-  simState = structuredClone(DEFAULT_SIM);
-  saveSim();
+document.getElementById("btnLivBuy")?.addEventListener("click", () => {
+  livFilterBuyOnly = true;
+  document.getElementById("btnLivBuy").className = "px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold";
+  document.getElementById("btnLivAll").className = "px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold";
+  renderLivermoreAndHeader();
 });
-
-document.getElementById("btnExportSim").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(simState, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `sandbox_backup_${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-});
-
-document.getElementById("importSimFile").addEventListener("change", e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      simState = JSON.parse(ev.target.result);
-      saveSim();
-      document.getElementById("ordMsg").textContent = "Portfolio backup restored!";
-    } catch {
-      document.getElementById("ordMsg").textContent = "Invalid JSON backup file.";
-    }
-  };
-  reader.readAsText(file);
-});
-
-document.getElementById("btnEnablePush").addEventListener("click", () => {
-  if (window.OneSignalDeferred) {
-    window.OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.Notifications.requestPermission();
-      await OneSignal.User.PushSubscription.optIn();
-      syncOneSignalTrackedTags();
-      alert("Push Status: " + OneSignal.User.PushSubscription.optedIn + "\nAlerting on: " + trackedTickers.join(", "));
-    });
-  }
-});
-
-
-init();
-
-
-
-
-
-
-
-
-
