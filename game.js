@@ -229,15 +229,18 @@ function renderDualTrafficLights(s) {
   const buildLightBox = (label, item) => {
     const state = (item?.signal || "HOLD").toUpperCase();
     const p = palette[state] || palette.HOLD;
-    const bulb = (target, emoji) => {
-      const on = state === target;
-      return `<span class="text-sm transition ${on ? "opacity-100 scale-110" : "opacity-20 grayscale"}">${emoji}</span>`;
+    const bulb = (target, activeCls) => {
+    const on = state === target;
+    return `<span class="inline-block w-3 h-3 rounded-full transition ${
+        on ? `${activeCls} scale-110 shadow` : "bg-slate-800 border border-slate-700 opacity-35"
+      }"></span>`;
     };
+
     return `
       <div class="rounded-lg border ${p.border} ${p.bg} p-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">${label}</span>
-          <div class="flex items-center gap-1">${bulb("BUY", "🟢")}${bulb("HOLD", "🟡")}${bulb("SELL", "🔴")}</div>
+          <div class="flex items-center gap-1.5">${bulb("BUY", "bg-emerald-400 shadow-emerald-400/60")}${bulb("HOLD", "bg-amber-400 shadow-amber-400/60")}${bulb("SELL", "bg-rose-500 shadow-rose-500/60")}</div>
         </div>
         <div class="text-sm font-extrabold ${p.text} mt-0.5">${state}</div>
         <div class="text-[11px] text-slate-300/90 mt-0.5">${item?.reason || ""}</div>
