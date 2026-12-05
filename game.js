@@ -732,7 +732,7 @@ function selectStock(s) {
       <div>Fisher Growth Score: <strong>${s.valuation.fisher_score} / 100</strong></div>
       <div>Greenblatt Magic Score: <strong>${s.valuation.greenblatt_score} / 100</strong></div>
       <div>O'Neil CAN SLIM (C/A): <strong>${s.valuation.canslim_score ?? "N/A"} / 100</strong> <span class="text-xs text-slate-400">(C: ${s.valuation.canslim_c_pass ? "✓" : "✗"} Q-EPS ${s.valuation.q_eps_growth ?? 0}% • A: ${s.valuation.canslim_a_pass ? "✓" : "✗"} ROE ${s.valuation.roe_pct ?? 0}%)</span></div>
-      <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong></div>
+      <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong>${s.valuation.net_cash_per_share > 0 ? ` <span class="text-xs text-emerald-400">(incl. ${s.valuation.net_cash_per_share} ${s.currency}/sh Net Cash)</span>` : ""}</div>
       <div>Moody Earning Power: <strong>${s.valuation.moody_stability || "N/A"}</strong></div>
     <div class="pt-1.5 font-bold text-emerald-400">System Verdict: ${(() => { const v = s.valuation || {}; const t = s.technicals || {}; const bStr = String(v.buffett_score || ""); const gStr = String(v.greenblatt_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); const ey = gStr.includes("EY") ? parseFloat(gStr.replace(/[^0-9.-]/g, "")) : 0; const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; let pts = 0; if (s.safety && s.safety.passed) pts++; if ((!isNaN(roe) && (bStr.includes("ROE") ? roe >= 15 : roe >= 60))) pts++; if (ey > 4.94 || (typeof v.margin_of_safety_pct === "number" && v.margin_of_safety_pct > 0)) pts++; if ((t.sma50 && s.price < t.sma50) || rng <= 50) pts++; if (rng <= 15) return "WAIT FOR BASE / REVERSAL (" + pts + "/4 • Knife Guard)"; return (pts === 4 ? "ACCUMULATE" : (pts >= 2 ? "HOLD / WATCH" : "AVOID / TRIM")) + " (" + pts + "/4 Pillars)"; })()}</div>  
       <div class="text-slate-300 pt-1">School Group Role: <strong>${(() => { const v = s.valuation || {}; const bStr = String(v.buffett_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); if (!isNaN(roe) && (bStr.includes("ROE") ? roe >= 20 : roe >= 70)) return "SECTOR LEADER (High Capital Efficiency)"; if (!isNaN(roe) && (bStr.includes("ROE") ? roe >= 12 : roe >= 50)) return "CONTENDER (Solid Peer)"; return "SECTOR LAGGARD (School Rule: Avoid Laggards)"; })()}</strong></div>
@@ -1087,15 +1087,57 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         beneish_flag: false,
         sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB AUDIT", last_filing: null, flags: [] }
       },
-      valuation: {
-        model: `No Single Formula (52W Range: ${rangePct}%)`,
-        intrinsic_value: "N/A",
-        margin_of_safety_pct: "N/A",
-        moody_stability: moodyStability,
-        buffett_score: roe !== null ? `ROE ${roe.toFixed(1)}%` : "-",
-        fisher_score: "-",
-        greenblatt_score: ey !== null ? `EY ${ey}%` : "N/A"
-      },
+            valuation: (() => {
+        const bvps = Number(m.bookValuePerShareAnnual || m.bookValuePerShareQuarterly || 0);
+        const cashPs = Number(m.cashPerSharePerShareAnnual || m.cashPerSharePerShareQuarterly || 0);
+        const debtEqRatio = typeof debtEq === "number" ? debtEq : 0;
+        const estDebtPs = bvps > 0 ? bvps * debtEqRatio : 0;
+        const netCashPs = +(Math.max(0, cashPs - estDebtPs)).toFixed(2);
+        const revG = Number(m.revenueGrowth5Y || m.revenueGrowthTTMYoy || 0) / 100;
+        const divRate = (last * divY) / 100;
+
+        let modelName = `Normalized Earnings Graham DCF (52W: ${rangePct}%)`;
+        let iv = null;
+
+        if (/bank|financ|insur/i.test(sector) && bvps > 0) {
+          modelName = "Bank P/B & ROE Excess Return (Live)";
+          const effRoe = roe !== null ? Math.max(0.04, Math.min(0.25, roe / 100)) : 0.09;
+          iv = +(bvps * Math.max(0.65, Math.min(2.6, (effRoe - 0.03) / 0.065))).toFixed(2);
+        } else if (/reit|real estate/i.test(sector) && divRate > 0) {
+          modelName = "REIT Cap Rate Model (Live)";
+          iv = +((divRate * 1.25) / 0.061).toFixed(2);
+        } else if ((/utilit|telecom|communic/i.test(sector) || (divY >= 3.5 && payout > 0 && payout <= 85)) && divRate > 0) {
+          modelName = "Two-Stage Dividend Discount (Live)";
+          iv = +((divRate * 1.03) / 0.052).toFixed(2);
+        } else {
+          const gRate = Math.min(0.15, Math.max(0.03, revG || 0.05));
+          const mult = (8.5 + 2 * (gRate * 100)) * (4.4 / 5.0);
+          const opsIv = eps > 0 ? +(eps * mult).toFixed(2) : 0;
+
+          if (netCashPs >= last * 0.25) {
+            iv = +(Math.max(0, opsIv * 0.5) + netCashPs).toFixed(2);
+            modelName = "Net-Cash-Adjusted Fair Value Floor (Live)";
+          } else if (opsIv > 0) {
+            iv = opsIv;
+          } else if (bvps > 0) {
+            iv = +(bvps * 0.85).toFixed(2);
+            modelName = "Tangible Book Floor (Live)";
+          }
+        }
+
+        const mosPct = (iv && iv > 0) ? +(((iv - last) / iv) * 100).toFixed(1) : "N/A";
+        return {
+          model: modelName,
+          intrinsic_value: iv ?? "N/A",
+          net_cash_per_share: netCashPs,
+          margin_of_safety_pct: mosPct,
+          moody_stability: moodyStability,
+          buffett_score: roe !== null ? `ROE ${roe.toFixed(1)}%` : "-",
+          fisher_score: "-",
+          greenblatt_score: ey !== null ? `EY ${ey}%` : "N/A"
+        };
+      })(),
+
       technicals: {
         sma50,
         sma200,
