@@ -21,7 +21,8 @@ function pushRollingWatchedTicker(ticker) {
   trackedTickers = [tk, ...trackedTickers.filter(x => x !== tk)].slice(0, 6);
   localStorage.setItem("telemetry_tracked_v1", JSON.stringify(trackedTickers));
   syncOneSignalTrackedTags();
-  if (typeof renderTrackedWatchlist === "function") renderTrackedWatchlist();
+  if (typeof renderWatchlist === "function") renderWatchlist();
+
 }
 
 
@@ -331,7 +332,7 @@ function renderWatchlist() {
   }
 
   const badge = document.getElementById("trackedCountBadge");
-  if (badge) badge.textContent = `PHONE ALERTS ACTIVE • ${trackedTickers.length}/5`;
+  if (badge) badge.textContent = `PHONE ALERTS ACTIVE • ${trackedTickers.length}/6`;
   updateTrackBtnLabel();
 
   const trackedItems = trackedTickers
@@ -345,11 +346,10 @@ function renderWatchlist() {
       : `<div class="col-span-full text-xs text-slate-500 bg-slate-900/60 border border-slate-800 rounded-xl p-4">No tracked stocks match current filter (or 0/5 slots used). Search a ticker above and click <strong>+ Track Alert</strong>.</div>`;
   }
 
-  const dailyTickers = new Set((telemetry?.watchlist || []).map(s => s.ticker));
-  const dailyItems = Object.values(liveCache).filter(s =>
-    (dailyTickers.has(s.ticker) || !trackedTickers.includes(s.ticker)) &&
-    (!divOnly || s.dividend.is_payer)
-  );
+  const dailyItems = (telemetry?.watchlist || [])
+    .map(s => liveCache[s.ticker] || s)
+    .filter(s => s && (!divOnly || s.dividend?.is_payer));
+
 
   mainGrid.innerHTML = dailyItems.map(s => buildStockCard(s, false)).join("");
 }
