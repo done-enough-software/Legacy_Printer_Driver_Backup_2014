@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05 13:30 UTC",
+  "updated_utc": "2026-12-05 13:52 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -15,19 +15,19 @@
     "tsx": 35458.8,
     "vix": 21.67,
     "fear_greed": {
-      "score": 46.8,
+      "score": 47.0,
       "label": "Neutral",
       "components": {
         "momentum": 28.4,
         "volatility": 59.0,
-        "junk_credit": 48.7,
+        "junk_credit": 50.0,
         "safe_haven": 53.2,
         "rsi_breadth": 44.7
       }
     },
     "bonds_credit": {
-      "hyg_ief_ratio": 0.8401,
-      "hyg_ief_20d_pct": -0.07,
+      "hyg_ief_ratio": null,
+      "hyg_ief_20d_pct": 0.0,
       "us_10y": 5.02,
       "curve_10y_3m": 0.8,
       "stock_bond_corr_60d": -0.13
