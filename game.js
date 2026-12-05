@@ -12,8 +12,18 @@ const DEFAULT_SIM = {
 };
 
 let simState = JSON.parse(localStorage.getItem("telemetry_sim_v1")) || structuredClone(DEFAULT_SIM);
-const DEFAULT_TRACKED_TICKERS = ["NVO", "GME", "SPCX", "DIS", "NFLX"];
+const DEFAULT_TRACKED_TICKERS = ["NVO", "GME", "SPCX", "DIS", "NFLX", "NVDA"];
 let trackedTickers = JSON.parse(localStorage.getItem("telemetry_tracked_v1")) || [...DEFAULT_TRACKED_TICKERS];
+
+function pushRollingWatchedTicker(ticker) {
+  const tk = String(ticker || "").trim().toUpperCase();
+  if (!tk) return;
+  trackedTickers = [tk, ...trackedTickers.filter(x => x !== tk)].slice(0, 6);
+  localStorage.setItem("telemetry_tracked_v1", JSON.stringify(trackedTickers));
+  syncOneSignalTrackedTags();
+  if (typeof renderTrackedWatchlist === "function") renderTrackedWatchlist();
+}
+
 
 function syncOneSignalTrackedTags() {
   if (!window.OneSignalDeferred) return;
@@ -67,7 +77,7 @@ async function addTrackedTicker(tk) {
 
 function updateTrackBtnLabel() {
   const btn = document.getElementById("btnTrackTicker");
-  if (btn) btn.textContent = `+ Track Alert (${trackedTickers.length}/5)`;
+  if (btn) btn.textContent = `+ Track Alert (${trackedTickers.length}/6)`;
 }
 
 function saveSim() {
@@ -87,6 +97,9 @@ async function init() {
     document.getElementById("lastUpdated").textContent = `Last synced: ${telemetry.updated_utc}`;
     (telemetry.tracked_watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
     (telemetry.watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v1") || "{}");
+    Object.entries(savedAdhoc).forEach(([k, v]) => { if (!liveCache[k]) liveCache[k] = v; });
+
     renderMacro();
     renderWatchlist();
     syncOneSignalTrackedTags();
@@ -1127,6 +1140,11 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v1") || "{}");
+    savedAdhoc[raw] = adhoc;
+    localStorage.setItem("telemetry_adhoc_cache_v1", JSON.stringify(savedAdhoc));
+    pushRollingWatchedTicker(raw);
+
     renderWatchlist();
     selectStock(adhoc);
     status.textContent = `Loaded live chart & audit checks for ${raw}.`;
