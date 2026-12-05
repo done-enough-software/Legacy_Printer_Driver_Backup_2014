@@ -16,7 +16,7 @@ WATCHLIST = [
     "JPM", "BAC", "WFC", "C", "XOM", "CVX", "COP", "SLB", "JNJ", "PFE", "MRK", "ABBV",
     "KO", "PEP", "WMT", "DIS"
 ]
-DEFAULT_TRACKED = ["NVO", "GME", "SPCX", "DIS", "NFLX"]
+DEFAULT_TRACKED = ["NVO", "GME", "SPCX", "DIS", "NFLX", "NVDA"]
 SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
 
 LIVERMORE_SISTER_PAIRS = [
@@ -853,10 +853,9 @@ def analyze_ticker(ticker: str, regime: str):
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
         "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z,
                      "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
-        "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "margin_of_safety_pct": margin_of_safety,
-                     "moody_stability": moody_stability, "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score,
-                              "canslim_score": canslim_score, "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass, "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
-
+                "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
+                      "moody_stability": moody_stability, "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score,
+                      "canslim_score": canslim_score, "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass, "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
 
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
@@ -1084,7 +1083,7 @@ def main():
 
     def _rank_best(item):
         px = float(item.get("price") or 0)
-        if px <= 10.0 or px >= 150.0:
+        if px <= 10.0 or px >= 200.0:
             return (-999, 0.0)
         val = item.get("valuation") or {}
         tech = item.get("technicals") or {}
