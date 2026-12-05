@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05 12:59 UTC",
+  "updated_utc": "2026-12-05 13:30 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -74,7 +74,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 135.97,
+        "intrinsic_value": 135.87,
         "margin_of_safety_pct": 69.7,
         "moody_stability": "STEADY (43.2% OpM \u2022 OpRatio 56.8%)",
         "buffett_score": 100,
@@ -913,8 +913,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 13.61,
-        "margin_of_safety_pct": -85.2,
+        "intrinsic_value": 14.27,
+        "margin_of_safety_pct": -76.6,
         "moody_stability": "CYCLICAL (-0.6%\u20137.9% OpM swing)",
         "buffett_score": 86,
         "fisher_score": 10,
@@ -1703,7 +1703,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -85.2% \u2022 F-Score 6/9"
+          "reason": "MoS -76.6% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -1752,8 +1752,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 105.58,
-        "margin_of_safety_pct": -25.0,
+        "intrinsic_value": 112.21,
+        "margin_of_safety_pct": -17.6,
         "moody_stability": "CYCLICAL (-11.1%\u20135.3% OpM swing)",
         "buffett_score": 54,
         "fisher_score": 100,
@@ -2541,8 +2541,8 @@
       },
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -25.0% \u2022 F-Score 5/9"
+          "signal": "HOLD",
+          "reason": "MoS -17.6% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -5952,7 +5952,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 167.28,
+        "intrinsic_value": 167.43,
         "margin_of_safety_pct": 34.6,
         "moody_stability": "STEADY (23.8% OpM \u2022 OpRatio 76.2%)",
         "buffett_score": 100,
@@ -7608,8 +7608,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 150.9,
-        "margin_of_safety_pct": 43.6,
+        "intrinsic_value": 149.55,
+        "margin_of_safety_pct": 43.1,
         "moody_stability": "STEADY (5.5% OpM \u2022 OpRatio 94.5%)",
         "buffett_score": 86,
         "fisher_score": 94,
@@ -8381,7 +8381,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +43.6% \u2022 F-Score 7/9"
+          "reason": "MoS +43.1% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
