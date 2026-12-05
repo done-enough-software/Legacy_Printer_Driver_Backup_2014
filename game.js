@@ -750,10 +750,7 @@ function selectStock(s) {
   `;
 
 
-  // Pre-fill simulator ticket for convenience
-  document.getElementById("ordTicker").value = s.ticker;
-  document.getElementById("ordPrice").value = s.price;
-  document.getElementById("ordCurrency").value = s.currency === "CAD" ? "CAD" : "USD";
+ 
 
   renderChart(s);
 }
@@ -1207,10 +1204,20 @@ function renderLivermoreAndHeader() {
       ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40">🟡 WATCH</span>`
       : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40">🔴 AVOID</span>`;
 
-    const legBadge = (tk, pct, ok) => `
-      <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ${ok ? "bg-emerald-950 text-emerald-300 border border-emerald-700/60" : "bg-slate-900 text-slate-400 border border-slate-800"}">
-        ${ok ? "✓" : "·"} ${tk} (${pct >= 0 ? "+" : ""}${pct}%)
-      </span>
+    const leaderWins = (p.leader_5d_pct ?? 0) >= (p.sister_5d_pct ?? 0);
+    const first = leaderWins
+      ? { tk: p.leader, pct: p.leader_5d_pct, ok: p.leader_ok }
+      : { tk: p.sister, pct: p.sister_5d_pct, ok: p.sister_ok };
+    const second = leaderWins
+      ? { tk: p.sister, pct: p.sister_5d_pct, ok: p.sister_ok }
+      : { tk: p.leader, pct: p.leader_5d_pct, ok: p.leader_ok };
+
+    const legBadge = (item, isPick) => `
+      <button type="button" onclick="quickAnalyzeLivermore('${item.tk}')" class="px-1.5 py-0.5 rounded text-[11px] font-semibold cursor-pointer hover:brightness-125 transition ${
+        item.ok ? "bg-emerald-950 text-emerald-300 border border-emerald-700/60" : "bg-slate-900 text-slate-400 border border-slate-800"
+      }">
+        ${isPick && isBuy ? "⭐ PICK " : (item.ok ? "✓ " : "· ")}${item.tk} (${item.pct >= 0 ? "+" : ""}${item.pct}%)
+      </button>
     `;
 
     return `
@@ -1220,14 +1227,25 @@ function renderLivermoreAndHeader() {
           ${badge}
         </div>
         <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-          ${legBadge(p.leader, p.leader_5d_pct, p.leader_ok)}
+          ${legBadge(first, true)}
           <span class="text-[10px] text-slate-500">+</span>
-          ${legBadge(p.sister, p.sister_5d_pct, p.sister_ok)}
+          ${legBadge(second, false)}
         </div>
       </div>
     `;
   }).join("");
 }
+
+function quickAnalyzeLivermore(tk) {
+  const inp = document.getElementById("tickerInput");
+  const btn = document.getElementById("btnLookup");
+  if (inp && btn) {
+    inp.value = tk;
+    btn.click();
+    inp.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
 
 document.getElementById("btnLivAll")?.addEventListener("click", () => {
   livFilterBuyOnly = false;
