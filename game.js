@@ -1243,3 +1243,4 @@ document.getElementById("btnLivBuy")?.addEventListener("click", () => {
   renderLivermoreAndHeader();
 });
 init();
+
