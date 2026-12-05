@@ -227,20 +227,23 @@ function renderDualTrafficLights(s) {
   };
 
   const buildLightBox = (label, item) => {
-    const state = (item?.signal || "HOLD").toUpperCase();
-    const p = palette[state] || palette.HOLD;
-    const bulb = (target, activeCls) => {
-    const on = state === target;
-    return `<span class="inline-block w-3 h-3 rounded-full transition ${
-        on ? `${activeCls} scale-110 shadow` : "bg-slate-800 border border-slate-700 opacity-35"
-      }"></span>`;
+  const state = (item?.signal || "HOLD").toUpperCase();
+  const p = palette[state] || palette.HOLD;
+  const bulb = (target, hex, glow) => {
+  const on = state === target;
+      return `<span style="display:inline-block;width:11px;height:11px;border-radius:9999px;background:${
+        on ? hex : "#1e293b"
+      };box-shadow:${on ? `0 0 8px ${glow}` : "none"};opacity:${on ? "1" : "0.35"};border:1px solid ${
+        on ? hex : "#334155"
+      };"></span>`;
     };
+
 
     return `
       <div class="rounded-lg border ${p.border} ${p.bg} p-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">${label}</span>
-          <div class="flex items-center gap-1.5">${bulb("BUY", "bg-emerald-400 shadow-emerald-400/60")}${bulb("HOLD", "bg-amber-400 shadow-amber-400/60")}${bulb("SELL", "bg-rose-500 shadow-rose-500/60")}</div>
+              <div class="flex items-center gap-1.5">${bulb("BUY", "#34d399", "#34d399")}${bulb("HOLD", "#fbbf24", "#fbbf24")}${bulb("SELL", "#f43f5e", "#f43f5e")}</div>
         </div>
         <div class="text-sm font-extrabold ${p.text} mt-0.5">${state}</div>
         <div class="text-[11px] text-slate-300/90 mt-0.5">${item?.reason || ""}</div>
