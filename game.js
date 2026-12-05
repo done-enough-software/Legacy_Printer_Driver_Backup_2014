@@ -1089,8 +1089,10 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       },
             valuation: (() => {
         const bvps = Number(m.bookValuePerShareAnnual || m.bookValuePerShareQuarterly || 0);
-        const cashPs = Number(m.cashPerSharePerShareAnnual || m.cashPerSharePerShareQuarterly || 0);
-        const debtEqRatio = typeof debtEq === "number" ? debtEq : 0;
+        const cashPs = Number(m.cashPerSharePerShareQuarterly || m.cashPerSharePerShareAnnual || 0);
+        const rawDebtEq = typeof debtEq === "number" ? debtEq : 0;
+        const debtEqRatio = rawDebtEq > 10 ? rawDebtEq / 100 : rawDebtEq;
+
         const estDebtPs = bvps > 0 ? bvps * debtEqRatio : 0;
         const netCashPs = +(Math.max(0, cashPs - estDebtPs)).toFixed(2);
         const revG = Number(m.revenueGrowth5Y || m.revenueGrowthTTMYoy || 0) / 100;
