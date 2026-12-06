@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06 16:00 UTC",
+  "updated_utc": "2026-12-06 16:23 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -914,9 +914,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 9.08,
+        "intrinsic_value": 9.95,
         "net_cash_per_share": 1.44,
-        "margin_of_safety_pct": -177.5,
+        "margin_of_safety_pct": -153.3,
         "moody_stability": "CYCLICAL (-0.6%\u20137.9% OpM swing)",
         "buffett_score": 86,
         "fisher_score": 10,
@@ -1705,7 +1705,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -177.5% \u2022 F-Score 6/9"
+          "reason": "MoS -153.3% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -4259,7 +4259,7 @@
           "High accruals / Beneish flag",
           "Late filing notice (NT 10-Q on 2026-12-04)"
         ],
-        "altman_z": 45.46,
+        "altman_z": null,
         "interest_coverage": 547.14,
         "piotroski_f": 4,
         "beneish_flag": true,
@@ -6803,7 +6803,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 136.96,
+        "intrinsic_value": 137.07,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 20.1,
         "moody_stability": "STEADY (23.8% OpM \u2022 OpRatio 76.2%)",
@@ -8461,9 +8461,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 124.25,
+        "intrinsic_value": 123.19,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 31.5,
+        "margin_of_safety_pct": 30.9,
         "moody_stability": "STEADY (5.5% OpM \u2022 OpRatio 94.5%)",
         "buffett_score": 86,
         "fisher_score": 94,
@@ -9235,7 +9235,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +31.5% \u2022 F-Score 7/9"
+          "reason": "MoS +30.9% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -10454,9 +10454,7 @@
       }
     ],
     "closed_trades": [],
-    "last_events": [
-      "LIVERMORE PROBE BUY BIP-UN.TO (9 sh @ 70.27 CAD \u2022 $632 CAD | Stop 64.65)"
-    ],
+    "last_events": [],
     "last_run_date": "2026-12-06"
   },
   "all_stocks": {
@@ -11335,9 +11333,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 9.08,
+        "intrinsic_value": 9.95,
         "net_cash_per_share": 1.44,
-        "margin_of_safety_pct": -177.5,
+        "margin_of_safety_pct": -153.3,
         "moody_stability": "CYCLICAL (-0.6%\u20137.9% OpM swing)",
         "buffett_score": 86,
         "fisher_score": 10,
@@ -12126,7 +12124,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -177.5% \u2022 F-Score 6/9"
+          "reason": "MoS -153.3% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -14680,7 +14678,7 @@
           "High accruals / Beneish flag",
           "Late filing notice (NT 10-Q on 2026-12-04)"
         ],
-        "altman_z": 45.46,
+        "altman_z": null,
         "interest_coverage": 547.14,
         "piotroski_f": 4,
         "beneish_flag": true,
@@ -15540,9 +15538,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 20.84,
+        "intrinsic_value": 20.81,
         "net_cash_per_share": 7.34,
-        "margin_of_safety_pct": -1870.5,
+        "margin_of_safety_pct": -1873.3,
         "moody_stability": "STEADY (7.4% OpM \u2022 OpRatio 92.6%)",
         "buffett_score": 41,
         "fisher_score": 38,
@@ -16336,7 +16334,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -1870.5% \u2022 F-Score 5/9"
+          "reason": "MoS -1873.3% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "BUY",
@@ -28085,12 +28083,14 @@
         "share_chg_pct": -2.32,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.32,
-        "net_insider_buys": 0,
+        "net_insider_buys": -5,
         "overall_risk": 7,
         "board_risk": 7,
         "audit_risk": 9,
         "comp_risk": 8,
-        "flags": []
+        "flags": [
+          "Heavy insider selling (-5 net)"
+        ]
       },
       "options_chain": {
         "expiry": "2027-01-22",
@@ -34795,7 +34795,7 @@
         "share_chg_pct": 0.31,
         "sbc_fcf_pct": 3.7,
         "insider_own_pct": 0.31,
-        "net_insider_buys": 0,
+        "net_insider_buys": -1,
         "overall_risk": 7,
         "board_risk": 4,
         "audit_risk": 2,
@@ -42236,7 +42236,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 202.44,
+        "intrinsic_value": 202.45,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 9.4,
         "moody_stability": "STEADY (38.1% OpM \u2022 OpRatio 61.9%)",
@@ -44681,9 +44681,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 65.55,
+        "intrinsic_value": 65.59,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -75.2,
+        "margin_of_safety_pct": -75.1,
         "moody_stability": "STEADY (27.9% OpM \u2022 OpRatio 72.1%)",
         "buffett_score": 100,
         "fisher_score": 55,
@@ -45456,7 +45456,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -75.2% \u2022 F-Score 6/9"
+          "reason": "MoS -75.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -46314,9 +46314,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 124.25,
+        "intrinsic_value": 123.19,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 31.5,
+        "margin_of_safety_pct": 30.9,
         "moody_stability": "STEADY (5.5% OpM \u2022 OpRatio 94.5%)",
         "buffett_score": 86,
         "fisher_score": 94,
@@ -47088,7 +47088,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +31.5% \u2022 F-Score 7/9"
+          "reason": "MoS +30.9% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
