@@ -624,7 +624,7 @@ def analyze_ticker(ticker: str, regime: str):
         fair_equity = max(0.0, fair_ev + net_cash)
         intrinsic_value = round(fair_equity / sh, 2)
 
-    elif rev_growth >= 0.20 and (eps <= 0 or (fcf is not None and fcf <= 0)) and revenue and revenue > 0 and sh and sh > 0:
+        elif "Technology" in sector and rev_growth >= 0.20 and (eps <= 0 or (fcf is not None and fcf <= 0)) and revenue and revenue > 0 and sh and sh > 0:
         model_used = "Rule-of-40 Growth EV/Sales"
         fcf_margin = (fcf / revenue) if fcf is not None else 0.0
         rule_of_40 = (rev_growth * 100.0) + (fcf_margin * 100.0)
@@ -658,10 +658,16 @@ def analyze_ticker(ticker: str, regime: str):
                 model_used = "Net-Cash-Adjusted Fair Value Floor"
             else:
                 intrinsic_value = ops_iv
-        else:
-            intrinsic_value = ops_iv if ops_iv > 0 else (round(bvps * 0.85, 2) if bvps > 0 else price)
-            if ops_iv <= 0 and bvps > 0:
-                model_used = "Tangible Book Liquidation Floor"
+            else:
+                if ops_iv > 0:
+                    intrinsic_value = ops_iv
+                elif bvps > 0:
+                    intrinsic_value = round(bvps * 0.85, 2)
+                    model_used = "Tangible Book Liquidation Floor"
+            else:
+                intrinsic_value = round(price * 0.50, 2)
+                model_used = "Distressed Negative-Equity Floor"
+
 
     margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
 
