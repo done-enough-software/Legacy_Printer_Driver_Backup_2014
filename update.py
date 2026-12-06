@@ -624,7 +624,7 @@ def analyze_ticker(ticker: str, regime: str):
         fair_equity = max(0.0, fair_ev + net_cash)
         intrinsic_value = round(fair_equity / sh, 2)
 
-        elif "Technology" in sector and rev_growth >= 0.20 and (eps <= 0 or (fcf is not None and fcf <= 0)) and revenue and revenue > 0 and sh and sh > 0:
+    elif ("Technology" in sector) and (rev_growth >= 0.20) and (eps <= 0 or (fcf is not None and fcf <= 0)) and revenue and revenue > 0 and sh and sh > 0:
         model_used = "Rule-of-40 Growth EV/Sales"
         fcf_margin = (fcf / revenue) if fcf is not None else 0.0
         rule_of_40 = (rev_growth * 100.0) + (fcf_margin * 100.0)
