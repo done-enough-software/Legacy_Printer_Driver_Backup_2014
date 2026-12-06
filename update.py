@@ -1143,7 +1143,7 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
         })
 
 us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
-    ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
+ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
     return {
         "top_us": us_sorted[0] if us_sorted else None,
         "top_ca": ca_sorted[0] if ca_sorted else None,
