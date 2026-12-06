@@ -1494,7 +1494,7 @@ def main():
     expanded_watchlist = list(dict.fromkeys(list(WATCHLIST) + dynamic_new_tickers))
 
     raw_candidates = []
-        for tk in expanded_watchlist:
+    for tk in expanded_watchlist:
 
         res = analyzed_map[tk] if tk in analyzed_map else analyze_ticker(tk, macro["regime"])
         if res is not None:
