@@ -41,7 +41,7 @@ LIVERMORE_SISTER_PAIRS = [
     {"market": "CA", "sector": "Consumer Discretionary", "etf": "XCD.TO", "leader": "DOL.TO", "sister": "QSR.TO"},
     {"market": "CA", "sector": "Consumer Staples", "etf": "XST.TO", "leader": "L.TO", "sister": "ATD.TO"},
     {"market": "CA", "sector": "Communication Services", "etf": "XTC.TO", "leader": "BCE.TO", "sister": "T.TO"},
-    {"market": "CA", "sector": "Utilities", "etf": "XUT.TO", "leader": "FTS.TO", "sister": "BIP-UN.TO"},
+    {"market": "CA", "sector": "Utilities", "etf": "XUT.TO", "leader": "FTS.TO", "sister": "BIP.TO"},
     {"market": "CA", "sector": "Health Care", "etf": "XHC.TO", "leader": "BHC.TO", "sister": "SIA.TO"},
     {"market": "CA", "sector": "Real Estate", "etf": "XRE.TO", "leader": "CAR-UN.TO", "sister": "REI-UN.TO"},
 ]
@@ -407,6 +407,14 @@ def analyze_ticker(ticker: str, regime: str):
         return None
 
     info = tk.info or {}
+    legal_name = f" {info.get('longName', '')} {info.get('shortName', '')} ".upper()
+    if any(lp_tag in legal_name for lp_tag in ("L.P.", "LIMITED PARTNERSHIP", " LP ", " LP,", " LP.")):
+        return None
+
+    last_bar_date = hist.index[-1].to_pydatetime().date()
+    if (dt.datetime.now(dt.timezone.utc).date() - last_bar_date).days > 4:
+        return None
+
     close = hist["Close"]
     price = round(float(close.iloc[-1]), 2)
     prev_close = round(float(close.iloc[-2]), 2)
