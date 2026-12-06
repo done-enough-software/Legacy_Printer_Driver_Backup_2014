@@ -1096,54 +1096,53 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
                 continue
     except Exception:
         pass
-        results = []
-        for p in merged_pools:
-            etf = p["etf"]
-            etf_st = stats.get(etf, {"ret_5d": 0.0, "vol_ratio": 1.0, "above_sma20": False})
-            # Rank active candidates in pool by Livermore Lead Score (top 2 become Leader & Sister)
-            ranked_pool = sorted(
-                [tk for tk in p["pool"] if tk in stats],
-                key=lambda tk: stats[tk]["lead_score"],
-                reverse=True,
-            )
-            if len(ranked_pool) < 2:
-                continue
-            leader, sister = ranked_pool[0], ranked_pool[1]
-            l_st = stats[leader]
-            s_st = stats[sister]
-    
-            etf_5d = etf_st["ret_5d"]
-            l_5d = l_st["ret_5d"]
-            s_5d = s_st["ret_5d"]
-            both_up = (l_5d > 0 and s_5d > 0)
-            both_above_sma = (l_st["above_sma20"] and s_st["above_sma20"])
-    
-            if both_up and both_above_sma and etf_5d > 0 and (l_st["vol_ratio"] >= 0.95 or s_st["vol_ratio"] >= 0.95):
-                signal = "BUY"
-            elif (l_5d > 0 or s_5d > 0) and etf_5d >= -0.5:
-                signal = "WATCH"
-            else:
-                signal = "AVOID"
-    
-            activity_score = round(
-                (etf_5d * 2.0) + ((l_5d + s_5d) * 1.2) + ((etf_st["vol_ratio"] - 1.0) * 5.0),
-                2,
-            )
-            results.append({
-                "market": p["market"],
-                "sector": p["sector"],
-                "etf": etf,
-                "etf_5d_pct": etf_5d,
-                "etf_vol_ratio": etf_st["vol_ratio"],
-                "leader": leader,
-                "leader_5d_pct": l_5d,
-                "sister": sister,
-                "sister_5d_pct": s_5d,
-                "signal": signal,
-                "activity_score": activity_score,
-            })
+    results = []
+    for p in merged_pools:
+        etf = p["etf"]
+        etf_st = stats.get(etf, {"ret_5d": 0.0, "vol_ratio": 1.0, "above_sma20": False})
+        ranked_pool = sorted(
+            [tk for tk in p["pool"] if tk in stats],
+            key=lambda tk: stats[tk]["lead_score"],
+            reverse=True,
+        )
+        if len(ranked_pool) < 2:
+            continue
+        leader, sister = ranked_pool[0], ranked_pool[1]
+        l_st = stats[leader]
+        s_st = stats[sister]
 
-    us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
+        etf_5d = etf_st["ret_5d"]
+        l_5d = l_st["ret_5d"]
+        s_5d = s_st["ret_5d"]
+        both_up = (l_5d > 0 and s_5d > 0)
+        both_above_sma = (l_st["above_sma20"] and s_st["above_sma20"])
+
+        if both_up and both_above_sma and etf_5d > 0 and (l_st["vol_ratio"] >= 0.95 or s_st["vol_ratio"] >= 0.95):
+            signal = "BUY"
+        elif (l_5d > 0 or s_5d > 0) and etf_5d >= -0.5:
+            signal = "WATCH"
+        else:
+            signal = "AVOID"
+
+        activity_score = round(
+            (etf_5d * 2.0) + ((l_5d + s_5d) * 1.2) + ((etf_st["vol_ratio"] - 1.0) * 5.0),
+            2,
+        )
+        results.append({
+            "market": p["market"],
+            "sector": p["sector"],
+            "etf": etf,
+            "etf_5d_pct": etf_5d,
+            "etf_vol_ratio": etf_st["vol_ratio"],
+            "leader": leader,
+            "leader_5d_pct": l_5d,
+            "sister": sister,
+            "sister_5d_pct": s_5d,
+            "signal": signal,
+            "activity_score": activity_score,
+        })
+
+us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
     ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
     return {
         "top_us": us_sorted[0] if us_sorted else None,
