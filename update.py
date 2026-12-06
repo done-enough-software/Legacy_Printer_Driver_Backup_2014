@@ -1081,6 +1081,15 @@ def main():
         if res is not None:
             raw_candidates.append(res)
 
+    EXTRA_CACHE_TICKERS = ["TSLA", "F", "T", "AMC", "COST", "META"]
+    livermore_tickers = [t for p in LIVERMORE_SISTER_PAIRS for t in (p["leader"], p["sister"])]
+    for tk in EXTRA_CACHE_TICKERS + livermore_tickers:
+        if tk not in analyzed_map:
+            res = analyze_ticker(tk, macro["regime"])
+            if res is not None:
+                analyzed_map[tk] = res
+
+    
     def _rank_best(item):
         px = float(item.get("price") or 0)
         if px <= 10.0 or px >= 200.0:
