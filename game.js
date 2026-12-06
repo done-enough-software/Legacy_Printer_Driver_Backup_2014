@@ -1423,8 +1423,12 @@ function renderLivermoreSim() {
     <div class="mt-5 pt-4 border-t border-slate-800 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Livermore + Thorp Live Automated Simulator</div>
-          <div class="text-[11px] text-slate-400">Forward paper ledger • 40% Probe → 60% Pyramid • 10% Stop / Climax / 50-SMA / Sister Exit • FX ${Number(sim.usdcad_used || 1.38).toFixed(4)}</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Livermore + Thorp Live Automated Simulator</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${sim.market_open ? "bg-emerald-950/80 text-emerald-300 border-emerald-700/60" : "bg-rose-950/80 text-rose-300 border-rose-700/60"}">${sim.market_status || "Checking Market Hours"}</span>
+          </div>
+          <div class="text-[11px] text-slate-400">Regular Hours Only (Mon–Fri 9:30–16:00 ET) • $10/trade fee (Fees Paid: $${Number(sim.total_commissions_cad || 0).toFixed(0)} CAD) • FX ${Number(sim.usdcad_used || 1.38).toFixed(4)}</div>
+
         </div>
         <div class="text-[11px] text-slate-400">Cash Available: <strong class="text-white">$${cash.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</strong></div>
       </div>
