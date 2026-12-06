@@ -98,8 +98,7 @@ async function init() {
     document.getElementById("lastUpdated").textContent = `Last synced: ${telemetry.updated_utc}`;
     (telemetry.tracked_watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
     (telemetry.watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
-    (telemetry.tracked_watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
-    (telemetry.watchlist || []).forEach(s => { liveCache[s.ticker] = s; });
+    
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
     const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v1") || "{}");
