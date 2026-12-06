@@ -276,6 +276,20 @@ function buildStockCard(s, isTracked = false) {
     ? `<span title="Consecutive days in Top 6 Best Stocks (since ${s.first_seen_utc || "today"})" class="ml-1 bg-amber-950/90 text-amber-300 border border-amber-700/50 px-2 py-0.5 rounded text-[10px] font-bold">Day ${s.days_on_list}</span>`
     : "";
 
+    const rawModel = String(s.valuation?.model || "");
+  const shortModel = /Net-Cash/i.test(rawModel) ? "Net-Cash Floor"
+    : /Bank P\/B/i.test(rawModel) ? "Bank P/B"
+    : /Dividend Discount|DDM/i.test(rawModel) ? "DDM Yield"
+    : /EV\/EBIT/i.test(rawModel) ? "EV/EBIT"
+    : /Rule-of-40/i.test(rawModel) ? "Rule-of-40"
+    : /REIT/i.test(rawModel) ? "REIT AFFO"
+    : /Tangible Book/i.test(rawModel) ? "Tangible Book"
+    : /Graham DCF/i.test(rawModel) ? "Graham DCF"
+    : "";
+  const modelBadge = shortModel
+    ? `<div class="mt-1"><span class="inline-block px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[10px] font-medium">${shortModel}</span></div>`
+    : "";
+
 
   return `
     <div onclick="selectStockByTicker('${s.ticker}')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isTracked ? "border-indigo-900/70" : "border-slate-800"} rounded-xl p-4 transition space-y-2">
@@ -283,6 +297,8 @@ function buildStockCard(s, isTracked = false) {
         <div>
           <div class="font-bold text-white text-base flex items-center gap-1">${s.ticker} ${safeBadge}${daysBadge}${removeBtn}</div>
           <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
+          ${modelBadge}
+
         </div>
         <div class="text-right">
           <div class="font-bold text-white">${Number(s.price).toFixed(2)} ${s.currency}</div>
@@ -732,6 +748,7 @@ function selectStock(s) {
       <div>Fisher Growth Score: <strong>${s.valuation.fisher_score} / 100</strong></div>
       <div>Greenblatt Magic Score: <strong>${s.valuation.greenblatt_score} / 100</strong></div>
       <div>O'Neil CAN SLIM (C/A): <strong>${s.valuation.canslim_score ?? "N/A"} / 100</strong> <span class="text-xs text-slate-400">(C: ${s.valuation.canslim_c_pass ? "✓" : "✗"} Q-EPS ${s.valuation.q_eps_growth ?? 0}% • A: ${s.valuation.canslim_a_pass ? "✓" : "✗"} ROE ${s.valuation.roe_pct ?? 0}%)</span></div>
+      <div class="mb-1"><span class="inline-block px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-semibold">Model: ${s.valuation.model}</span></div>
       <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong>${s.valuation.net_cash_per_share > 0 ? ` <span class="text-xs text-emerald-400">(incl. ${s.valuation.net_cash_per_share} ${s.currency}/sh Net Cash)</span>` : ""}</div>
       <div>Moody Earning Power: <strong>${s.valuation.moody_stability || "N/A"}</strong></div>
     <div class="pt-1.5 font-bold text-emerald-400">System Verdict: ${(() => { const v = s.valuation || {}; const t = s.technicals || {}; const bStr = String(v.buffett_score || ""); const gStr = String(v.greenblatt_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); const ey = gStr.includes("EY") ? parseFloat(gStr.replace(/[^0-9.-]/g, "")) : 0; const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; let pts = 0; if (s.safety && s.safety.passed) pts++; if ((!isNaN(roe) && (bStr.includes("ROE") ? roe >= 15 : roe >= 60))) pts++; if (ey > 4.94 || (typeof v.margin_of_safety_pct === "number" && v.margin_of_safety_pct > 0)) pts++; if ((t.sma50 && s.price < t.sma50) || rng <= 50) pts++; if (rng <= 15) return "WAIT FOR BASE / REVERSAL (" + pts + "/4 • Knife Guard)"; return (pts === 4 ? "ACCUMULATE" : (pts >= 2 ? "HOLD / WATCH" : "AVOID / TRIM")) + " (" + pts + "/4 Pillars)"; })()}</div>  
