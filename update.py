@@ -963,12 +963,97 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
 
     return alerts
 
-def scan_livermore_sectors() -> dict:
-    """Dynamically ranks active, non-LP sector pools to pick the #1 Leader & #2 Sister per sector."""
+SECTOR_NAME_MAP = {
+    "Technology": "Technology",
+    "Information Technology": "Technology",
+    "Financial Services": "Financials",
+    "Financials": "Financials",
+    "Energy": "Energy",
+    "Basic Materials": "Materials",
+    "Materials": "Materials",
+    "Industrials": "Industrials",
+    "Consumer Cyclical": "Consumer Discretionary",
+    "Consumer Discretionary": "Consumer Discretionary",
+    "Consumer Defensive": "Consumer Staples",
+    "Consumer Staples": "Consumer Staples",
+    "Communication Services": "Communication Services",
+    "Utilities": "Utilities",
+    "Healthcare": "Health Care",
+    "Health Care": "Health Care",
+    "Real Estate": "Real Estate",
+}
+
+
+def discover_dynamic_candidates(existing_tickers: set) -> tuple[list[str], dict[tuple[str, str], list[str]]]:
+    """Discovers new IPOs, post-split stocks, and active sector leaders from live Yahoo screeners & ETF holdings."""
+    found_raw = set()
+    screener_keys = [
+        "day_gainers",
+        "most_actives",
+        "undervalued_large_caps",
+        "undervalued_growth_stocks",
+        "growth_technology_stocks",
+    ]
+    for sk in screener_keys:
+        try:
+            res = yf.screen(sk, count=25)
+            for q in (res or {}).get("quotes", []):
+                sym = str(q.get("symbol") or "").strip().upper()
+                qtype = str(q.get("quoteType") or "").upper()
+                px = float(q.get("regularMarketPrice") or 0)
+                vol = float(q.get("averageDailyVolume3Month") or q.get("regularMarketVolume") or 0)
+                if sym and qtype == "EQUITY" and px >= 5.0 and vol >= 400000:
+                    found_raw.add(sym)
+        except Exception:
+            continue
+
+    for p in LIVERMORE_SECTOR_POOLS:
+        try:
+            fd = yf.Ticker(p["etf"]).funds_data
+            top_h = getattr(fd, "top_holdings", None)
+            if top_h is not None and not top_h.empty:
+                for sym in top_h.index[:6]:
+                    s = str(sym).strip().upper()
+                    if s:
+                        found_raw.add(s)
+        except Exception:
+            continue
+
+    new_candidates = []
+    sector_additions: dict[tuple[str, str], list[str]] = {}
+    for sym in sorted(found_raw):
+        if sym in existing_tickers:
+            continue
+        try:
+            info = yf.Ticker(sym).info or {}
+            if str(info.get("quoteType") or "").upper() != "EQUITY":
+                continue
+            legal = f" {info.get('longName', '')} {info.get('shortName', '')} ".upper()
+            if any(lp in legal for lp in ("L.P.", "LIMITED PARTNERSHIP", " LP ", " LP,", " LP.")):
+                continue
+            mapped_sec = SECTOR_NAME_MAP.get(str(info.get("sector") or "").strip())
+            if not mapped_sec:
+                continue
+            mkt = "CA" if sym.endswith((".TO", ".V")) else "US"
+            new_candidates.append(sym)
+            sector_additions.setdefault((mkt, mapped_sec), []).append(sym)
+        except Exception:
+            continue
+
+    return new_candidates[:30], sector_additions
+
+
+def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
+    """Dynamically ranks active, non-LP sector pools (including new IPOs/splits) to pick #1 Leader & #2 Sister."""
+    sector_additions = sector_additions or {}
+    merged_pools = []
     tickers = set()
     for p in LIVERMORE_SECTOR_POOLS:
+        extra = sector_additions.get((p["market"], p["sector"]), [])
+        full_pool = list(dict.fromkeys(list(p["pool"]) + extra))
+        merged_pools.append({**p, "pool": full_pool})
         tickers.add(p["etf"])
-        tickers.update(p["pool"])
+        tickers.update(full_pool)
 
     today_utc = dt.datetime.now(dt.timezone.utc).date()
     stats = {}
@@ -1012,7 +1097,7 @@ def scan_livermore_sectors() -> dict:
     except Exception:
         pass
         results = []
-    for p in LIVERMORE_SECTOR_POOLS:
+        for p in merged_pools:
         etf = p["etf"]
         etf_st = stats.get(etf, {"ret_5d": 0.0, "vol_ratio": 1.0, "above_sma20": False})
         # Rank active candidates in pool by Livermore Lead Score (top 2 become Leader & Sister)
@@ -1404,14 +1489,19 @@ def main():
             tracked_data.append(res)
             analyzed_map[tk] = res
 
+    base_known = set(WATCHLIST) | {t for p in LIVERMORE_SECTOR_POOLS for t in p["pool"]}
+    dynamic_new_tickers, dynamic_sector_adds = discover_dynamic_candidates(base_known)
+    expanded_watchlist = list(dict.fromkeys(list(WATCHLIST) + dynamic_new_tickers))
+
     raw_candidates = []
-    for tk in WATCHLIST:
+        for tk in expanded_watchlist:
+
         res = analyzed_map[tk] if tk in analyzed_map else analyze_ticker(tk, macro["regime"])
         if res is not None:
             raw_candidates.append(res)
 
     EXTRA_CACHE_TICKERS = ["TSLA", "F", "T", "AMC", "COST", "META"]
-    livermore_tickers = [t for p in LIVERMORE_SECTOR_POOLS for t in p["pool"]]
+    livermore_tickers = [t for p in LIVERMORE_SECTOR_POOLS for t in p["pool"]] + dynamic_new_tickers
     for tk in EXTRA_CACHE_TICKERS + livermore_tickers:
         if tk not in analyzed_map:
             res = analyze_ticker(tk, macro["regime"])
@@ -1540,10 +1630,10 @@ def main():
         s["first_seen_utc"] = first_date.isoformat()
         s["days_on_list"] = max(1, (today_utc - first_date).days + 1)
 
-    liv_scan = scan_livermore_sectors()
+    liv_scan = scan_livermore_sectors(dynamic_sector_adds)
+
     liv_sim = run_livermore_thorp_sim(prev_data, liv_scan, analyzed_map, macro)
 
-    
     output = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "macro": macro,
