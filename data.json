@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06 16:23 UTC",
+  "updated_utc": "2026-12-06 19:57 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-03",
-      "usdcad": 1.4231
+      "usdcad": 1.4226
     }
   },
   "tracked_watchlist": [
@@ -10430,29 +10430,18 @@
     ]
   },
   "livermore_sim": {
+    "market_hours_v2": true,
+    "market_open": false,
+    "market_status": "Closed \u2022 Weekend (Sun 14:57 ET)",
     "start_capital_cad": 40000.0,
-    "cash_cad": 39367.57,
-    "open_value_cad": 632.43,
+    "cash_cad": 40000.0,
+    "open_value_cad": 0,
     "total_equity_cad": 40000.0,
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
-    "usdcad_used": 1.4231,
-    "open_positions": [
-      {
-        "ticker": "BIP-UN.TO",
-        "sector": "CA \u2022 Utilities",
-        "currency": "CAD",
-        "buy_date": "2026-12-06",
-        "avg_entry_price": 70.27,
-        "current_price": 70.27,
-        "shares": 9,
-        "tranche": 1,
-        "target_line_cad": 1745.14,
-        "cost_basis_cad": 632.43,
-        "unrealized_pnl_cad": 0.0,
-        "stop_price": 64.65
-      }
-    ],
+    "total_commissions_cad": 0.0,
+    "usdcad_used": 1.4226,
+    "open_positions": [],
     "closed_trades": [],
     "last_events": [],
     "last_run_date": "2026-12-06"
