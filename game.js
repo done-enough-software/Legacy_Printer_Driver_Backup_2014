@@ -1331,5 +1331,131 @@ document.getElementById("btnLivBuy")?.addEventListener("click", () => {
   document.getElementById("btnLivAll").className = "px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold";
   renderLivermoreAndHeader();
 });
+
+function renderLivermoreSim() {
+  const host = document.getElementById("livermoreSimWrap");
+  if (!host) return;
+  const sim = telemetry && telemetry.livermore_sim;
+  if (!sim) {
+    host.innerHTML = `<div class="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-3 mt-4">Livermore + Thorp $40,000 CAD Live Bot initializes on the next GitHub Actions sync.</div>`;
+    return;
+  }
+
+  const eq = Number(sim.total_equity_cad || 40000);
+  const pnl = Number(sim.net_profit_cad || 0);
+  const pnlPct = Number(sim.net_profit_pct || 0);
+  const cash = Number(sim.cash_cad || 40000);
+  const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
+  const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
+  const wins = closed.filter(t => Number(t.pnl_cad) > 0).length;
+  const winRate = closed.length ? Math.round((wins / closed.length) * 100) : null;
+  const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
+
+  const openHtml = openPos.length
+    ? `<div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+              <th class="py-1.5 pr-2">Stock</th>
+              <th class="py-1.5 px-2">Buy Date</th>
+              <th class="py-1.5 px-2">Thorp Size</th>
+              <th class="py-1.5 px-2">Entry / Now</th>
+              <th class="py-1.5 px-2">Livermore Stop</th>
+              <th class="py-1.5 pl-2 text-right">Open P&L</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${openPos.map(p => {
+              const uPnl = Number(p.unrealized_pnl_cad || 0);
+              return `
+                <tr class="hover:bg-slate-900/60 cursor-pointer" onclick="quickAnalyzeLivermore('${p.ticker}')">
+                  <td class="py-1.5 pr-2 font-bold text-white">${p.ticker} <span class="text-[10px] font-normal text-indigo-300">${p.tranche === 2 ? "Full Line" : "40% Probe"}</span></td>
+                  <td class="py-1.5 px-2 text-slate-300">${p.buy_date}</td>
+                  <td class="py-1.5 px-2 text-slate-200">${p.shares} sh <span class="text-slate-400">($${Number(p.cost_basis_cad).toFixed(0)} CAD)</span></td>
+                  <td class="py-1.5 px-2 text-slate-200">${Number(p.avg_entry_price).toFixed(2)} → ${Number(p.current_price).toFixed(2)} ${p.currency}</td>
+                  <td class="py-1.5 px-2 text-amber-300 font-semibold">${Number(p.stop_price).toFixed(2)} ${p.currency}</td>
+                  <td class="py-1.5 pl-2 text-right font-bold ${uPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${uPnl >= 0 ? "+" : ""}$${uPnl.toFixed(0)} CAD</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>`
+    : `<div class="text-xs text-slate-400 py-1">No open positions right now — waiting for a confirmed Leader + Sister pivotal breakout.</div>`;
+
+    const closedHtml = closed.length
+    ? `<div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+              <th class="py-1.5 pr-2">Stock</th>
+              <th class="py-1.5 px-2">Bought</th>
+              <th class="py-1.5 px-2">Size</th>
+              <th class="py-1.5 px-2">Sold & Rule Trigger</th>
+              <th class="py-1.5 px-2 text-right">Trade P&L</th>
+              <th class="py-1.5 pl-2 text-right">Tally</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${closed.map(t => {
+              const tPnl = Number(t.pnl_cad || 0);
+              return `
+                <tr class="hover:bg-slate-900/60">
+                  <td class="py-1.5 pr-2 font-bold text-white">${t.ticker}</td>
+                  <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price).toFixed(2)}</td>
+                  <td class="py-1.5 px-2 text-slate-300">${t.shares} sh ($${Number(t.cost_cad).toFixed(0)})</td>
+                  <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price).toFixed(2)} <span class="text-[11px] text-slate-400">• ${t.sell_reason}</span></td>
+                  <td class="py-1.5 px-2 text-right font-bold ${tPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${tPnl >= 0 ? "+" : ""}$${tPnl.toFixed(0)}</td>
+                  <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>`
+    : `<div class="text-xs text-slate-400 py-1">No completed round-trip trades logged yet. Completed buys & sells will accumulate here automatically.</div>`;
+
+  host.innerHTML = `
+    <div class="mt-5 pt-4 border-t border-slate-800 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Livermore + Thorp Live Automated Simulator</div>
+          <div class="text-[11px] text-slate-400">Forward paper ledger • 40% Probe → 60% Pyramid • 10% Stop / Climax / 50-SMA / Sister Exit • FX ${Number(sim.usdcad_used || 1.38).toFixed(4)}</div>
+        </div>
+        <div class="text-[11px] text-slate-400">Cash Available: <strong class="text-white">$${cash.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</strong></div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Starting Bankroll</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">$40,000 CAD</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Live Portfolio Value</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">$${eq.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Net Profit Tally</div>
+          <div class="text-sm font-extrabold ${pnlColor} mt-0.5">${pnl >= 0 ? "+" : ""}$${pnl.toLocaleString("en-CA", { maximumFractionDigits: 0 })} (${pnlPct >= 0 ? "+" : ""}${pnlPct}%)</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Record</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">${openPos.length} Open • ${closed.length} Closed ${winRate !== null ? `(${winRate}% W)` : ""}</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="text-[11px] font-bold uppercase text-indigo-300">Active Open Positions (${openPos.length}/5 Slots)</div>
+        ${openHtml}
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="text-[11px] font-bold uppercase text-slate-300">Completed Trade Ledger & Running Profit Tally</div>
+        ${closedHtml}
+      </div>
+    </div>
+  `;
+}
+
+
+
 init();
 
