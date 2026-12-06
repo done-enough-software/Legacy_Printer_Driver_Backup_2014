@@ -1307,7 +1307,11 @@ function renderLivermoreAndHeader() {
       </div>
     `;
   }).join("");
+
+  renderLivermoreSim();
 }
+
+
 
 function quickAnalyzeLivermore(tk) {
   const inp = document.getElementById("tickerInput");
