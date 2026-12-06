@@ -634,7 +634,7 @@ def analyze_ticker(ticker: str, regime: str):
 
     else:
         model_used = "Normalized FCF & Earnings Graham DCF"
-        eff_eps = max(ops_eps, fwd_eps * 0.9) if (ops_eps > 0 or (fwd_eps > 0 and (fcf is not None and fcf > 0))) else 0.0
+        eff_eps = max(ops_eps, fwd_eps * 0.9) if ops_eps > 0 else 0.0
         g_rate = min(0.15, max(0.03, rev_growth))
         mult = (8.5 + 2.0 * (g_rate * 100.0)) * (4.4 / 5.0)
 
