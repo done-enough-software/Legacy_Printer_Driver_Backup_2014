@@ -1228,6 +1228,8 @@ let livFilterBuyOnly = false;
 
 function renderSimulator() {
   renderLivermoreAndHeader();
+  renderLivermoreSim();
+
 }
 
 function renderLivermoreAndHeader() {
