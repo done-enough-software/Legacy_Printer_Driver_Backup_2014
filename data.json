@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06 01:35 UTC",
+  "updated_utc": "2026-12-06 01:48 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -18045,9 +18045,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 6.36,
+        "intrinsic_value": 9.97,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 48.3,
+        "margin_of_safety_pct": 67.0,
         "moody_stability": "STEADY (0.5% OpM \u2022 OpRatio 99.5%)",
         "buffett_score": 24,
         "fisher_score": 100,
@@ -18839,7 +18839,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS +48.3% \u2022 F-Score 3/9 \u2022 Safety Flag"
+          "reason": "MoS +67.0% \u2022 F-Score 3/9 \u2022 Safety Flag"
         },
         "technical": {
           "signal": "HOLD",
