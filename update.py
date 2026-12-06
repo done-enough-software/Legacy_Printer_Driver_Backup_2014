@@ -19,31 +19,31 @@ WATCHLIST = [
 DEFAULT_TRACKED = ["NVO", "GME", "SPCX", "DIS", "NFLX", "NVDA"]
 SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
 
-LIVERMORE_SISTER_PAIRS = [
-    # --- 11 U.S. GICS Sector Pairs (Leader + Sister) ---
-    {"market": "US", "sector": "Technology", "etf": "XLK", "leader": "NVDA", "sister": "AAPL"},
-    {"market": "US", "sector": "Financials", "etf": "XLF", "leader": "JPM", "sister": "GS"},
-    {"market": "US", "sector": "Energy", "etf": "XLE", "leader": "XOM", "sister": "CVX"},
-    {"market": "US", "sector": "Materials", "etf": "XLB", "leader": "LIN", "sister": "SHW"},
-    {"market": "US", "sector": "Industrials", "etf": "XLI", "leader": "CAT", "sister": "GE"},
-    {"market": "US", "sector": "Consumer Discretionary", "etf": "XLY", "leader": "AMZN", "sister": "TSLA"},
-    {"market": "US", "sector": "Consumer Staples", "etf": "XLP", "leader": "WMT", "sister": "COST"},
-    {"market": "US", "sector": "Communication Services", "etf": "XLC", "leader": "GOOGL", "sister": "META"},
-    {"market": "US", "sector": "Utilities", "etf": "XLU", "leader": "NEE", "sister": "SO"},
-    {"market": "US", "sector": "Health Care", "etf": "XLV", "leader": "LLY", "sister": "JNJ"},
-    {"market": "US", "sector": "Real Estate", "etf": "XLRE", "leader": "PLD", "sister": "AMT"},
-    # --- 11 Canadian GICS Sector Pairs (Leader + Sister) ---
-    {"market": "CA", "sector": "Technology", "etf": "XIT.TO", "leader": "SHOP.TO", "sister": "CSU.TO"},
-    {"market": "CA", "sector": "Financials", "etf": "ZEB.TO", "leader": "RY.TO", "sister": "TD.TO"},
-    {"market": "CA", "sector": "Energy", "etf": "XEG.TO", "leader": "CNQ.TO", "sister": "SU.TO"},
-    {"market": "CA", "sector": "Materials", "etf": "XMA.TO", "leader": "AEM.TO", "sister": "ABX.TO"},
-    {"market": "CA", "sector": "Industrials", "etf": "XIN.TO", "leader": "CNR.TO", "sister": "CP.TO"},
-    {"market": "CA", "sector": "Consumer Discretionary", "etf": "XCD.TO", "leader": "DOL.TO", "sister": "QSR.TO"},
-    {"market": "CA", "sector": "Consumer Staples", "etf": "XST.TO", "leader": "L.TO", "sister": "ATD.TO"},
-    {"market": "CA", "sector": "Communication Services", "etf": "XTC.TO", "leader": "BCE.TO", "sister": "T.TO"},
-    {"market": "CA", "sector": "Utilities", "etf": "XUT.TO", "leader": "FTS.TO", "sister": "BIP.TO"},
-    {"market": "CA", "sector": "Health Care", "etf": "XHC.TO", "leader": "BHC.TO", "sister": "SIA.TO"},
-    {"market": "CA", "sector": "Real Estate", "etf": "XRE.TO", "leader": "CAR-UN.TO", "sister": "REI-UN.TO"},
+LIVERMORE_SECTOR_POOLS = [
+    # --- 11 U.S. GICS Sector Candidate Pools ---
+    {"market": "US", "sector": "Technology", "etf": "XLK", "pool": ["NVDA", "AAPL", "MSFT", "AVGO", "ORCL"]},
+    {"market": "US", "sector": "Financials", "etf": "XLF", "pool": ["JPM", "BAC", "GS", "MS", "WFC"]},
+    {"market": "US", "sector": "Energy", "etf": "XLE", "pool": ["XOM", "CVX", "COP", "SLB", "EOG"]},
+    {"market": "US", "sector": "Materials", "etf": "XLB", "pool": ["LIN", "APD", "FCX", "NEM", "NUE"]},
+    {"market": "US", "sector": "Industrials", "etf": "XLI", "pool": ["CAT", "GE", "UNP", "HON", "ETN"]},
+    {"market": "US", "sector": "Consumer Discretionary", "etf": "XLY", "pool": ["AMZN", "TSLA", "HD", "MCD", "LOW"]},
+    {"market": "US", "sector": "Consumer Staples", "etf": "XLP", "pool": ["WMT", "COST", "PG", "KO", "PEP"]},
+    {"market": "US", "sector": "Communication Services", "etf": "XLC", "pool": ["META", "GOOGL", "NFLX", "DIS", "TMUS"]},
+    {"market": "US", "sector": "Utilities", "etf": "XLU", "pool": ["NEE", "SO", "DUK", "CEG", "AEP"]},
+    {"market": "US", "sector": "Health Care", "etf": "XLV", "pool": ["LLY", "JNJ", "UNH", "ABBV", "MRK"]},
+    {"market": "US", "sector": "Real Estate", "etf": "XLRE", "pool": ["PLD", "AMT", "EQIX", "WELL", "O"]},
+    # --- 11 Canadian GICS Sector Candidate Pools ---
+    {"market": "CA", "sector": "Technology", "etf": "XIT.TO", "pool": ["SHOP.TO", "CSU.TO", "OTEX.TO", "KXS.TO", "CLS.TO"]},
+    {"market": "CA", "sector": "Financials", "etf": "ZEB.TO", "pool": ["RY.TO", "TD.TO", "BMO.TO", "BNS.TO", "NA.TO"]},
+    {"market": "CA", "sector": "Energy", "etf": "XEG.TO", "pool": ["CNQ.TO", "SU.TO", "IMO.TO", "CVE.TO", "TOU.TO"]},
+    {"market": "CA", "sector": "Materials", "etf": "XMA.TO", "pool": ["AEM.TO", "ABX.TO", "NTR.TO", "TECK-B.TO", "WPM.TO"]},
+    {"market": "CA", "sector": "Industrials", "etf": "XIN.TO", "pool": ["CNR.TO", "CP.TO", "WSP.TO", "TFII.TO", "TIH.TO"]},
+    {"market": "CA", "sector": "Consumer Discretionary", "etf": "XCD.TO", "pool": ["DOL.TO", "QSR.TO", "MG.TO", "ATZ.TO", "GIL.TO"]},
+    {"market": "CA", "sector": "Consumer Staples", "etf": "XST.TO", "pool": ["L.TO", "ATD.TO", "MRU.TO", "WN.TO", "EMP-A.TO"]},
+    {"market": "CA", "sector": "Communication Services", "etf": "XTC.TO", "pool": ["BCE.TO", "T.TO", "RCI-B.TO", "QBR-B.TO"]},
+    {"market": "CA", "sector": "Utilities", "etf": "XUT.TO", "pool": ["FTS.TO", "BIP.TO", "H.TO", "EMA.TO", "ACO-X.TO"]},
+    {"market": "CA", "sector": "Health Care", "etf": "XHC.TO", "pool": ["BHC.TO", "SIA.TO", "EXE.TO", "CSH-UN.TO"]},
+    {"market": "CA", "sector": "Real Estate", "etf": "XRE.TO", "pool": ["CAR-UN.TO", "REI-UN.TO", "GRT-UN.TO", "DIR-UN.TO", "FCR-UN.TO"]},
 ]
 
 
@@ -964,11 +964,13 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     return alerts
 
 def scan_livermore_sectors() -> dict:
-    """Scans all 11 U.S. + 11 Canadian sector ETFs & Livermore Leader/Sister pairs."""
+    """Dynamically ranks active, non-LP sector pools to pick the #1 Leader & #2 Sister per sector."""
     tickers = set()
-    for p in LIVERMORE_SISTER_PAIRS:
-        tickers.update([p["etf"], p["leader"], p["sister"]])
+    for p in LIVERMORE_SECTOR_POOLS:
+        tickers.add(p["etf"])
+        tickers.update(p["pool"])
 
+    today_utc = dt.datetime.now(dt.timezone.utc).date()
     stats = {}
     try:
         raw = yf.download(list(tickers), period="3mo", interval="1d", group_by="ticker", progress=False, threads=True)
@@ -977,77 +979,93 @@ def scan_livermore_sectors() -> dict:
                 df = raw[tk].dropna() if len(tickers) > 1 else raw.dropna()
                 if len(df) < 25:
                     continue
+                # Skip delisted/retired/stale symbols (>4 calendar days old)
+                last_dt = df.index[-1].to_pydatetime().date()
+                if (today_utc - last_dt).days > 4:
+                    continue
                 close = df["Close"]
                 vol = df["Volume"]
                 px = float(close.iloc[-1])
                 prev_5d = float(close.iloc[-6])
+                prev_20d = float(close.iloc[-21])
                 sma20 = float(close.rolling(20).mean().iloc[-1])
-                sma50 = float(close.rolling(50).mean().iloc[-1]) if len(df) >= 50 else sma20
-                high_20d = float(df["High"].iloc[-21:-1].max())
-                ret_5d = ((px - prev_5d) / prev_5d) * 100.0 if prev_5d else 0.0
-                avg_vol_20 = float(vol.iloc[-21:-1].mean()) or 1.0
-                vol_ratio = float(vol.iloc[-1]) / avg_vol_20
-                pivotal_up = (px > sma20 and px >= sma50 and ret_5d > 0.5) or (px >= high_20d * 0.995 and vol_ratio >= 1.1)
+                sma50 = float(close.rolling(50).mean().iloc[-1]) if len(close) >= 50 else sma20
+                avg_vol20 = float(vol.iloc[-21:-1].mean())
+                last_vol = float(vol.iloc[-1])
+                if px <= 0 or prev_5d <= 0 or avg_vol20 <= 0:
+                    continue
+                ret_5d = ((px / prev_5d) - 1.0) * 100.0
+                ret_20d = ((px / prev_20d) - 1.0) * 100.0 if prev_20d > 0 else ret_5d
+                vol_ratio = last_vol / avg_vol20
+                # Livermore Leader Score: 5d momentum + 20d trend + volume expansion + above 20/50 SMA
+                lead_score = (ret_5d * 1.5) + (ret_20d * 0.5) + ((vol_ratio - 1.0) * 4.0) + (3.0 if px > sma20 else -3.0) + (2.0 if px > sma50 else -2.0)
                 stats[tk] = {
                     "price": round(px, 2),
                     "ret_5d": round(ret_5d, 2),
                     "vol_ratio": round(vol_ratio, 2),
-                    "pivotal_up": pivotal_up,
+                    "above_sma20": px >= sma20,
                     "above_sma50": px >= sma50,
+                    "lead_score": round(lead_score, 2),
                 }
             except Exception:
                 continue
     except Exception:
         pass
+        results = []
+    for p in LIVERMORE_SECTOR_POOLS:
+        etf = p["etf"]
+        etf_st = stats.get(etf, {"ret_5d": 0.0, "vol_ratio": 1.0, "above_sma20": False})
+        # Rank active candidates in pool by Livermore Lead Score (top 2 become Leader & Sister)
+        ranked_pool = sorted(
+            [tk for tk in p["pool"] if tk in stats],
+            key=lambda tk: stats[tk]["lead_score"],
+            reverse=True,
+        )
+        if len(ranked_pool) < 2:
+            continue
+        leader, sister = ranked_pool[0], ranked_pool[1]
+        l_st = stats[leader]
+        s_st = stats[sister]
 
-    results = []
-    for p in LIVERMORE_SISTER_PAIRS:
-        etf_s = stats.get(p["etf"], {})
-        ldr_s = stats.get(p["leader"], {})
-        sis_s = stats.get(p["sister"], {})
+        etf_5d = etf_st["ret_5d"]
+        l_5d = l_st["ret_5d"]
+        s_5d = s_st["ret_5d"]
+        both_up = (l_5d > 0 and s_5d > 0)
+        both_above_sma = (l_st["above_sma20"] and s_st["above_sma20"])
 
-        ldr_ok = bool(ldr_s.get("pivotal_up"))
-        sis_ok = bool(sis_s.get("pivotal_up"))
-
-        if ldr_ok and sis_ok:
+        if both_up and both_above_sma and etf_5d > 0 and (l_st["vol_ratio"] >= 0.95 or s_st["vol_ratio"] >= 0.95):
             signal = "BUY"
-        elif ldr_ok or sis_ok or (ldr_s.get("above_sma50") and sis_s.get("above_sma50")):
+        elif (l_5d > 0 or s_5d > 0) and etf_5d >= -0.5:
             signal = "WATCH"
         else:
             signal = "AVOID"
 
         activity_score = round(
-            (etf_s.get("ret_5d", 0) * 1.5)
-            + (ldr_s.get("ret_5d", 0) + sis_s.get("ret_5d", 0)) * 0.5
-            + (etf_s.get("vol_ratio", 1.0) - 1.0) * 4.0,
+            (etf_5d * 2.0) + ((l_5d + s_5d) * 1.2) + ((etf_st["vol_ratio"] - 1.0) * 5.0),
             2,
         )
         results.append({
             "market": p["market"],
             "sector": p["sector"],
-            "etf": p["etf"],
-            "etf_5d_pct": etf_s.get("ret_5d", 0.0),
-            "etf_vol_ratio": etf_s.get("vol_ratio", 1.0),
-            "leader": p["leader"],
-            "leader_5d_pct": ldr_s.get("ret_5d", 0.0),
-            "leader_ok": ldr_ok,
-            "sister": p["sister"],
-            "sister_5d_pct": sis_s.get("ret_5d", 0.0),
-            "sister_ok": sis_ok,
+            "etf": etf,
+            "etf_5d_pct": etf_5d,
+            "etf_vol_ratio": etf_st["vol_ratio"],
+            "leader": leader,
+            "leader_5d_pct": l_5d,
+            "sister": sister,
+            "sister_5d_pct": s_5d,
             "signal": signal,
             "activity_score": activity_score,
         })
 
-    us_list = [r for r in results if r["market"] == "US"]
-    ca_list = [r for r in results if r["market"] == "CA"]
-    top_us = max(us_list, key=lambda x: x["activity_score"], default=None)
-    top_ca = max(ca_list, key=lambda x: x["activity_score"], default=None)
-
+    us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
+    ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
     return {
-        "top_us": top_us,
-        "top_ca": top_ca,
+        "top_us": us_sorted[0] if us_sorted else None,
+        "top_ca": ca_sorted[0] if ca_sorted else None,
         "pairs": results,
     }
+
 
 def is_regular_market_open() -> tuple[bool, str]:
     try:
@@ -1393,7 +1411,7 @@ def main():
             raw_candidates.append(res)
 
     EXTRA_CACHE_TICKERS = ["TSLA", "F", "T", "AMC", "COST", "META"]
-    livermore_tickers = [t for p in LIVERMORE_SISTER_PAIRS for t in (p["leader"], p["sister"])]
+    livermore_tickers = [t for p in LIVERMORE_SECTOR_POOLS for t in p["pool"]]
     for tk in EXTRA_CACHE_TICKERS + livermore_tickers:
         if tk not in analyzed_map:
             res = analyze_ticker(tk, macro["regime"])
