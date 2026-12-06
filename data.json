@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06 00:44 UTC",
+  "updated_utc": "2026-12-06 01:27 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -1753,10 +1753,10 @@
         }
       },
       "valuation": {
-        "model": "Rule-of-40 Growth EV/Sales",
-        "intrinsic_value": 21.57,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 83.62,
         "net_cash_per_share": 4.43,
-        "margin_of_safety_pct": -512.0,
+        "margin_of_safety_pct": -57.9,
         "moody_stability": "CYCLICAL (-11.1%\u20135.3% OpM swing)",
         "buffett_score": 54,
         "fisher_score": 100,
@@ -2545,7 +2545,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -512.0% \u2022 F-Score 5/9"
+          "reason": "MoS -57.9% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -12144,10 +12144,10 @@
         }
       },
       "valuation": {
-        "model": "Rule-of-40 Growth EV/Sales",
-        "intrinsic_value": 21.57,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 83.62,
         "net_cash_per_share": 4.43,
-        "margin_of_safety_pct": -512.0,
+        "margin_of_safety_pct": -57.9,
         "moody_stability": "CYCLICAL (-11.1%\u20135.3% OpM swing)",
         "buffett_score": 54,
         "fisher_score": 100,
@@ -12936,7 +12936,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -512.0% \u2022 F-Score 5/9"
+          "reason": "MoS -57.9% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -18044,10 +18044,10 @@
         }
       },
       "valuation": {
-        "model": "Rule-of-40 Growth EV/Sales",
-        "intrinsic_value": 2.43,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 6.36,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -35.4,
+        "margin_of_safety_pct": 48.3,
         "moody_stability": "STEADY (0.5% OpM \u2022 OpRatio 99.5%)",
         "buffett_score": 24,
         "fisher_score": 100,
@@ -18839,7 +18839,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -35.4% \u2022 F-Score 3/9 \u2022 Safety Flag"
+          "reason": "MoS +48.3% \u2022 F-Score 3/9 \u2022 Safety Flag"
         },
         "technical": {
           "signal": "HOLD",
@@ -28055,12 +28055,14 @@
         "share_chg_pct": -2.32,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.32,
-        "net_insider_buys": 0,
+        "net_insider_buys": -5,
         "overall_risk": 7,
         "board_risk": 7,
         "audit_risk": 9,
         "comp_risk": 8,
-        "flags": []
+        "flags": [
+          "Heavy insider selling (-5 net)"
+        ]
       },
       "options_chain": {
         "expiry": "2027-01-22",
@@ -34765,7 +34767,7 @@
         "share_chg_pct": 0.31,
         "sbc_fcf_pct": 3.7,
         "insider_own_pct": 0.31,
-        "net_insider_buys": 0,
+        "net_insider_buys": -1,
         "overall_risk": 7,
         "board_risk": 4,
         "audit_risk": 2,
@@ -43774,7 +43776,7 @@
         }
       ],
       "governance": {
-        "score": 3,
+        "score": 2,
         "max_score": 5,
         "label": "SOLID / WATCH",
         "cash_conversion": 1.28,
@@ -43782,7 +43784,7 @@
         "share_chg_pct": -3.85,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.04,
-        "net_insider_buys": 12,
+        "net_insider_buys": 0,
         "overall_risk": 6,
         "board_risk": 4,
         "audit_risk": 3,
@@ -45404,21 +45406,22 @@
         }
       ],
       "governance": {
-        "score": 4,
+        "score": 3,
         "max_score": 5,
-        "label": "TRUSTED STEWARDS",
+        "label": "SOLID / WATCH",
         "cash_conversion": 2.21,
         "roe_pct": 39.1,
         "share_chg_pct": 6.75,
         "sbc_fcf_pct": 10.4,
         "insider_own_pct": 1.3,
-        "net_insider_buys": 9,
+        "net_insider_buys": -8,
         "overall_risk": 3,
         "board_risk": 4,
         "audit_risk": 4,
         "comp_risk": 3,
         "flags": [
-          "Share dilution (+6.75% YoY)"
+          "Share dilution (+6.75% YoY)",
+          "Heavy insider selling (-8 net)"
         ]
       },
       "options_chain": null,
