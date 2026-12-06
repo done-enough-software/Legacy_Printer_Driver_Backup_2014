@@ -658,16 +658,15 @@ def analyze_ticker(ticker: str, regime: str):
                 model_used = "Net-Cash-Adjusted Fair Value Floor"
             else:
                 intrinsic_value = ops_iv
-            else:
-                if ops_iv > 0:
-                    intrinsic_value = ops_iv
-                elif bvps > 0:
-                    intrinsic_value = round(bvps * 0.85, 2)
-                    model_used = "Tangible Book Liquidation Floor"
+        else:
+            if ops_iv > 0:
+                intrinsic_value = ops_iv
+            elif bvps > 0:
+                intrinsic_value = round(bvps * 0.85, 2)
+                model_used = "Tangible Book Liquidation Floor"
             else:
                 intrinsic_value = round(price * 0.50, 2)
                 model_used = "Distressed Negative-Equity Floor"
-
 
     margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
 
