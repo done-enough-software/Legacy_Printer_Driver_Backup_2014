@@ -1218,6 +1218,7 @@ def main():
         "tracked_watchlist": tracked_data,
         "watchlist": watchlist_data,
         "livermore": scan_livermore_sectors(),
+        "all_stocks": analyzed_map,
 
     }
     output["last_alerts_sent"] = evaluate_and_send_alerts(prev_data, output)
