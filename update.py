@@ -1152,7 +1152,7 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
     
     
     def is_regular_market_open() -> tuple[bool, str]:
-        try:
+    try:
         from zoneinfo import ZoneInfo
         now_et = dt.datetime.now(ZoneInfo("America/Toronto"))
     except Exception:
