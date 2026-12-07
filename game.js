@@ -1256,7 +1256,7 @@ function renderLivermoreAndHeader() {
 
   if (!grid) return;
   const pairs = Array.isArray(liv.pairs) ? liv.pairs : [];
-  const filtered = livFilterBuyOnly ? pairs.filter(p => p.signal === "BUY") : pairs;
+  const filtered = livFilterBuyOnly ? pairs.filter(p => String(p.signal || "").includes("BUY")) : pairs;
 
   if (!filtered.length) {
     grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-lg p-3">${
@@ -1268,8 +1268,8 @@ function renderLivermoreAndHeader() {
   }
 
   grid.innerHTML = filtered.map(p => {
-    const isBuy = p.signal === "BUY";
-    const isWatch = p.signal === "WATCH";
+    const isBuy = String(p.signal || "").includes("BUY");
+    const isWatch = String(p.signal || "").includes("WATCH");
     const cardBorder = isBuy ? "border-emerald-500/70 bg-emerald-950/30" : isWatch ? "border-amber-500/40 bg-slate-950" : "border-slate-800 bg-slate-950/70";
     const badge = isBuy
       ? `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50">🟢 LIVERMORE BUY</span>`
