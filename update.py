@@ -524,11 +524,15 @@ def analyze_ticker(ticker: str, regime: str):
         moody_stability = "N/A (<2Y Statements)"
 
 
-    raw_dy = safe_float(info.get("dividendYield"), 0.0)
-    div_yield = round(raw_dy if raw_dy > 1 else raw_dy * 100, 2)
-    payout_ratio = round(safe_float(info.get("payoutRatio"), 0.0) * 100, 1)
     div_rate = safe_float(info.get("dividendRate"), 0.0)
+    raw_dy = safe_float(info.get("dividendYield"), 0.0)
+    if div_rate > 0 and price > 0:
+        div_yield = round((div_rate / price) * 100, 2)
+    else:
+        div_yield = round(raw_dy if raw_dy > 0.25 else raw_dy * 100, 2)
+    payout_ratio = round(safe_float(info.get("payoutRatio"), 0.0) * 100, 1)
     shares_out = safe_float(info.get("sharesOutstanding"), 0.0)
+
     if any(s in sector for s in ("Energy", "Utilities", "Real Estate")) and ocf and ocf > 0 and div_rate > 0 and shares_out > 0:
         payout_ratio = round((div_rate * shares_out / ocf) * 100, 1)
     is_dividend_payer = div_yield > 0.2
