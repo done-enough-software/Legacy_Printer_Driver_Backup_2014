@@ -1142,17 +1142,17 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
             "activity_score": activity_score,
         })
 
-us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
-ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
-return {
-    "top_us": us_sorted[0] if us_sorted else None,
-    "top_ca": ca_sorted[0] if ca_sorted else None,
-    "pairs": results,
-}
-
-
-def is_regular_market_open() -> tuple[bool, str]:
-    try:
+        us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
+        ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
+        return {
+            "top_us": us_sorted[0] if us_sorted else None,
+            "top_ca": ca_sorted[0] if ca_sorted else None,
+            "pairs": results,
+        }
+    
+    
+    def is_regular_market_open() -> tuple[bool, str]:
+        try:
         from zoneinfo import ZoneInfo
         now_et = dt.datetime.now(ZoneInfo("America/Toronto"))
     except Exception:
