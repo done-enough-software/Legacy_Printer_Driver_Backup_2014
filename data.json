@@ -1,12 +1,12 @@
 {
-  "updated_utc": "2026-12-07 22:34 UTC",
+  "updated_utc": "2026-12-07 23:41 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
     "dow_theory": {
       "status": "DIVERGENCE",
       "note": "DJT leads; non-confirmation",
-      "dji": 0,
+      "dji": 50420.61,
       "djt": 20687.09
     },
     "moody_cycle": "RECOVERY / BASE BUILDING",
@@ -15,13 +15,13 @@
     "tsx": 35298.12,
     "vix": 23.26,
     "fear_greed": {
-      "score": 37.7,
+      "score": 36.1,
       "label": "Fear",
       "components": {
         "momentum": 22.6,
         "volatility": 52.8,
         "junk_credit": 34.8,
-        "safe_haven": 36.4,
+        "safe_haven": 28.3,
         "rsi_breadth": 41.7
       }
     },
@@ -30,12 +30,12 @@
       "hyg_ief_20d_pct": -0.85,
       "us_10y": 5.0,
       "curve_10y_3m": 0.77,
-      "stock_bond_corr_60d": -0.13
+      "stock_bond_corr_60d": null
     },
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-04",
-      "usdcad": 1.4246
+      "usdcad": 1.4252
     }
   },
   "tracked_watchlist": [
@@ -10462,7 +10462,7 @@
   "livermore_sim": {
     "market_hours_v2": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:34 ET)",
+    "market_status": "Closed \u2022 After-Hours (18:41 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10470,7 +10470,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4246,
+    "usdcad_used": 1.4252,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -43275,11 +43275,11 @@
           "flag": false,
           "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
           "recent_filings": [
+            "8-K (2026-12-07)",
             "10-Q (2026-11-25)",
             "8-K (2026-11-18)",
             "8-K (2026-11-17)",
-            "8-K (2026-09-02)",
-            "10-Q (2026-08-27)"
+            "8-K (2026-09-02)"
           ]
         }
       },
