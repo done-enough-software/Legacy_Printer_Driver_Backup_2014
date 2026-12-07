@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07 00:44 UTC",
+  "updated_utc": "2026-12-07 01:12 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-03",
-      "usdcad": 1.4224
+      "usdcad": 1.4222
     }
   },
   "tracked_watchlist": [
@@ -48,7 +48,7 @@
       "chg_pct": -0.84,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 4.36,
+        "yield_pct": 4.37,
         "annual_rate": 1.8,
         "payout_ratio": 45.4,
         "ex_div_date": "2026-08-17",
@@ -4243,7 +4243,7 @@
       "chg_pct": -7.81,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 72.0,
+        "yield_pct": 0.72,
         "annual_rate": 1.0,
         "payout_ratio": 3.5,
         "ex_div_date": "2026-12-02",
@@ -4277,10 +4277,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 26.12,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 322.79,
         "net_cash_per_share": 2.47,
-        "margin_of_safety_pct": -431.4,
+        "margin_of_safety_pct": 57.0,
         "moody_stability": "CYCLICAL (54.1%\u201362.4% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -5069,7 +5069,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -431.4% \u2022 F-Score 4/9 \u2022 Safety Flag"
+          "reason": "MoS +57.0% \u2022 F-Score 4/9 \u2022 Safety Flag"
         },
         "technical": {
           "signal": "SELL",
@@ -6754,7 +6754,7 @@
       "chg_pct": -0.9,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 97.0,
+        "yield_pct": 0.97,
         "annual_rate": 0.56,
         "payout_ratio": 10.7,
         "ex_div_date": "2026-12-04",
@@ -9235,7 +9235,7 @@
       "chg_pct": 0.39,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 87.0,
+        "yield_pct": 0.87,
         "annual_rate": 0.62,
         "payout_ratio": 25.7,
         "ex_div_date": "2026-12-15",
@@ -9260,10 +9260,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 16.2,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 50.91,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -339.9,
+        "margin_of_safety_pct": -40.0,
         "moody_stability": "STEADY (6.3% OpM \u2022 OpRatio 93.7%)",
         "buffett_score": 100,
         "fisher_score": 54,
@@ -10033,7 +10033,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -339.9% \u2022 F-Score 8/9"
+          "reason": "MoS -40.0% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -10079,7 +10079,7 @@
   "livermore_sim": {
     "market_hours_v2": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sun 19:44 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 20:12 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10087,7 +10087,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4224,
+    "usdcad_used": 1.4222,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -10103,7 +10103,7 @@
       "chg_pct": -0.84,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 4.36,
+        "yield_pct": 4.37,
         "annual_rate": 1.8,
         "payout_ratio": 45.4,
         "ex_div_date": "2026-08-17",
@@ -14298,7 +14298,7 @@
       "chg_pct": -7.81,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 72.0,
+        "yield_pct": 0.72,
         "annual_rate": 1.0,
         "payout_ratio": 3.5,
         "ex_div_date": "2026-12-02",
@@ -14332,10 +14332,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 26.12,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 322.79,
         "net_cash_per_share": 2.47,
-        "margin_of_safety_pct": -431.4,
+        "margin_of_safety_pct": 57.0,
         "moody_stability": "CYCLICAL (54.1%\u201362.4% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -15124,7 +15124,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -431.4% \u2022 F-Score 4/9 \u2022 Safety Flag"
+          "reason": "MoS +57.0% \u2022 F-Score 4/9 \u2022 Safety Flag"
         },
         "technical": {
           "signal": "SELL",
@@ -18520,7 +18520,7 @@
       "chg_pct": 0.89,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 53.0,
+        "yield_pct": 0.53,
         "annual_rate": 5.88,
         "payout_ratio": 26.7,
         "ex_div_date": "2026-11-24",
@@ -18551,10 +18551,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 153.61,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 510.5,
         "net_cash_per_share": 25.09,
-        "margin_of_safety_pct": -619.4,
+        "margin_of_safety_pct": -116.5,
         "moody_stability": "STEADY (3.8% OpM \u2022 OpRatio 96.2%)",
         "buffett_score": 98,
         "fisher_score": 58,
@@ -19343,7 +19343,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -619.4% \u2022 F-Score 5/9"
+          "reason": "MoS -116.5% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "BUY",
@@ -19360,7 +19360,7 @@
       "chg_pct": -0.29,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 34.0,
+        "yield_pct": 0.34,
         "annual_rate": 2.1,
         "payout_ratio": 7.2,
         "ex_div_date": "2026-12-14",
@@ -20202,7 +20202,7 @@
       "chg_pct": -0.28,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 31.0,
+        "yield_pct": 0.31,
         "annual_rate": 1.08,
         "payout_ratio": 11.8,
         "ex_div_date": "2026-11-12",
@@ -20231,10 +20231,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 28.21,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 235.61,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -1126.1,
+        "margin_of_safety_pct": -46.8,
         "moody_stability": "STEADY (32.2% OpM \u2022 OpRatio 67.8%)",
         "buffett_score": 100,
         "fisher_score": 84,
@@ -21025,7 +21025,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -1126.1% \u2022 F-Score 9/9"
+          "reason": "MoS -46.8% \u2022 F-Score 9/9"
         },
         "technical": {
           "signal": "BUY",
@@ -21042,7 +21042,7 @@
       "chg_pct": -3.66,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 87.0,
+        "yield_pct": 0.87,
         "annual_rate": 3.92,
         "payout_ratio": 19.0,
         "ex_div_date": "2027-02-18",
@@ -21073,10 +21073,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 102.41,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 375.84,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -339.4,
+        "margin_of_safety_pct": -19.7,
         "moody_stability": "STEADY (45.7% OpM \u2022 OpRatio 54.3%)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -21866,8 +21866,8 @@
       },
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -339.4% \u2022 F-Score 6/9"
+          "signal": "HOLD",
+          "reason": "MoS -19.7% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "SELL",
@@ -21884,7 +21884,7 @@
       "chg_pct": -7.82,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 82.0,
+        "yield_pct": 0.82,
         "annual_rate": 2.6,
         "payout_ratio": 32.4,
         "ex_div_date": "2026-09-21",
@@ -21915,10 +21915,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 67.92,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 403.32,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -367.0,
+        "margin_of_safety_pct": 21.4,
         "moody_stability": "CYCLICAL (29.1%\u201345.9% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -22710,8 +22710,8 @@
       },
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -367.0% \u2022 F-Score 8/9"
+          "signal": "BUY",
+          "reason": "MoS +21.4% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -34483,7 +34483,7 @@
       "chg_pct": 3.24,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 91.0,
+        "yield_pct": 0.91,
         "annual_rate": 1.04,
         "payout_ratio": 11.9,
         "ex_div_date": "2026-11-25",
@@ -34513,10 +34513,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 27.17,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 48.02,
         "net_cash_per_share": 3.12,
-        "margin_of_safety_pct": -321.2,
+        "margin_of_safety_pct": -138.3,
         "moody_stability": "CYCLICAL (6.0%\u201348.6% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -35307,7 +35307,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -321.2% \u2022 F-Score 9/9"
+          "reason": "MoS -138.3% \u2022 F-Score 9/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -35324,7 +35324,7 @@
       "chg_pct": 4.28,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 82.0,
+        "yield_pct": 0.82,
         "annual_rate": 2.24,
         "payout_ratio": 14.3,
         "ex_div_date": "2026-09-30",
@@ -35354,10 +35354,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 58.52,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 159.03,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -368.5,
+        "margin_of_safety_pct": -72.4,
         "moody_stability": "CYCLICAL (8.2%\u201317.9% OpM swing)",
         "buffett_score": 78,
         "fisher_score": 100,
@@ -36149,7 +36149,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -368.5% \u2022 F-Score 6/9"
+          "reason": "MoS -72.4% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -37006,7 +37006,7 @@
       "chg_pct": -0.8,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 56.0,
+        "yield_pct": 0.56,
         "annual_rate": 1.88,
         "payout_ratio": 20.2,
         "ex_div_date": "2026-10-05",
@@ -37037,10 +37037,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 49.11,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 245.63,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -585.8,
+        "margin_of_safety_pct": -37.1,
         "moody_stability": "STEADY (16.6% OpM \u2022 OpRatio 83.4%)",
         "buffett_score": 100,
         "fisher_score": 81,
@@ -37831,7 +37831,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -585.8% \u2022 F-Score 6/9"
+          "reason": "MoS -37.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -43715,7 +43715,7 @@
       "chg_pct": 0.57,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 78.0,
+        "yield_pct": 0.78,
         "annual_rate": 0.99,
         "payout_ratio": 37.3,
         "ex_div_date": "2026-12-11",
@@ -43745,10 +43745,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 25.86,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 28.98,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -390.2,
+        "margin_of_safety_pct": -337.4,
         "moody_stability": "STEADY (4.2% OpM \u2022 OpRatio 95.8%)",
         "buffett_score": 90,
         "fisher_score": 53,
@@ -44537,7 +44537,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -390.2% \u2022 F-Score 6/9"
+          "reason": "MoS -337.4% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -44554,7 +44554,7 @@
       "chg_pct": 0.42,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.48,
+        "yield_pct": 2.47,
         "annual_rate": 4.35,
         "payout_ratio": 64.6,
         "ex_div_date": "2026-10-23",
@@ -47075,7 +47075,7 @@
       "chg_pct": -2.17,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 31.0,
+        "yield_pct": 0.31,
         "annual_rate": 0.88,
         "payout_ratio": 4.5,
         "ex_div_date": "2026-12-07",
@@ -51268,7 +51268,7 @@
       "chg_pct": -5.86,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 69.0,
+        "yield_pct": 0.69,
         "annual_rate": 1.71,
         "payout_ratio": 14.2,
         "ex_div_date": "2026-11-16",
@@ -52948,7 +52948,7 @@
       "chg_pct": 2.38,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 49.0,
+        "yield_pct": 0.49,
         "annual_rate": 6.92,
         "payout_ratio": 21.7,
         "ex_div_date": "2026-11-13",
@@ -52976,10 +52976,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 180.78,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 956.51,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -687.7,
+        "margin_of_safety_pct": -48.9,
         "moody_stability": "CYCLICAL (30.3%\u201345.6% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -53770,7 +53770,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -687.7% \u2022 F-Score 7/9"
+          "reason": "MoS -48.9% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -56314,7 +56314,7 @@
       "chg_pct": 1.27,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.44,
+        "yield_pct": 2.43,
         "annual_rate": 3.52,
         "payout_ratio": 343.4,
         "ex_div_date": "2026-12-15",
@@ -62184,8 +62184,8 @@
       "price": 3128.24,
       "chg_pct": -1.64,
       "dividend": {
-        "is_payer": true,
-        "yield_pct": 18.0,
+        "is_payer": false,
+        "yield_pct": 0.18,
         "annual_rate": 5.71,
         "payout_ratio": 8.8,
         "ex_div_date": "2026-12-18",
@@ -62210,10 +62210,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 149.17,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 5468.66,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -1997.1,
+        "margin_of_safety_pct": 42.8,
         "moody_stability": "STEADY (16.7% OpM \u2022 OpRatio 83.3%)",
         "buffett_score": 100,
         "fisher_score": 93,
@@ -62984,8 +62984,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -1997.1% \u2022 F-Score 6/9"
+          "signal": "BUY",
+          "reason": "MoS +42.8% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "SELL",
@@ -73618,7 +73618,7 @@
       "chg_pct": 1.8,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 99.0,
+        "yield_pct": 0.99,
         "annual_rate": 2.57,
         "payout_ratio": 14.3,
         "ex_div_date": "2026-12-01",
@@ -73643,10 +73643,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 67.14,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 82.29,
         "net_cash_per_share": 6.53,
-        "margin_of_safety_pct": -287.3,
+        "margin_of_safety_pct": -216.0,
         "moody_stability": "CYCLICAL (25.6%\u201353.1% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -74416,7 +74416,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -287.3% \u2022 F-Score 9/9"
+          "reason": "MoS -216.0% \u2022 F-Score 9/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -76063,7 +76063,7 @@
       "chg_pct": -1.38,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 62.0,
+        "yield_pct": 0.62,
         "annual_rate": 0.5,
         "payout_ratio": 6.5,
         "ex_div_date": "2026-12-15",
@@ -76088,10 +76088,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 13.06,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 9.2,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -517.8,
+        "margin_of_safety_pct": -777.0,
         "moody_stability": "CYCLICAL (0.6%\u201314.3% OpM swing)",
         "buffett_score": 89,
         "fisher_score": 100,
@@ -76861,7 +76861,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -517.8% \u2022 F-Score 8/9"
+          "reason": "MoS -777.0% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -76878,7 +76878,7 @@
       "chg_pct": 1.42,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 56.0,
+        "yield_pct": 0.56,
         "annual_rate": 1.11,
         "payout_ratio": 16.3,
         "ex_div_date": "2026-11-19",
@@ -76903,10 +76903,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 29.0,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 16.88,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -582.8,
+        "margin_of_safety_pct": -1073.1,
         "moody_stability": "CYCLICAL (49.7%\u201368.3% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -77676,7 +77676,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -582.8% \u2022 F-Score 6/9"
+          "reason": "MoS -1073.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -78508,7 +78508,7 @@
       "chg_pct": -0.18,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 78.0,
+        "yield_pct": 0.78,
         "annual_rate": 1.07,
         "payout_ratio": 22.9,
         "ex_div_date": "2026-12-31",
@@ -78533,10 +78533,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 27.95,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 143.52,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -388.8,
+        "margin_of_safety_pct": 4.8,
         "moody_stability": "STEADY (35.9% OpM \u2022 OpRatio 64.1%)",
         "buffett_score": 80,
         "fisher_score": 95,
@@ -79305,8 +79305,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -388.8% \u2022 F-Score 7/9"
+          "signal": "HOLD",
+          "reason": "MoS +4.8% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "BUY",
@@ -79323,7 +79323,7 @@
       "chg_pct": 0.11,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 73.0,
+        "yield_pct": 0.73,
         "annual_rate": 1.5,
         "payout_ratio": 20.5,
         "ex_div_date": "2026-12-31",
@@ -79348,10 +79348,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 39.19,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 414.0,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -426.5,
+        "margin_of_safety_pct": 50.2,
         "moody_stability": "STEADY (9.0% OpM \u2022 OpRatio 91.0%)",
         "buffett_score": 70,
         "fisher_score": 76,
@@ -80122,8 +80122,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -426.5% \u2022 F-Score 8/9"
+          "signal": "BUY",
+          "reason": "MoS +50.2% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -81772,7 +81772,7 @@
       "chg_pct": 0.85,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 21.0,
+        "yield_pct": 0.21,
         "annual_rate": 0.47,
         "payout_ratio": 9.1,
         "ex_div_date": "2026-10-09",
@@ -81797,10 +81797,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 12.28,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 167.59,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -1726.1,
+        "margin_of_safety_pct": -33.8,
         "moody_stability": "STEADY (24.3% OpM \u2022 OpRatio 75.7%)",
         "buffett_score": 100,
         "fisher_score": 94,
@@ -82570,7 +82570,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -1726.1% \u2022 F-Score 4/9"
+          "reason": "MoS -33.8% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -85037,7 +85037,7 @@
       "chg_pct": -1.38,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.88,
+        "yield_pct": 2.87,
         "annual_rate": 1.42,
         "payout_ratio": 51.8,
         "ex_div_date": "2026-11-25",
@@ -85856,7 +85856,7 @@
       "chg_pct": 0.39,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 87.0,
+        "yield_pct": 0.87,
         "annual_rate": 0.62,
         "payout_ratio": 25.7,
         "ex_div_date": "2026-12-15",
@@ -85881,10 +85881,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 16.2,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 50.91,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -339.9,
+        "margin_of_safety_pct": -40.0,
         "moody_stability": "STEADY (6.3% OpM \u2022 OpRatio 93.7%)",
         "buffett_score": 100,
         "fisher_score": 54,
@@ -86654,7 +86654,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -339.9% \u2022 F-Score 8/9"
+          "reason": "MoS -40.0% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -94028,7 +94028,7 @@
       "chg_pct": 1.38,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.41,
+        "yield_pct": 2.4,
         "annual_rate": 1.41,
         "payout_ratio": 31.4,
         "ex_div_date": "2026-12-09",
@@ -97295,7 +97295,7 @@
       "chg_pct": 1.25,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 4.27,
+        "yield_pct": 4.29,
         "annual_rate": 0.94,
         "payout_ratio": 183.5,
         "ex_div_date": "2026-11-30",
@@ -98932,7 +98932,7 @@
       "chg_pct": 2.87,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.72,
+        "yield_pct": 2.71,
         "annual_rate": 0.62,
         "payout_ratio": 61.8,
         "ex_div_date": "2026-11-30",
@@ -100566,7 +100566,7 @@
       "chg_pct": 0.72,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.14,
+        "yield_pct": 5.15,
         "annual_rate": 1.16,
         "payout_ratio": 77.7,
         "ex_div_date": "2026-11-30",
@@ -101381,7 +101381,7 @@
       "chg_pct": 1.28,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 3.83,
+        "yield_pct": 3.82,
         "annual_rate": 1.18,
         "payout_ratio": 56.6,
         "ex_div_date": "2026-11-30",
@@ -102196,7 +102196,7 @@
       "chg_pct": 1.87,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.49,
+        "yield_pct": 5.51,
         "annual_rate": 0.72,
         "payout_ratio": 66.8,
         "ex_div_date": "2026-11-30",
@@ -103014,7 +103014,7 @@
       "chg_pct": 0.26,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 3.88,
+        "yield_pct": 3.87,
         "annual_rate": 0.91,
         "payout_ratio": 93.6,
         "ex_div_date": "2026-11-30",
@@ -106340,7 +106340,7 @@
       "chg_pct": 0.08,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 45.0,
+        "yield_pct": 0.48,
         "annual_rate": 0.06,
         "payout_ratio": 5.8,
         "ex_div_date": "2026-11-16",
@@ -106365,10 +106365,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 1.57,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 3.25,
         "net_cash_per_share": 1.85,
-        "margin_of_safety_pct": -703.8,
+        "margin_of_safety_pct": -288.3,
         "moody_stability": "CYCLICAL (-9.8%\u201327.7% OpM swing)",
         "buffett_score": 98,
         "fisher_score": 100,
@@ -107159,7 +107159,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -703.8% \u2022 F-Score 6/9"
+          "reason": "MoS -288.3% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "SELL",
@@ -107176,7 +107176,7 @@
       "chg_pct": 3.25,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 53.0,
+        "yield_pct": 0.53,
         "annual_rate": 0.16,
         "payout_ratio": 5.8,
         "ex_div_date": "2026-12-03",
@@ -107201,10 +107201,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 4.18,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 15.52,
         "net_cash_per_share": 0.99,
-        "margin_of_safety_pct": -621.5,
+        "margin_of_safety_pct": -94.3,
         "moody_stability": "CYCLICAL (31.1%\u201348.6% OpM swing)",
         "buffett_score": 100,
         "fisher_score": 96,
@@ -107993,7 +107993,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -621.5% \u2022 F-Score 8/9"
+          "reason": "MoS -94.3% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -109650,7 +109650,7 @@
       "chg_pct": -6.53,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 66.0,
+        "yield_pct": 0.66,
         "annual_rate": 2.12,
         "payout_ratio": 16.5,
         "ex_div_date": "2026-11-19",
@@ -109681,10 +109681,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 55.38,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 431.36,
         "net_cash_per_share": 3.54,
-        "margin_of_safety_pct": -480.7,
+        "margin_of_safety_pct": 25.4,
         "moody_stability": "STEADY (29.2% OpM \u2022 OpRatio 70.8%)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -110474,8 +110474,8 @@
       },
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -480.7% \u2022 F-Score 6/9"
+          "signal": "BUY",
+          "reason": "MoS +25.4% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -112149,7 +112149,7 @@
       "chg_pct": -3.35,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 76.0,
+        "yield_pct": 0.76,
         "annual_rate": 0.6,
         "payout_ratio": 21.7,
         "ex_div_date": "2026-12-22",
@@ -112180,10 +112180,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 15.67,
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 85.35,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -406.3,
+        "margin_of_safety_pct": 7.1,
         "moody_stability": "STEADY (22.7% OpM \u2022 OpRatio 77.3%)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -112973,8 +112973,8 @@
       },
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -406.3% \u2022 F-Score 6/9"
+          "signal": "HOLD",
+          "reason": "MoS +7.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -115521,7 +115521,7 @@
       "chg_pct": -4.26,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 1.22,
+        "yield_pct": 1.23,
         "annual_rate": 0.42,
         "payout_ratio": 39.8,
         "ex_div_date": "2026-07-06",
@@ -118874,8 +118874,8 @@
       "price": 12.27,
       "chg_pct": -6.83,
       "dividend": {
-        "is_payer": true,
-        "yield_pct": 8.0,
+        "is_payer": false,
+        "yield_pct": 0.08,
         "annual_rate": 0.01,
         "payout_ratio": 0.0,
         "ex_div_date": "2026-12-08",
@@ -118888,8 +118888,7 @@
       "safety": {
         "passed": false,
         "issues": [
-          "Weak Piotroski F-Score (3/9)",
-          "Dividend payout stress (0.0%)"
+          "Weak Piotroski F-Score (3/9)"
         ],
         "altman_z": null,
         "interest_coverage": null,
@@ -123091,7 +123090,7 @@
       "chg_pct": 1.98,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 30.0,
+        "yield_pct": 0.3,
         "annual_rate": 0.04,
         "payout_ratio": 2.3,
         "ex_div_date": "2026-11-30",
@@ -123122,10 +123121,10 @@
         }
       },
       "valuation": {
-        "model": "Two-Stage Dividend Discount (DDM)",
-        "intrinsic_value": 1.04,
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 3.07,
         "net_cash_per_share": 0.45,
-        "margin_of_safety_pct": -1186.5,
+        "margin_of_safety_pct": -335.8,
         "moody_stability": "CYCLICAL (1.9%\u201337.5% OpM swing)",
         "buffett_score": 86,
         "fisher_score": 100,
@@ -123917,7 +123916,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -1186.5% \u2022 F-Score 7/9"
+          "reason": "MoS -335.8% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
