@@ -1061,45 +1061,40 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
 
     today_utc = dt.datetime.now(dt.timezone.utc).date()
     stats = {}
-    ticker_list = sorted(tickers)
-    for i in range(0, len(ticker_list), 25):
-        chunk = ticker_list[i:i + 25]
+    for tk in sorted(tickers):
         try:
-            raw = yf.download(chunk, period="3mo", interval="1d", group_by="ticker", progress=False, threads=False)
-            for tk in chunk:
-                try:
-                    df = raw[tk].dropna(how="all") if len(chunk) > 1 else raw.dropna(how="all")
-                    df = df.dropna(subset=["Close", "Volume"])
-                    if len(df) < 25:
-                        continue
-                    last_dt = df.index[-1].to_pydatetime().date()
-                    if (today_utc - last_dt).days > 4:
-                        continue
-                    close = df["Close"]
-                    vol = df["Volume"]
-                    px = float(close.iloc[-1])
-                    prev_5d = float(close.iloc[-6])
-                    prev_20d = float(close.iloc[-21])
-                    sma20 = float(close.rolling(20).mean().iloc[-1])
-                    sma50 = float(close.rolling(50).mean().iloc[-1]) if len(close) >= 50 else sma20
-                    avg_vol20 = float(vol.iloc[-21:-1].mean())
-                    last_vol = float(vol.iloc[-1])
-                    if px <= 0 or prev_5d <= 0 or avg_vol20 <= 0:
-                        continue
-                    ret_5d = ((px / prev_5d) - 1.0) * 100.0
-                    ret_20d = ((px / prev_20d) - 1.0) * 100.0 if prev_20d > 0 else ret_5d
-                    vol_ratio = last_vol / avg_vol20
-                    lead_score = (ret_5d * 1.5) + (ret_20d * 0.5) + ((vol_ratio - 1.0) * 4.0) + (3.0 if px > sma20 else -3.0) + (2.0 if px > sma50 else -2.0)
-                    stats[tk] = {
-                        "price": round(px, 2),
-                        "ret_5d": round(ret_5d, 2),
-                        "vol_ratio": round(vol_ratio, 2),
-                        "above_sma20": px >= sma20,
-                        "above_sma50": px >= sma50,
-                        "lead_score": round(lead_score, 2),
-                    }
-                except Exception:
-                    continue
+            df = yf.Ticker(tk).history(period="3mo", interval="1d", auto_adjust=True)
+            if df is None or df.empty:
+                continue
+            df = df.dropna(subset=["Close", "Volume"])
+            if len(df) < 25:
+                continue
+            last_dt = df.index[-1].to_pydatetime().date()
+            if (today_utc - last_dt).days > 4:
+                continue
+            close = df["Close"]
+            vol = df["Volume"]
+            px = float(close.iloc[-1])
+            prev_5d = float(close.iloc[-6])
+            prev_20d = float(close.iloc[-21])
+            sma20 = float(close.rolling(20).mean().iloc[-1])
+            sma50 = float(close.rolling(50).mean().iloc[-1]) if len(close) >= 50 else sma20
+            avg_vol20 = float(vol.iloc[-21:-1].mean())
+            last_vol = float(vol.iloc[-1])
+            if px <= 0 or prev_5d <= 0 or avg_vol20 <= 0:
+                continue
+            ret_5d = ((px / prev_5d) - 1.0) * 100.0
+            ret_20d = ((px / prev_20d) - 1.0) * 100.0 if prev_20d > 0 else ret_5d
+            vol_ratio = last_vol / avg_vol20
+            lead_score = (ret_5d * 1.5) + (ret_20d * 0.5) + ((vol_ratio - 1.0) * 4.0) + (3.0 if px > sma20 else -3.0) + (2.0 if px > sma50 else -2.0)
+            stats[tk] = {
+                "price": round(px, 2),
+                "ret_5d": round(ret_5d, 2),
+                "vol_ratio": round(vol_ratio, 2),
+                "above_sma20": px >= sma20,
+                "above_sma50": px >= sma50,
+                "lead_score": round(lead_score, 2),
+            }
         except Exception:
             continue
 
