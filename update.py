@@ -1337,7 +1337,7 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
             trade_events.append(f"LIVERMORE SELL {tk} ({shares} sh @ {px:.2f} {cur}, -$10 fee): {sell_reason} | Net P&L {pnl_cad:+.0f} CAD")
             continue
 
-            if int(pos.get("tranche", 1)) == 1 and gain_pct >= 3.0:
+        if int(pos.get("tranche", 1)) == 1 and gain_pct >= 3.0:
             add_comm_cad = round(to_cad(comm_per_trade, cur), 2)
             target_line_cad = float(pos.get("target_line_cad", pos["cost_basis_cad"] * 2.5))
             add_budget_cad = min(max(0.0, cash_cad - add_comm_cad), max(0.0, target_line_cad - float(pos["cost_basis_cad"])))
