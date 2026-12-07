@@ -1149,13 +1149,25 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
             "activity_score": activity_score,
         })
 
-    us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
-    ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
+    us_list = [r for r in results if r["market"] == "US"]
+    ca_list = [r for r in results if r["market"] == "CA"]
+
+    # 1. Leading Sector = Pure 5-day ETF % gain (institutional price leadership)
+    us_leading = sorted(us_list, key=lambda x: x["etf_5d_pct"], reverse=True)
+    ca_leading = sorted(ca_list, key=lambda x: x["etf_5d_pct"], reverse=True)
+
+    # 2. Most Active Sector = Pure ETF Relative Volume (today's volume vs 20-day avg)
+    us_active = sorted(us_list, key=lambda x: x["etf_vol_ratio"], reverse=True)
+    ca_active = sorted(ca_list, key=lambda x: x["etf_vol_ratio"], reverse=True)
+
     return {
-        "top_us": us_sorted[0] if us_sorted else None,
-        "top_ca": ca_sorted[0] if ca_sorted else None,
+        "top_us": us_leading[0] if us_leading else None,
+        "top_ca": ca_leading[0] if ca_leading else None,
+        "most_active_us": us_active[0] if us_active else None,
+        "most_active_ca": ca_active[0] if ca_active else None,
         "pairs": results,
     }
+
     
     
 def is_regular_market_open() -> tuple[bool, str]:
