@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07 01:12 UTC",
+  "updated_utc": "2026-12-07 01:37 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-03",
-      "usdcad": 1.4222
+      "usdcad": 1.4228
     }
   },
   "tracked_watchlist": [
@@ -10079,7 +10079,7 @@
   "livermore_sim": {
     "market_hours_v2": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sun 20:12 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 20:37 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10087,7 +10087,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4222,
+    "usdcad_used": 1.4228,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
