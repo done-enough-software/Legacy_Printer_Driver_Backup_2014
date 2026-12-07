@@ -1138,11 +1138,14 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
             "etf_vol_ratio": etf_st["vol_ratio"],
             "leader": leader,
             "leader_5d_pct": l_5d,
+            "leader_ok": l_5d > 0 and l_st["above_sma20"],
             "sister": sister,
             "sister_5d_pct": s_5d,
+            "sister_ok": s_5d > 0 and s_st["above_sma20"],
             "signal": signal,
             "activity_score": activity_score,
         })
+
 
         us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
         ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
