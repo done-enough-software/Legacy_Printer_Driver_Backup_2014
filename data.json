@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07 04:35 UTC",
+  "updated_utc": "2026-12-07 04:51 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-03",
-      "usdcad": 1.4233
+      "usdcad": 1.4234
     }
   },
   "tracked_watchlist": [
@@ -10103,7 +10103,7 @@
   "livermore_sim": {
     "market_hours_v2": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sun 23:35 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 23:51 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10111,7 +10111,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4233,
+    "usdcad_used": 1.4234,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -54606,13 +54606,13 @@
         "share_chg_pct": 0.04,
         "sbc_fcf_pct": 7.0,
         "insider_own_pct": 0.08,
-        "net_insider_buys": -8,
+        "net_insider_buys": -7,
         "overall_risk": 4,
         "board_risk": 7,
         "audit_risk": 4,
         "comp_risk": 4,
         "flags": [
-          "Heavy insider selling (-8 net)"
+          "Heavy insider selling (-7 net)"
         ]
       },
       "options_chain": {
@@ -56291,7 +56291,7 @@
         "share_chg_pct": 0.15,
         "sbc_fcf_pct": 5.4,
         "insider_own_pct": 0.19,
-        "net_insider_buys": -2,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 5,
         "audit_risk": 6,
@@ -57975,7 +57975,7 @@
         "share_chg_pct": 0.31,
         "sbc_fcf_pct": 3.7,
         "insider_own_pct": 0.31,
-        "net_insider_buys": -1,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 4,
         "audit_risk": 2,
@@ -59655,14 +59655,12 @@
         "share_chg_pct": 0.97,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.29,
-        "net_insider_buys": -12,
+        "net_insider_buys": 0,
         "overall_risk": 3,
         "board_risk": 8,
         "audit_risk": 2,
         "comp_risk": 7,
-        "flags": [
-          "Heavy insider selling (-12 net)"
-        ]
+        "flags": []
       },
       "options_chain": {
         "expiry": "2027-01-15",
@@ -63815,7 +63813,7 @@
         "share_chg_pct": -4.97,
         "sbc_fcf_pct": 10.0,
         "insider_own_pct": 2.02,
-        "net_insider_buys": 0,
+        "net_insider_buys": 8,
         "overall_risk": 7,
         "board_risk": 9,
         "audit_risk": 1,
@@ -65439,22 +65437,20 @@
         }
       ],
       "governance": {
-        "score": 3,
+        "score": 4,
         "max_score": 5,
-        "label": "SOLID / WATCH",
+        "label": "TRUSTED STEWARDS",
         "cash_conversion": 0.79,
         "roe_pct": 30.2,
         "share_chg_pct": -1.03,
         "sbc_fcf_pct": 15.2,
         "insider_own_pct": 1.0,
-        "net_insider_buys": -5,
+        "net_insider_buys": 1,
         "overall_risk": 2,
         "board_risk": 3,
         "audit_risk": 1,
         "comp_risk": 2,
-        "flags": [
-          "Heavy insider selling (-5 net)"
-        ]
+        "flags": []
       },
       "options_chain": null,
       "signals": {
@@ -79311,7 +79307,7 @@
         }
       ],
       "governance": {
-        "score": 2,
+        "score": 3,
         "max_score": 5,
         "label": "SOLID / WATCH",
         "cash_conversion": 1.28,
@@ -79319,7 +79315,7 @@
         "share_chg_pct": -3.85,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.04,
-        "net_insider_buys": 0,
+        "net_insider_buys": 12,
         "overall_risk": 6,
         "board_risk": 4,
         "audit_risk": 3,
@@ -83390,22 +83386,21 @@
         }
       ],
       "governance": {
-        "score": 3,
+        "score": 4,
         "max_score": 5,
-        "label": "SOLID / WATCH",
+        "label": "TRUSTED STEWARDS",
         "cash_conversion": 2.21,
         "roe_pct": 39.1,
         "share_chg_pct": 6.75,
         "sbc_fcf_pct": 10.4,
         "insider_own_pct": 1.3,
-        "net_insider_buys": -8,
+        "net_insider_buys": 9,
         "overall_risk": 3,
         "board_risk": 4,
         "audit_risk": 4,
         "comp_risk": 3,
         "flags": [
-          "Share dilution (+6.75% YoY)",
-          "Heavy insider selling (-8 net)"
+          "Share dilution (+6.75% YoY)"
         ]
       },
       "options_chain": null,
@@ -105481,7 +105476,7 @@
         }
       ],
       "governance": {
-        "score": 2,
+        "score": 3,
         "max_score": 5,
         "label": "SOLID / WATCH",
         "cash_conversion": 3.19,
@@ -105489,7 +105484,7 @@
         "share_chg_pct": 62.76,
         "sbc_fcf_pct": 4.1,
         "insider_own_pct": 1.08,
-        "net_insider_buys": 0,
+        "net_insider_buys": 6,
         "overall_risk": 6,
         "board_risk": 2,
         "audit_risk": 4,
@@ -110470,13 +110465,13 @@
         "share_chg_pct": 1.43,
         "sbc_fcf_pct": 3.1,
         "insider_own_pct": 0.49,
-        "net_insider_buys": -7,
+        "net_insider_buys": -6,
         "overall_risk": 6,
         "board_risk": 8,
         "audit_risk": 6,
         "comp_risk": 7,
         "flags": [
-          "Heavy insider selling (-7 net)"
+          "Heavy insider selling (-6 net)"
         ]
       },
       "options_chain": {
@@ -117184,7 +117179,7 @@
         }
       ],
       "governance": {
-        "score": 3,
+        "score": 2,
         "max_score": 5,
         "label": "SOLID / WATCH",
         "cash_conversion": 7.74,
@@ -117192,7 +117187,7 @@
         "share_chg_pct": -0.29,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.03,
-        "net_insider_buys": 1,
+        "net_insider_buys": 0,
         "overall_risk": null,
         "board_risk": null,
         "audit_risk": null,
@@ -118032,13 +118027,13 @@
         "share_chg_pct": -0.28,
         "sbc_fcf_pct": 8.0,
         "insider_own_pct": 0.51,
-        "net_insider_buys": -8,
+        "net_insider_buys": -7,
         "overall_risk": 4,
         "board_risk": 6,
         "audit_risk": 3,
         "comp_risk": 7,
         "flags": [
-          "Heavy insider selling (-8 net)"
+          "Heavy insider selling (-7 net)"
         ]
       },
       "options_chain": {
