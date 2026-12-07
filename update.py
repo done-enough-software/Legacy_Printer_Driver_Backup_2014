@@ -1110,35 +1110,29 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
     results = []
     for p in merged_pools:
         etf = p["etf"]
-        etf_st = stats.get(etf, {"ret_5d": 0.0, "vol_ratio": 1.0, "above_sma20": False})
-        ranked_pool = sorted(
-            [tk for tk in p["pool"] if tk in stats],
-            key=lambda tk: stats[tk]["lead_score"],
-            reverse=True,
-        )
+        etf_st = stats.get(etf)
+        if not etf_st:
+            continue
+        ranked_pool = [tk for tk in p["pool"] if tk in stats]
+        ranked_pool.sort(key=lambda t: stats[t]["lead_score"], reverse=True)
         if len(ranked_pool) < 2:
             continue
         leader, sister = ranked_pool[0], ranked_pool[1]
-        l_st = stats[leader]
-        s_st = stats[sister]
-
+        l_st, s_st = stats[leader], stats[sister]
         etf_5d = etf_st["ret_5d"]
         l_5d = l_st["ret_5d"]
         s_5d = s_st["ret_5d"]
-        both_up = (l_5d > 0 and s_5d > 0)
-        both_above_sma = (l_st["above_sma20"] and s_st["above_sma20"])
 
-        if both_up and both_above_sma and etf_5d > 0 and (l_st["vol_ratio"] >= 0.95 or s_st["vol_ratio"] >= 0.95):
-            signal = "BUY"
-        elif (l_5d > 0 or s_5d > 0) and etf_5d >= -0.5:
-            signal = "WATCH"
+        if etf_5d > 0 and l_5d > 0 and s_5d > 0 and l_st["above_sma20"] and s_st["above_sma20"]:
+            signal = "BUY (TANDEM BREAKOUT)"
+        elif etf_5d > 0 and (l_5d > 0 or s_5d > 0):
+            signal = "WATCH (SINGLE LEADER)"
+        elif etf_5d < 0 and l_5d < 0 and s_5d < 0:
+            signal = "AVOID (SECTOR DISTRIBUTION)"
         else:
-            signal = "AVOID"
+            signal = "NEUTRAL (MIXED TAPE)"
 
-        activity_score = round(
-            (etf_5d * 2.0) + ((l_5d + s_5d) * 1.2) + ((etf_st["vol_ratio"] - 1.0) * 5.0),
-            2,
-        )
+        activity_score = round((etf_5d * 1.5) + (l_5d * 1.0) + (s_5d * 0.75) + ((etf_st["vol_ratio"] - 1.0) * 5.0), 2)
         results.append({
             "market": p["market"],
             "sector": p["sector"],
@@ -1155,14 +1149,13 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
             "activity_score": activity_score,
         })
 
-
-        us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
-        ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
-        return {
-            "top_us": us_sorted[0] if us_sorted else None,
-            "top_ca": ca_sorted[0] if ca_sorted else None,
-            "pairs": results,
-        }
+    us_sorted = sorted([r for r in results if r["market"] == "US"], key=lambda x: x["activity_score"], reverse=True)
+    ca_sorted = sorted([r for r in results if r["market"] == "CA"], key=lambda x: x["activity_score"], reverse=True)
+    return {
+        "top_us": us_sorted[0] if us_sorted else None,
+        "top_ca": ca_sorted[0] if ca_sorted else None,
+        "pairs": results,
+    }
     
     
 def is_regular_market_open() -> tuple[bool, str]:
