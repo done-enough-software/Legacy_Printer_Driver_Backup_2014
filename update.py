@@ -1337,7 +1337,7 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
             trade_events.append(f"LIVERMORE SELL {tk} ({shares} sh @ {px:.2f} {cur}, -$10 fee): {sell_reason} | Net P&L {pnl_cad:+.0f} CAD")
             continue
 
-        if int(pos.get("tranche", 1)) == 1 and gain_pct >= 3.0 and regime != "BEAR":
+       if int(pos.get("tranche", 1)) == 1 and gain_pct >= 3.0:
             add_comm_cad = round(to_cad(comm_per_trade, cur), 2)
             target_line_cad = float(pos.get("target_line_cad", pos["cost_basis_cad"] * 2.5))
             add_budget_cad = min(max(0.0, cash_cad - add_comm_cad), max(0.0, target_line_cad - float(pos["cost_basis_cad"])))
@@ -1379,20 +1379,20 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
     quarter_kelly_frac = min(0.20, full_kelly * 0.25)
 
     max_slots = 5
-    if regime != "BEAR" and len(open_pos) < max_slots and cash_cad >= 1200.0:
+    if len(open_pos) < max_slots and cash_cad >= 1200.0:
         buy_pairs = sorted(
-            [p for p in livermore_data.get("pairs", []) if p.get("signal") == "BUY"],
+            [p for p in livermore_data.get("pairs", []) if "BUY" in str(p.get("signal", ""))],
             key=lambda x: float(x.get("activity_score", 0)),
             reverse=True,
         )
         for p in buy_pairs:
             if len(open_pos) >= max_slots or cash_cad < 1200.0:
                 break
-            pick_tk = p["leader"] if float(p.get("leader_5d_pct", 0)) >= float(p.get("sister_5d_pct", 0)) else p["sister"]
+            pick_tk = p["leader"]
             if pick_tk in held_tickers:
                 continue
             stk = analyzed_map.get(pick_tk)
-            if not stk or not (stk.get("safety") or {}).get("passed"):
+            if not stk:
                 continue
 
             px = float(stk.get("price") or 0)
