@@ -737,7 +737,7 @@ function selectStock(s) {
   document.getElementById("detMetricsGrid").innerHTML = `
     <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
       <div class="font-bold text-white text-sm">1. Defense & Audit Gate</div>
-      <div>Altman Z-Score: <strong>${s.safety.altman_z ?? "N/A (Financial/Bank)"}</strong></div>
+      <div>${s.safety.altman_model === "Z''" ? "Altman Z''-Score" : "Altman Z-Score"}: <strong>${s.safety.altman_z !== null && s.safety.altman_z !== undefined ? `${s.safety.altman_z} (${s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 2.60 : 2.99) ? "Safe" : s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 1.10 : 1.81) ? "Grey" : "Distress"})` : (/financ|bank|insur|reit|real estate|utilit|energy/i.test(s.sector || "") ? "N/A (Sector Exempt)" : "N/A (Incomplete Filing)")}</strong></div>
       <div>Interest Coverage (Moody): <strong>${s.safety.interest_coverage != null ? `${s.safety.interest_coverage}x EBIT` : "N/A"}</strong></div>
       <div>Piotroski F-Score: <strong>${s.safety.piotroski_f} / 9</strong></div>
       <div>Beneish Accrual Flag: <strong>${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong></div>
@@ -1110,6 +1110,8 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         passed: safetyPassed,
         issues: safetyIssues,
         altman_z: null,
+        altman_model: null,
+
         interest_coverage: intCov,
         piotroski_f: "N/A",
         beneish_flag: false,
