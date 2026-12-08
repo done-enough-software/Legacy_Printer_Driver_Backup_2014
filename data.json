@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-08 01:15 UTC",
+  "updated_utc": "2026-12-08 02:02 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -13,13 +13,13 @@
     "spx": 7222.54,
     "spx_200sma": 7368.83,
     "tsx": 35298.12,
-    "vix": 18.0,
+    "vix": 23.26,
     "fear_greed": {
-      "score": 44.6,
+      "score": 40.6,
       "label": "Fear",
       "components": {
         "momentum": 22.6,
-        "volatility": 73.1,
+        "volatility": 52.8,
         "junk_credit": 48.7,
         "safe_haven": 36.9,
         "rsi_breadth": 41.7
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-04",
-      "usdcad": 1.4252
+      "usdcad": 1.4256
     }
   },
   "tracked_watchlist": [
@@ -10080,6 +10080,46 @@
       "signal": "BUY (TANDEM BREAKOUT)",
       "activity_score": 31.05
     },
+    "flow_laggard_us": {
+      "market": "US",
+      "sector": "Financials",
+      "etf": "XLF",
+      "etf_5d_pct": -1.24,
+      "etf_20d_pct": -1.83,
+      "rel_strength_20d": -1.16,
+      "cmf_20d": -0.14,
+      "flow_score": -8.34,
+      "flow_label": "OUTFLOW",
+      "etf_vol_ratio": 0.87,
+      "leader": "WULF",
+      "leader_5d_pct": 2.41,
+      "leader_ok": false,
+      "sister": "V",
+      "sister_5d_pct": 0.33,
+      "sister_ok": true,
+      "signal": "NEUTRAL (MIXED TAPE)",
+      "activity_score": 0.15
+    },
+    "flow_laggard_ca": {
+      "market": "CA",
+      "sector": "Materials",
+      "etf": "XMA.TO",
+      "etf_5d_pct": 3.63,
+      "etf_20d_pct": -9.06,
+      "rel_strength_20d": -6.1,
+      "cmf_20d": -0.46,
+      "flow_score": -22.57,
+      "flow_label": "OUTFLOW",
+      "etf_vol_ratio": 0.56,
+      "leader": "FNV.TO",
+      "leader_5d_pct": 2.93,
+      "leader_ok": true,
+      "sister": "WPM.TO",
+      "sister_5d_pct": 6.9,
+      "sister_ok": true,
+      "signal": "BUY (TANDEM BREAKOUT)",
+      "activity_score": 11.35
+    },
     "top_us": {
       "market": "US",
       "sector": "Industrials",
@@ -10566,7 +10606,7 @@
   "livermore_sim": {
     "market_hours_v2": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (20:15 ET)",
+    "market_status": "Closed \u2022 After-Hours (21:02 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10574,7 +10614,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4252,
+    "usdcad_used": 1.4256,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
