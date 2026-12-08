@@ -1238,19 +1238,34 @@ function renderLivermoreAndHeader() {
   const sub = document.getElementById("topSectorSub");
   const grid = document.getElementById("livermoreGrid");
 
-  const topUs = liv.top_us;
-  const topCa = liv.top_ca;
+  const flowUs = liv.flow_leader_us || liv.top_us;
+  const flowCa = liv.flow_leader_ca || liv.top_ca;
+
+  const fmtPct = (v) => (v != null ? `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(2)}%` : "N/A");
+  const fmtCmf = (v) => (v != null ? `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(2)}` : "N/A");
+
   if (banner) {
-    if (topUs || topCa) {
-      const winner = (topUs && (!topCa || topUs.activity_score >= topCa.activity_score)) ? topUs : topCa;
-      banner.textContent = `🔥 Most Active & Popular Sector: ${winner.sector} (${winner.market === "CA" ? "TSX" : "U.S."} • ${winner.etf} ${winner.etf_5d_pct >= 0 ? "+" : ""}${winner.etf_5d_pct}%)`;
+    if (flowUs || flowCa) {
+      const winner = (flowUs && (!flowCa || (flowUs.flow_score ?? flowUs.activity_score ?? 0) >= (flowCa.flow_score ?? flowCa.activity_score ?? 0)))
+        ? flowUs
+        : flowCa;
+      const mktTag = winner.market === "CA" ? "TSX • vs XIU.TO" : "U.S. • vs SPY";
+      const rsTxt = winner.rel_strength_20d != null
+        ? `20D RS ${fmtPct(winner.rel_strength_20d)} • CMF ${fmtCmf(winner.cmf_20d)} (${winner.flow_label || "INFLOW"})`
+        : `${fmtPct(winner.etf_5d_pct)} (5D)`;
+      banner.textContent = `💰 Institutional Money Flow Trend: ${winner.sector} (${mktTag} • ${winner.etf} ${rsTxt})`;
     } else {
-      banner.textContent = "🔥 Most Active & Popular Sector: Run update.py to refresh";
+      banner.textContent = "💰 Institutional Money Flow Trend: Run update.py to refresh";
     }
   }
-  if (sub && (topUs || topCa)) {
-    const usTxt = topUs ? `🇺🇸 U.S. Leader: ${topUs.sector} (${topUs.etf} ${topUs.etf_5d_pct >= 0 ? "+" : ""}${topUs.etf_5d_pct}% • Vol ${topUs.etf_vol_ratio}x)` : "";
-    const caTxt = topCa ? `🇨🇦 Canada Leader: ${topCa.sector} (${topCa.etf} ${topCa.etf_5d_pct >= 0 ? "+" : ""}${topCa.etf_5d_pct}% • Vol ${topCa.etf_vol_ratio}x)` : "";
+
+  if (sub && (flowUs || flowCa)) {
+    const usTxt = flowUs
+      ? `🇺🇸 U.S. Capital Inflow: ${flowUs.sector} (${flowUs.etf} 20D ${fmtPct(flowUs.etf_20d_pct ?? flowUs.etf_5d_pct)} • vs SPY ${fmtPct(flowUs.rel_strength_20d)} • CMF ${fmtCmf(flowUs.cmf_20d)})`
+      : "";
+    const caTxt = flowCa
+      ? `🇨🇦 Canada Capital Inflow: ${flowCa.sector} (${flowCa.etf} 20D ${fmtPct(flowCa.etf_20d_pct ?? flowCa.etf_5d_pct)} • vs XIU ${fmtPct(flowCa.rel_strength_20d)} • CMF ${fmtCmf(flowCa.cmf_20d)})`
+      : "";
     sub.textContent = [usTxt, caTxt].filter(Boolean).join("   |   ");
   }
 
@@ -1293,10 +1308,14 @@ function renderLivermoreAndHeader() {
       </button>
     `;
 
+    const flowTag = p.flow_label
+      ? `<span class="text-[10px] font-semibold ${p.cmf_20d > 0 ? "text-emerald-400" : "text-slate-400"}">• ${p.flow_label} (CMF ${fmtCmf(p.cmf_20d)})</span>`
+      : "";
+
     return `
       <div class="rounded-lg border ${cardBorder} p-3 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-bold text-white">${p.market === "CA" ? "🇨🇦" : "🇺🇸"} ${p.sector} <span class="text-slate-400 font-normal">(${p.etf})</span></div>
+          <div class="text-xs font-bold text-white">${p.market === "CA" ? "🇨🇦" : "🇺🇸"} ${p.sector} <span class="text-slate-400 font-normal">(${p.etf})</span> ${flowTag}</div>
           ${badge}
         </div>
         <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
