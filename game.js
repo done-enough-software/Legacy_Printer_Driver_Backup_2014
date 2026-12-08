@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v1") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v2") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => { if (!liveCache[k]) liveCache[k] = v; });
 
     renderMacro();
@@ -962,7 +962,10 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const eps = m.epsTTM || m.epsAnnual || 0;
     const ey = (eps > 0 && last > 0) ? +((eps / last) * 100).toFixed(2) : null;
     const divY = +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
-    const payout = +(m.payoutRatioTTM || m.payoutRatioAnnual || 0).toFixed(1);
+    const rawPayout = m.payoutRatioTTM || m.payoutRatioAnnual || 0;
+    const calcPayout = (eps > 0 && divY > 0 && last > 0) ? (((last * divY) / 100) / eps) * 100 : null;
+    const payout = +(calcPayout !== null && Math.abs(rawPayout - calcPayout) > 25 ? calcPayout : rawPayout).toFixed(1);
+
     const cur = (prof && prof.currency) ? prof.currency : (raw.endsWith(".TO") ? "CAD" : "USD");
     const sector = (prof && prof.finnhubIndustry) ? prof.finnhubIndustry : "US Equity";
 
@@ -1191,8 +1194,13 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           if (roePct >= 12) gPts += 1;
           else if (roePct < 5) gFlags.push(`Weak capital return (ROE ${roePct}%)`);
         }
-        if (typeof debtEq === "number" && debtEq <= 1.2) gPts += 1;
-        else if (typeof debtEq === "number" && debtEq > 2.5) gFlags.push(`High leverage (${debtEq.toFixed(2)}x D/E)`);
+          if (isFinOrUtil) {
+          if (roePct !== null && roePct >= 10) gPts += 1;
+        } else if (typeof debtEq === "number" && debtEq <= 1.2) {
+          gPts += 1;
+        } else if (typeof debtEq === "number" && debtEq > 2.5) {
+          gFlags.push(`High leverage (${debtEq.toFixed(2)}x D/E)`);
+        }
         if (netMargin !== null && netMargin >= 8) gPts += 1;
         else if (netMargin !== null && netMargin < 0) gFlags.push(`Unprofitable (${netMargin.toFixed(1)}% margin)`);
         const gLabel = gPts >= 2 && gFlags.length === 0 ? "SOLID STEWARDS (LIVE)" : (gFlags.length ? "GOVERNANCE WATCH" : "PARTIAL LIVE DATA");
@@ -1214,9 +1222,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v1") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v2") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v1", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v2", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
