@@ -1195,13 +1195,16 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
     us_flow = sorted(us_list, key=lambda x: x["flow_score"], reverse=True)
     ca_flow = sorted(ca_list, key=lambda x: x["flow_score"], reverse=True)
 
-    return {
+        return {
         "flow_leader_us": us_flow[0] if us_flow else None,
         "flow_leader_ca": ca_flow[0] if ca_flow else None,
+        "flow_laggard_us": us_flow[-1] if us_flow else None,
+        "flow_laggard_ca": ca_flow[-1] if ca_flow else None,
         "top_us": us_flow[0] if us_flow else None,
         "top_ca": ca_flow[0] if ca_flow else None,
         "pairs": results,
     }
+
 
     
     
