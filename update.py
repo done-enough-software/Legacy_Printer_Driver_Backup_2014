@@ -1048,10 +1048,10 @@ def discover_dynamic_candidates(existing_tickers: set) -> tuple[list[str], dict[
 
 
 def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
-    """Dynamically ranks active, non-LP sector pools (including new IPOs/splits) to pick #1 Leader & #2 Sister."""
+    """Ranks sectors by institutional multi-week capital flow (20D Relative Strength vs SPY/XIU.TO + 20D Chaikin Money Flow + Trend Alignment)."""
     sector_additions = sector_additions or {}
     merged_pools = []
-    tickers = set()
+    tickers = {"SPY", "XIU.TO"}
     for p in LIVERMORE_SECTOR_POOLS:
         extra = sector_additions.get((p["market"], p["sector"]), [])
         full_pool = list(dict.fromkeys(list(p["pool"]) + extra))
@@ -1065,7 +1065,7 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
     for i in range(0, len(all_tks), 25):
         chunk = all_tks[i:i + 25]
         try:
-            raw = yf.download(chunk, period="3mo", interval="1d", group_by="ticker", auto_adjust=True, progress=False, threads=False)
+            raw = yf.download(chunk, period="4mo", interval="1d", group_by="ticker", auto_adjust=True, progress=False, threads=False)
         except Exception:
             continue
         if raw is None or raw.empty:
@@ -1075,7 +1075,7 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
                 df = raw[tk] if isinstance(raw.columns, pd.MultiIndex) and tk in raw.columns.get_level_values(0) else (raw if len(chunk) == 1 else None)
                 if df is None or df.empty:
                     continue
-                df = df.dropna(subset=["Close", "Volume"])
+                df = df.dropna(subset=["High", "Low", "Close", "Volume"])
                 if len(df) < 25:
                     continue
                 last_dt = df.index[-1].to_pydatetime().date()
@@ -1083,22 +1083,36 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
                     continue
                 close = df["Close"]
                 vol = df["Volume"]
+
                 px = float(close.iloc[-1])
                 prev_5d = float(close.iloc[-6])
                 prev_20d = float(close.iloc[-21])
+                prev_60d = float(close.iloc[-61]) if len(close) >= 61 else prev_20d
                 sma20 = float(close.rolling(20).mean().iloc[-1])
                 sma50 = float(close.rolling(50).mean().iloc[-1]) if len(close) >= 50 else sma20
                 avg_vol20 = float(vol.iloc[-21:-1].mean())
                 last_vol = float(vol.iloc[-1])
-                if px <= 0 or prev_5d <= 0 or avg_vol20 <= 0:
+                if px <= 0 or prev_5d <= 0 or prev_20d <= 0 or avg_vol20 <= 0:
                     continue
+
                 ret_5d = ((px / prev_5d) - 1.0) * 100.0
-                ret_20d = ((px / prev_20d) - 1.0) * 100.0 if prev_20d > 0 else ret_5d
+                ret_20d = ((px / prev_20d) - 1.0) * 100.0
+                ret_60d = ((px / prev_60d) - 1.0) * 100.0
                 vol_ratio = last_vol / avg_vol20
-                lead_score = (ret_5d * 1.5) + (ret_20d * 0.5) + ((vol_ratio - 1.0) * 4.0) + (3.0 if px > sma20 else -3.0) + (2.0 if px > sma50 else -2.0)
+
+                tail20 = df.tail(20)
+                hl_span = (tail20["High"] - tail20["Low"]).replace(0, np.nan)
+                mf_mult = (((tail20["Close"] - tail20["Low"]) - (tail20["High"] - tail20["Close"])) / hl_span).fillna(0.0)
+                tot_vol20 = float(tail20["Volume"].sum())
+                cmf_20d = float((mf_mult * tail20["Volume"]).sum() / tot_vol20) if tot_vol20 > 0 else 0.0
+
+                lead_score = (ret_20d * 1.2) + (ret_5d * 0.6) + (cmf_20d * 15.0) + (3.0 if px > sma20 else -3.0) + (2.0 if px > sma50 else -2.0)
                 stats[tk] = {
                     "price": round(px, 2),
                     "ret_5d": round(ret_5d, 2),
+                    "ret_20d": round(ret_20d, 2),
+                    "ret_60d": round(ret_60d, 2),
+                    "cmf_20d": round(cmf_20d, 2),
                     "vol_ratio": round(vol_ratio, 2),
                     "above_sma20": px >= sma20,
                     "above_sma50": px >= sma50,
@@ -1106,6 +1120,9 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
                 }
             except Exception:
                 continue
+
+    spy_20d = stats.get("SPY", {}).get("ret_20d", 0.0)
+    xiu_20d = stats.get("XIU.TO", {}).get("ret_20d", 0.0)
 
     results = []
     for p in merged_pools:
@@ -1117,9 +1134,15 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
         ranked_pool.sort(key=lambda t: stats[t]["lead_score"], reverse=True)
         if len(ranked_pool) < 2:
             continue
+
         leader, sister = ranked_pool[0], ranked_pool[1]
         l_st, s_st = stats[leader], stats[sister]
         etf_5d = etf_st["ret_5d"]
+        etf_20d = etf_st["ret_20d"]
+        cmf_20d = etf_st["cmf_20d"]
+        bench_20d = xiu_20d if p["market"] == "CA" else spy_20d
+        rel_strength_20d = round(etf_20d - bench_20d, 2)
+
         l_5d = l_st["ret_5d"]
         s_5d = s_st["ret_5d"]
 
@@ -1132,12 +1155,29 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
         else:
             signal = "NEUTRAL (MIXED TAPE)"
 
+        trend_bonus = 4.0 if (etf_st["above_sma20"] and etf_st["above_sma50"]) else (1.5 if etf_st["above_sma20"] else -3.0)
+        flow_score = round((rel_strength_20d * 1.5) + (etf_st["ret_60d"] * 0.25) + (cmf_20d * 25.0) + trend_bonus, 2)
+
+        if cmf_20d >= 0.08 and rel_strength_20d > 0 and etf_st["above_sma20"]:
+            flow_label = "STRONG INFLOW"
+        elif cmf_20d > 0 and rel_strength_20d > -1.0:
+            flow_label = "ACCUMULATING"
+        elif cmf_20d <= -0.08 and rel_strength_20d < 0:
+            flow_label = "OUTFLOW"
+        else:
+            flow_label = "ROTATING"
+
         activity_score = round((etf_5d * 1.5) + (l_5d * 1.0) + (s_5d * 0.75) + ((etf_st["vol_ratio"] - 1.0) * 5.0), 2)
         results.append({
             "market": p["market"],
             "sector": p["sector"],
             "etf": etf,
             "etf_5d_pct": etf_5d,
+            "etf_20d_pct": etf_20d,
+            "rel_strength_20d": rel_strength_20d,
+            "cmf_20d": cmf_20d,
+            "flow_score": flow_score,
+            "flow_label": flow_label,
             "etf_vol_ratio": etf_st["vol_ratio"],
             "leader": leader,
             "leader_5d_pct": l_5d,
@@ -1152,19 +1192,14 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
     us_list = [r for r in results if r["market"] == "US"]
     ca_list = [r for r in results if r["market"] == "CA"]
 
-    # 1. Leading Sector = Pure 5-day ETF % gain (institutional price leadership)
-    us_leading = sorted(us_list, key=lambda x: x["etf_5d_pct"], reverse=True)
-    ca_leading = sorted(ca_list, key=lambda x: x["etf_5d_pct"], reverse=True)
-
-    # 2. Most Active Sector = Pure ETF Relative Volume (today's volume vs 20-day avg)
-    us_active = sorted(us_list, key=lambda x: x["etf_vol_ratio"], reverse=True)
-    ca_active = sorted(ca_list, key=lambda x: x["etf_vol_ratio"], reverse=True)
+    us_flow = sorted(us_list, key=lambda x: x["flow_score"], reverse=True)
+    ca_flow = sorted(ca_list, key=lambda x: x["flow_score"], reverse=True)
 
     return {
-        "top_us": us_leading[0] if us_leading else None,
-        "top_ca": ca_leading[0] if ca_leading else None,
-        "most_active_us": us_active[0] if us_active else None,
-        "most_active_ca": ca_active[0] if ca_active else None,
+        "flow_leader_us": us_flow[0] if us_flow else None,
+        "flow_leader_ca": ca_flow[0] if ca_flow else None,
+        "top_us": us_flow[0] if us_flow else None,
+        "top_ca": ca_flow[0] if ca_flow else None,
         "pairs": results,
     }
 
