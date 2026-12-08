@@ -601,7 +601,7 @@ def analyze_ticker(ticker: str, regime: str):
     sec_audit = check_sec_audit_flags(ticker)
 
     safety_issues = []
-        z_distress = 1.1 if altman_model == "Z''" else 1.81
+    z_distress = 1.1 if altman_model == "Z''" else 1.81
     if altman_z is not None and altman_z < z_distress:
         safety_issues.append(f"Altman {altman_model or 'Z'} distress ({altman_z})")
 
