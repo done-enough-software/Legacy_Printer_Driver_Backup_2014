@@ -46,6 +46,40 @@ LIVERMORE_SECTOR_POOLS = [
     {"market": "CA", "sector": "Real Estate", "etf": "XRE.TO", "pool": ["CAR-UN.TO", "REI-UN.TO", "GRT-UN.TO", "DIR-UN.TO", "FCR-UN.TO"]},
 ]
 
+_FX_CACHE = {}
+
+def get_fx_to_trade_ccy(fin_ccy: str, trade_ccy: str) -> float:
+    """Returns multiplier to convert 1 unit of fin_ccy into trade_ccy (e.g., DKK -> USD = ~0.146)."""
+    f = (fin_ccy or "").strip().upper()
+    t = (trade_ccy or "").strip().upper()
+    if not f or not t or f == t:
+        return 1.0
+    key = (f, t)
+    if key in _FX_CACHE:
+        return _FX_CACHE[key]
+    rate = 1.0
+    try:
+        pair = f"{f}{t}=X"
+        hist = yf.Ticker(pair).history(period="5d")
+        if hist is not None and not hist.empty:
+            val = float(hist["Close"].dropna().iloc[-1])
+            if val > 0:
+                rate = val
+    except Exception:
+        pass
+    if rate == 1.0:
+        try:
+            inv = f"{t}{f}=X"
+            hist = yf.Ticker(inv).history(period="5d")
+            if hist is not None and not hist.empty:
+                val = float(hist["Close"].dropna().iloc[-1])
+                if val > 0:
+                    rate = 1.0 / val
+        except Exception:
+            pass
+    _FX_CACHE[key] = rate
+    return rate
+
 
 def safe_float(val, default=None):
     try:
@@ -610,6 +644,20 @@ def analyze_ticker(ticker: str, regime: str):
     ebit_hist = [x for x in ebit_hist if x is not None]
     norm_ebit = (sum(ebit_hist) / len(ebit_hist)) if ebit_hist else ebit
     industry = str(info.get("industry") or "")
+    fin_ccy = str(info.get("financialCurrency") or currency or "").upper()
+    fx_conv = get_fx_to_trade_ccy(fin_ccy, currency)
+    if fx_conv != 1.0:
+        eps *= fx_conv
+        fwd_eps *= fx_conv
+        bvps *= fx_conv
+        fcf *= fx_conv
+        net_cash_ps *= fx_conv
+        norm_ebit *= fx_conv
+        if tot_cash is not None:
+            tot_cash *= fx_conv
+        if tot_debt is not None:
+            tot_debt *= fx_conv
+
 
 
     # --- 7-Archetype Precision Valuation Router ---
