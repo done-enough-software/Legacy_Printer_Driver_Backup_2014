@@ -1238,8 +1238,10 @@ function renderLivermoreAndHeader() {
   const sub = document.getElementById("topSectorSub");
   const grid = document.getElementById("livermoreGrid");
 
-  const flowUs = liv.flow_leader_us || liv.top_us;
+    const flowUs = liv.flow_leader_us || liv.top_us;
   const flowCa = liv.flow_leader_ca || liv.top_ca;
+  const outUs = liv.flow_laggard_us || (Array.isArray(liv.pairs) ? liv.pairs.filter(p => p.market === "US").sort((a, b) => (a.flow_score ?? 0) - (b.flow_score ?? 0))[0] : null);
+  const outCa = liv.flow_laggard_ca || (Array.isArray(liv.pairs) ? liv.pairs.filter(p => p.market === "CA").sort((a, b) => (a.flow_score ?? 0) - (b.flow_score ?? 0))[0] : null);
 
   const fmtPct = (v) => (v != null ? `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(2)}%` : "N/A");
   const fmtCmf = (v) => (v != null ? `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(2)}` : "N/A");
@@ -1260,13 +1262,14 @@ function renderLivermoreAndHeader() {
   }
 
   if (sub && (flowUs || flowCa)) {
-    const usTxt = flowUs
-      ? `🇺🇸 U.S. Capital Inflow: ${flowUs.sector} (${flowUs.etf} 20D ${fmtPct(flowUs.etf_20d_pct ?? flowUs.etf_5d_pct)} • vs SPY ${fmtPct(flowUs.rel_strength_20d)} • CMF ${fmtCmf(flowUs.cmf_20d)})`
-      : "";
-    const caTxt = flowCa
-      ? `🇨🇦 Canada Capital Inflow: ${flowCa.sector} (${flowCa.etf} 20D ${fmtPct(flowCa.etf_20d_pct ?? flowCa.etf_5d_pct)} • vs XIU ${fmtPct(flowCa.rel_strength_20d)} • CMF ${fmtCmf(flowCa.cmf_20d)})`
-      : "";
-    sub.textContent = [usTxt, caTxt].filter(Boolean).join("   |   ");
+    const usIn = flowUs ? `🇺🇸 U.S. Inflow: ${flowUs.sector} (${flowUs.etf} vs SPY ${fmtPct(flowUs.rel_strength_20d)} • CMF ${fmtCmf(flowUs.cmf_20d)})` : "";
+    const caIn = flowCa ? `🇨🇦 CA Inflow: ${flowCa.sector} (${flowCa.etf} vs XIU ${fmtPct(flowCa.rel_strength_20d)} • CMF ${fmtCmf(flowCa.cmf_20d)})` : "";
+    const usOut = outUs ? `🇺🇸 U.S. Outflow: ${outUs.sector} (${outUs.etf} vs SPY ${fmtPct(outUs.rel_strength_20d)} • CMF ${fmtCmf(outUs.cmf_20d)})` : "";
+    const caOut = outCa ? `🇨🇦 CA Outflow: ${outCa.sector} (${outCa.etf} vs XIU ${fmtPct(outCa.rel_strength_20d)} • CMF ${fmtCmf(outCa.cmf_20d)})` : "";
+    sub.innerHTML = `
+      <div>${[usIn, caIn].filter(Boolean).join(" &nbsp;|&nbsp; ")}</div>
+      <div class="text-rose-400 mt-0.5">${[usOut, caOut].filter(Boolean).join(" &nbsp;|&nbsp; ")}</div>
+    `;
   }
 
   if (!grid) return;
