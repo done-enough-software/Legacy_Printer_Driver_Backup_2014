@@ -484,15 +484,36 @@ def analyze_ticker(ticker: str, regime: str):
     capex = get_row(cf, ["Capital Expenditure", "Capital Expenditures"])
     mkt_cap = safe_float(info.get("marketCap"))
 
+    
     altman_z = None
-    if all(v is not None for v in [tot_assets, tot_liab, curr_assets, curr_liab, retained_earn, ebit, revenue, mkt_cap]) and tot_assets > 0 and tot_liab > 0:
-        if not any(s in sector for s in ("Financial", "Energy", "Utilities", "Real Estate")):
-            x1 = (curr_assets - curr_liab) / tot_assets
-            x2 = retained_earn / tot_assets
-            x3 = ebit / tot_assets
-            x4 = mkt_cap / tot_liab
-            x5 = revenue / tot_assets
-            altman_z = round(1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5, 2)
+    altman_model = None
+    if not any(s in sector for s in ("Financial", "Energy", "Utilities", "Real Estate")):
+        ta = tot_assets or safe_float(info.get("totalAssets"))
+        tl = tot_liab or get_row(bs, ["Total Liabilities Net Minority Interest", "Total Liabilities"])
+        eb = ebit or get_row(fin, ["Operating Income", "EBIT"])
+        rv = revenue or safe_float(info.get("totalRevenue"))
+        wc = (curr_assets - curr_liab) if (curr_assets is not None and curr_liab is not None) else get_row(bs, ["Working Capital"])
+        bv_eq = get_row(bs, ["Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"])
+
+        is_mfg = any(s in sector for s in ("Industrial", "Basic Materials", "Materials"))
+        if is_mfg:
+            if all(v is not None for v in [ta, tl, eb, rv, mkt_cap, wc, retained_earn]) and ta > 0 and tl > 0:
+                x1 = wc / ta
+                x2 = retained_earn / ta
+                x3 = eb / ta
+                x4 = mkt_cap / tl
+                x5 = rv / ta
+                altman_z = round(1.2 * x1 + 1.4 * x2 + 3.3 * x3 + 0.6 * x4 + 1.0 * x5, 2)
+                altman_model = "Z"
+        else:
+            if all(v is not None for v in [ta, tl, eb, bv_eq, wc, retained_earn]) and ta > 0 and tl > 0:
+                x1 = wc / ta
+                x2 = retained_earn / ta
+                x3 = eb / ta
+                x4 = bv_eq / tl
+                altman_z = round(6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4, 2)
+                altman_model = "Z''"
+
 
     f_score = 0
     if net_inc is not None and net_inc > 0:
@@ -580,8 +601,11 @@ def analyze_ticker(ticker: str, regime: str):
     sec_audit = check_sec_audit_flags(ticker)
 
     safety_issues = []
-    if altman_z is not None and altman_z < 1.8:
-        safety_issues.append(f"Altman Z distress ({altman_z})")
+        z_distress = 1.1 if altman_model == "Z''" else 1.81
+    if altman_z is not None and altman_z < z_distress:
+        safety_issues.append(f"Altman {altman_model or 'Z'} distress ({altman_z})")
+
+
     if f_score <= 3:
         safety_issues.append(f"Weak Piotroski F-Score ({f_score}/9)")
     if beneish_flag:
@@ -929,7 +953,7 @@ def analyze_ticker(ticker: str, regime: str):
         "dividend": {"is_payer": is_dividend_payer, "yield_pct": div_yield, "annual_rate": round(div_rate, 2),
                      "payout_ratio": payout_ratio, "ex_div_date": ex_div_str, "days_to_ex_div": days_to_ex_div},
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
-        "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z,
+        "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z, "altman_model": altman_model,
                      "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
                 "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
                       "moody_stability": moody_stability, "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score,
