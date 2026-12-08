@@ -812,13 +812,17 @@ function renderChart(s) {
 document.getElementById("btnRunBacktest").addEventListener("click", () => {
   if (!selectedStock) return;
   const strat = document.getElementById("btStrategy").value;
-  const bars = selectedStock.ohlcv;
+  const bars = (selectedStock.ohlcv || []).filter(b => b && typeof b.c === "number" && !Number.isNaN(b.c));
+  if (bars.length < 6) {
+    document.getElementById("btResults").innerHTML = `<div class="text-slate-400">Not enough valid OHLCV bars to backtest.</div>`;
+    return;
+  }
   let cash = 10000, shares = 0, trades = 0, wins = 0, entryPrice = 0, peak = 10000, maxDD = 0;
 
   for (let i = 5; i < bars.length; i++) {
     const c = bars[i].c;
-    const prevHigh = Math.max(...bars.slice(i - 5, i).map(b => b.h));
-    const prevLow = Math.min(...bars.slice(i - 5, i).map(b => b.l));
+    const prevHigh = Math.max(...bars.slice(i - 5, i).map(b => Number(b.h ?? b.c)));
+    const prevLow = Math.min(...bars.slice(i - 5, i).map(b => Number(b.l ?? b.c)));
 
     if (shares === 0) {
       const enter = strat === "trackA" ? (c <= prevLow * 1.005) : (c >= prevHigh);
@@ -846,7 +850,7 @@ document.getElementById("btnRunBacktest").addEventListener("click", () => {
   const winRate = trades > 0 ? Math.round((wins / trades) * 100) : 0;
 
   document.getElementById("btResults").innerHTML = `
-    <div>Return (90D): <strong class="${retPct >= 0 ? "text-emerald-400" : "text-rose-400"}">${retPct}%</strong></div>
+    <div>Return (90D): <strong class="${Number(retPct) >= 0 ? "text-emerald-400" : "text-rose-400"}">${retPct}%</strong></div>
     <div>Closed Trades: <strong>${trades}</strong> (Win Rate: <strong>${winRate}%</strong>)</div>
     <div>Max Drawdown: <strong class="text-amber-400">${maxDD.toFixed(2)}%</strong></div>
   `;
