@@ -372,8 +372,9 @@ function renderWatchlist() {
   }
 
   const dailyItems = (telemetry?.watchlist || [])
-    .map(s => liveCache[s.ticker] || s)
-    .filter(s => s && (!divOnly || s.dividend?.is_payer));
+  .map(s => ({ ...(liveCache[s.ticker] || {}), ...s }))
+  .filter(s => s && (!divOnly || s.dividend?.is_payer));
+
 
 
   mainGrid.innerHTML = dailyItems.map(s => buildStockCard(s, false)).join("");
