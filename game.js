@@ -1133,9 +1133,10 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         } else if (/reit|real estate/i.test(sector) && divRate > 0) {
           modelName = "REIT Cap Rate Model (Live)";
           iv = +((divRate * 1.25) / 0.061).toFixed(2);
-        } else if ((/utilit|telecom|communic/i.test(sector) || (divY >= 3.5 && payout > 0 && payout <= 85)) && divRate > 0) {
+        } else if (/utilit|telecom/i.test(sector) && divRate > 0) {
           modelName = "Two-Stage Dividend Discount (Live)";
           iv = +((divRate * 1.03) / 0.052).toFixed(2);
+
         } else {
           const gRate = Math.min(0.15, Math.max(0.03, revG || 0.05));
           const mult = (8.5 + 2 * (gRate * 100)) * (4.4 / 5.0);
