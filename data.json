@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-08 03:27 UTC",
+  "updated_utc": "2026-12-08 03:58 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -15,13 +15,13 @@
     "tsx": 35298.12,
     "vix": 23.26,
     "fear_greed": {
-      "score": 36.1,
+      "score": 37.7,
       "label": "Fear",
       "components": {
         "momentum": 22.6,
         "volatility": 52.8,
         "junk_credit": 34.8,
-        "safe_haven": 28.3,
+        "safe_haven": 36.4,
         "rsi_breadth": 41.7
       }
     },
@@ -30,12 +30,12 @@
       "hyg_ief_20d_pct": -0.85,
       "us_10y": 5.0,
       "curve_10y_3m": 0.77,
-      "stock_bond_corr_60d": null
+      "stock_bond_corr_60d": -0.13
     },
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-04",
-      "usdcad": 1.4263
+      "usdcad": 1.4265
     }
   },
   "tracked_watchlist": [
@@ -74,9 +74,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 349.38,
+        "intrinsic_value": 276.53,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 88.3,
+        "margin_of_safety_pct": 85.2,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 95,
@@ -865,7 +865,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +88.3% \u2022 F-Score 4/9"
+          "reason": "MoS +85.2% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -8459,9 +8459,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 124.25,
+        "intrinsic_value": 177.21,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 31.7,
+        "margin_of_safety_pct": 52.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 82,
         "fisher_score": 94,
@@ -9233,7 +9233,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +31.7% \u2022 F-Score 6/9"
+          "reason": "MoS +52.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -10630,7 +10630,7 @@
   "livermore_sim": {
     "market_hours_v2": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (22:27 ET)",
+    "market_status": "Closed \u2022 After-Hours (22:58 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10638,7 +10638,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4263,
+    "usdcad_used": 1.4265,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -10680,9 +10680,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 349.38,
+        "intrinsic_value": 276.53,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 88.3,
+        "margin_of_safety_pct": 85.2,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 95,
@@ -11471,7 +11471,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +88.3% \u2022 F-Score 4/9"
+          "reason": "MoS +85.2% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -61943,9 +61943,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 75.66,
-        "net_cash_per_share": 3.76,
-        "margin_of_safety_pct": -177.1,
+        "intrinsic_value": 107.91,
+        "net_cash_per_share": 5.362512121200561,
+        "margin_of_safety_pct": -94.3,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 86,
         "fisher_score": 100,
@@ -62717,7 +62717,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -177.1% \u2022 F-Score 4/9"
+          "reason": "MoS -94.3% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "SELL",
@@ -62760,9 +62760,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 5468.66,
+        "intrinsic_value": 7799.4,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 44.5,
+        "margin_of_safety_pct": 61.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 93,
@@ -63534,7 +63534,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +44.5% \u2022 F-Score 5/9"
+          "reason": "MoS +61.1% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "SELL",
@@ -63577,9 +63577,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 74.47,
+        "intrinsic_value": 106.21,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 57.3,
+        "margin_of_safety_pct": 70.0,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 70,
@@ -64349,7 +64349,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +57.3% \u2022 F-Score 7/9"
+          "reason": "MoS +70.0% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -64392,9 +64392,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 214.41,
-        "net_cash_per_share": 10.07,
-        "margin_of_safety_pct": -13.3,
+        "intrinsic_value": 305.79,
+        "net_cash_per_share": 14.361834324598313,
+        "margin_of_safety_pct": 20.6,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -65165,8 +65165,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "HOLD",
-          "reason": "MoS -13.3% \u2022 F-Score 6/9"
+          "signal": "BUY",
+          "reason": "MoS +20.6% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -65209,9 +65209,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 585.38,
-        "net_cash_per_share": 23.25,
-        "margin_of_safety_pct": 54.0,
+        "intrinsic_value": 834.87,
+        "net_cash_per_share": 33.15915074944496,
+        "margin_of_safety_pct": 67.8,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -65983,7 +65983,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +54.0% \u2022 F-Score 5/9"
+          "reason": "MoS +67.8% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -74194,9 +74194,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 82.29,
-        "net_cash_per_share": 6.53,
-        "margin_of_safety_pct": -211.1,
+        "intrinsic_value": 114.59,
+        "net_cash_per_share": 9.313086210489274,
+        "margin_of_safety_pct": -123.4,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -74966,7 +74966,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -211.1% \u2022 F-Score 7/9"
+          "reason": "MoS -123.4% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -75009,9 +75009,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 34.31,
-        "net_cash_per_share": 0.56,
-        "margin_of_safety_pct": -51.8,
+        "intrinsic_value": 48.69,
+        "net_cash_per_share": 0.7986720180511475,
+        "margin_of_safety_pct": -6.9,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -75780,8 +75780,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -51.8% \u2022 F-Score 7/9"
+          "signal": "HOLD",
+          "reason": "MoS -6.9% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -75824,9 +75824,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 28.04,
+        "intrinsic_value": 51.86,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -244.2,
+        "margin_of_safety_pct": -86.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 64,
         "fisher_score": 49,
@@ -76596,7 +76596,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -244.2% \u2022 F-Score 6/9"
+          "reason": "MoS -86.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -77454,9 +77454,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 16.88,
+        "intrinsic_value": 25.45,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -1071.7,
+        "margin_of_safety_pct": -677.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -78226,7 +78226,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -1071.7% \u2022 F-Score 4/9"
+          "reason": "MoS -677.1% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -80716,9 +80716,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 241.69,
+        "intrinsic_value": 344.7,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 44.5,
+        "margin_of_safety_pct": 61.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 64,
         "fisher_score": 68,
@@ -81490,7 +81490,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +44.5% \u2022 F-Score 5/9"
+          "reason": "MoS +61.1% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -83163,9 +83163,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 65.55,
+        "intrinsic_value": 93.49,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -74.4,
+        "margin_of_safety_pct": -22.3,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 55,
@@ -83938,7 +83938,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -74.4% \u2022 F-Score 5/9"
+          "reason": "MoS -22.3% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "BUY",
@@ -83981,9 +83981,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 121.01,
+        "intrinsic_value": 172.59,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 25.4,
+        "margin_of_safety_pct": 47.7,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 46,
         "fisher_score": 27,
@@ -84753,7 +84753,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +25.4% \u2022 F-Score 5/9"
+          "reason": "MoS +47.7% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "BUY",
@@ -85615,9 +85615,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 174.8,
+        "intrinsic_value": 249.3,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 72.6,
+        "margin_of_safety_pct": 80.8,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 64,
         "fisher_score": 100,
@@ -86389,7 +86389,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS +72.6% \u2022 F-Score 3/9 \u2022 Safety Flag"
+          "reason": "MoS +80.8% \u2022 F-Score 3/9 \u2022 Safety Flag"
         },
         "technical": {
           "signal": "SELL",
@@ -87247,9 +87247,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 124.25,
+        "intrinsic_value": 177.21,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 31.7,
+        "margin_of_safety_pct": 52.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 82,
         "fisher_score": 94,
@@ -88021,7 +88021,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +31.7% \u2022 F-Score 6/9"
+          "reason": "MoS +52.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -97046,9 +97046,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 121.14,
+        "intrinsic_value": 172.77,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 89.3,
+        "margin_of_safety_pct": 92.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 0,
         "fisher_score": 97,
@@ -97820,7 +97820,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +89.3% \u2022 F-Score 5/9"
+          "reason": "MoS +92.5% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -122832,9 +122832,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 39.75,
+        "intrinsic_value": 25.66,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -18.2,
+        "margin_of_safety_pct": -83.2,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -123603,8 +123603,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "HOLD",
-          "reason": "MoS -18.2% \u2022 F-Score 7/9"
+          "signal": "SELL",
+          "reason": "MoS -83.2% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
