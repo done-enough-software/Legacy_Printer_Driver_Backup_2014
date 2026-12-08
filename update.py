@@ -1608,7 +1608,7 @@ def main():
         w10 = 0
         if px > 0 and atr14 > 0:
             w10 += 2  # #1 Margin buffer + #2 Technical ATR stop
-        if px >= sma200 and macro.get("regime") != "BEAR":
+        if px is not None and sma200 is not None and px >= sma200 and macro.get("regime") != "BEAR":
             w10 += 1  # #3 Follow the trend
         if (last_vol * px) >= 3_000_000:
             w10 += 1  # #4 Favor active/liquid issues
