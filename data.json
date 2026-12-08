@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-08 21:59 UTC",
+  "updated_utc": "2026-12-08 22:35 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-07",
-      "usdcad": 1.4252
+      "usdcad": 1.4247
     }
   },
   "tracked_watchlist": [
@@ -75,7 +75,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.81,
+        "intrinsic_value": 50.82,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 19.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -824,7 +824,7 @@
           "h": 41.35,
           "l": 40.72,
           "c": 40.74,
-          "v": 7174785
+          "v": 8235191
         }
       ],
       "governance": {
@@ -906,11 +906,11 @@
           "flag": false,
           "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
           "recent_filings": [
+            "10-Q (2026-12-08)",
+            "8-K (2026-12-08)",
             "8-K (2026-11-25)",
             "8-K (2026-10-19)",
-            "10-Q (2026-09-09)",
-            "8-K (2026-09-08)",
-            "8-K (2026-08-31)"
+            "10-Q (2026-09-09)"
           ]
         }
       },
@@ -942,7 +942,7 @@
         "darvas_low": 24.75,
         "volume_poc": 24.14,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.66,
+        "wyckoff_vol_ratio": 1.63,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -1665,7 +1665,7 @@
           "h": 26.03,
           "l": 25.3,
           "c": 25.41,
-          "v": 4883960
+          "v": 5741200
         }
       ],
       "governance": {
@@ -2502,11 +2502,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 128.46,
+          "o": 128.4,
           "h": 135.65,
           "l": 127.99,
           "c": 135.12,
-          "v": 79096185
+          "v": 79673300
         }
       ],
       "governance": {
@@ -3347,7 +3347,7 @@
           "h": 133.76,
           "l": 132.5,
           "c": 133.07,
-          "v": 12160797
+          "v": 12301371
         }
       ],
       "governance": {
@@ -4187,7 +4187,7 @@
           "h": 60.68,
           "l": 58.79,
           "c": 59.46,
-          "v": 29132460
+          "v": 29225304
         }
       ],
       "governance": {
@@ -5033,7 +5033,7 @@
           "h": 132.93,
           "l": 128.75,
           "c": 129.86,
-          "v": 228954744
+          "v": 229869305
         }
       ],
       "governance": {
@@ -5876,7 +5876,7 @@
           "h": 137.62,
           "l": 136.23,
           "c": 137.1,
-          "v": 7871870
+          "v": 7903140
         }
       ],
       "governance": {
@@ -6720,7 +6720,7 @@
           "h": 64.77,
           "l": 61.81,
           "c": 62.08,
-          "v": 14244324
+          "v": 14295431
         }
       ],
       "governance": {
@@ -7558,11 +7558,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 57.54,
+          "o": 57.47,
           "h": 58.85,
           "l": 56.83,
           "c": 57.11,
-          "v": 10994772
+          "v": 11180413
         }
       ],
       "governance": {
@@ -8472,9 +8472,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 147.85,
+        "intrinsic_value": 147.8,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 43.2,
+        "margin_of_safety_pct": 43.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 82,
         "fisher_score": 94,
@@ -9246,7 +9246,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +43.2% \u2022 F-Score 6/9"
+          "reason": "MoS +43.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -9293,7 +9293,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.46,
+        "intrinsic_value": 91.44,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 64.6,
         "moody_stability": "N/A (<2Y Statements)",
@@ -10369,7 +10369,7 @@
         "cmf_20d": 0.04,
         "flow_score": 4.73,
         "flow_label": "ACCUMULATING",
-        "etf_vol_ratio": 1.21,
+        "etf_vol_ratio": 1.22,
         "leader": "BIP",
         "leader_5d_pct": 4.76,
         "leader_ok": true,
@@ -10377,7 +10377,7 @@
         "sister_5d_pct": 1.31,
         "sister_ok": true,
         "signal": "NEUTRAL (MIXED TAPE)",
-        "activity_score": 6.21
+        "activity_score": 6.26
       },
       {
         "market": "US",
@@ -10644,15 +10644,15 @@
   "livermore_sim": {
     "market_hours_v2": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (16:59 ET)",
+    "market_status": "Closed \u2022 After-Hours (17:35 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 39480.32,
-    "open_value_cad": 508.48,
-    "total_equity_cad": 39988.8,
-    "net_profit_cad": -11.2,
+    "open_value_cad": 508.3,
+    "total_equity_cad": 39988.62,
+    "net_profit_cad": -11.38,
     "net_profit_pct": -0.03,
     "total_commissions_cad": 14.25,
-    "usdcad_used": 1.4252,
+    "usdcad_used": 1.4247,
     "open_positions": [
       {
         "ticker": "CHTR",
@@ -10665,7 +10665,7 @@
         "tranche": 1,
         "target_line_cad": 1660.0,
         "cost_basis_cad": 519.68,
-        "unrealized_pnl_cad": -11.2,
+        "unrealized_pnl_cad": -11.38,
         "stop_price": 163.19
       }
     ],
@@ -10676,7 +10676,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (16:59 ET)",
+    "market_status": "Closed \u2022 After-Hours (17:35 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10684,7 +10684,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4252,
+    "usdcad_used": 1.4247,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -10727,7 +10727,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.81,
+        "intrinsic_value": 50.82,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 19.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -11476,7 +11476,7 @@
           "h": 41.35,
           "l": 40.72,
           "c": 40.74,
-          "v": 7174785
+          "v": 8235191
         }
       ],
       "governance": {
@@ -11558,11 +11558,11 @@
           "flag": false,
           "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
           "recent_filings": [
+            "10-Q (2026-12-08)",
+            "8-K (2026-12-08)",
             "8-K (2026-11-25)",
             "8-K (2026-10-19)",
-            "10-Q (2026-09-09)",
-            "8-K (2026-09-08)",
-            "8-K (2026-08-31)"
+            "10-Q (2026-09-09)"
           ]
         }
       },
@@ -11594,7 +11594,7 @@
         "darvas_low": 24.75,
         "volume_poc": 24.14,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.66,
+        "wyckoff_vol_ratio": 1.63,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -12317,7 +12317,7 @@
           "h": 26.03,
           "l": 25.3,
           "c": 25.41,
-          "v": 4883960
+          "v": 5741200
         }
       ],
       "governance": {
@@ -13154,11 +13154,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 128.46,
+          "o": 128.4,
           "h": 135.65,
           "l": 127.99,
           "c": 135.12,
-          "v": 79096185
+          "v": 79673300
         }
       ],
       "governance": {
@@ -13999,7 +13999,7 @@
           "h": 133.76,
           "l": 132.5,
           "c": 133.07,
-          "v": 12160797
+          "v": 12301371
         }
       ],
       "governance": {
@@ -14839,7 +14839,7 @@
           "h": 60.68,
           "l": 58.79,
           "c": 59.46,
-          "v": 29132460
+          "v": 29225304
         }
       ],
       "governance": {
@@ -15685,7 +15685,7 @@
           "h": 132.93,
           "l": 128.75,
           "c": 129.86,
-          "v": 228954744
+          "v": 229869305
         }
       ],
       "governance": {
@@ -16523,11 +16523,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 360.03,
+          "o": 359.55,
           "h": 366.51,
           "l": 351.94,
           "c": 364.7,
-          "v": 40063397
+          "v": 40216137
         }
       ],
       "governance": {
@@ -17376,7 +17376,7 @@
           "h": 12.08,
           "l": 11.68,
           "c": 11.79,
-          "v": 45593288
+          "v": 45762992
         }
       ],
       "governance": {
@@ -17498,7 +17498,7 @@
         "darvas_low": 21.52,
         "volume_poc": 22.87,
         "wyckoff_signal": "ACCUMULATION (SPRING)",
-        "wyckoff_vol_ratio": 1.06,
+        "wyckoff_vol_ratio": 1.07,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -18221,7 +18221,7 @@
           "h": 22.92,
           "l": 21.76,
           "c": 22.89,
-          "v": 73620612
+          "v": 76821555
         }
       ],
       "governance": {
@@ -19065,7 +19065,7 @@
           "h": 3.3,
           "l": 3.18,
           "c": 3.29,
-          "v": 15793524
+          "v": 15815413
         }
       ],
       "governance": {
@@ -19905,7 +19905,7 @@
           "h": 1094.58,
           "l": 1082.82,
           "c": 1085.86,
-          "v": 1574458
+          "v": 1577240
         }
       ],
       "governance": {
@@ -20741,11 +20741,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 659.97,
+          "o": 659.58,
           "h": 669.3,
           "l": 655.2,
           "c": 660.62,
-          "v": 16744038
+          "v": 16800672
         }
       ],
       "governance": {
@@ -21588,7 +21588,7 @@
           "h": 354.7,
           "l": 348.16,
           "c": 354.05,
-          "v": 36828353
+          "v": 37178375
         }
       ],
       "governance": {
@@ -22427,11 +22427,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 461.89,
+          "o": 462.18,
           "h": 477.83,
           "l": 460.69,
           "c": 476.88,
-          "v": 26233171
+          "v": 26398709
         }
       ],
       "governance": {
@@ -23270,11 +23270,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 311.9,
+          "o": 311.8,
           "h": 315.09,
           "l": 305.61,
           "c": 312.04,
-          "v": 23033015
+          "v": 23138535
         }
       ],
       "governance": {
@@ -24119,7 +24119,7 @@
           "h": 97.98,
           "l": 93.93,
           "c": 97.18,
-          "v": 32647133
+          "v": 32752432
         }
       ],
       "governance": {
@@ -24960,7 +24960,7 @@
           "h": 315.6,
           "l": 305.4,
           "c": 311.53,
-          "v": 9917308
+          "v": 9950913
         }
       ],
       "governance": {
@@ -25798,7 +25798,7 @@
           "h": 46.81,
           "l": 45.96,
           "c": 46.54,
-          "v": 53255791
+          "v": 53708706
         }
       ],
       "governance": {
@@ -26639,7 +26639,7 @@
           "h": 809.0,
           "l": 791.25,
           "c": 806.23,
-          "v": 2572476
+          "v": 2678169
         }
       ],
       "governance": {
@@ -27481,7 +27481,7 @@
           "h": 169.02,
           "l": 165.37,
           "c": 168.5,
-          "v": 5546477
+          "v": 5667267
         }
       ],
       "governance": {
@@ -28321,7 +28321,7 @@
           "h": 80.04,
           "l": 78.41,
           "c": 79.4,
-          "v": 11579064
+          "v": 11587578
         }
       ],
       "governance": {
@@ -29146,7 +29146,7 @@
           "h": 163.31,
           "l": 161.76,
           "c": 162.74,
-          "v": 9465871
+          "v": 9473392
         }
       ],
       "governance": {
@@ -29989,7 +29989,7 @@
           "h": 213.48,
           "l": 211.5,
           "c": 212.45,
-          "v": 5450191
+          "v": 5482389
         }
       ],
       "governance": {
@@ -30832,7 +30832,7 @@
           "h": 137.51,
           "l": 135.47,
           "c": 136.75,
-          "v": 4729876
+          "v": 4747817
         }
       ],
       "governance": {
@@ -31675,7 +31675,7 @@
           "h": 48.43,
           "l": 47.38,
           "c": 48.12,
-          "v": 8257039
+          "v": 8289816
         }
       ],
       "governance": {
@@ -32518,7 +32518,7 @@
           "h": 150.51,
           "l": 148.38,
           "c": 149.72,
-          "v": 2427673
+          "v": 2462117
         }
       ],
       "governance": {
@@ -33359,7 +33359,7 @@
           "h": 522.92,
           "l": 514.82,
           "c": 517.4,
-          "v": 1362617
+          "v": 1374766
         }
       ],
       "governance": {
@@ -34202,7 +34202,7 @@
           "h": 315.0,
           "l": 309.34,
           "c": 310.55,
-          "v": 645515
+          "v": 687874
         }
       ],
       "governance": {
@@ -35046,7 +35046,7 @@
           "h": 53.29,
           "l": 51.74,
           "c": 52.81,
-          "v": 9190419
+          "v": 9239598
         }
       ],
       "governance": {
@@ -35888,7 +35888,7 @@
           "h": 113.78,
           "l": 111.16,
           "c": 111.36,
-          "v": 4290964
+          "v": 4307534
         }
       ],
       "governance": {
@@ -36730,7 +36730,7 @@
           "h": 268.64,
           "l": 260.13,
           "c": 263.76,
-          "v": 1140129
+          "v": 1157046
         }
       ],
       "governance": {
@@ -37574,7 +37574,7 @@
           "h": 569.4,
           "l": 552.57,
           "c": 563.4,
-          "v": 2480049
+          "v": 2549132
         }
       ],
       "governance": {
@@ -38415,7 +38415,7 @@
           "h": 334.92,
           "l": 324.41,
           "c": 334.71,
-          "v": 3512743
+          "v": 3564002
         }
       ],
       "governance": {
@@ -39258,7 +39258,7 @@
           "h": 298.5,
           "l": 292.5,
           "c": 294.0,
-          "v": 2107307
+          "v": 2114917
         }
       ],
       "governance": {
@@ -40079,7 +40079,7 @@
           "h": 231.99,
           "l": 228.43,
           "c": 231.7,
-          "v": 1623228
+          "v": 1656065
         }
       ],
       "governance": {
@@ -40922,7 +40922,7 @@
           "h": 329.94,
           "l": 320.1,
           "c": 329.02,
-          "v": 2840969
+          "v": 2909093
         }
       ],
       "governance": {
@@ -41757,11 +41757,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 256.85,
+          "o": 256.79,
           "h": 261.56,
           "l": 255.66,
           "c": 259.43,
-          "v": 30694882
+          "v": 30869670
         }
       ],
       "governance": {
@@ -42605,7 +42605,7 @@
           "h": 352.0,
           "l": 347.87,
           "c": 348.43,
-          "v": 3011114
+          "v": 3022220
         }
       ],
       "governance": {
@@ -43448,7 +43448,7 @@
           "h": 283.67,
           "l": 281.22,
           "c": 283.35,
-          "v": 2686557
+          "v": 2690449
         }
       ],
       "governance": {
@@ -44294,7 +44294,7 @@
           "h": 233.29,
           "l": 229.32,
           "c": 230.36,
-          "v": 2748233
+          "v": 2757879
         }
       ],
       "governance": {
@@ -45130,11 +45130,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 125.27,
+          "o": 125.36,
           "h": 126.75,
           "l": 124.87,
           "c": 126.31,
-          "v": 16916925
+          "v": 17508149
         }
       ],
       "governance": {
@@ -45973,7 +45973,7 @@
           "h": 177.53,
           "l": 175.13,
           "c": 177.08,
-          "v": 6527995
+          "v": 6614034
         }
       ],
       "governance": {
@@ -46816,7 +46816,7 @@
           "h": 97.17,
           "l": 95.67,
           "c": 97.05,
-          "v": 15192551
+          "v": 15493785
         }
       ],
       "governance": {
@@ -47658,7 +47658,7 @@
           "h": 137.62,
           "l": 136.23,
           "c": 137.1,
-          "v": 7871870
+          "v": 7903140
         }
       ],
       "governance": {
@@ -48494,11 +48494,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 289.62,
+          "o": 289.63,
           "h": 290.39,
           "l": 283.87,
           "c": 284.55,
-          "v": 29713126
+          "v": 29857520
         }
       ],
       "governance": {
@@ -49339,11 +49339,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 167.52,
+          "o": 169.12,
           "h": 169.12,
           "l": 163.35,
           "c": 165.34,
-          "v": 4785618
+          "v": 4855330
         }
       ],
       "governance": {
@@ -50186,7 +50186,7 @@
           "h": 87.14,
           "l": 85.34,
           "c": 85.39,
-          "v": 9492411
+          "v": 9569727
         }
       ],
       "governance": {
@@ -51030,7 +51030,7 @@
           "h": 95.54,
           "l": 94.85,
           "c": 95.31,
-          "v": 5128196
+          "v": 5292571
         }
       ],
       "governance": {
@@ -51854,7 +51854,7 @@
           "h": 132.08,
           "l": 130.3,
           "c": 130.67,
-          "v": 3099360
+          "v": 3110559
         }
       ],
       "governance": {
@@ -52697,7 +52697,7 @@
           "h": 245.0,
           "l": 236.81,
           "c": 240.12,
-          "v": 2792572
+          "v": 2803106
         }
       ],
       "governance": {
@@ -53538,7 +53538,7 @@
           "h": 128.16,
           "l": 125.85,
           "c": 126.19,
-          "v": 2455009
+          "v": 2485461
         }
       ],
       "governance": {
@@ -54377,7 +54377,7 @@
           "h": 1451.26,
           "l": 1421.77,
           "c": 1424.1,
-          "v": 2396576
+          "v": 2405386
         }
       ],
       "governance": {
@@ -55222,7 +55222,7 @@
           "h": 270.74,
           "l": 265.01,
           "c": 267.84,
-          "v": 5820757
+          "v": 5841020
         }
       ],
       "governance": {
@@ -56064,7 +56064,7 @@
           "h": 370.14,
           "l": 358.0,
           "c": 361.58,
-          "v": 5371044
+          "v": 5375687
         }
       ],
       "governance": {
@@ -56910,7 +56910,7 @@
           "h": 291.59,
           "l": 287.12,
           "c": 290.91,
-          "v": 5093876
+          "v": 5105235
         }
       ],
       "governance": {
@@ -56922,7 +56922,7 @@
         "share_chg_pct": 0.15,
         "sbc_fcf_pct": 5.4,
         "insider_own_pct": 0.19,
-        "net_insider_buys": -2,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 5,
         "audit_risk": 6,
@@ -57753,7 +57753,7 @@
           "h": 144.58,
           "l": 141.67,
           "c": 143.85,
-          "v": 9163031
+          "v": 9176327
         }
       ],
       "governance": {
@@ -58598,7 +58598,7 @@
           "h": 128.12,
           "l": 126.71,
           "c": 128.08,
-          "v": 2684876
+          "v": 2684887
         }
       ],
       "governance": {
@@ -59439,7 +59439,7 @@
           "h": 189.02,
           "l": 185.21,
           "c": 186.76,
-          "v": 1662809
+          "v": 1683352
         }
       ],
       "governance": {
@@ -60279,7 +60279,7 @@
           "h": 1016.43,
           "l": 990.79,
           "c": 993.56,
-          "v": 651935
+          "v": 659449
         }
       ],
       "governance": {
@@ -61122,7 +61122,7 @@
           "h": 255.22,
           "l": 252.89,
           "c": 254.4,
-          "v": 2253745
+          "v": 2264724
         }
       ],
       "governance": {
@@ -61968,7 +61968,7 @@
           "h": 59.73,
           "l": 59.19,
           "c": 59.26,
-          "v": 4228677
+          "v": 4272486
         }
       ],
       "governance": {
@@ -62057,9 +62057,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 85.54,
-        "net_cash_per_share": 5.358714294433593,
-        "margin_of_safety_pct": -151.4,
+        "intrinsic_value": 85.53,
+        "net_cash_per_share": 5.357097539901733,
+        "margin_of_safety_pct": -151.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 86,
         "fisher_score": 100,
@@ -62831,7 +62831,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -151.4% \u2022 F-Score 4/9"
+          "reason": "MoS -151.5% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -62875,7 +62875,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 6546.95,
+        "intrinsic_value": 6545.86,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 53.4,
         "moody_stability": "N/A (<2Y Statements)",
@@ -63693,7 +63693,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.46,
+        "intrinsic_value": 91.44,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 64.6,
         "moody_stability": "N/A (<2Y Statements)",
@@ -64509,8 +64509,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 256.2,
-        "net_cash_per_share": 14.35166301727295,
+        "intrinsic_value": 256.16,
+        "net_cash_per_share": 14.347333039045335,
         "margin_of_safety_pct": 4.2,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
@@ -65327,8 +65327,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 631.23,
-        "net_cash_per_share": 33.135666847229004,
+        "intrinsic_value": 631.18,
+        "net_cash_per_share": 33.12566962838173,
         "margin_of_safety_pct": 56.8,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
@@ -74323,9 +74323,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 117.29,
-        "net_cash_per_share": 9.306490516662597,
-        "margin_of_safety_pct": -118.4,
+        "intrinsic_value": 117.25,
+        "net_cash_per_share": 9.303682695627213,
+        "margin_of_safety_pct": -118.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -75095,7 +75095,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -118.4% \u2022 F-Score 7/9"
+          "reason": "MoS -118.5% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -75139,9 +75139,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 48.9,
-        "net_cash_per_share": 0.7981063842773438,
-        "margin_of_safety_pct": -4.8,
+        "intrinsic_value": 48.88,
+        "net_cash_per_share": 0.7978655910491944,
+        "margin_of_safety_pct": -4.9,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -75911,7 +75911,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS -4.8% \u2022 F-Score 7/9"
+          "reason": "MoS -4.9% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -75955,9 +75955,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 39.97,
+        "intrinsic_value": 39.96,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -136.4,
+        "margin_of_safety_pct": -136.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 64,
         "fisher_score": 49,
@@ -76727,7 +76727,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -136.4% \u2022 F-Score 6/9"
+          "reason": "MoS -136.5% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -80853,7 +80853,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 286.5,
+        "intrinsic_value": 286.45,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 53.6,
         "moody_stability": "N/A (<2Y Statements)",
@@ -83305,7 +83305,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 78.16,
+        "intrinsic_value": 78.15,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": -44.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -84058,22 +84058,21 @@
         }
       ],
       "governance": {
-        "score": 3,
+        "score": 4,
         "max_score": 5,
-        "label": "SOLID / WATCH",
+        "label": "TRUSTED STEWARDS",
         "cash_conversion": 2.21,
         "roe_pct": 39.1,
         "share_chg_pct": 6.75,
         "sbc_fcf_pct": 10.4,
         "insider_own_pct": 1.3,
-        "net_insider_buys": -8,
+        "net_insider_buys": 6,
         "overall_risk": 3,
         "board_risk": 4,
         "audit_risk": 4,
         "comp_risk": 3,
         "flags": [
-          "Share dilution (+6.75% YoY)",
-          "Heavy insider selling (-8 net)"
+          "Share dilution (+6.75% YoY)"
         ]
       },
       "options_chain": null,
@@ -84124,7 +84123,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 145.52,
+        "intrinsic_value": 145.5,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 38.3,
         "moody_stability": "N/A (<2Y Statements)",
@@ -87394,9 +87393,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 147.85,
+        "intrinsic_value": 147.8,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 43.2,
+        "margin_of_safety_pct": 43.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 82,
         "fisher_score": 94,
@@ -88168,7 +88167,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +43.2% \u2022 F-Score 6/9"
+          "reason": "MoS +43.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -97212,7 +97211,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 144.02,
+        "intrinsic_value": 144.0,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 91.2,
         "moody_stability": "N/A (<2Y Statements)",
@@ -105331,11 +105330,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 11.8,
+          "o": 11.83,
           "h": 11.85,
           "l": 11.22,
           "c": 11.54,
-          "v": 67573661
+          "v": 67590140
         }
       ],
       "governance": {
@@ -106176,7 +106175,7 @@
           "h": 65.19,
           "l": 63.7,
           "c": 64.34,
-          "v": 3047001
+          "v": 3049249
         }
       ],
       "governance": {
@@ -107013,7 +107012,7 @@
           "h": 12.89,
           "l": 12.6,
           "c": 12.68,
-          "v": 11093916
+          "v": 11105954
         }
       ],
       "governance": {
@@ -108674,7 +108673,7 @@
           "h": 323.79,
           "l": 312.71,
           "c": 316.38,
-          "v": 5010819
+          "v": 5017866
         }
       ],
       "governance": {
@@ -109517,7 +109516,7 @@
           "h": 44.94,
           "l": 43.89,
           "c": 44.69,
-          "v": 4459614
+          "v": 4460057
         }
       ],
       "governance": {
@@ -110339,7 +110338,7 @@
           "h": 77.38,
           "l": 75.14,
           "c": 76.95,
-          "v": 13187727
+          "v": 13220528
         }
       ],
       "governance": {
@@ -111182,7 +111181,7 @@
           "h": 13.22,
           "l": 12.26,
           "c": 12.92,
-          "v": 28336963
+          "v": 28456785
         }
       ],
       "governance": {
@@ -112025,7 +112024,7 @@
           "h": 436.3,
           "l": 386.5,
           "c": 433.38,
-          "v": 10561172
+          "v": 10672306
         }
       ],
       "governance": {
@@ -112866,11 +112865,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 26.68,
+          "o": 26.62,
           "h": 27.24,
           "l": 25.81,
           "c": 27.18,
-          "v": 8206227
+          "v": 8254336
         }
       ],
       "governance": {
@@ -113709,7 +113708,7 @@
           "h": 32.82,
           "l": 31.92,
           "c": 32.07,
-          "v": 5536087
+          "v": 5546328
         }
       ],
       "governance": {
@@ -114550,7 +114549,7 @@
           "h": 40.85,
           "l": 36.42,
           "c": 40.22,
-          "v": 3158021
+          "v": 3161118
         }
       ],
       "governance": {
@@ -115395,7 +115394,7 @@
           "h": 11.15,
           "l": 10.4,
           "c": 11.12,
-          "v": 17389287
+          "v": 17422024
         }
       ],
       "governance": {
@@ -116233,7 +116232,7 @@
           "h": 47.85,
           "l": 47.12,
           "c": 47.72,
-          "v": 1408241
+          "v": 1417017
         }
       ],
       "governance": {
@@ -117077,7 +117076,7 @@
           "h": 9.67,
           "l": 8.85,
           "c": 9.66,
-          "v": 7754586
+          "v": 7754962
         }
       ],
       "governance": {
@@ -117917,11 +117916,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 47.97,
+          "o": 47.9,
           "h": 48.31,
           "l": 47.35,
           "c": 48.16,
-          "v": 4383567
+          "v": 4446861
         }
       ],
       "governance": {
@@ -118764,7 +118763,7 @@
           "h": 12.7,
           "l": 11.09,
           "c": 11.75,
-          "v": 10647254
+          "v": 10647751
         }
       ],
       "governance": {
@@ -119608,7 +119607,7 @@
           "h": 64.77,
           "l": 61.81,
           "c": 62.08,
-          "v": 14244324
+          "v": 14295431
         }
       ],
       "governance": {
@@ -120450,7 +120449,7 @@
           "h": 578.5,
           "l": 573.8,
           "c": 577.37,
-          "v": 2764974
+          "v": 2779337
         }
       ],
       "governance": {
@@ -121296,7 +121295,7 @@
           "h": 29.06,
           "l": 28.32,
           "c": 29.01,
-          "v": 14708300
+          "v": 14715082
         }
       ],
       "governance": {
@@ -122139,7 +122138,7 @@
           "h": 13.59,
           "l": 13.2,
           "c": 13.27,
-          "v": 54046033
+          "v": 54120485
         }
       ],
       "governance": {
@@ -123803,7 +123802,7 @@
           "h": 184.0,
           "l": 166.67,
           "c": 178.39,
-          "v": 5873436
+          "v": 5882268
         }
       ],
       "governance": {
@@ -124642,11 +124641,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 26.19,
+          "o": 26.23,
           "h": 27.42,
           "l": 26.12,
           "c": 27.31,
-          "v": 53574046
+          "v": 53646166
         }
       ],
       "governance": {
@@ -125489,7 +125488,7 @@
           "h": 241.64,
           "l": 229.11,
           "c": 230.5,
-          "v": 5073455
+          "v": 5082825
         }
       ],
       "governance": {
@@ -127988,11 +127987,11 @@
         },
         {
           "d": "2026-12-08",
-          "o": 93.69,
+          "o": 93.75,
           "h": 94.75,
           "l": 88.83,
           "c": 90.85,
-          "v": 8698203
+          "v": 8911040
         }
       ],
       "governance": {
