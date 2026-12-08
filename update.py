@@ -647,16 +647,27 @@ def analyze_ticker(ticker: str, regime: str):
     fin_ccy = str(info.get("financialCurrency") or currency or "").upper()
     fx_conv = get_fx_to_trade_ccy(fin_ccy, currency)
     if fx_conv != 1.0:
-        eps *= fx_conv
-        fwd_eps *= fx_conv
-        bvps *= fx_conv
-        fcf *= fx_conv
-        net_cash_ps *= fx_conv
-        norm_ebit *= fx_conv
+        # Financial statement totals (DKK/EUR/JPY/etc.) are in fin_ccy;
+        # Yahoo info per-share ADR fields (trailingEps, forwardEps, bookValue) are already in trade currency.
+        if fcf is not None:
+            fcf *= fx_conv
+        if ops_eps is not None:
+            ops_eps *= fx_conv
+        if net_cash is not None:
+            net_cash *= fx_conv
+        if net_cash_ps is not None:
+            net_cash_ps *= fx_conv
+        if norm_ebit is not None:
+            norm_ebit *= fx_conv
+        if revenue is not None:
+            revenue *= fx_conv
+        if ocf is not None:
+            ocf *= fx_conv
         if tot_cash is not None:
             tot_cash *= fx_conv
         if tot_debt is not None:
             tot_debt *= fx_conv
+
 
 
 
