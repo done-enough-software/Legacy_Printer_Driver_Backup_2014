@@ -609,6 +609,8 @@ def analyze_ticker(ticker: str, regime: str):
     ebit_hist = [get_row(fin, ["EBIT", "Operating Income"], c_i) for c_i in range(3)]
     ebit_hist = [x for x in ebit_hist if x is not None]
     norm_ebit = (sum(ebit_hist) / len(ebit_hist)) if ebit_hist else ebit
+    industry = str(info.get("industry") or "")
+
 
     # --- 7-Archetype Precision Valuation Router ---
     if "Financial" in sector and bvps > 0:
@@ -623,11 +625,11 @@ def analyze_ticker(ticker: str, regime: str):
         cap_rate = 0.062 if currency == "CAD" else 0.060
         intrinsic_value = round(ffo_ps / cap_rate, 2)
 
-    elif ("Utilities" in sector or "Communication" in sector or (div_yield >= 3.5 and 0 < payout_ratio <= 85.0)) and div_rate > 0:
+    elif ("Utilities" in sector or "Telecom" in industry) and div_rate > 0:
         model_used = "Two-Stage Dividend Discount (DDM)"
         g_div = min(0.045, max(0.02, roe * max(0.0, 1.0 - (payout_ratio / 100.0)))) if roe > 0 else 0.025
         ke_div = 0.078 if "Utilities" in sector else 0.085
-        intrinsic_value = round((div_rate * (1.0 + g_div)) / max(0.03, ke_div - g_div), 2)
+        intrinsic_value = round(((div_rate * (1.0 + g_div)) / max(0.03, ke_div - g_div)), 2)
 
     elif any(s in sector for s in ("Energy", "Basic Materials")) and norm_ebit and norm_ebit > 0 and sh and sh > 0:
         model_used = "Mid-Cycle Normalized EV/EBIT"
