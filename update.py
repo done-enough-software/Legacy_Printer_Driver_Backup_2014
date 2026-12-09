@@ -330,6 +330,9 @@ def check_sec_audit_flags(ticker: str):
     except Exception:
         return {"jurisdiction": "US (SEC EDGAR)", "flag": False, "status": "EDGAR timeout", "recent_filings": []}
 def _finnhub_quote_fallback(ticker: str):
+    if ticker.upper().endswith((".TO", ".V", ".CN", ".NE")):
+        return 0.0, 0.0
+    
     try:
         fk = os.environ.get("FINNHUB_API_KEY", "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0")
         url = f"https://finnhub.io/api/v1/quote?symbol={requests.utils.quote(ticker)}&token={fk}"
@@ -458,7 +461,7 @@ def analyze_ticker(ticker: str, regime: str):
             price, prev_close = fb_p, fb_pc
     chg_pct = round(((price / prev_close) - 1) * 100, 2)
 
-    currency = info.get("currency", "CAD" if ticker.endswith(".TO") else "USD")
+    currency = "CAD" if ticker.upper().endswith((".TO", ".V", ".CN", ".NE")) else info.get("currency", "USD")
     sector = info.get("sector", "General")
     name = info.get("shortName") or ticker
 
