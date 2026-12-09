@@ -120,7 +120,7 @@ def get_boc_rate():
 
 def build_macro_radar():
     tickers = ["^GSPC", "^GSPTSE", "^VIX", "HYG", "IEF", "TLT", "^TNX", "^IRX", "CAD=X", "^DJI", "^DJT", "IYT"]
-    hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker")
+    hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker", threads=False)
 
     def close_series(sym):
         try:
@@ -218,7 +218,7 @@ def build_macro_radar():
     corr_60d = round(float(aligned["spx"].tail(60).corr(aligned["tlt"].tail(60))), 2) if len(aligned) >= 60 else None
 
     boc = get_boc_rate()
-    fx_rate = round(safe_float(usdcad.iloc[-1], 1.38), 4)
+    fx_rate = round(safe_float(usdcad.iloc[-1], 1.38) if len(usdcad) > 0 else 1.38, 4)
     if curve_10_3m is not None and curve_10_3m < 0 and cr_chg < -0.5:
         moody_cycle = "CONTRACTION / LIQUIDATION"
     elif curve_10_3m is not None and curve_10_3m < 0.25 and cr_chg <= 0:
