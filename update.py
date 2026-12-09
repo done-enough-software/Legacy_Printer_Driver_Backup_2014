@@ -1460,7 +1460,7 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
             trade_events.append(f"LIVERMORE SELL {tk} ({shares} sh @ {px:.2f} {cur}, -$10 fee): {sell_reason} | Net P&L {pnl_cad:+.0f} CAD")
             continue
 
-                tranche = int(pos.get("tranche", 1))
+        tranche = int(pos.get("tranche", 1))
         last_fill = float(pos.get("last_fill_price") or entry_px)
         if tranche < 4 and px >= last_fill * 1.025 and cash_cad >= 1200.0:
             next_tranche = tranche + 1
