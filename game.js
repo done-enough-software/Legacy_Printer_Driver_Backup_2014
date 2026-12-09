@@ -341,7 +341,7 @@ function renderWatchlist() {
           <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">MY TRACKED HOLDINGS</h2>
           <span id="trackedCountBadge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60">PHONE ALERTS ACTIVE • ${trackedTickers.length}/6</span>
         </div>
-        <button onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="text-[11px] text-slate-400 hover:text-white underline">Reset Default 5</button>
+        <button onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="text-[11px] text-slate-400 hover:text-white underline">Reset Default 6</button>
       </div>
       <div id="trackedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     `;
