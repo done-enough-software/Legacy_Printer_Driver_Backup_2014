@@ -58,11 +58,11 @@ async function addTrackedTicker(tk) {
   const status = document.getElementById("lookupStatus");
   if (!clean) return;
   if (trackedTickers.includes(clean)) {
-    if (status) status.textContent = `${clean} is already in your 5 Tracked Holdings.`;
+    if (status) status.textContent = `${clean} is already in your 6 Tracked Holdings.`;
     return;
   }
-  if (trackedTickers.length >= 5) {
-    if (status) status.textContent = "All 5 alert slots are full. Click × on a tracked card first to swap it.";
+  if (trackedTickers.length >= 6) {
+    if (status) status.textContent = "All 6 alert slots are full. Click × on a tracked card first to swap it.";
     return;
   }
   if (!liveCache[clean]) {
@@ -72,7 +72,7 @@ async function addTrackedTicker(tk) {
   if (liveCache[clean]) {
     trackedTickers.push(clean);
     saveTracked();
-    if (status) status.textContent = `Added ${clean} to Tracked Holdings (${trackedTickers.length}/5) & synced phone alerts.`;
+    if (status) status.textContent = `Added ${clean} to Tracked Holdings (${trackedTickers.length}/6) & synced phone alerts.`;
   }
 }
 
@@ -119,8 +119,12 @@ async function init() {
     }
   } catch (err) {
     console.error("Init error:", err);
-    document.getElementById("lastUpdated").textContent = "Sync/Render error: " + (err && err.message ? err.message : err);
+    const lu = document.getElementById("lastUpdated");
+    if (lu) lu.textContent = "Sync/Render error: " + (err?.message || err);
+    const banner = document.getElementById("topSectorBanner");
+    if (banner) banner.textContent = "💰 Institutional Money Flow Trend: Run update.py to generate data.json";
   }
+
 
   renderSimulator();
 }
@@ -323,7 +327,7 @@ function buildStockCard(s, isTracked = false) {
 }
 
 function renderWatchlist() {
-  const divOnly = document.getElementById("divOnlyToggle").checked;
+  const divOnly = Boolean(document.getElementById("divOnlyToggle")?.checked);
   const mainGrid = document.getElementById("watchlistGrid");
 
   let trackedWrap = document.getElementById("trackedSectionWrap");
@@ -335,7 +339,7 @@ function renderWatchlist() {
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">MY TRACKED HOLDINGS</h2>
-          <span id="trackedCountBadge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60">PHONE ALERTS ACTIVE • ${trackedTickers.length}/5</span>
+          <span id="trackedCountBadge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60">PHONE ALERTS ACTIVE • ${trackedTickers.length}/6</span>
         </div>
         <button onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="text-[11px] text-slate-400 hover:text-white underline">Reset Default 5</button>
       </div>
@@ -368,7 +372,7 @@ function renderWatchlist() {
   if (trackedGrid) {
     trackedGrid.innerHTML = trackedItems.length > 0
       ? trackedItems.map(s => buildStockCard(s, true)).join("")
-      : `<div class="col-span-full text-xs text-slate-500 bg-slate-900/60 border border-slate-800 rounded-xl p-4">No tracked stocks match current filter (or 0/5 slots used). Search a ticker above and click <strong>+ Track Alert</strong>.</div>`;
+      : `<div class="col-span-full text-xs text-slate-500 bg-slate-900/60 border border-slate-800 rounded-xl p-4">No tracked stocks match current filter (or 0/6 slots used). Search a ticker above and click <strong>+ Track Alert</strong>.</div>`;
   }
 
   const dailyItems = (telemetry?.watchlist || [])
@@ -594,7 +598,9 @@ function buildWyckoff10Card(s) {
   const dow = m.dow_theory || {};
   const p = Number(s.price || 0);
   const atr = Number(t.atr14 || p * 0.02);
-   const isTfsa = typeof isTFSA !== "undefined" && Boolean(isTFSA);
+  const isTfsa = typeof simState !== "undefined" ? simState.mode === "TFSA" : true;
+
+
 
 
 
@@ -653,10 +659,11 @@ function buildWyckoff10Card(s) {
   const r8Note = `Move stop to breakeven ($${p.toFixed(2)}) once price hits $${beTrigger.toFixed(2)}`;
 
   // 9. Avoid Uncertainty (Sideways chop / ±1% buffer / imminent earnings)
-  const earnSoon = typeof s.days_to_earnings === "number" && s.days_to_earnings >= 0 && s.days_to_earnings <= 7;
+  const dEarn = s.catalysts?.days_to_earnings;
+  const earnSoon = typeof dEarn === "number" && dEarn >= 0 && dEarn <= 7;
   const r9Pass = m.regime === "BULL" && !earnSoon;
   const r9Note = earnSoon
-    ? `Earnings in ${s.days_to_earnings}d — high gap uncertainty`
+    ? `Earnings in ${dEarn}d — high gap uncertainty`
     : (m.regime === "BULL" ? "Clear bull trend; low regime ambiguity" : `${m.regime || "SIDEWAYS"} chop — require tight stop`);
 
    // 10. Discount Fundamental Outlook (Fundamental + Technical Co-operation)
