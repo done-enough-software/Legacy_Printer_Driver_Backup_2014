@@ -1316,9 +1316,9 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
     comm_per_trade = 10.0  # $10 native currency ($10 CAD on TSX, $10 USD on NYSE/NASDAQ)
 
     sim = prev_data.get("livermore_sim")
-    if not isinstance(sim, dict) or "cash_cad" not in sim or not sim.get("market_hours_v2"):
+    if not isinstance(sim, dict) or "cash_cad" not in sim or not sim.get("mecha_livermore_v1"):
         sim = {
-            "market_hours_v2": True,
+            "mecha_livermore_v1": True,
             "start_capital_cad": 40000.0,
             "cash_cad": 40000.0,
             "total_commissions_cad": 0.0,
@@ -1357,7 +1357,7 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
         final_equity_cad = round(cash_cad + open_market_val, 2)
         net_profit_cad = round(final_equity_cad - 40000.0, 2)
         return {
-            "market_hours_v2": True,
+            "mecha_livermore_v1": True,
             "market_open": False,
             "market_status": f"Closed • {market_status}",
             "start_capital_cad": 40000.0,
@@ -1460,10 +1460,15 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
             trade_events.append(f"LIVERMORE SELL {tk} ({shares} sh @ {px:.2f} {cur}, -$10 fee): {sell_reason} | Net P&L {pnl_cad:+.0f} CAD")
             continue
 
-        if int(pos.get("tranche", 1)) == 1 and gain_pct >= 3.0:
+                tranche = int(pos.get("tranche", 1))
+        last_fill = float(pos.get("last_fill_price") or entry_px)
+        if tranche < 4 and px >= last_fill * 1.025 and cash_cad >= 1200.0:
+            next_tranche = tranche + 1
+            tranche_weights = {2: 0.20, 3: 0.20, 4: 0.40}
+            add_frac = tranche_weights[next_tranche]
             add_comm_cad = round(to_cad(comm_per_trade, cur), 2)
-            target_line_cad = float(pos.get("target_line_cad", pos["cost_basis_cad"] * 2.5))
-            add_budget_cad = min(max(0.0, cash_cad - add_comm_cad), max(0.0, target_line_cad - float(pos["cost_basis_cad"])))
+            target_line_cad = float(pos.get("target_line_cad", pos["cost_basis_cad"] * 5.0))
+            add_budget_cad = min(max(0.0, cash_cad - add_comm_cad), round(target_line_cad * add_frac, 2))
             add_native = from_cad(add_budget_cad, cur)
             add_shares = int(math.floor(add_native / px)) if px > 0 else 0
             if add_shares >= 1:
@@ -1475,10 +1480,12 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
                 total_comm_cad = round(total_comm_cad + add_comm_cad, 2)
                 pos["shares"] = total_shares
                 pos["avg_entry_price"] = new_avg_px
+                pos["last_fill_price"] = round(px, 2)
                 pos["cost_basis_cad"] = total_cost_cad
-                pos["tranche"] = 2
-                pos["stop_price"] = round(max(stop_px, new_avg_px * 0.99), 2)
-                trade_events.append(f"LIVERMORE PYRAMID +{add_shares} sh {tk} @ {px:.2f} {cur} (-$10 fee, Stop {pos['stop_price']})")
+                pos["tranche"] = next_tranche
+                pos["stop_price"] = round(max(stop_px, new_avg_px * 0.94), 2)
+                trade_events.append(f"LIVERMORE PYRAMID T{next_tranche}/4 +{add_shares} sh {tk} @ {px:.2f} {cur} (Stop {pos['stop_price']})")
+
 
         pos["current_price"] = round(px, 2)
         pos["unrealized_pnl_cad"] = round(to_cad(pos["shares"] * px, cur) - float(pos["cost_basis_cad"]), 2)
@@ -1492,17 +1499,8 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
     )
     total_equity_cad = round(cash_cad + open_market_val, 2)
 
-    if len(closed_trades) >= 5:
-        wins = [t for t in closed_trades if float(t.get("pnl_cad", 0)) > 0]
-        win_prob = min(0.68, max(0.38, len(wins) / len(closed_trades)))
-    else:
-        win_prob = 0.52
-    payoff_ratio = 2.2
-    full_kelly = max(0.04, win_prob - ((1.0 - win_prob) / payoff_ratio))
-    quarter_kelly_frac = min(0.20, full_kelly * 0.25)
-
     max_slots = 5
-    if len(open_pos) < max_slots and cash_cad >= 1200.0:
+    if regime == "BULL" and len(open_pos) < max_slots and cash_cad >= 1200.0:
         buy_pairs = sorted(
             [p for p in livermore_data.get("pairs", []) if "BUY" in str(p.get("signal", ""))],
             key=lambda x: float(x.get("activity_score", 0)),
@@ -1512,33 +1510,45 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
             if len(open_pos) >= max_slots or cash_cad < 1200.0:
                 break
             pick_tk = p["leader"]
-            if pick_tk in held_tickers:
+            sis_tk = p.get("sister", "")
+            if pick_tk in held_tickers or pick_tk == "CHTR" or sis_tk in ("LBRDK", "LBRDA"):
                 continue
             stk = analyzed_map.get(pick_tk)
-            if not stk:
+            sis_stk = analyzed_map.get(sis_tk)
+            if not stk or not sis_stk:
                 continue
 
             px = float(stk.get("price") or 0)
             bars = stk.get("ohlcv") or []
-            if px <= 0 or len(bars) < 21:
+            tech = stk.get("technicals") or {}
+            sma50 = float(tech.get("sma50") or 0)
+            sma200 = float(tech.get("sma200") or 0)
+            high_52w = float(tech.get("high_52w") or 0)
+            if px <= 0 or len(bars) < 21 or min(sma50, sma200, high_52w) <= 0:
+                continue
+
+            if not (px >= high_52w * 0.88 and px > sma50 and sma50 > sma200):
+                continue
+
+            sis_px = float(sis_stk.get("price") or 0)
+            sis_bars = sis_stk.get("ohlcv") or []
+            sis_sma50 = float((sis_stk.get("technicals") or {}).get("sma50") or 0)
+            sis_prev = float(sis_bars[-2]["c"]) if len(sis_bars) >= 2 else 0
+            sis_day_ret = ((sis_px / sis_prev) - 1.0) if sis_prev > 0 else 0.0
+            if not (sis_px > sis_sma50 and sis_day_ret >= 0.005):
                 continue
 
             high_20d = max(float(b["h"]) for b in bars[-21:-1])
             avg_vol20 = sum(float(b.get("v", 0)) for b in bars[-21:-1]) / 20.0
             last_vol = float(bars[-1].get("v", 0))
             vol_ratio = (last_vol / avg_vol20) if avg_vol20 > 0 else 1.0
-
-            if px < high_20d * 0.992 or vol_ratio < 1.05:
+            if px < high_20d * 0.995 or vol_ratio < 1.30:
                 continue
 
             cur = str(stk.get("currency") or ("CAD" if pick_tk.endswith(".TO") else "USD"))
             buy_comm_cad = round(to_cad(comm_per_trade, cur), 2)
-            rets = [math.log(bars[i]["c"] / bars[i - 1]["c"]) for i in range(-20, 0) if bars[i - 1]["c"] > 0 and bars[i]["c"] > 0]
-            hv20 = (math.sqrt(sum(r * r for r in rets) / max(1, len(rets)) * 252)) if rets else 0.25
-            vol_scaler = min(1.15, max(0.55, 0.28 / max(0.15, hv20)))
-
-            target_line_cad = round(total_equity_cad * quarter_kelly_frac * vol_scaler, 2)
-            probe_cad = min(max(0.0, cash_cad - buy_comm_cad), round(target_line_cad * 0.40, 2))
+            target_line_cad = round(total_equity_cad / max_slots, 2)
+            probe_cad = min(max(0.0, cash_cad - buy_comm_cad), round(target_line_cad * 0.20, 2))
             probe_native = from_cad(probe_cad, cur)
             shares = int(math.floor(probe_native / px))
             if shares < 1:
@@ -1547,14 +1557,15 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
             cost_cad = round(to_cad(shares * px, cur) + buy_comm_cad, 2)
             cash_cad = round(cash_cad - cost_cad, 2)
             total_comm_cad = round(total_comm_cad + buy_comm_cad, 2)
-            stop_px = round(px * 0.92, 2)
+            stop_px = round(px * 0.915, 2)
 
             open_pos.append({
                 "ticker": pick_tk,
-                "sector": f"{p['market']} • {p['sector']}",
+                "sector": f"{p.get('market', '')} • {p.get('sector', '')}",
                 "currency": cur,
                 "buy_date": today_str,
                 "avg_entry_price": round(px, 2),
+                "last_fill_price": round(px, 2),
                 "current_price": round(px, 2),
                 "shares": shares,
                 "tranche": 1,
@@ -1564,7 +1575,7 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
                 "stop_price": stop_px,
             })
             held_tickers.add(pick_tk)
-            trade_events.append(f"LIVERMORE PROBE BUY {pick_tk} ({shares} sh @ {px:.2f} {cur}, -$10 fee • ${cost_cad:.0f} CAD | Stop {stop_px})")
+            trade_events.append(f"MECHA LIVERMORE PROBE T1/4 {pick_tk} ({shares} sh @ {px:.2f} {cur} | Sister {sis_tk} +{sis_day_ret*100:.1f}% | Stop {stop_px})")
 
     open_market_val = sum(
         to_cad(p["shares"] * float(p.get("current_price") or p["avg_entry_price"]), p["currency"])
@@ -1575,7 +1586,7 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
     net_profit_pct = round((net_profit_cad / 40000.0) * 100.0, 2)
 
     return {
-        "market_hours_v2": True,
+        "mecha_livermore_v1": True,
         "market_open": True,
         "market_status": f"OPEN • {market_status}",
         "start_capital_cad": 40000.0,
