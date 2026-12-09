@@ -919,7 +919,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     ]);
 
     const yhRes = yhJson?.chart?.result?.[0];
-    if (isCaTicker && yhRes?.meta?.regularMarketPrice) {
+      if ((!cJson || cJson.s !== "ok") && yhRes?.meta?.regularMarketPrice) {
       const m = yhRes.meta;
       const qQuote = yhRes.indicators?.quote?.[0] || {};
       const ts = yhRes.timestamp || [];
@@ -939,7 +939,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       }
       const prevClose = m.chartPreviousClose || m.previousClose || (validBars.length > 1 ? validBars[validBars.length - 2].c : m.regularMarketPrice);
       q = { c: m.regularMarketPrice, pc: prevClose };
-      if (!prof?.name) prof = { name: m.longName || m.shortName || raw, finnhubIndustry: "Canadian Equities", currency: "CAD" };
+      if (!prof?.name) prof = { name: m.longName || m.shortName || raw, finnhubIndustry: isCaTicker ? "Canadian Equities" : "Global Equities", currency: m.currency || (isCaTicker ? "CAD" : "USD") };
       if (validBars.length > 5) {
         cJson = {
           s: "ok",
