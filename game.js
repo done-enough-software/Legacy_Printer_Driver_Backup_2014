@@ -1706,26 +1706,22 @@ async function fetchYahooChartSeries(ticker, range, interval) {
 
 function calcSMAArray(values, period) {
   return values.map((_, idx) => {
-    if (idx + 1 < period) return null;
+    const start = Math.max(0, idx - period + 1);
+    const count = idx - start + 1;
     let sum = 0;
-    for (let j = idx - period + 1; j <= idx; j++) sum += values[j];
-    return +(sum / period).toFixed(2);
+    for (let j = start; j <= idx; j++) sum += values[j];
+    return +(sum / count).toFixed(2);
   });
 }
 
 function calcEMAArray(values, period) {
   const k = 2 / (period + 1);
-  const out = new Array(values.length).fill(null);
-  if (values.length < period) return out;
-  let sum = 0;
-  for (let i = 0; i < period; i++) sum += values[i];
-  let ema = sum / period;
-  out[period - 1] = +ema.toFixed(2);
-  for (let i = period; i < values.length; i++) {
-    ema = (values[i] - ema) * k + ema;
-    out[i] = +ema.toFixed(2);
-  }
-  return out;
+  if (!values.length) return [];
+  let ema = values[0];
+  return values.map((v, i) => {
+    if (i > 0) ema = (v - ema) * k + ema;
+    return +ema.toFixed(2);
+  });
 }
 
 function drawMACanvas(s, reqRange, dailyPts, intraPts) {
@@ -1823,7 +1819,7 @@ async function renderMultiTimeframeMAChart(s, rangeOverride) {
       </div>
       <div class="flex items-center gap-1.5">${btnsHtml}</div>
     </div>
-    <div class="h-72 w-full"><canvas id="maTrendCanvas"></canvas></div>
+    <div class="h-96 w-full"><canvas id="maTrendCanvas"></canvas></div>
   `;
 
   const reqTicker = s.ticker;
