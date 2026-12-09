@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-09 05:29 UTC",
+  "updated_utc": "2026-12-09 13:48 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -13,13 +13,13 @@
     "spx": 7257.08,
     "spx_200sma": 7370.92,
     "tsx": 35425.1,
-    "vix": 21.83,
+    "vix": 22.01,
     "fear_greed": {
-      "score": 38.6,
+      "score": 38.4,
       "label": "Fear",
       "components": {
         "momentum": 25.3,
-        "volatility": 58.3,
+        "volatility": 57.7,
         "junk_credit": 30.1,
         "safe_haven": 35.5,
         "rsi_breadth": 43.6
@@ -28,14 +28,14 @@
     "bonds_credit": {
       "hyg_ief_ratio": 0.8387,
       "hyg_ief_20d_pct": -1.1,
-      "us_10y": 5.0,
-      "curve_10y_3m": 0.76,
+      "us_10y": 4.97,
+      "curve_10y_3m": 0.72,
       "stock_bond_corr_60d": -0.13
     },
     "canada": {
       "boc_overnight_rate": 2.5,
-      "boc_date": "2026-12-07",
-      "usdcad": 1.4245
+      "boc_date": "2026-12-08",
+      "usdcad": 1.4233
     }
   },
   "tracked_watchlist": [
@@ -75,9 +75,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.81,
+        "intrinsic_value": 50.91,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 19.8,
+        "margin_of_safety_pct": 20.0,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 95,
@@ -848,25 +848,25 @@
         "dte": 44,
         "call": {
           "strike": 41.0,
-          "bid": 1.61,
-          "ask": 2.23,
-          "mid": 1.92,
-          "iv_pct": 41.2,
-          "oi": 6
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.11,
+          "iv_pct": 0.8,
+          "oi": 8
         },
         "put": {
           "strike": 42.0,
-          "bid": 2.31,
-          "ask": 2.71,
-          "mid": 2.51,
-          "iv_pct": 34.9,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.33,
+          "iv_pct": 0.0,
           "oi": 2
         }
       },
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +19.8% \u2022 F-Score 4/9"
+          "reason": "MoS +20.0% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -916,19 +916,19 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 9.95,
-        "net_cash_per_share": 1.44,
-        "margin_of_safety_pct": -155.4,
+        "intrinsic_value": 13.24,
+        "net_cash_per_share": 4.45,
+        "margin_of_safety_pct": -91.9,
         "moody_stability": "N/A (<2Y Statements)",
-        "buffett_score": 82,
-        "fisher_score": 10,
-        "greenblatt_score": 33,
-        "canslim_score": 100,
-        "canslim_c_pass": true,
-        "canslim_a_pass": true,
-        "q_eps_growth": 77.2,
-        "ann_eps_growth": 64.5,
-        "roe_pct": 15.8
+        "buffett_score": 77,
+        "fisher_score": 33,
+        "greenblatt_score": 29,
+        "canslim_score": 15,
+        "canslim_c_pass": false,
+        "canslim_a_pass": false,
+        "q_eps_growth": -56.8,
+        "ann_eps_growth": -53.8,
+        "roe_pct": 13.1
       },
       "technicals": {
         "sma50": 25.54,
@@ -1673,7 +1673,7 @@
         "max_score": 5,
         "label": "TRUSTED STEWARDS",
         "cash_conversion": 1.47,
-        "roe_pct": 15.8,
+        "roe_pct": 13.1,
         "share_chg_pct": 0.34,
         "sbc_fcf_pct": 4.5,
         "insider_own_pct": 8.67,
@@ -1689,25 +1689,25 @@
         "dte": 44,
         "call": {
           "strike": 26.0,
-          "bid": 1.35,
-          "ask": 1.69,
-          "mid": 1.52,
-          "iv_pct": 50.0,
-          "oi": 380
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.26,
+          "iv_pct": 1.6,
+          "oi": 340
         },
         "put": {
           "strike": 25.0,
-          "bid": 1.04,
-          "ask": 2.1,
-          "mid": 1.57,
-          "iv_pct": 50.1,
-          "oi": 114
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.4,
+          "iv_pct": 1.6,
+          "oi": 79
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -155.4% \u2022 F-Score 5/9"
+          "reason": "MoS -91.9% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -2530,19 +2530,19 @@
         "dte": 44,
         "call": {
           "strike": 140.0,
-          "bid": 7.8,
-          "ask": 8.65,
-          "mid": 8.22,
-          "iv_pct": 54.5,
-          "oi": 230
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 8.52,
+          "iv_pct": 3.1,
+          "oi": 233
         },
         "put": {
           "strike": 130.0,
-          "bid": 7.6,
-          "ask": 7.9,
-          "mid": 7.75,
-          "iv_pct": 54.5,
-          "oi": 130
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 7.73,
+          "iv_pct": 3.1,
+          "oi": 148
         }
       },
       "signals": {
@@ -3359,13 +3359,13 @@
         "share_chg_pct": -3.13,
         "sbc_fcf_pct": 15.6,
         "insider_own_pct": 0.16,
-        "net_insider_buys": -8,
+        "net_insider_buys": -9,
         "overall_risk": 2,
         "board_risk": 1,
         "audit_risk": 5,
         "comp_risk": 7,
         "flags": [
-          "Heavy insider selling (-8 net)"
+          "Heavy insider selling (-9 net)"
         ]
       },
       "options_chain": {
@@ -3373,19 +3373,19 @@
         "dte": 44,
         "call": {
           "strike": 138.0,
-          "bid": 2.1,
-          "ask": 2.7,
-          "mid": 2.4,
-          "iv_pct": 25.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.05,
+          "iv_pct": 3.1,
           "oi": 3
         },
         "put": {
           "strike": 130.0,
-          "bid": 3.0,
-          "ask": 3.45,
-          "mid": 3.23,
-          "iv_pct": 26.2,
-          "oi": 51
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.2,
+          "iv_pct": 1.6,
+          "oi": 83
         }
       },
       "signals": {
@@ -4213,19 +4213,19 @@
         "dte": 44,
         "call": {
           "strike": 61.0,
-          "bid": 2.5,
-          "ask": 3.75,
-          "mid": 3.12,
-          "iv_pct": 53.1,
-          "oi": 2
+          "bid": 1.2,
+          "ask": 5.35,
+          "mid": 3.27,
+          "iv_pct": 72.4,
+          "oi": 143
         },
         "put": {
           "strike": 58.0,
-          "bid": 2.85,
-          "ask": 3.45,
-          "mid": 3.15,
-          "iv_pct": 50.4,
-          "oi": 17
+          "bid": 0.94,
+          "ask": 5.15,
+          "mid": 3.04,
+          "iv_pct": 71.3,
+          "oi": 421
         }
       },
       "signals": {
@@ -4264,8 +4264,8 @@
           "High accruals / Beneish flag",
           "Late filing notice (NT 10-Q on 2026-12-04)"
         ],
-        "altman_z": null,
-        "altman_model": null,
+        "altman_z": 13.22,
+        "altman_model": "Z''",
         "interest_coverage": 547.14,
         "piotroski_f": 4,
         "beneish_flag": true,
@@ -5057,19 +5057,19 @@
         "dte": 44,
         "call": {
           "strike": 135.0,
-          "bid": 9.6,
-          "ask": 9.9,
-          "mid": 9.75,
-          "iv_pct": 65.6,
-          "oi": 6332
+          "bid": 10.25,
+          "ask": 11.15,
+          "mid": 10.7,
+          "iv_pct": 70.9,
+          "oi": 7262
         },
         "put": {
           "strike": 125.0,
-          "bid": 8.95,
-          "ask": 9.25,
-          "mid": 9.1,
-          "iv_pct": 63.8,
-          "oi": 617
+          "bid": 8.0,
+          "ask": 8.55,
+          "mid": 8.28,
+          "iv_pct": 59.1,
+          "oi": 860
         }
       },
       "signals": {
@@ -5900,18 +5900,18 @@
         "dte": 44,
         "call": {
           "strike": 142.0,
-          "bid": 1.74,
-          "ask": 2.99,
-          "mid": 2.37,
-          "iv_pct": 25.9,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.89,
+          "iv_pct": 3.1,
           "oi": 4
         },
         "put": {
           "strike": 132.0,
-          "bid": 1.43,
-          "ask": 3.3,
-          "mid": 2.36,
-          "iv_pct": 29.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.81,
+          "iv_pct": 3.1,
           "oi": 9
         }
       },
@@ -6744,18 +6744,18 @@
         "dte": 44,
         "call": {
           "strike": 63.0,
-          "bid": 2.56,
-          "ask": 4.5,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 3.53,
-          "iv_pct": 56.5,
-          "oi": 2
+          "iv_pct": 1.6,
+          "oi": 9
         },
         "put": {
           "strike": 57.0,
-          "bid": 0.1,
-          "ask": 3.6,
-          "mid": 1.85,
-          "iv_pct": 69.6,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.73,
+          "iv_pct": 6.3,
           "oi": 6
         }
       },
@@ -7588,19 +7588,19 @@
         "dte": 44,
         "call": {
           "strike": 59.0,
-          "bid": 0.75,
-          "ask": 3.1,
-          "mid": 1.93,
-          "iv_pct": 48.9,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.81,
+          "iv_pct": 3.1,
           "oi": 2
         },
         "put": {
           "strike": 55.0,
-          "bid": 1.31,
-          "ask": 2.17,
-          "mid": 1.74,
-          "iv_pct": 39.7,
-          "oi": 4
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.52,
+          "iv_pct": 3.1,
+          "oi": 31
         }
       },
       "signals": {
@@ -8472,7 +8472,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 147.77,
+        "intrinsic_value": 147.64,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 43.1,
         "moody_stability": "N/A (<2Y Statements)",
@@ -9293,9 +9293,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.43,
+        "intrinsic_value": 91.38,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 64.6,
+        "margin_of_safety_pct": 64.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 70,
@@ -10065,7 +10065,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +64.6% \u2022 F-Score 7/9"
+          "reason": "MoS +64.5% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -10630,21 +10630,21 @@
         "flow_score": 10.08,
         "flow_label": "ROTATING",
         "etf_vol_ratio": 0.37,
-        "leader": "REI-UN.TO",
-        "leader_5d_pct": 0.86,
+        "leader": "CHP-UN.TO",
+        "leader_5d_pct": 2.66,
         "leader_ok": true,
-        "sister": "CHP-UN.TO",
-        "sister_5d_pct": 2.66,
+        "sister": "REI-UN.TO",
+        "sister_5d_pct": 0.36,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 0.83
+        "activity_score": 0.9
       }
     ]
   },
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (00:29 ET)",
+    "market_status": "Closed \u2022 After-Hours (08:48 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10652,7 +10652,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4245,
+    "usdcad_used": 1.4233,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -10661,7 +10661,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (00:29 ET)",
+    "market_status": "Closed \u2022 After-Hours (08:48 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10669,7 +10669,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4245,
+    "usdcad_used": 1.4233,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -10712,9 +10712,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.81,
+        "intrinsic_value": 50.91,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 19.8,
+        "margin_of_safety_pct": 20.0,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 95,
@@ -11485,25 +11485,25 @@
         "dte": 44,
         "call": {
           "strike": 41.0,
-          "bid": 1.61,
-          "ask": 2.23,
-          "mid": 1.92,
-          "iv_pct": 41.2,
-          "oi": 6
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.11,
+          "iv_pct": 0.8,
+          "oi": 8
         },
         "put": {
           "strike": 42.0,
-          "bid": 2.31,
-          "ask": 2.71,
-          "mid": 2.51,
-          "iv_pct": 34.9,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.33,
+          "iv_pct": 0.0,
           "oi": 2
         }
       },
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +19.8% \u2022 F-Score 4/9"
+          "reason": "MoS +20.0% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -11553,19 +11553,19 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 9.95,
-        "net_cash_per_share": 1.44,
-        "margin_of_safety_pct": -155.4,
+        "intrinsic_value": 13.24,
+        "net_cash_per_share": 4.45,
+        "margin_of_safety_pct": -91.9,
         "moody_stability": "N/A (<2Y Statements)",
-        "buffett_score": 82,
-        "fisher_score": 10,
-        "greenblatt_score": 33,
-        "canslim_score": 100,
-        "canslim_c_pass": true,
-        "canslim_a_pass": true,
-        "q_eps_growth": 77.2,
-        "ann_eps_growth": 64.5,
-        "roe_pct": 15.8
+        "buffett_score": 77,
+        "fisher_score": 33,
+        "greenblatt_score": 29,
+        "canslim_score": 15,
+        "canslim_c_pass": false,
+        "canslim_a_pass": false,
+        "q_eps_growth": -56.8,
+        "ann_eps_growth": -53.8,
+        "roe_pct": 13.1
       },
       "technicals": {
         "sma50": 25.54,
@@ -12310,7 +12310,7 @@
         "max_score": 5,
         "label": "TRUSTED STEWARDS",
         "cash_conversion": 1.47,
-        "roe_pct": 15.8,
+        "roe_pct": 13.1,
         "share_chg_pct": 0.34,
         "sbc_fcf_pct": 4.5,
         "insider_own_pct": 8.67,
@@ -12326,25 +12326,25 @@
         "dte": 44,
         "call": {
           "strike": 26.0,
-          "bid": 1.35,
-          "ask": 1.69,
-          "mid": 1.52,
-          "iv_pct": 50.0,
-          "oi": 380
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.26,
+          "iv_pct": 1.6,
+          "oi": 340
         },
         "put": {
           "strike": 25.0,
-          "bid": 1.04,
-          "ask": 2.1,
-          "mid": 1.57,
-          "iv_pct": 50.1,
-          "oi": 114
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.4,
+          "iv_pct": 1.6,
+          "oi": 79
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -155.4% \u2022 F-Score 5/9"
+          "reason": "MoS -91.9% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -13167,19 +13167,19 @@
         "dte": 44,
         "call": {
           "strike": 140.0,
-          "bid": 7.8,
-          "ask": 8.65,
-          "mid": 8.22,
-          "iv_pct": 54.5,
-          "oi": 230
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 8.52,
+          "iv_pct": 3.1,
+          "oi": 233
         },
         "put": {
           "strike": 130.0,
-          "bid": 7.6,
-          "ask": 7.9,
-          "mid": 7.75,
-          "iv_pct": 54.5,
-          "oi": 130
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 7.73,
+          "iv_pct": 3.1,
+          "oi": 148
         }
       },
       "signals": {
@@ -13996,13 +13996,13 @@
         "share_chg_pct": -3.13,
         "sbc_fcf_pct": 15.6,
         "insider_own_pct": 0.16,
-        "net_insider_buys": -8,
+        "net_insider_buys": -9,
         "overall_risk": 2,
         "board_risk": 1,
         "audit_risk": 5,
         "comp_risk": 7,
         "flags": [
-          "Heavy insider selling (-8 net)"
+          "Heavy insider selling (-9 net)"
         ]
       },
       "options_chain": {
@@ -14010,19 +14010,19 @@
         "dte": 44,
         "call": {
           "strike": 138.0,
-          "bid": 2.1,
-          "ask": 2.7,
-          "mid": 2.4,
-          "iv_pct": 25.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.05,
+          "iv_pct": 3.1,
           "oi": 3
         },
         "put": {
           "strike": 130.0,
-          "bid": 3.0,
-          "ask": 3.45,
-          "mid": 3.23,
-          "iv_pct": 26.2,
-          "oi": 51
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.2,
+          "iv_pct": 1.6,
+          "oi": 83
         }
       },
       "signals": {
@@ -14850,19 +14850,19 @@
         "dte": 44,
         "call": {
           "strike": 61.0,
-          "bid": 2.5,
-          "ask": 3.75,
-          "mid": 3.12,
-          "iv_pct": 53.1,
-          "oi": 2
+          "bid": 1.2,
+          "ask": 5.35,
+          "mid": 3.27,
+          "iv_pct": 72.4,
+          "oi": 143
         },
         "put": {
           "strike": 58.0,
-          "bid": 2.85,
-          "ask": 3.45,
-          "mid": 3.15,
-          "iv_pct": 50.4,
-          "oi": 17
+          "bid": 0.94,
+          "ask": 5.15,
+          "mid": 3.04,
+          "iv_pct": 71.3,
+          "oi": 421
         }
       },
       "signals": {
@@ -14901,8 +14901,8 @@
           "High accruals / Beneish flag",
           "Late filing notice (NT 10-Q on 2026-12-04)"
         ],
-        "altman_z": null,
-        "altman_model": null,
+        "altman_z": 13.22,
+        "altman_model": "Z''",
         "interest_coverage": 547.14,
         "piotroski_f": 4,
         "beneish_flag": true,
@@ -15694,19 +15694,19 @@
         "dte": 44,
         "call": {
           "strike": 135.0,
-          "bid": 9.6,
-          "ask": 9.9,
-          "mid": 9.75,
-          "iv_pct": 65.6,
-          "oi": 6332
+          "bid": 10.25,
+          "ask": 11.15,
+          "mid": 10.7,
+          "iv_pct": 70.9,
+          "oi": 7262
         },
         "put": {
           "strike": 125.0,
-          "bid": 8.95,
-          "ask": 9.25,
-          "mid": 9.1,
-          "iv_pct": 63.8,
-          "oi": 617
+          "bid": 8.0,
+          "ask": 8.55,
+          "mid": 8.28,
+          "iv_pct": 59.1,
+          "oi": 860
         }
       },
       "signals": {
@@ -15763,9 +15763,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 20.81,
+        "intrinsic_value": 20.84,
         "net_cash_per_share": 7.34,
-        "margin_of_safety_pct": -1652.5,
+        "margin_of_safety_pct": -1650.0,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 37,
         "fisher_score": 38,
@@ -16541,25 +16541,25 @@
         "dte": 44,
         "call": {
           "strike": 375.0,
-          "bid": 20.1,
-          "ask": 21.1,
-          "mid": 20.6,
-          "iv_pct": 50.1,
-          "oi": 68
+          "bid": 14.3,
+          "ask": 21.05,
+          "mid": 17.68,
+          "iv_pct": 50.0,
+          "oi": 77
         },
         "put": {
           "strike": 355.0,
-          "bid": 18.45,
-          "ask": 19.5,
-          "mid": 18.98,
-          "iv_pct": 47.8,
-          "oi": 80
+          "bid": 18.0,
+          "ask": 24.8,
+          "mid": 21.4,
+          "iv_pct": 51.6,
+          "oi": 84
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -1652.5% \u2022 F-Score 4/9"
+          "reason": "MoS -1650.0% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -17388,19 +17388,19 @@
         "dte": 44,
         "call": {
           "strike": 12.0,
-          "bid": 0.47,
-          "ask": 0.51,
-          "mid": 0.49,
-          "iv_pct": 36.6,
-          "oi": 419
+          "bid": 0.2,
+          "ask": 0.8,
+          "mid": 0.5,
+          "iv_pct": 54.1,
+          "oi": 479
         },
         "put": {
           "strike": 11.5,
-          "bid": 0.37,
-          "ask": 0.41,
-          "mid": 0.39,
-          "iv_pct": 33.3,
-          "oi": 8
+          "bid": 0.0,
+          "ask": 2.52,
+          "mid": 2.52,
+          "iv_pct": 86.1,
+          "oi": 18
         }
       },
       "signals": {
@@ -18230,19 +18230,19 @@
         "dte": 44,
         "call": {
           "strike": 23.5,
-          "bid": 0.45,
-          "ask": 0.76,
-          "mid": 0.6,
-          "iv_pct": 31.9,
-          "oi": 4
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.48,
+          "iv_pct": 3.1,
+          "oi": 13
         },
         "put": {
           "strike": 22.0,
-          "bid": 0.45,
-          "ask": 0.65,
-          "mid": 0.55,
-          "iv_pct": 32.9,
-          "oi": 18
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.6,
+          "iv_pct": 3.1,
+          "oi": 26
         }
       },
       "signals": {
@@ -19081,15 +19081,15 @@
           "ask": 0.0,
           "mid": 0.26,
           "iv_pct": 6.3,
-          "oi": 0
+          "oi": 476
         },
         "put": {
           "strike": 3.0,
-          "bid": 0.12,
-          "ask": 0.24,
-          "mid": 0.18,
-          "iv_pct": 69.1,
-          "oi": 201
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.2,
+          "iv_pct": 12.5,
+          "oi": 213
         }
       },
       "signals": {
@@ -19141,9 +19141,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 510.48,
+        "intrinsic_value": 511.36,
         "net_cash_per_share": 25.09,
-        "margin_of_safety_pct": -112.7,
+        "margin_of_safety_pct": -112.3,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 98,
         "fisher_score": 58,
@@ -19902,7 +19902,7 @@
         "share_chg_pct": 0.01,
         "sbc_fcf_pct": 9.8,
         "insider_own_pct": 0.1,
-        "net_insider_buys": -1,
+        "net_insider_buys": 0,
         "overall_risk": 1,
         "board_risk": 2,
         "audit_risk": 6,
@@ -19914,25 +19914,25 @@
         "dte": 44,
         "call": {
           "strike": 1120.0,
-          "bid": 20.5,
-          "ask": 24.45,
-          "mid": 22.48,
-          "iv_pct": 25.4,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 31.52,
+          "iv_pct": 1.6,
           "oi": 10
         },
         "put": {
           "strike": 1050.0,
-          "bid": 16.1,
-          "ask": 19.95,
-          "mid": 18.02,
-          "iv_pct": 23.4,
-          "oi": 31
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 18.0,
+          "iv_pct": 1.6,
+          "oi": 33
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -112.7% \u2022 F-Score 5/9"
+          "reason": "MoS -112.3% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "BUY",
@@ -20758,19 +20758,19 @@
         "dte": 44,
         "call": {
           "strike": 680.0,
-          "bid": 28.65,
-          "ask": 31.4,
-          "mid": 30.02,
-          "iv_pct": 43.0,
-          "oi": 6
+          "bid": 24.5,
+          "ask": 32.4,
+          "mid": 28.45,
+          "iv_pct": 44.1,
+          "oi": 9
         },
         "put": {
           "strike": 640.0,
-          "bid": 25.45,
-          "ask": 28.95,
-          "mid": 27.2,
-          "iv_pct": 42.2,
-          "oi": 3
+          "bid": 25.25,
+          "ask": 33.15,
+          "mid": 29.2,
+          "iv_pct": 46.9,
+          "oi": 8
         }
       },
       "signals": {
@@ -21599,19 +21599,19 @@
         "dte": 44,
         "call": {
           "strike": 365.0,
-          "bid": 0.0,
-          "ask": 0.0,
-          "mid": 7.1,
-          "iv_pct": 1.6,
-          "oi": 0
+          "bid": 4.4,
+          "ask": 8.5,
+          "mid": 6.45,
+          "iv_pct": 26.3,
+          "oi": 71
         },
         "put": {
           "strike": 345.0,
-          "bid": 0.0,
-          "ask": 0.0,
-          "mid": 7.16,
-          "iv_pct": 1.6,
-          "oi": 0
+          "bid": 5.65,
+          "ask": 9.7,
+          "mid": 7.67,
+          "iv_pct": 28.1,
+          "oi": 321
         }
       },
       "signals": {
@@ -21667,9 +21667,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 376.21,
+        "intrinsic_value": 375.84,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -26.8,
+        "margin_of_safety_pct": -26.9,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -22425,7 +22425,7 @@
         "label": "SOLID / WATCH",
         "cash_conversion": 1.37,
         "roe_pct": 34.2,
-        "share_chg_pct": -0.1,
+        "share_chg_pct": -0.08,
         "sbc_fcf_pct": 18.5,
         "insider_own_pct": 0.12,
         "net_insider_buys": -5,
@@ -22442,25 +22442,25 @@
         "dte": 44,
         "call": {
           "strike": 490.0,
-          "bid": 16.35,
-          "ask": 17.5,
-          "mid": 16.93,
-          "iv_pct": 34.7,
-          "oi": 64
+          "bid": 10.2,
+          "ask": 14.35,
+          "mid": 12.27,
+          "iv_pct": 29.9,
+          "oi": 70
         },
         "put": {
           "strike": 465.0,
-          "bid": 15.55,
-          "ask": 17.35,
-          "mid": 16.45,
-          "iv_pct": 34.6,
+          "bid": 20.25,
+          "ask": 24.25,
+          "mid": 22.25,
+          "iv_pct": 45.2,
           "oi": 16
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -26.8% \u2022 F-Score 6/9"
+          "reason": "MoS -26.9% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "SELL",
@@ -22510,9 +22510,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 402.92,
+        "intrinsic_value": 402.59,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 22.6,
+        "margin_of_safety_pct": 22.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -23287,25 +23287,25 @@
         "dte": 44,
         "call": {
           "strike": 320.0,
-          "bid": 20.7,
-          "ask": 23.05,
-          "mid": 21.88,
-          "iv_pct": 58.1,
-          "oi": 44
+          "bid": 17.4,
+          "ask": 24.2,
+          "mid": 20.8,
+          "iv_pct": 55.6,
+          "oi": 53
         },
         "put": {
           "strike": 300.0,
-          "bid": 18.8,
-          "ask": 20.2,
-          "mid": 19.5,
-          "iv_pct": 58.6,
-          "oi": 36
+          "bid": 16.95,
+          "ask": 23.95,
+          "mid": 20.45,
+          "iv_pct": 60.8,
+          "oi": 412
         }
       },
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +22.6% \u2022 F-Score 6/9"
+          "reason": "MoS +22.5% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -23355,9 +23355,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 337.2,
+        "intrinsic_value": 336.64,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 71.2,
+        "margin_of_safety_pct": 71.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -24131,25 +24131,25 @@
         "dte": 44,
         "call": {
           "strike": 100.0,
-          "bid": 9.3,
-          "ask": 10.4,
-          "mid": 9.85,
-          "iv_pct": 81.4,
-          "oi": 90
+          "bid": 7.45,
+          "ask": 11.15,
+          "mid": 9.3,
+          "iv_pct": 77.4,
+          "oi": 104
         },
         "put": {
           "strike": 94.0,
-          "bid": 8.45,
-          "ask": 10.15,
-          "mid": 9.3,
-          "iv_pct": 81.1,
-          "oi": 12
+          "bid": 7.7,
+          "ask": 11.55,
+          "mid": 9.62,
+          "iv_pct": 83.5,
+          "oi": 57
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS +71.2% \u2022 F-Score 4/9 \u2022 Safety Flag"
+          "reason": "MoS +71.1% \u2022 F-Score 4/9 \u2022 Safety Flag"
         },
         "technical": {
           "signal": "HOLD",
@@ -24972,19 +24972,19 @@
         "dte": 44,
         "call": {
           "strike": 320.0,
-          "bid": 7.4,
-          "ask": 8.3,
-          "mid": 7.85,
-          "iv_pct": 27.3,
-          "oi": 11
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 9.95,
+          "iv_pct": 1.6,
+          "oi": 12
         },
         "put": {
           "strike": 300.0,
-          "bid": 7.4,
-          "ask": 7.95,
-          "mid": 7.68,
-          "iv_pct": 30.1,
-          "oi": 47
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 7.95,
+          "iv_pct": 3.1,
+          "oi": 71
         }
       },
       "signals": {
@@ -25810,19 +25810,19 @@
         "dte": 44,
         "call": {
           "strike": 48.0,
-          "bid": 1.26,
-          "ask": 1.42,
-          "mid": 1.34,
-          "iv_pct": 31.3,
-          "oi": 108
+          "bid": 0.0,
+          "ask": 3.5,
+          "mid": 3.5,
+          "iv_pct": 63.4,
+          "oi": 205
         },
         "put": {
           "strike": 45.0,
-          "bid": 1.22,
-          "ask": 1.3,
-          "mid": 1.26,
-          "iv_pct": 30.8,
-          "oi": 49
+          "bid": 0.0,
+          "ask": 3.35,
+          "mid": 3.35,
+          "iv_pct": 63.7,
+          "oi": 71
         }
       },
       "signals": {
@@ -26652,19 +26652,19 @@
         "dte": 44,
         "call": {
           "strike": 830.0,
-          "bid": 28.25,
-          "ask": 34.3,
-          "mid": 31.27,
-          "iv_pct": 39.5,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 33.47,
+          "iv_pct": 1.6,
           "oi": 6
         },
         "put": {
           "strike": 790.0,
-          "bid": 29.1,
-          "ask": 35.5,
-          "mid": 32.3,
-          "iv_pct": 38.6,
-          "oi": 16
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 37.3,
+          "iv_pct": 1.6,
+          "oi": 18
         }
       },
       "signals": {
@@ -27492,19 +27492,19 @@
         "dte": 44,
         "call": {
           "strike": 175.0,
-          "bid": 4.45,
-          "ask": 6.3,
-          "mid": 5.38,
-          "iv_pct": 38.2,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 5.71,
+          "iv_pct": 3.1,
           "oi": 4
         },
         "put": {
           "strike": 165.0,
-          "bid": 5.95,
-          "ask": 6.65,
-          "mid": 6.3,
-          "iv_pct": 35.5,
-          "oi": 4
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 7.3,
+          "iv_pct": 1.6,
+          "oi": 5
         }
       },
       "signals": {
@@ -29165,11 +29165,11 @@
         },
         "put": {
           "strike": 160.0,
-          "bid": 4.1,
-          "ask": 4.75,
-          "mid": 4.42,
-          "iv_pct": 26.6,
-          "oi": 11
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.57,
+          "iv_pct": 1.6,
+          "oi": 26
         }
       },
       "signals": {
@@ -30000,19 +30000,19 @@
         "dte": 44,
         "call": {
           "strike": 220.0,
-          "bid": 4.5,
-          "ask": 5.2,
-          "mid": 4.85,
-          "iv_pct": 27.9,
-          "oi": 590
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.7,
+          "iv_pct": 3.1,
+          "oi": 591
         },
         "put": {
           "strike": 205.0,
-          "bid": 3.75,
-          "ask": 4.25,
-          "mid": 4.0,
-          "iv_pct": 25.3,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.09,
+          "iv_pct": 3.1,
+          "oi": 6
         }
       },
       "signals": {
@@ -30843,19 +30843,19 @@
         "dte": 44,
         "call": {
           "strike": 140.0,
-          "bid": 4.35,
-          "ask": 5.9,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 5.12,
-          "iv_pct": 38.3,
+          "iv_pct": 1.6,
           "oi": 5
         },
         "put": {
           "strike": 129.0,
-          "bid": 1.98,
-          "ask": 2.72,
-          "mid": 2.35,
-          "iv_pct": 31.1,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.49,
+          "iv_pct": 3.1,
+          "oi": 7
         }
       },
       "signals": {
@@ -31672,14 +31672,14 @@
         "share_chg_pct": 6.74,
         "sbc_fcf_pct": 7.3,
         "insider_own_pct": 0.2,
-        "net_insider_buys": -10,
+        "net_insider_buys": -11,
         "overall_risk": 1,
         "board_risk": 1,
         "audit_risk": 3,
         "comp_risk": 1,
         "flags": [
           "Share dilution (+6.74% YoY)",
-          "Heavy insider selling (-10 net)"
+          "Heavy insider selling (-11 net)"
         ]
       },
       "options_chain": {
@@ -31687,18 +31687,18 @@
         "dte": 44,
         "call": {
           "strike": 50.0,
-          "bid": 1.53,
-          "ask": 1.92,
-          "mid": 1.73,
-          "iv_pct": 40.2,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.65,
+          "iv_pct": 3.1,
           "oi": 29
         },
         "put": {
           "strike": 45.0,
-          "bid": 0.95,
-          "ask": 1.22,
-          "mid": 1.08,
-          "iv_pct": 38.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.15,
+          "iv_pct": 6.3,
           "oi": 1
         }
       },
@@ -32527,18 +32527,18 @@
         "dte": 44,
         "call": {
           "strike": 150.0,
-          "bid": 5.5,
-          "ask": 6.3,
-          "mid": 5.9,
-          "iv_pct": 30.7,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.6,
+          "iv_pct": 0.2,
           "oi": 0
         },
         "put": {
           "strike": 162.5,
-          "bid": 13.6,
-          "ask": 15.9,
-          "mid": 14.75,
-          "iv_pct": 36.3,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 15.1,
+          "iv_pct": 0.0,
           "oi": 1
         }
       },
@@ -33372,15 +33372,15 @@
           "ask": 0.0,
           "mid": 10.15,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 407
         },
         "put": {
           "strike": 500.0,
-          "bid": 4.2,
-          "ask": 7.9,
-          "mid": 6.05,
-          "iv_pct": 23.0,
-          "oi": 672
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 5.0,
+          "iv_pct": 3.1,
+          "oi": 673
         }
       },
       "signals": {
@@ -34214,19 +34214,19 @@
         "dte": 37,
         "call": {
           "strike": 320.0,
-          "bid": 4.4,
-          "ask": 5.2,
-          "mid": 4.8,
-          "iv_pct": 22.6,
-          "oi": 497
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.9,
+          "iv_pct": 1.6,
+          "oi": 498
         },
         "put": {
           "strike": 300.0,
-          "bid": 4.1,
-          "ask": 4.9,
-          "mid": 4.5,
-          "iv_pct": 23.5,
-          "oi": 313
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.4,
+          "iv_pct": 3.1,
+          "oi": 373
         }
       },
       "signals": {
@@ -35057,18 +35057,18 @@
         "dte": 44,
         "call": {
           "strike": 55.0,
-          "bid": 2.39,
-          "ask": 2.82,
-          "mid": 2.6,
-          "iv_pct": 50.6,
-          "oi": 19
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.44,
+          "iv_pct": 3.1,
+          "oi": 17
         },
         "put": {
           "strike": 51.0,
-          "bid": 2.55,
-          "ask": 3.3,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 2.92,
-          "iv_pct": 51.8,
+          "iv_pct": 3.1,
           "oi": 1
         }
       },
@@ -35899,11 +35899,11 @@
         "dte": 44,
         "call": {
           "strike": 115.0,
-          "bid": 5.15,
-          "ask": 5.85,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 5.5,
-          "iv_pct": 47.6,
-          "oi": 1
+          "iv_pct": 3.1,
+          "oi": 2
         },
         "put": {
           "strike": 109.0,
@@ -35911,7 +35911,7 @@
           "ask": 0.0,
           "mid": 5.32,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 1
         }
       },
       "signals": {
@@ -36742,19 +36742,19 @@
         "dte": 37,
         "call": {
           "strike": 270.0,
-          "bid": 10.5,
-          "ask": 11.3,
-          "mid": 10.9,
-          "iv_pct": 41.4,
-          "oi": 611
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 10.8,
+          "iv_pct": 1.6,
+          "oi": 620
         },
         "put": {
           "strike": 260.0,
-          "bid": 10.8,
-          "ask": 11.5,
-          "mid": 11.15,
-          "iv_pct": 39.5,
-          "oi": 347
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 11.9,
+          "iv_pct": 1.6,
+          "oi": 351
         }
       },
       "signals": {
@@ -37587,14 +37587,14 @@
           "ask": 0.0,
           "mid": 42.42,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 32
         },
         "put": {
           "strike": 545.0,
-          "bid": 21.75,
-          "ask": 25.7,
-          "mid": 23.73,
-          "iv_pct": 44.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 26.5,
+          "iv_pct": 1.6,
           "oi": 1
         }
       },
@@ -37651,9 +37651,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 245.75,
+        "intrinsic_value": 245.99,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -36.2,
+        "margin_of_safety_pct": -36.1,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 81,
@@ -38426,25 +38426,25 @@
         "dte": 44,
         "call": {
           "strike": 345.0,
-          "bid": 10.95,
-          "ask": 13.0,
-          "mid": 11.97,
-          "iv_pct": 37.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 11.7,
+          "iv_pct": 1.6,
           "oi": 2
         },
         "put": {
           "strike": 320.0,
-          "bid": 9.7,
-          "ask": 11.95,
-          "mid": 10.82,
-          "iv_pct": 40.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 8.37,
+          "iv_pct": 3.1,
           "oi": 1
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -36.2% \u2022 F-Score 4/9"
+          "reason": "MoS -36.1% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "BUY",
@@ -40090,18 +40090,18 @@
         "dte": 44,
         "call": {
           "strike": 240.0,
-          "bid": 3.6,
-          "ask": 7.7,
-          "mid": 5.65,
-          "iv_pct": 34.4,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.5,
+          "iv_pct": 3.1,
           "oi": 6
         },
         "put": {
           "strike": 210.0,
-          "bid": 0.45,
-          "ask": 3.3,
-          "mid": 1.88,
-          "iv_pct": 35.2,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.64,
+          "iv_pct": 6.3,
           "oi": 1
         }
       },
@@ -40931,18 +40931,18 @@
         "dte": 44,
         "call": {
           "strike": 320.0,
-          "bid": 25.0,
-          "ask": 27.6,
-          "mid": 26.3,
-          "iv_pct": 50.2,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 40.11,
+          "iv_pct": 0.0,
           "oi": 5
         },
         "put": {
           "strike": 345.0,
-          "bid": 26.5,
-          "ask": 30.1,
-          "mid": 28.3,
-          "iv_pct": 44.9,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 29.33,
+          "iv_pct": 0.0,
           "oi": 1
         }
       },
@@ -40997,9 +40997,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 282.97,
+        "intrinsic_value": 283.1,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 8.3,
+        "margin_of_safety_pct": 8.4,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 87,
@@ -41773,25 +41773,25 @@
         "dte": 44,
         "call": {
           "strike": 265.0,
-          "bid": 10.0,
-          "ask": 11.25,
-          "mid": 10.62,
-          "iv_pct": 37.8,
-          "oi": 158
+          "bid": 8.4,
+          "ask": 14.1,
+          "mid": 11.25,
+          "iv_pct": 45.6,
+          "oi": 188
         },
         "put": {
           "strike": 250.0,
-          "bid": 7.5,
-          "ask": 9.0,
-          "mid": 8.25,
-          "iv_pct": 37.0,
-          "oi": 17
+          "bid": 4.2,
+          "ask": 12.4,
+          "mid": 8.3,
+          "iv_pct": 46.8,
+          "oi": 28
         }
       },
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +8.3% \u2022 F-Score 4/9"
+          "reason": "MoS +8.4% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -41841,7 +41841,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 207.08,
+        "intrinsic_value": 207.03,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": -68.3,
         "moody_stability": "N/A (<2Y Statements)",
@@ -42616,18 +42616,18 @@
         "dte": 44,
         "call": {
           "strike": 360.0,
-          "bid": 7.4,
-          "ask": 8.75,
-          "mid": 8.07,
-          "iv_pct": 27.8,
-          "oi": 2
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 8.26,
+          "iv_pct": 1.6,
+          "oi": 3
         },
         "put": {
           "strike": 330.0,
-          "bid": 4.25,
-          "ask": 5.05,
-          "mid": 4.65,
-          "iv_pct": 25.5,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.23,
+          "iv_pct": 3.1,
           "oi": 1
         }
       },
@@ -43459,19 +43459,19 @@
         "dte": 44,
         "call": {
           "strike": 290.0,
-          "bid": 5.7,
-          "ask": 6.2,
-          "mid": 5.95,
-          "iv_pct": 22.8,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.49,
+          "iv_pct": 1.6,
           "oi": 6
         },
         "put": {
           "strike": 270.0,
-          "bid": 2.74,
-          "ask": 3.25,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 3.0,
-          "iv_pct": 21.3,
-          "oi": 1
+          "iv_pct": 3.1,
+          "oi": 7
         }
       },
       "signals": {
@@ -43520,11 +43520,11 @@
           "flag": false,
           "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
           "recent_filings": [
+            "8-K (2026-12-09)",
             "8-K (2026-12-07)",
             "10-Q (2026-11-25)",
             "8-K (2026-11-18)",
-            "8-K (2026-11-17)",
-            "8-K (2026-09-02)"
+            "8-K (2026-11-17)"
           ]
         }
       },
@@ -44303,18 +44303,18 @@
         "dte": 44,
         "call": {
           "strike": 235.0,
-          "bid": 6.7,
-          "ask": 7.8,
-          "mid": 7.25,
-          "iv_pct": 30.5,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 10.4,
+          "iv_pct": 1.6,
           "oi": 7
         },
         "put": {
           "strike": 235.0,
-          "bid": 10.2,
-          "ask": 12.1,
-          "mid": 11.15,
-          "iv_pct": 29.5,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 10.0,
+          "iv_pct": 0.0,
           "oi": 1
         }
       },
@@ -44370,9 +44370,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 28.99,
+        "intrinsic_value": 28.98,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -335.7,
+        "margin_of_safety_pct": -335.9,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 86,
         "fisher_score": 53,
@@ -45143,25 +45143,25 @@
         "dte": 44,
         "call": {
           "strike": 130.0,
-          "bid": 2.35,
-          "ask": 3.3,
-          "mid": 2.83,
-          "iv_pct": 27.5,
-          "oi": 13
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.65,
+          "iv_pct": 1.6,
+          "oi": 20
         },
         "put": {
           "strike": 123.0,
-          "bid": 1.62,
-          "ask": 3.8,
-          "mid": 2.71,
-          "iv_pct": 30.3,
-          "oi": 11
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.6,
+          "iv_pct": 1.6,
+          "oi": 1
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -335.7% \u2022 F-Score 5/9"
+          "reason": "MoS -335.9% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -45970,13 +45970,13 @@
         "share_chg_pct": -0.77,
         "sbc_fcf_pct": 3.5,
         "insider_own_pct": 0.12,
-        "net_insider_buys": -10,
+        "net_insider_buys": -9,
         "overall_risk": 5,
         "board_risk": 8,
         "audit_risk": 8,
         "comp_risk": 1,
         "flags": [
-          "Heavy insider selling (-10 net)"
+          "Heavy insider selling (-9 net)"
         ]
       },
       "options_chain": {
@@ -45984,10 +45984,10 @@
         "dte": 44,
         "call": {
           "strike": 182.5,
-          "bid": 1.73,
-          "ask": 3.5,
-          "mid": 2.62,
-          "iv_pct": 23.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.9,
+          "iv_pct": 1.6,
           "oi": 2
         },
         "put": {
@@ -45996,7 +45996,7 @@
           "ask": 0.0,
           "mid": 2.47,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 72
         }
       },
       "signals": {
@@ -46827,19 +46827,19 @@
         "dte": 44,
         "call": {
           "strike": 100.0,
-          "bid": 1.47,
-          "ask": 1.72,
-          "mid": 1.59,
-          "iv_pct": 21.5,
-          "oi": 5
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.66,
+          "iv_pct": 1.6,
+          "oi": 7
         },
         "put": {
           "strike": 94.0,
-          "bid": 1.21,
-          "ask": 1.5,
-          "mid": 1.35,
-          "iv_pct": 20.6,
-          "oi": 16
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.31,
+          "iv_pct": 3.1,
+          "oi": 18
         }
       },
       "signals": {
@@ -47667,18 +47667,18 @@
         "dte": 44,
         "call": {
           "strike": 142.0,
-          "bid": 1.74,
-          "ask": 2.99,
-          "mid": 2.37,
-          "iv_pct": 25.9,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.89,
+          "iv_pct": 3.1,
           "oi": 4
         },
         "put": {
           "strike": 132.0,
-          "bid": 1.43,
-          "ask": 3.3,
-          "mid": 2.36,
-          "iv_pct": 29.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.81,
+          "iv_pct": 3.1,
           "oi": 9
         }
       },
@@ -48511,19 +48511,19 @@
         "dte": 44,
         "call": {
           "strike": 295.0,
-          "bid": 10.3,
-          "ask": 11.55,
-          "mid": 10.93,
-          "iv_pct": 40.1,
-          "oi": 29
+          "bid": 6.35,
+          "ask": 14.75,
+          "mid": 10.55,
+          "iv_pct": 48.2,
+          "oi": 32
         },
         "put": {
           "strike": 275.0,
-          "bid": 9.55,
-          "ask": 10.45,
-          "mid": 10.0,
-          "iv_pct": 37.6,
-          "oi": 8
+          "bid": 6.35,
+          "ask": 12.0,
+          "mid": 9.18,
+          "iv_pct": 41.7,
+          "oi": 12
         }
       },
       "signals": {
@@ -49340,7 +49340,7 @@
         "share_chg_pct": -3.29,
         "sbc_fcf_pct": 5.4,
         "insider_own_pct": 56.26,
-        "net_insider_buys": -2,
+        "net_insider_buys": -3,
         "overall_risk": 10,
         "board_risk": 10,
         "audit_risk": 9,
@@ -49354,19 +49354,19 @@
         "dte": 44,
         "call": {
           "strike": 170.0,
-          "bid": 5.0,
-          "ask": 7.6,
-          "mid": 6.3,
-          "iv_pct": 41.6,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.35,
+          "iv_pct": 1.6,
+          "oi": 5
         },
         "put": {
           "strike": 160.0,
-          "bid": 3.7,
-          "ask": 6.2,
-          "mid": 4.95,
-          "iv_pct": 37.8,
-          "oi": 2
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.1,
+          "iv_pct": 3.1,
+          "oi": 3
         }
       },
       "signals": {
@@ -50201,7 +50201,7 @@
           "ask": 0.0,
           "mid": 2.41,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 4
         },
         "put": {
           "strike": 81.0,
@@ -50209,7 +50209,7 @@
           "ask": 0.0,
           "mid": 1.09,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 1
         }
       },
       "signals": {
@@ -51869,15 +51869,15 @@
           "ask": 0.0,
           "mid": 1.37,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 4338
         },
         "put": {
           "strike": 125.0,
-          "bid": 0.8,
-          "ask": 1.15,
-          "mid": 0.97,
-          "iv_pct": 19.6,
-          "oi": 1418
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.85,
+          "iv_pct": 3.1,
+          "oi": 1416
         }
       },
       "signals": {
@@ -51923,11 +51923,11 @@
           "flag": false,
           "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
           "recent_filings": [
+            "8-K (2026-12-09)",
             "10-Q (2026-11-09)",
             "8-K (2026-11-09)",
             "10-Q (2026-08-06)",
-            "8-K (2026-08-06)",
-            "8-K (2026-08-05)"
+            "8-K (2026-08-06)"
           ]
         }
       },
@@ -52706,18 +52706,18 @@
         "dte": 44,
         "call": {
           "strike": 255.0,
-          "bid": 8.4,
-          "ask": 11.6,
-          "mid": 10.0,
-          "iv_pct": 52.2,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 9.3,
+          "iv_pct": 3.1,
           "oi": 3
         },
         "put": {
           "strike": 235.0,
-          "bid": 11.2,
-          "ask": 14.2,
-          "mid": 12.7,
-          "iv_pct": 50.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 8.02,
+          "iv_pct": 1.6,
           "oi": 3
         }
       },
@@ -53551,15 +53551,15 @@
           "ask": 0.0,
           "mid": 1.9,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 1718
         },
         "put": {
           "strike": 120.0,
-          "bid": 0.95,
-          "ask": 1.35,
-          "mid": 1.15,
-          "iv_pct": 23.0,
-          "oi": 944
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.05,
+          "iv_pct": 3.1,
+          "oi": 950
         }
       },
       "signals": {
@@ -54388,19 +54388,19 @@
         "dte": 44,
         "call": {
           "strike": 1470.0,
-          "bid": 40.25,
-          "ask": 50.65,
-          "mid": 45.45,
-          "iv_pct": 35.2,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 47.62,
+          "iv_pct": 1.6,
+          "oi": 5
         },
         "put": {
           "strike": 1380.0,
-          "bid": 36.0,
-          "ask": 46.95,
-          "mid": 41.48,
-          "iv_pct": 34.0,
-          "oi": 56
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 38.93,
+          "iv_pct": 1.6,
+          "oi": 46
         }
       },
       "signals": {
@@ -55219,13 +55219,13 @@
         "share_chg_pct": 0.04,
         "sbc_fcf_pct": 7.0,
         "insider_own_pct": 0.08,
-        "net_insider_buys": -8,
+        "net_insider_buys": -7,
         "overall_risk": 4,
         "board_risk": 7,
         "audit_risk": 4,
         "comp_risk": 4,
         "flags": [
-          "Heavy insider selling (-8 net)"
+          "Heavy insider selling (-7 net)"
         ]
       },
       "options_chain": {
@@ -55233,19 +55233,19 @@
         "dte": 44,
         "call": {
           "strike": 275.0,
-          "bid": 6.45,
-          "ask": 7.75,
-          "mid": 7.1,
-          "iv_pct": 28.8,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.7,
+          "iv_pct": 1.6,
+          "oi": 4
         },
         "put": {
           "strike": 260.0,
-          "bid": 4.8,
-          "ask": 5.9,
-          "mid": 5.35,
-          "iv_pct": 25.2,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.0,
+          "iv_pct": 1.6,
+          "oi": 9
         }
       },
       "signals": {
@@ -55300,7 +55300,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 323.45,
+        "intrinsic_value": 323.4,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": -11.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -56075,11 +56075,11 @@
         "dte": 44,
         "call": {
           "strike": 370.0,
-          "bid": 12.8,
-          "ask": 17.3,
-          "mid": 15.05,
-          "iv_pct": 41.5,
-          "oi": 11
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 15.12,
+          "iv_pct": 1.6,
+          "oi": 13
         },
         "put": {
           "strike": 350.0,
@@ -56087,7 +56087,7 @@
           "ask": 0.0,
           "mid": 12.38,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 14
         }
       },
       "signals": {
@@ -56146,7 +56146,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 315.05,
+        "intrinsic_value": 315.12,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 7.7,
         "moody_stability": "N/A (<2Y Statements)",
@@ -56923,7 +56923,7 @@
           "ask": 0.0,
           "mid": 6.51,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 22
         },
         "put": {
           "strike": 280.0,
@@ -56931,7 +56931,7 @@
           "ask": 0.0,
           "mid": 6.3,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 18
         }
       },
       "signals": {
@@ -56989,7 +56989,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 108.35,
+        "intrinsic_value": 108.29,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": -32.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -57764,18 +57764,18 @@
         "dte": 44,
         "call": {
           "strike": 149.0,
-          "bid": 2.85,
-          "ask": 4.1,
-          "mid": 3.47,
-          "iv_pct": 31.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.86,
+          "iv_pct": 3.1,
           "oi": 1
         },
         "put": {
           "strike": 140.0,
-          "bid": 3.85,
-          "ask": 5.2,
-          "mid": 4.53,
-          "iv_pct": 35.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.52,
+          "iv_pct": 1.6,
           "oi": 1
         }
       },
@@ -58607,19 +58607,19 @@
         "dte": 37,
         "call": {
           "strike": 130.0,
-          "bid": 2.5,
-          "ask": 3.3,
-          "mid": 2.9,
-          "iv_pct": 25.2,
-          "oi": 785
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.7,
+          "iv_pct": 1.6,
+          "oi": 969
         },
         "put": {
           "strike": 125.0,
-          "bid": 2.5,
-          "ask": 3.4,
-          "mid": 2.95,
-          "iv_pct": 29.4,
-          "oi": 1169
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.9,
+          "iv_pct": 1.6,
+          "oi": 1179
         }
       },
       "signals": {
@@ -59436,7 +59436,7 @@
         "share_chg_pct": -0.23,
         "sbc_fcf_pct": 4.6,
         "insider_own_pct": 0.1,
-        "net_insider_buys": -3,
+        "net_insider_buys": -2,
         "overall_risk": 1,
         "board_risk": 3,
         "audit_risk": 1,
@@ -59448,19 +59448,19 @@
         "dte": 37,
         "call": {
           "strike": 190.0,
-          "bid": 4.1,
-          "ask": 4.7,
-          "mid": 4.4,
-          "iv_pct": 25.5,
-          "oi": 3848
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.04,
+          "iv_pct": 1.6,
+          "oi": 3838
         },
         "put": {
           "strike": 180.0,
-          "bid": 3.1,
-          "ask": 4.0,
-          "mid": 3.55,
-          "iv_pct": 29.1,
-          "oi": 241
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.09,
+          "iv_pct": 3.1,
+          "oi": 242
         }
       },
       "signals": {
@@ -60290,18 +60290,18 @@
         "dte": 37,
         "call": {
           "strike": 1020.0,
-          "bid": 25.9,
-          "ask": 32.8,
-          "mid": 29.35,
-          "iv_pct": 34.6,
-          "oi": 13
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 36.7,
+          "iv_pct": 1.6,
+          "oi": 19
         },
         "put": {
           "strike": 960.0,
-          "bid": 20.4,
-          "ask": 26.4,
-          "mid": 23.4,
-          "iv_pct": 32.6,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 46.3,
+          "iv_pct": 3.1,
           "oi": 2
         }
       },
@@ -61136,18 +61136,18 @@
         "dte": 37,
         "call": {
           "strike": 260.0,
-          "bid": 5.3,
-          "ask": 6.1,
-          "mid": 5.7,
-          "iv_pct": 26.0,
-          "oi": 790
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 5.3,
+          "iv_pct": 1.6,
+          "oi": 806
         },
         "put": {
           "strike": 250.0,
-          "bid": 4.9,
-          "ask": 5.9,
-          "mid": 5.4,
-          "iv_pct": 24.4,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 5.22,
+          "iv_pct": 1.6,
           "oi": 163
         }
       },
@@ -61980,19 +61980,19 @@
         "dte": 37,
         "call": {
           "strike": 60.0,
-          "bid": 1.0,
-          "ask": 1.1,
-          "mid": 1.05,
-          "iv_pct": 18.8,
-          "oi": 4865
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.04,
+          "iv_pct": 1.6,
+          "oi": 4929
         },
         "put": {
           "strike": 57.5,
-          "bid": 0.6,
-          "ask": 0.75,
-          "mid": 0.68,
-          "iv_pct": 19.5,
-          "oi": 1839
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.62,
+          "iv_pct": 3.1,
+          "oi": 1900
         }
       },
       "signals": {
@@ -62042,9 +62042,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 85.52,
-        "net_cash_per_share": 5.356044654846191,
-        "margin_of_safety_pct": -151.5,
+        "intrinsic_value": 85.49,
+        "net_cash_per_share": 5.3512696933746335,
+        "margin_of_safety_pct": -151.6,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 86,
         "fisher_score": 100,
@@ -62816,7 +62816,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -151.5% \u2022 F-Score 4/9"
+          "reason": "MoS -151.6% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -62860,9 +62860,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 6545.15,
+        "intrinsic_value": 6541.92,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 53.4,
+        "margin_of_safety_pct": 53.3,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 93,
@@ -63634,7 +63634,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +53.4% \u2022 F-Score 5/9"
+          "reason": "MoS +53.3% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "SELL",
@@ -63678,9 +63678,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.43,
+        "intrinsic_value": 91.38,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 64.6,
+        "margin_of_safety_pct": 64.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 70,
@@ -64450,7 +64450,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +64.6% \u2022 F-Score 7/9"
+          "reason": "MoS +64.5% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -64494,8 +64494,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 256.13,
-        "net_cash_per_share": 14.344513211250305,
+        "intrinsic_value": 256.0,
+        "net_cash_per_share": 14.33172495007515,
         "margin_of_safety_pct": 4.2,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
@@ -65312,8 +65312,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 631.15,
-        "net_cash_per_share": 33.11915910243988,
+        "intrinsic_value": 631.02,
+        "net_cash_per_share": 33.08963307738304,
         "margin_of_safety_pct": 56.8,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
@@ -73431,7 +73431,7 @@
         "roe_pct": 27.4,
         "share_chg_pct": 3.31,
         "sbc_fcf_pct": 4.9,
-        "insider_own_pct": 29.95,
+        "insider_own_pct": 29.43,
         "net_insider_buys": 7,
         "overall_risk": 2,
         "board_risk": 7,
@@ -74308,9 +74308,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 117.23,
-        "net_cash_per_share": 9.301854147911072,
-        "margin_of_safety_pct": -118.5,
+        "intrinsic_value": 117.12,
+        "net_cash_per_share": 9.293561462163925,
+        "margin_of_safety_pct": -118.7,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -75080,7 +75080,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -118.5% \u2022 F-Score 7/9"
+          "reason": "MoS -118.7% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -75124,9 +75124,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 48.87,
-        "net_cash_per_share": 0.7977087783813477,
-        "margin_of_safety_pct": -4.9,
+        "intrinsic_value": 48.83,
+        "net_cash_per_share": 0.7969976139068604,
+        "margin_of_safety_pct": -5.0,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -75896,7 +75896,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS -4.9% \u2022 F-Score 7/9"
+          "reason": "MoS -5.0% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -75940,9 +75940,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 39.95,
+        "intrinsic_value": 39.91,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -136.5,
+        "margin_of_safety_pct": -136.8,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 64,
         "fisher_score": 49,
@@ -76712,7 +76712,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -136.5% \u2022 F-Score 6/9"
+          "reason": "MoS -136.8% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -76725,8 +76725,8 @@
       "name": "TECK RESOURCES LIMITED CL B",
       "currency": "CAD",
       "sector": "Basic Materials",
-      "price": null,
-      "chg_pct": null,
+      "price": 79.52,
+      "chg_pct": -0.03,
       "dividend": {
         "is_payer": true,
         "yield_pct": 0.63,
@@ -76758,7 +76758,7 @@
         "model": "Mid-Cycle Normalized EV/EBIT",
         "intrinsic_value": 9.2,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": -764.3,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 81,
         "fisher_score": 100,
@@ -76771,9 +76771,9 @@
         "roe_pct": 13.6
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 22.4,
+        "sma50": 85.63,
+        "sma200": 84.65,
+        "rsi2": 22.0,
         "rsi14": 47.2,
         "atr14": 3.06,
         "high_52w": 99.91,
@@ -76782,7 +76782,7 @@
         "darvas_low": 68.72,
         "volume_poc": 92.17,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.97,
+        "wyckoff_vol_ratio": 0.93,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -77504,8 +77504,8 @@
           "o": 81.0,
           "h": 81.0,
           "l": 79.12,
-          "c": null,
-          "v": 597274
+          "c": 79.52,
+          "v": 602332
         }
       ],
       "governance": {
@@ -77527,8 +77527,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 6/9"
+          "signal": "SELL",
+          "reason": "MoS -764.3% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -77572,9 +77572,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 24.05,
+        "intrinsic_value": 24.03,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -720.2,
+        "margin_of_safety_pct": -720.9,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -78344,7 +78344,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -720.2% \u2022 F-Score 4/9"
+          "reason": "MoS -720.9% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -78388,7 +78388,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 202.45,
+        "intrinsic_value": 202.44,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 12.0,
         "moody_stability": "N/A (<2Y Statements)",
@@ -80838,7 +80838,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 286.42,
+        "intrinsic_value": 286.29,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 53.6,
         "moody_stability": "N/A (<2Y Statements)",
@@ -84109,7 +84109,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 145.48,
+        "intrinsic_value": 145.41,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 38.3,
         "moody_stability": "N/A (<2Y Statements)",
@@ -87379,7 +87379,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 147.77,
+        "intrinsic_value": 147.64,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 43.1,
         "moody_stability": "N/A (<2Y Statements)",
@@ -88197,9 +88197,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 57.63,
+        "intrinsic_value": 57.66,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -65.1,
+        "margin_of_safety_pct": -65.0,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 63,
         "fisher_score": 41,
@@ -88969,7 +88969,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -65.1% \u2022 F-Score 5/9"
+          "reason": "MoS -65.0% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -97197,7 +97197,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 143.98,
+        "intrinsic_value": 143.91,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 91.2,
         "moody_stability": "N/A (<2Y Statements)",
@@ -99623,11 +99623,11 @@
       "name": "CHARTWELL RETIREMENT RESIDENCES",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 22.06,
+      "chg_pct": 0.23,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.84,
+        "yield_pct": 2.81,
         "annual_rate": 0.62,
         "payout_ratio": 61.8,
         "ex_div_date": "2026-11-30",
@@ -99656,7 +99656,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 13.75,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": -60.4,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 60,
         "fisher_score": 90,
@@ -99669,18 +99669,18 @@
         "roe_pct": 7.6
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 30.3,
-        "rsi14": 56.6,
+        "sma50": 20.94,
+        "sma200": 21.2,
+        "rsi2": 35.1,
+        "rsi14": 57.1,
         "atr14": 0.52,
         "high_52w": 23.38,
         "low_52w": 19.22,
         "darvas_high": 23.11,
         "darvas_low": 20.61,
         "volume_poc": 21.04,
-        "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.71,
+        "wyckoff_signal": "ACCUMULATION",
+        "wyckoff_vol_ratio": 1.53,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -100402,8 +100402,8 @@
           "o": 22.09,
           "h": 22.24,
           "l": 21.96,
-          "c": null,
-          "v": 485216
+          "c": 22.06,
+          "v": 486478
         }
       ],
       "governance": {
@@ -100427,12 +100427,12 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 4/9"
+          "signal": "SELL",
+          "reason": "MoS -60.4% \u2022 F-Score 4/9"
         },
         "technical": {
-          "signal": "HOLD",
-          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
+          "signal": "BUY",
+          "reason": "ACCUMULATION \u2022 Above 200-SMA"
         }
       }
     },
@@ -100441,11 +100441,11 @@
       "name": "CDN APARTMENT UN",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 31.64,
+      "chg_pct": 0.22,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 4.91,
+        "yield_pct": 4.9,
         "annual_rate": 1.55,
         "payout_ratio": 41.4,
         "ex_div_date": "2026-11-30",
@@ -100474,7 +100474,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 51.28,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": 38.3,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 49,
         "fisher_score": 65,
@@ -100487,18 +100487,18 @@
         "roe_pct": -3.8
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 66.5,
-        "rsi14": 55.7,
+        "sma50": 31.18,
+        "sma200": 34.04,
+        "rsi2": 71.7,
+        "rsi14": 56.3,
         "atr14": 0.6,
         "high_52w": 40.01,
         "low_52w": 29.56,
         "darvas_high": 31.98,
         "darvas_low": 29.56,
         "volume_poc": 31.52,
-        "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.35,
+        "wyckoff_signal": "ACCUMULATION",
+        "wyckoff_vol_ratio": 1.41,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -101220,8 +101220,8 @@
           "o": 31.6,
           "h": 31.68,
           "l": 31.27,
-          "c": null,
-          "v": 421329
+          "c": 31.64,
+          "v": 427993
         }
       ],
       "governance": {
@@ -101246,11 +101246,11 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 5/9"
+          "reason": "MoS +38.3% \u2022 F-Score 5/9"
         },
         "technical": {
-          "signal": "HOLD",
-          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
+          "signal": "BUY",
+          "reason": "ACCUMULATION \u2022 Below 200-SMA"
         }
       }
     },
@@ -101259,11 +101259,11 @@
       "name": "RIOCAN REAL EST UN",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 22.28,
+      "chg_pct": 0.41,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.22,
+        "yield_pct": 5.21,
         "annual_rate": 1.16,
         "payout_ratio": 77.7,
         "ex_div_date": "2026-11-30",
@@ -101292,7 +101292,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 20.48,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": -8.8,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 76,
         "fisher_score": 46,
@@ -101305,18 +101305,18 @@
         "roe_pct": 6.9
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 29.4,
-        "rsi14": 60.9,
+        "sma50": 21.32,
+        "sma200": 21.27,
+        "rsi2": 49.4,
+        "rsi14": 62.5,
         "atr14": 0.32,
         "high_52w": 23.25,
         "low_52w": 18.06,
         "darvas_high": 22.64,
         "darvas_low": 21.14,
         "volume_poc": 21.2,
-        "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.54,
+        "wyckoff_signal": "ACCUMULATION",
+        "wyckoff_vol_ratio": 1.62,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -102038,8 +102038,8 @@
           "o": 22.2,
           "h": 22.31,
           "l": 22.07,
-          "c": null,
-          "v": 675641
+          "c": 22.28,
+          "v": 677537
         }
       ],
       "governance": {
@@ -102062,11 +102062,11 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 6/9"
+          "reason": "MoS -8.8% \u2022 F-Score 6/9"
         },
         "technical": {
-          "signal": "HOLD",
-          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
+          "signal": "BUY",
+          "reason": "ACCUMULATION \u2022 Above 200-SMA"
         }
       }
     },
@@ -102891,11 +102891,11 @@
       "name": "DREAM INDUSTRIAL REIT",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 12.77,
+      "chg_pct": -0.78,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.57,
+        "yield_pct": 5.64,
         "annual_rate": 0.72,
         "payout_ratio": 66.8,
         "ex_div_date": "2026-11-30",
@@ -102924,7 +102924,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 14.77,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": 13.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 73,
         "fisher_score": 100,
@@ -102937,10 +102937,10 @@
         "roe_pct": 3.9
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 37.3,
-        "rsi14": 49.7,
+        "sma50": 12.82,
+        "sma200": 13.43,
+        "rsi2": 23.4,
+        "rsi14": 46.7,
         "atr14": 0.23,
         "high_52w": 14.85,
         "low_52w": 11.81,
@@ -102948,7 +102948,7 @@
         "darvas_low": 12.56,
         "volume_poc": 12.76,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.9,
+        "wyckoff_vol_ratio": 0.85,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -103670,8 +103670,8 @@
           "o": 12.93,
           "h": 12.93,
           "l": 12.73,
-          "c": null,
-          "v": 394064
+          "c": 12.77,
+          "v": 394412
         }
       ],
       "governance": {
@@ -103697,7 +103697,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 4/9"
+          "reason": "MoS +13.5% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -105350,7 +105350,7 @@
           "ask": 0.0,
           "mid": 0.6,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 171
         },
         "put": {
           "strike": 10.5,
@@ -105358,7 +105358,7 @@
           "ask": 0.0,
           "mid": 0.31,
           "iv_pct": 6.3,
-          "oi": 0
+          "oi": 105
         }
       },
       "signals": {
@@ -106187,15 +106187,15 @@
           "ask": 0.0,
           "mid": 0.99,
           "iv_pct": 3.1,
-          "oi": 0
+          "oi": 36
         },
         "put": {
           "strike": 12.0,
-          "bid": 0.53,
-          "ask": 0.82,
-          "mid": 0.68,
-          "iv_pct": 56.6,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.74,
+          "iv_pct": 6.3,
+          "oi": 5
         }
       },
       "signals": {
@@ -107830,13 +107830,13 @@
         "share_chg_pct": -3.06,
         "sbc_fcf_pct": 11.7,
         "insider_own_pct": 0.37,
-        "net_insider_buys": -11,
+        "net_insider_buys": -9,
         "overall_risk": 1,
         "board_risk": 3,
         "audit_risk": 2,
         "comp_risk": 1,
         "flags": [
-          "Heavy insider selling (-11 net)"
+          "Heavy insider selling (-9 net)"
         ]
       },
       "options_chain": {
@@ -107848,14 +107848,14 @@
           "ask": 0.0,
           "mid": 25.3,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 5
         },
         "put": {
           "strike": 300.0,
-          "bid": 19.9,
-          "ask": 22.05,
-          "mid": 20.98,
-          "iv_pct": 66.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 12.53,
+          "iv_pct": 3.1,
           "oi": 54
         }
       },
@@ -108667,7 +108667,7 @@
         "share_chg_pct": -0.38,
         "sbc_fcf_pct": 10.3,
         "insider_own_pct": 17.23,
-        "net_insider_buys": -6,
+        "net_insider_buys": -7,
         "overall_risk": 10,
         "board_risk": 10,
         "audit_risk": 1,
@@ -108681,18 +108681,18 @@
         "dte": 44,
         "call": {
           "strike": 200.0,
-          "bid": 12.6,
-          "ask": 14.65,
-          "mid": 13.62,
-          "iv_pct": 60.4,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 12.8,
+          "iv_pct": 3.1,
           "oi": 24
         },
         "put": {
           "strike": 190.0,
-          "bid": 12.7,
-          "ask": 14.45,
-          "mid": 13.57,
-          "iv_pct": 57.1,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 13.27,
+          "iv_pct": 1.6,
           "oi": 6
         }
       },
@@ -109524,19 +109524,19 @@
         "dte": 37,
         "call": {
           "strike": 80.0,
-          "bid": 3.3,
-          "ask": 3.7,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 3.5,
-          "iv_pct": 50.3,
-          "oi": 3687
+          "iv_pct": 3.1,
+          "oi": 4197
         },
         "put": {
           "strike": 75.0,
-          "bid": 3.5,
-          "ask": 4.0,
-          "mid": 3.75,
-          "iv_pct": 50.3,
-          "oi": 1970
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.0,
+          "iv_pct": 1.6,
+          "oi": 3246
         }
       },
       "signals": {
@@ -110368,19 +110368,19 @@
         "dte": 44,
         "call": {
           "strike": 13.5,
-          "bid": 1.6,
-          "ask": 1.9,
-          "mid": 1.75,
-          "iv_pct": 110.3,
-          "oi": 21
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.91,
+          "iv_pct": 3.1,
+          "oi": 18
         },
         "put": {
           "strike": 13.0,
-          "bid": 1.81,
-          "ask": 2.29,
-          "mid": 2.05,
-          "iv_pct": 111.4,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.01,
+          "iv_pct": 0.0,
+          "oi": 4
         }
       },
       "signals": {
@@ -111210,19 +111210,19 @@
         "dte": 44,
         "call": {
           "strike": 445.0,
-          "bid": 30.3,
-          "ask": 41.7,
-          "mid": 36.0,
-          "iv_pct": 67.7,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 31.85,
+          "iv_pct": 1.6,
+          "oi": 45
         },
         "put": {
           "strike": 420.0,
-          "bid": 26.2,
-          "ask": 35.0,
-          "mid": 30.6,
-          "iv_pct": 61.9,
-          "oi": 2
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 38.25,
+          "iv_pct": 1.6,
+          "oi": 3
         }
       },
       "signals": {
@@ -111233,854 +111233,6 @@
         "technical": {
           "signal": "BUY",
           "reason": "ACCUMULATION \u2022 Above 200-SMA"
-        }
-      }
-    },
-    "ARCC": {
-      "ticker": "ARCC",
-      "name": "Ares Capital Corporation",
-      "currency": "USD",
-      "sector": "Financial Services",
-      "price": 18.53,
-      "chg_pct": -1.38,
-      "dividend": {
-        "is_payer": true,
-        "yield_pct": 10.36,
-        "annual_rate": 1.92,
-        "payout_ratio": 157.4,
-        "ex_div_date": "2026-12-15",
-        "days_to_ex_div": 6
-      },
-      "catalysts": {
-        "earnings_date": "2026-10-27",
-        "days_to_earnings": -43
-      },
-      "safety": {
-        "passed": false,
-        "issues": [
-          "Weak Piotroski F-Score (1/9)",
-          "High accruals / Beneish flag",
-          "Dividend payout stress (157.4%)"
-        ],
-        "altman_z": null,
-        "altman_model": null,
-        "interest_coverage": null,
-        "piotroski_f": 1,
-        "beneish_flag": true,
-        "sec_audit": {
-          "jurisdiction": "US (SEC EDGAR)",
-          "flag": false,
-          "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
-          "recent_filings": [
-            "8-K (2026-11-20)",
-            "10-Q (2026-10-27)",
-            "8-K (2026-10-27)",
-            "8-K (2026-10-27)",
-            "8-K (2026-09-15)"
-          ]
-        }
-      },
-      "valuation": {
-        "model": "Bank P/B & ROE Excess Return",
-        "intrinsic_value": 12.56,
-        "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -47.5,
-        "moody_stability": "N/A (<2Y Statements)",
-        "buffett_score": 79,
-        "fisher_score": 89,
-        "greenblatt_score": 31,
-        "canslim_score": 7,
-        "canslim_c_pass": false,
-        "canslim_a_pass": false,
-        "q_eps_growth": -21.0,
-        "ann_eps_growth": -22.2,
-        "roe_pct": 6.2
-      },
-      "technicals": {
-        "sma50": 18.89,
-        "sma200": 18.91,
-        "rsi2": 4.7,
-        "rsi14": 40.5,
-        "atr14": 0.32,
-        "high_52w": 21.14,
-        "low_52w": 17.4,
-        "darvas_high": 19.52,
-        "darvas_low": 18.4,
-        "volume_poc": 18.72,
-        "wyckoff_signal": "DISTRIBUTION",
-        "wyckoff_vol_ratio": 0.78,
-        "track_a": "WAIT",
-        "track_b": "LOCKED (SIDEWAYS REGIME)"
-      },
-      "ohlcv": [
-        {
-          "d": "2026-08-03",
-          "o": 18.88,
-          "h": 19.2,
-          "l": 18.87,
-          "c": 19.17,
-          "v": 4655200
-        },
-        {
-          "d": "2026-08-04",
-          "o": 19.2,
-          "h": 19.72,
-          "l": 19.12,
-          "c": 19.65,
-          "v": 6829100
-        },
-        {
-          "d": "2026-08-05",
-          "o": 19.62,
-          "h": 19.64,
-          "l": 19.21,
-          "c": 19.32,
-          "v": 3627600
-        },
-        {
-          "d": "2026-08-06",
-          "o": 19.4,
-          "h": 19.69,
-          "l": 19.37,
-          "c": 19.62,
-          "v": 4225600
-        },
-        {
-          "d": "2026-08-07",
-          "o": 19.6,
-          "h": 20.03,
-          "l": 19.56,
-          "c": 20.01,
-          "v": 5871700
-        },
-        {
-          "d": "2026-08-10",
-          "o": 19.88,
-          "h": 20.0,
-          "l": 19.74,
-          "c": 19.98,
-          "v": 4834200
-        },
-        {
-          "d": "2026-08-11",
-          "o": 19.97,
-          "h": 20.14,
-          "l": 19.87,
-          "c": 19.97,
-          "v": 4555900
-        },
-        {
-          "d": "2026-08-12",
-          "o": 19.97,
-          "h": 19.98,
-          "l": 19.74,
-          "c": 19.87,
-          "v": 3677800
-        },
-        {
-          "d": "2026-08-13",
-          "o": 19.94,
-          "h": 20.23,
-          "l": 19.9,
-          "c": 20.19,
-          "v": 5585400
-        },
-        {
-          "d": "2026-08-14",
-          "o": 20.08,
-          "h": 20.15,
-          "l": 19.85,
-          "c": 19.87,
-          "v": 3986700
-        },
-        {
-          "d": "2026-08-17",
-          "o": 19.9,
-          "h": 19.9,
-          "l": 19.57,
-          "c": 19.64,
-          "v": 3354400
-        },
-        {
-          "d": "2026-08-18",
-          "o": 19.66,
-          "h": 19.75,
-          "l": 19.59,
-          "c": 19.67,
-          "v": 2684000
-        },
-        {
-          "d": "2026-08-19",
-          "o": 19.79,
-          "h": 19.95,
-          "l": 19.76,
-          "c": 19.8,
-          "v": 2890800
-        },
-        {
-          "d": "2026-08-20",
-          "o": 19.8,
-          "h": 19.92,
-          "l": 19.73,
-          "c": 19.78,
-          "v": 3028000
-        },
-        {
-          "d": "2026-08-21",
-          "o": 19.81,
-          "h": 20.04,
-          "l": 19.8,
-          "c": 19.92,
-          "v": 3322500
-        },
-        {
-          "d": "2026-08-24",
-          "o": 19.95,
-          "h": 20.07,
-          "l": 19.83,
-          "c": 20.05,
-          "v": 3146600
-        },
-        {
-          "d": "2026-08-25",
-          "o": 20.08,
-          "h": 20.08,
-          "l": 19.86,
-          "c": 19.93,
-          "v": 2909500
-        },
-        {
-          "d": "2026-08-26",
-          "o": 19.93,
-          "h": 20.0,
-          "l": 19.89,
-          "c": 19.9,
-          "v": 2091500
-        },
-        {
-          "d": "2026-08-27",
-          "o": 19.92,
-          "h": 20.0,
-          "l": 19.85,
-          "c": 19.88,
-          "v": 3803500
-        },
-        {
-          "d": "2026-08-28",
-          "o": 19.88,
-          "h": 19.98,
-          "l": 19.84,
-          "c": 19.95,
-          "v": 4035300
-        },
-        {
-          "d": "2026-08-31",
-          "o": 20.0,
-          "h": 20.23,
-          "l": 19.99,
-          "c": 20.07,
-          "v": 4825300
-        },
-        {
-          "d": "2026-09-01",
-          "o": 20.03,
-          "h": 20.12,
-          "l": 19.88,
-          "c": 19.91,
-          "v": 5694500
-        },
-        {
-          "d": "2026-09-02",
-          "o": 19.95,
-          "h": 20.06,
-          "l": 19.91,
-          "c": 20.02,
-          "v": 3784000
-        },
-        {
-          "d": "2026-09-03",
-          "o": 20.16,
-          "h": 20.2,
-          "l": 19.89,
-          "c": 20.01,
-          "v": 3962300
-        },
-        {
-          "d": "2026-09-04",
-          "o": 19.96,
-          "h": 20.12,
-          "l": 19.94,
-          "c": 20.04,
-          "v": 2525100
-        },
-        {
-          "d": "2026-09-08",
-          "o": 20.05,
-          "h": 20.12,
-          "l": 19.67,
-          "c": 19.7,
-          "v": 6630600
-        },
-        {
-          "d": "2026-09-09",
-          "o": 19.7,
-          "h": 19.77,
-          "l": 19.55,
-          "c": 19.66,
-          "v": 3771400
-        },
-        {
-          "d": "2026-09-10",
-          "o": 19.66,
-          "h": 19.74,
-          "l": 19.51,
-          "c": 19.68,
-          "v": 4306100
-        },
-        {
-          "d": "2026-09-11",
-          "o": 19.78,
-          "h": 19.86,
-          "l": 19.67,
-          "c": 19.74,
-          "v": 4319400
-        },
-        {
-          "d": "2026-09-14",
-          "o": 19.75,
-          "h": 19.9,
-          "l": 19.71,
-          "c": 19.8,
-          "v": 6166500
-        },
-        {
-          "d": "2026-09-15",
-          "o": 19.33,
-          "h": 19.46,
-          "l": 19.3,
-          "c": 19.37,
-          "v": 4027200
-        },
-        {
-          "d": "2026-09-16",
-          "o": 19.35,
-          "h": 19.56,
-          "l": 19.2,
-          "c": 19.37,
-          "v": 5132400
-        },
-        {
-          "d": "2026-09-17",
-          "o": 19.5,
-          "h": 19.83,
-          "l": 19.5,
-          "c": 19.65,
-          "v": 5325800
-        },
-        {
-          "d": "2026-09-18",
-          "o": 19.64,
-          "h": 19.64,
-          "l": 19.33,
-          "c": 19.4,
-          "v": 4873800
-        },
-        {
-          "d": "2026-09-21",
-          "o": 19.45,
-          "h": 19.59,
-          "l": 19.4,
-          "c": 19.44,
-          "v": 5395200
-        },
-        {
-          "d": "2026-09-22",
-          "o": 19.5,
-          "h": 19.52,
-          "l": 19.34,
-          "c": 19.36,
-          "v": 4150500
-        },
-        {
-          "d": "2026-09-23",
-          "o": 19.37,
-          "h": 19.37,
-          "l": 19.14,
-          "c": 19.15,
-          "v": 5483100
-        },
-        {
-          "d": "2026-09-24",
-          "o": 19.2,
-          "h": 19.2,
-          "l": 18.95,
-          "c": 19.13,
-          "v": 4640400
-        },
-        {
-          "d": "2026-09-25",
-          "o": 19.16,
-          "h": 19.22,
-          "l": 19.01,
-          "c": 19.2,
-          "v": 3845400
-        },
-        {
-          "d": "2026-09-28",
-          "o": 19.19,
-          "h": 19.23,
-          "l": 19.03,
-          "c": 19.13,
-          "v": 3987500
-        },
-        {
-          "d": "2026-09-29",
-          "o": 19.17,
-          "h": 19.48,
-          "l": 19.13,
-          "c": 19.36,
-          "v": 4636900
-        },
-        {
-          "d": "2026-09-30",
-          "o": 19.4,
-          "h": 19.43,
-          "l": 19.1,
-          "c": 19.1,
-          "v": 5850300
-        },
-        {
-          "d": "2026-10-01",
-          "o": 19.09,
-          "h": 19.25,
-          "l": 18.95,
-          "c": 19.16,
-          "v": 7672700
-        },
-        {
-          "d": "2026-10-02",
-          "o": 19.23,
-          "h": 19.28,
-          "l": 18.78,
-          "c": 18.86,
-          "v": 5102200
-        },
-        {
-          "d": "2026-10-05",
-          "o": 18.9,
-          "h": 19.08,
-          "l": 18.79,
-          "c": 18.82,
-          "v": 4253900
-        },
-        {
-          "d": "2026-10-06",
-          "o": 18.85,
-          "h": 18.87,
-          "l": 18.6,
-          "c": 18.64,
-          "v": 4894000
-        },
-        {
-          "d": "2026-10-07",
-          "o": 18.58,
-          "h": 18.62,
-          "l": 18.3,
-          "c": 18.45,
-          "v": 5448300
-        },
-        {
-          "d": "2026-10-08",
-          "o": 18.39,
-          "h": 18.78,
-          "l": 18.37,
-          "c": 18.74,
-          "v": 3871800
-        },
-        {
-          "d": "2026-10-09",
-          "o": 18.73,
-          "h": 18.82,
-          "l": 18.52,
-          "c": 18.56,
-          "v": 3992300
-        },
-        {
-          "d": "2026-10-12",
-          "o": 18.57,
-          "h": 18.73,
-          "l": 18.45,
-          "c": 18.63,
-          "v": 3268500
-        },
-        {
-          "d": "2026-10-13",
-          "o": 18.74,
-          "h": 18.74,
-          "l": 18.43,
-          "c": 18.56,
-          "v": 2624100
-        },
-        {
-          "d": "2026-10-14",
-          "o": 18.5,
-          "h": 18.7,
-          "l": 18.44,
-          "c": 18.59,
-          "v": 3969500
-        },
-        {
-          "d": "2026-10-15",
-          "o": 18.66,
-          "h": 19.02,
-          "l": 18.63,
-          "c": 18.92,
-          "v": 4058100
-        },
-        {
-          "d": "2026-10-16",
-          "o": 19.0,
-          "h": 19.02,
-          "l": 18.68,
-          "c": 18.72,
-          "v": 4052600
-        },
-        {
-          "d": "2026-10-19",
-          "o": 18.69,
-          "h": 18.74,
-          "l": 18.35,
-          "c": 18.41,
-          "v": 3966500
-        },
-        {
-          "d": "2026-10-20",
-          "o": 18.45,
-          "h": 18.73,
-          "l": 18.37,
-          "c": 18.51,
-          "v": 3487800
-        },
-        {
-          "d": "2026-10-21",
-          "o": 18.56,
-          "h": 18.58,
-          "l": 18.35,
-          "c": 18.4,
-          "v": 2937700
-        },
-        {
-          "d": "2026-10-22",
-          "o": 18.35,
-          "h": 18.81,
-          "l": 18.31,
-          "c": 18.79,
-          "v": 3964800
-        },
-        {
-          "d": "2026-10-23",
-          "o": 18.7,
-          "h": 18.78,
-          "l": 18.55,
-          "c": 18.64,
-          "v": 4844700
-        },
-        {
-          "d": "2026-10-26",
-          "o": 18.65,
-          "h": 18.78,
-          "l": 18.51,
-          "c": 18.61,
-          "v": 6872700
-        },
-        {
-          "d": "2026-10-27",
-          "o": 18.65,
-          "h": 18.8,
-          "l": 18.37,
-          "c": 18.51,
-          "v": 7529500
-        },
-        {
-          "d": "2026-10-28",
-          "o": 18.49,
-          "h": 18.54,
-          "l": 18.32,
-          "c": 18.53,
-          "v": 5983800
-        },
-        {
-          "d": "2026-10-29",
-          "o": 18.85,
-          "h": 19.14,
-          "l": 18.78,
-          "c": 19.12,
-          "v": 5860200
-        },
-        {
-          "d": "2026-10-30",
-          "o": 19.19,
-          "h": 19.2,
-          "l": 18.98,
-          "c": 19.11,
-          "v": 5141300
-        },
-        {
-          "d": "2026-11-02",
-          "o": 19.1,
-          "h": 19.46,
-          "l": 19.06,
-          "c": 19.42,
-          "v": 4343400
-        },
-        {
-          "d": "2026-11-03",
-          "o": 19.35,
-          "h": 19.37,
-          "l": 18.98,
-          "c": 19.01,
-          "v": 3903300
-        },
-        {
-          "d": "2026-11-04",
-          "o": 19.25,
-          "h": 19.59,
-          "l": 19.18,
-          "c": 19.46,
-          "v": 6464900
-        },
-        {
-          "d": "2026-11-05",
-          "o": 19.6,
-          "h": 19.7,
-          "l": 19.08,
-          "c": 19.35,
-          "v": 7012900
-        },
-        {
-          "d": "2026-11-06",
-          "o": 19.16,
-          "h": 19.4,
-          "l": 19.03,
-          "c": 19.13,
-          "v": 4186800
-        },
-        {
-          "d": "2026-11-09",
-          "o": 19.27,
-          "h": 19.39,
-          "l": 19.08,
-          "c": 19.35,
-          "v": 5214700
-        },
-        {
-          "d": "2026-11-10",
-          "o": 19.32,
-          "h": 19.52,
-          "l": 19.26,
-          "c": 19.44,
-          "v": 3441500
-        },
-        {
-          "d": "2026-11-11",
-          "o": 19.44,
-          "h": 19.5,
-          "l": 19.35,
-          "c": 19.46,
-          "v": 3660700
-        },
-        {
-          "d": "2026-11-12",
-          "o": 19.38,
-          "h": 19.45,
-          "l": 19.1,
-          "c": 19.11,
-          "v": 3180200
-        },
-        {
-          "d": "2026-11-13",
-          "o": 19.2,
-          "h": 19.25,
-          "l": 19.01,
-          "c": 19.17,
-          "v": 2708800
-        },
-        {
-          "d": "2026-11-16",
-          "o": 19.16,
-          "h": 19.26,
-          "l": 19.02,
-          "c": 19.08,
-          "v": 2957300
-        },
-        {
-          "d": "2026-11-17",
-          "o": 19.0,
-          "h": 19.07,
-          "l": 18.82,
-          "c": 18.83,
-          "v": 2854700
-        },
-        {
-          "d": "2026-11-18",
-          "o": 18.78,
-          "h": 18.89,
-          "l": 18.69,
-          "c": 18.78,
-          "v": 3477800
-        },
-        {
-          "d": "2026-11-19",
-          "o": 18.78,
-          "h": 18.82,
-          "l": 18.42,
-          "c": 18.6,
-          "v": 3442700
-        },
-        {
-          "d": "2026-11-20",
-          "o": 18.6,
-          "h": 18.77,
-          "l": 18.4,
-          "c": 18.43,
-          "v": 3888800
-        },
-        {
-          "d": "2026-11-23",
-          "o": 18.64,
-          "h": 18.87,
-          "l": 18.55,
-          "c": 18.76,
-          "v": 3833100
-        },
-        {
-          "d": "2026-11-24",
-          "o": 18.75,
-          "h": 18.94,
-          "l": 18.61,
-          "c": 18.85,
-          "v": 3275200
-        },
-        {
-          "d": "2026-11-25",
-          "o": 18.81,
-          "h": 18.99,
-          "l": 18.53,
-          "c": 18.95,
-          "v": 5686100
-        },
-        {
-          "d": "2026-11-27",
-          "o": 19.1,
-          "h": 19.21,
-          "l": 19.07,
-          "c": 19.11,
-          "v": 2346800
-        },
-        {
-          "d": "2026-11-30",
-          "o": 19.13,
-          "h": 19.13,
-          "l": 18.98,
-          "c": 19.03,
-          "v": 4492900
-        },
-        {
-          "d": "2026-12-01",
-          "o": 19.0,
-          "h": 19.06,
-          "l": 18.88,
-          "c": 18.91,
-          "v": 5052100
-        },
-        {
-          "d": "2026-12-02",
-          "o": 18.93,
-          "h": 19.15,
-          "l": 18.93,
-          "c": 19.05,
-          "v": 3807700
-        },
-        {
-          "d": "2026-12-03",
-          "o": 18.9,
-          "h": 19.17,
-          "l": 18.8,
-          "c": 19.13,
-          "v": 3569000
-        },
-        {
-          "d": "2026-12-04",
-          "o": 19.25,
-          "h": 19.26,
-          "l": 19.03,
-          "c": 19.09,
-          "v": 3915300
-        },
-        {
-          "d": "2026-12-07",
-          "o": 19.18,
-          "h": 19.2,
-          "l": 18.76,
-          "c": 18.79,
-          "v": 4541200
-        },
-        {
-          "d": "2026-12-08",
-          "o": 18.82,
-          "h": 18.85,
-          "l": 18.49,
-          "c": 18.53,
-          "v": 5449200
-        }
-      ],
-      "governance": {
-        "score": 1,
-        "max_score": 5,
-        "label": "GOVERNANCE FLAG",
-        "cash_conversion": -1.32,
-        "roe_pct": 6.2,
-        "share_chg_pct": 6.85,
-        "sbc_fcf_pct": null,
-        "insider_own_pct": 0.56,
-        "net_insider_buys": 9,
-        "overall_risk": 6,
-        "board_risk": 9,
-        "audit_risk": 4,
-        "comp_risk": 5,
-        "flags": [
-          "Low cash conversion (-1.32x)",
-          "Share dilution (+6.85% YoY)"
-        ]
-      },
-      "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 37,
-        "call": {
-          "strike": 19.0,
-          "bid": 0.1,
-          "ask": 0.3,
-          "mid": 0.2,
-          "iv_pct": 20.7,
-          "oi": 2491
-        },
-        "put": {
-          "strike": 18.0,
-          "bid": 0.2,
-          "ask": 0.5,
-          "mid": 0.35,
-          "iv_pct": 31.3,
-          "oi": 6241
-        }
-      },
-      "signals": {
-        "value": {
-          "signal": "SELL",
-          "reason": "MoS -47.5% \u2022 F-Score 1/9 \u2022 Safety Flag"
-        },
-        "technical": {
-          "signal": "SELL",
-          "reason": "DISTRIBUTION \u2022 Below 200-SMA"
         }
       }
     },
@@ -112888,7 +112040,7 @@
         "roe_pct": -43.2,
         "share_chg_pct": 37.12,
         "sbc_fcf_pct": null,
-        "insider_own_pct": 7.72,
+        "insider_own_pct": 7.78,
         "net_insider_buys": 0,
         "overall_risk": 10,
         "board_risk": 10,
@@ -112905,18 +112057,18 @@
         "dte": 44,
         "call": {
           "strike": 28.0,
-          "bid": 3.0,
-          "ask": 4.2,
-          "mid": 3.6,
-          "iv_pct": 104.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.0,
+          "iv_pct": 3.1,
           "oi": 2
         },
         "put": {
           "strike": 26.0,
-          "bid": 2.73,
-          "ask": 3.75,
-          "mid": 3.24,
-          "iv_pct": 102.6,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.39,
+          "iv_pct": 3.1,
           "oi": 15
         }
       },
@@ -112924,6 +112076,841 @@
         "value": {
           "signal": "SELL",
           "reason": "MoS -457.0% \u2022 F-Score 3/9 \u2022 Safety Flag"
+        },
+        "technical": {
+          "signal": "SELL",
+          "reason": "DISTRIBUTION \u2022 Below 200-SMA"
+        }
+      }
+    },
+    "ASX": {
+      "ticker": "ASX",
+      "name": "ASE Technology Holding Co., Ltd",
+      "currency": "USD",
+      "sector": "Technology",
+      "price": 32.07,
+      "chg_pct": -0.28,
+      "dividend": {
+        "is_payer": true,
+        "yield_pct": 1.31,
+        "annual_rate": 0.42,
+        "payout_ratio": 39.8,
+        "ex_div_date": "2026-07-06",
+        "days_to_ex_div": -156
+      },
+      "catalysts": {
+        "earnings_date": "2026-10-29",
+        "days_to_earnings": -41
+      },
+      "safety": {
+        "passed": true,
+        "issues": [],
+        "altman_z": 2.01,
+        "altman_model": "Z''",
+        "interest_coverage": 7.86,
+        "piotroski_f": 5,
+        "beneish_flag": false,
+        "sec_audit": {
+          "jurisdiction": "US (SEC EDGAR)",
+          "flag": false,
+          "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
+          "recent_filings": []
+        }
+      },
+      "valuation": {
+        "model": "Normalized FCF & Earnings Graham DCF",
+        "intrinsic_value": 73.97,
+        "net_cash_per_share": 0.0,
+        "margin_of_safety_pct": 56.6,
+        "moody_stability": "N/A (<2Y Statements)",
+        "buffett_score": 82,
+        "fisher_score": 100,
+        "greenblatt_score": 100,
+        "canslim_score": 100,
+        "canslim_c_pass": true,
+        "canslim_a_pass": true,
+        "q_eps_growth": 148.4,
+        "ann_eps_growth": 142.5,
+        "roe_pct": 19.9
+      },
+      "technicals": {
+        "sma50": 38.28,
+        "sma200": 34.95,
+        "rsi2": 17.4,
+        "rsi14": 45.3,
+        "atr14": 2.72,
+        "high_52w": 47.93,
+        "low_52w": 14.72,
+        "darvas_high": 38.36,
+        "darvas_low": 26.06,
+        "volume_poc": 38.94,
+        "wyckoff_signal": "DISTRIBUTION",
+        "wyckoff_vol_ratio": 0.45,
+        "track_a": "WAIT",
+        "track_b": "LOCKED (SIDEWAYS REGIME)"
+      },
+      "ohlcv": [
+        {
+          "d": "2026-08-03",
+          "o": 35.77,
+          "h": 36.72,
+          "l": 35.05,
+          "c": 36.68,
+          "v": 9489600
+        },
+        {
+          "d": "2026-08-04",
+          "o": 37.8,
+          "h": 38.87,
+          "l": 37.2,
+          "c": 38.7,
+          "v": 10697600
+        },
+        {
+          "d": "2026-08-05",
+          "o": 37.48,
+          "h": 38.12,
+          "l": 36.63,
+          "c": 36.78,
+          "v": 8284200
+        },
+        {
+          "d": "2026-08-06",
+          "o": 36.03,
+          "h": 37.76,
+          "l": 35.76,
+          "c": 37.25,
+          "v": 6525600
+        },
+        {
+          "d": "2026-08-07",
+          "o": 37.44,
+          "h": 38.1,
+          "l": 36.51,
+          "c": 37.39,
+          "v": 5581500
+        },
+        {
+          "d": "2026-08-10",
+          "o": 39.05,
+          "h": 39.39,
+          "l": 37.53,
+          "c": 37.59,
+          "v": 8075000
+        },
+        {
+          "d": "2026-08-11",
+          "o": 38.74,
+          "h": 39.44,
+          "l": 38.31,
+          "c": 38.65,
+          "v": 6186800
+        },
+        {
+          "d": "2026-08-12",
+          "o": 39.5,
+          "h": 39.77,
+          "l": 38.88,
+          "c": 39.28,
+          "v": 7333900
+        },
+        {
+          "d": "2026-08-13",
+          "o": 38.8,
+          "h": 40.31,
+          "l": 38.7,
+          "c": 39.64,
+          "v": 5343300
+        },
+        {
+          "d": "2026-08-14",
+          "o": 38.67,
+          "h": 39.63,
+          "l": 38.14,
+          "c": 39.54,
+          "v": 5109400
+        },
+        {
+          "d": "2026-08-17",
+          "o": 38.95,
+          "h": 40.29,
+          "l": 38.7,
+          "c": 39.91,
+          "v": 7176200
+        },
+        {
+          "d": "2026-08-18",
+          "o": 37.04,
+          "h": 37.18,
+          "l": 35.88,
+          "c": 36.41,
+          "v": 14752800
+        },
+        {
+          "d": "2026-08-19",
+          "o": 37.36,
+          "h": 37.45,
+          "l": 35.42,
+          "c": 35.66,
+          "v": 7200400
+        },
+        {
+          "d": "2026-08-20",
+          "o": 37.0,
+          "h": 37.28,
+          "l": 36.33,
+          "c": 36.51,
+          "v": 5493900
+        },
+        {
+          "d": "2026-08-21",
+          "o": 36.75,
+          "h": 36.94,
+          "l": 35.82,
+          "c": 36.51,
+          "v": 3904400
+        },
+        {
+          "d": "2026-08-24",
+          "o": 36.6,
+          "h": 36.77,
+          "l": 35.78,
+          "c": 36.24,
+          "v": 6458700
+        },
+        {
+          "d": "2026-08-25",
+          "o": 37.01,
+          "h": 37.42,
+          "l": 36.66,
+          "c": 37.08,
+          "v": 4595400
+        },
+        {
+          "d": "2026-08-26",
+          "o": 36.92,
+          "h": 37.3,
+          "l": 36.71,
+          "c": 37.26,
+          "v": 2505700
+        },
+        {
+          "d": "2026-08-27",
+          "o": 38.28,
+          "h": 39.0,
+          "l": 38.07,
+          "c": 38.9,
+          "v": 6593800
+        },
+        {
+          "d": "2026-08-28",
+          "o": 38.71,
+          "h": 39.07,
+          "l": 37.53,
+          "c": 37.78,
+          "v": 7821700
+        },
+        {
+          "d": "2026-08-31",
+          "o": 37.0,
+          "h": 37.77,
+          "l": 36.7,
+          "c": 36.95,
+          "v": 4191500
+        },
+        {
+          "d": "2026-09-01",
+          "o": 37.73,
+          "h": 38.0,
+          "l": 36.5,
+          "c": 37.43,
+          "v": 7411800
+        },
+        {
+          "d": "2026-09-02",
+          "o": 36.84,
+          "h": 37.41,
+          "l": 36.42,
+          "c": 37.08,
+          "v": 3418700
+        },
+        {
+          "d": "2026-09-03",
+          "o": 36.81,
+          "h": 37.47,
+          "l": 36.24,
+          "c": 37.43,
+          "v": 5459400
+        },
+        {
+          "d": "2026-09-04",
+          "o": 37.23,
+          "h": 38.2,
+          "l": 37.13,
+          "c": 37.51,
+          "v": 6863300
+        },
+        {
+          "d": "2026-09-08",
+          "o": 39.24,
+          "h": 40.43,
+          "l": 39.1,
+          "c": 39.79,
+          "v": 9276800
+        },
+        {
+          "d": "2026-09-09",
+          "o": 40.41,
+          "h": 41.37,
+          "l": 40.1,
+          "c": 41.2,
+          "v": 5266000
+        },
+        {
+          "d": "2026-09-10",
+          "o": 40.24,
+          "h": 40.3,
+          "l": 39.45,
+          "c": 39.86,
+          "v": 6264800
+        },
+        {
+          "d": "2026-09-11",
+          "o": 39.57,
+          "h": 39.86,
+          "l": 39.07,
+          "c": 39.47,
+          "v": 5115800
+        },
+        {
+          "d": "2026-09-14",
+          "o": 37.41,
+          "h": 37.6,
+          "l": 36.68,
+          "c": 37.08,
+          "v": 10667300
+        },
+        {
+          "d": "2026-09-15",
+          "o": 37.77,
+          "h": 37.88,
+          "l": 36.84,
+          "c": 37.12,
+          "v": 4189500
+        },
+        {
+          "d": "2026-09-16",
+          "o": 38.15,
+          "h": 38.71,
+          "l": 37.43,
+          "c": 37.95,
+          "v": 6071600
+        },
+        {
+          "d": "2026-09-17",
+          "o": 38.95,
+          "h": 40.29,
+          "l": 38.9,
+          "c": 39.99,
+          "v": 6193400
+        },
+        {
+          "d": "2026-09-18",
+          "o": 40.35,
+          "h": 41.63,
+          "l": 39.98,
+          "c": 41.63,
+          "v": 19273900
+        },
+        {
+          "d": "2026-09-21",
+          "o": 42.74,
+          "h": 44.02,
+          "l": 42.21,
+          "c": 43.73,
+          "v": 7043700
+        },
+        {
+          "d": "2026-09-22",
+          "o": 43.19,
+          "h": 45.24,
+          "l": 43.15,
+          "c": 45.2,
+          "v": 5103400
+        },
+        {
+          "d": "2026-09-23",
+          "o": 44.35,
+          "h": 44.83,
+          "l": 43.15,
+          "c": 43.93,
+          "v": 5530400
+        },
+        {
+          "d": "2026-09-24",
+          "o": 43.25,
+          "h": 44.08,
+          "l": 42.73,
+          "c": 43.5,
+          "v": 4498000
+        },
+        {
+          "d": "2026-09-25",
+          "o": 44.12,
+          "h": 44.64,
+          "l": 43.94,
+          "c": 44.31,
+          "v": 4323900
+        },
+        {
+          "d": "2026-09-28",
+          "o": 44.13,
+          "h": 44.14,
+          "l": 42.62,
+          "c": 43.79,
+          "v": 6657700
+        },
+        {
+          "d": "2026-09-29",
+          "o": 44.06,
+          "h": 45.75,
+          "l": 43.49,
+          "c": 45.31,
+          "v": 8324400
+        },
+        {
+          "d": "2026-09-30",
+          "o": 44.85,
+          "h": 45.03,
+          "l": 44.26,
+          "c": 44.46,
+          "v": 6198000
+        },
+        {
+          "d": "2026-10-01",
+          "o": 44.28,
+          "h": 44.89,
+          "l": 43.63,
+          "c": 44.73,
+          "v": 6317100
+        },
+        {
+          "d": "2026-10-02",
+          "o": 45.87,
+          "h": 47.93,
+          "l": 45.7,
+          "c": 47.45,
+          "v": 8074200
+        },
+        {
+          "d": "2026-10-05",
+          "o": 46.85,
+          "h": 47.64,
+          "l": 46.6,
+          "c": 47.53,
+          "v": 4621300
+        },
+        {
+          "d": "2026-10-06",
+          "o": 47.18,
+          "h": 47.23,
+          "l": 46.65,
+          "c": 46.78,
+          "v": 4427300
+        },
+        {
+          "d": "2026-10-07",
+          "o": 45.45,
+          "h": 46.06,
+          "l": 45.23,
+          "c": 45.76,
+          "v": 4060600
+        },
+        {
+          "d": "2026-10-08",
+          "o": 45.7,
+          "h": 46.46,
+          "l": 44.3,
+          "c": 45.26,
+          "v": 7957500
+        },
+        {
+          "d": "2026-10-09",
+          "o": 45.84,
+          "h": 46.72,
+          "l": 45.69,
+          "c": 46.43,
+          "v": 5371100
+        },
+        {
+          "d": "2026-10-12",
+          "o": 47.25,
+          "h": 47.83,
+          "l": 46.11,
+          "c": 47.53,
+          "v": 7873200
+        },
+        {
+          "d": "2026-10-13",
+          "o": 45.85,
+          "h": 47.63,
+          "l": 45.03,
+          "c": 47.6,
+          "v": 7829800
+        },
+        {
+          "d": "2026-10-14",
+          "o": 45.9,
+          "h": 46.4,
+          "l": 44.16,
+          "c": 44.33,
+          "v": 10560800
+        },
+        {
+          "d": "2026-10-15",
+          "o": 41.54,
+          "h": 42.14,
+          "l": 40.64,
+          "c": 41.89,
+          "v": 11369200
+        },
+        {
+          "d": "2026-10-16",
+          "o": 41.24,
+          "h": 41.47,
+          "l": 39.42,
+          "c": 39.53,
+          "v": 9685000
+        },
+        {
+          "d": "2026-10-19",
+          "o": 41.45,
+          "h": 41.65,
+          "l": 40.38,
+          "c": 40.8,
+          "v": 7367100
+        },
+        {
+          "d": "2026-10-20",
+          "o": 40.19,
+          "h": 41.48,
+          "l": 39.74,
+          "c": 40.77,
+          "v": 5085300
+        },
+        {
+          "d": "2026-10-21",
+          "o": 42.12,
+          "h": 42.77,
+          "l": 42.09,
+          "c": 42.41,
+          "v": 7308900
+        },
+        {
+          "d": "2026-10-22",
+          "o": 40.06,
+          "h": 40.22,
+          "l": 37.28,
+          "c": 37.74,
+          "v": 13626700
+        },
+        {
+          "d": "2026-10-23",
+          "o": 37.86,
+          "h": 39.03,
+          "l": 37.71,
+          "c": 38.69,
+          "v": 6543400
+        },
+        {
+          "d": "2026-10-26",
+          "o": 38.9,
+          "h": 40.25,
+          "l": 38.59,
+          "c": 39.91,
+          "v": 6703800
+        },
+        {
+          "d": "2026-10-27",
+          "o": 40.62,
+          "h": 42.17,
+          "l": 40.37,
+          "c": 42.06,
+          "v": 9532700
+        },
+        {
+          "d": "2026-10-28",
+          "o": 42.9,
+          "h": 44.14,
+          "l": 42.58,
+          "c": 43.92,
+          "v": 8598000
+        },
+        {
+          "d": "2026-10-29",
+          "o": 42.86,
+          "h": 44.73,
+          "l": 42.28,
+          "c": 44.55,
+          "v": 13470000
+        },
+        {
+          "d": "2026-10-30",
+          "o": 40.54,
+          "h": 41.25,
+          "l": 38.42,
+          "c": 39.5,
+          "v": 15219200
+        },
+        {
+          "d": "2026-11-02",
+          "o": 40.95,
+          "h": 41.56,
+          "l": 38.95,
+          "c": 39.17,
+          "v": 9704700
+        },
+        {
+          "d": "2026-11-03",
+          "o": 38.81,
+          "h": 39.79,
+          "l": 38.74,
+          "c": 39.05,
+          "v": 7954200
+        },
+        {
+          "d": "2026-11-04",
+          "o": 38.5,
+          "h": 39.18,
+          "l": 36.54,
+          "c": 37.51,
+          "v": 12830600
+        },
+        {
+          "d": "2026-11-05",
+          "o": 33.9,
+          "h": 34.0,
+          "l": 29.58,
+          "c": 29.72,
+          "v": 27902600
+        },
+        {
+          "d": "2026-11-06",
+          "o": 32.41,
+          "h": 32.53,
+          "l": 30.82,
+          "c": 31.63,
+          "v": 13593500
+        },
+        {
+          "d": "2026-11-09",
+          "o": 33.42,
+          "h": 34.92,
+          "l": 32.94,
+          "c": 34.36,
+          "v": 15419800
+        },
+        {
+          "d": "2026-11-10",
+          "o": 35.87,
+          "h": 36.96,
+          "l": 34.57,
+          "c": 35.48,
+          "v": 11187300
+        },
+        {
+          "d": "2026-11-11",
+          "o": 37.4,
+          "h": 38.36,
+          "l": 36.84,
+          "c": 37.82,
+          "v": 10203800
+        },
+        {
+          "d": "2026-11-12",
+          "o": 34.42,
+          "h": 36.76,
+          "l": 34.42,
+          "c": 36.29,
+          "v": 7813900
+        },
+        {
+          "d": "2026-11-13",
+          "o": 36.1,
+          "h": 37.06,
+          "l": 34.46,
+          "c": 35.55,
+          "v": 7741300
+        },
+        {
+          "d": "2026-11-16",
+          "o": 33.0,
+          "h": 33.51,
+          "l": 32.27,
+          "c": 32.8,
+          "v": 9120200
+        },
+        {
+          "d": "2026-11-17",
+          "o": 32.09,
+          "h": 32.29,
+          "l": 30.72,
+          "c": 31.83,
+          "v": 11991700
+        },
+        {
+          "d": "2026-11-18",
+          "o": 32.73,
+          "h": 33.2,
+          "l": 31.81,
+          "c": 32.52,
+          "v": 9327300
+        },
+        {
+          "d": "2026-11-19",
+          "o": 31.97,
+          "h": 32.79,
+          "l": 30.37,
+          "c": 30.49,
+          "v": 14832700
+        },
+        {
+          "d": "2026-11-20",
+          "o": 28.7,
+          "h": 28.95,
+          "l": 26.06,
+          "c": 26.27,
+          "v": 23696100
+        },
+        {
+          "d": "2026-11-23",
+          "o": 33.11,
+          "h": 33.38,
+          "l": 31.06,
+          "c": 31.88,
+          "v": 19115700
+        },
+        {
+          "d": "2026-11-24",
+          "o": 30.6,
+          "h": 30.89,
+          "l": 28.75,
+          "c": 29.33,
+          "v": 16535300
+        },
+        {
+          "d": "2026-11-25",
+          "o": 27.33,
+          "h": 29.59,
+          "l": 26.66,
+          "c": 29.49,
+          "v": 15464000
+        },
+        {
+          "d": "2026-11-27",
+          "o": 31.12,
+          "h": 31.62,
+          "l": 30.24,
+          "c": 31.34,
+          "v": 7155200
+        },
+        {
+          "d": "2026-11-30",
+          "o": 33.17,
+          "h": 33.83,
+          "l": 32.87,
+          "c": 33.27,
+          "v": 10166100
+        },
+        {
+          "d": "2026-12-01",
+          "o": 34.62,
+          "h": 35.45,
+          "l": 34.09,
+          "c": 35.33,
+          "v": 10340300
+        },
+        {
+          "d": "2026-12-02",
+          "o": 34.3,
+          "h": 34.61,
+          "l": 33.45,
+          "c": 33.96,
+          "v": 8089900
+        },
+        {
+          "d": "2026-12-03",
+          "o": 34.76,
+          "h": 36.31,
+          "l": 34.76,
+          "c": 35.69,
+          "v": 10041500
+        },
+        {
+          "d": "2026-12-04",
+          "o": 34.3,
+          "h": 34.75,
+          "l": 33.79,
+          "c": 34.17,
+          "v": 12796800
+        },
+        {
+          "d": "2026-12-07",
+          "o": 32.32,
+          "h": 32.32,
+          "l": 31.36,
+          "c": 32.16,
+          "v": 8767200
+        },
+        {
+          "d": "2026-12-08",
+          "o": 32.6,
+          "h": 32.82,
+          "l": 31.93,
+          "c": 32.07,
+          "v": 5680500
+        }
+      ],
+      "governance": {
+        "score": 3,
+        "max_score": 5,
+        "label": "SOLID / WATCH",
+        "cash_conversion": 3.55,
+        "roe_pct": 19.9,
+        "share_chg_pct": 0.74,
+        "sbc_fcf_pct": null,
+        "insider_own_pct": 0.0,
+        "net_insider_buys": 0,
+        "overall_risk": null,
+        "board_risk": null,
+        "audit_risk": null,
+        "comp_risk": null,
+        "flags": []
+      },
+      "options_chain": {
+        "expiry": "2027-01-15",
+        "dte": 37,
+        "call": {
+          "strike": 32.5,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.75,
+          "iv_pct": 1.6,
+          "oi": 283
+        },
+        "put": {
+          "strike": 30.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.75,
+          "iv_pct": 6.3,
+          "oi": 1633
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "HOLD",
+          "reason": "MoS +56.6% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "SELL",
@@ -113749,18 +113736,18 @@
         "dte": 37,
         "call": {
           "strike": 40.0,
-          "bid": 3.5,
-          "ask": 4.0,
-          "mid": 3.75,
-          "iv_pct": 70.6,
-          "oi": 22
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 3.6,
+          "iv_pct": 0.0,
+          "oi": 518
         },
         "put": {
           "strike": 30.0,
-          "bid": 0.05,
-          "ask": 1.4,
-          "mid": 0.72,
-          "iv_pct": 86.3,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.47,
+          "iv_pct": 25.0,
           "oi": 21
         }
       },
@@ -114579,14 +114566,14 @@
         "share_chg_pct": -1.48,
         "sbc_fcf_pct": 56.9,
         "insider_own_pct": 0.29,
-        "net_insider_buys": -8,
+        "net_insider_buys": -7,
         "overall_risk": 4,
         "board_risk": 2,
         "audit_risk": 1,
         "comp_risk": 4,
         "flags": [
           "High SBC/FCF (56.9%)",
-          "Heavy insider selling (-8 net)"
+          "Heavy insider selling (-7 net)"
         ]
       },
       "options_chain": {
@@ -114594,19 +114581,19 @@
         "dte": 44,
         "call": {
           "strike": 11.5,
-          "bid": 0.99,
-          "ask": 1.21,
-          "mid": 1.1,
-          "iv_pct": 81.2,
-          "oi": 6
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.15,
+          "iv_pct": 3.1,
+          "oi": 22
         },
         "put": {
           "strike": 8.5,
-          "bid": 0.05,
-          "ask": 0.37,
-          "mid": 0.21,
-          "iv_pct": 75.8,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.29,
+          "iv_pct": 25.0,
+          "oi": 3
         }
       },
       "signals": {
@@ -115429,11 +115416,11 @@
         "dte": 37,
         "call": {
           "strike": 50.0,
-          "bid": 0.6,
-          "ask": 0.95,
-          "mid": 0.77,
-          "iv_pct": 29.8,
-          "oi": 367
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.75,
+          "iv_pct": 3.1,
+          "oi": 368
         },
         "put": {
           "strike": 45.0,
@@ -115441,7 +115428,7 @@
           "ask": 0.0,
           "mid": 0.65,
           "iv_pct": 6.3,
-          "oi": 0
+          "oi": 15
         }
       },
       "signals": {
@@ -116276,11 +116263,11 @@
         "dte": 37,
         "call": {
           "strike": 10.0,
-          "bid": 0.2,
-          "ask": 0.75,
-          "mid": 0.47,
-          "iv_pct": 72.1,
-          "oi": 363
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.3,
+          "iv_pct": 3.1,
+          "oi": 358
         },
         "put": {
           "strike": 9.0,
@@ -116288,857 +116275,13 @@
           "ask": 0.0,
           "mid": 0.62,
           "iv_pct": 6.3,
-          "oi": 0
+          "oi": 202
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
           "reason": "MoS -100.0% \u2022 F-Score 3/9 \u2022 Safety Flag"
-        },
-        "technical": {
-          "signal": "SELL",
-          "reason": "DISTRIBUTION \u2022 Below 200-SMA"
-        }
-      }
-    },
-    "BKV": {
-      "ticker": "BKV",
-      "name": "BKV Corporation",
-      "currency": "USD",
-      "sector": "Energy",
-      "price": 11.75,
-      "chg_pct": 2.71,
-      "dividend": {
-        "is_payer": false,
-        "yield_pct": 0.0,
-        "annual_rate": 0.0,
-        "payout_ratio": 0.0,
-        "ex_div_date": null,
-        "days_to_ex_div": null
-      },
-      "catalysts": {
-        "earnings_date": "2026-11-05",
-        "days_to_earnings": -34
-      },
-      "safety": {
-        "passed": true,
-        "issues": [],
-        "altman_z": null,
-        "altman_model": null,
-        "interest_coverage": 3.45,
-        "piotroski_f": 4,
-        "beneish_flag": false,
-        "sec_audit": {
-          "jurisdiction": "US (SEC EDGAR)",
-          "flag": false,
-          "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
-          "recent_filings": [
-            "8-K (2026-12-08)",
-            "8-K (2026-12-07)",
-            "10-Q (2026-11-05)",
-            "8-K (2026-11-05)",
-            "8-K (2026-10-07)"
-          ]
-        }
-      },
-      "valuation": {
-        "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 1.62,
-        "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -625.3,
-        "moody_stability": "N/A (<2Y Statements)",
-        "buffett_score": 63,
-        "fisher_score": 100,
-        "greenblatt_score": 100,
-        "canslim_score": 13,
-        "canslim_c_pass": false,
-        "canslim_a_pass": false,
-        "q_eps_growth": -64.8,
-        "ann_eps_growth": -72.5,
-        "roe_pct": 11.1
-      },
-      "technicals": {
-        "sma50": 19.98,
-        "sma200": 25.11,
-        "rsi2": 9.2,
-        "rsi14": 19.2,
-        "atr14": 1.17,
-        "high_52w": 32.81,
-        "low_52w": 11.09,
-        "darvas_high": 19.57,
-        "darvas_low": 11.09,
-        "volume_poc": 24.21,
-        "wyckoff_signal": "DISTRIBUTION",
-        "wyckoff_vol_ratio": 0.23,
-        "track_a": "WAIT",
-        "track_b": "LOCKED (SIDEWAYS REGIME)"
-      },
-      "ohlcv": [
-        {
-          "d": "2026-08-03",
-          "o": 23.92,
-          "h": 24.66,
-          "l": 23.71,
-          "c": 24.44,
-          "v": 445200
-        },
-        {
-          "d": "2026-08-04",
-          "o": 23.96,
-          "h": 24.08,
-          "l": 23.24,
-          "c": 23.35,
-          "v": 1033500
-        },
-        {
-          "d": "2026-08-05",
-          "o": 23.69,
-          "h": 23.96,
-          "l": 22.72,
-          "c": 23.0,
-          "v": 1284400
-        },
-        {
-          "d": "2026-08-06",
-          "o": 23.84,
-          "h": 24.15,
-          "l": 23.2,
-          "c": 24.0,
-          "v": 1364600
-        },
-        {
-          "d": "2026-08-07",
-          "o": 23.64,
-          "h": 24.55,
-          "l": 23.44,
-          "c": 24.46,
-          "v": 827600
-        },
-        {
-          "d": "2026-08-10",
-          "o": 24.84,
-          "h": 25.75,
-          "l": 24.84,
-          "c": 25.66,
-          "v": 813500
-        },
-        {
-          "d": "2026-08-11",
-          "o": 25.92,
-          "h": 26.51,
-          "l": 25.61,
-          "c": 26.51,
-          "v": 1045500
-        },
-        {
-          "d": "2026-08-12",
-          "o": 26.4,
-          "h": 26.8,
-          "l": 26.09,
-          "c": 26.11,
-          "v": 697100
-        },
-        {
-          "d": "2026-08-13",
-          "o": 25.65,
-          "h": 26.2,
-          "l": 25.51,
-          "c": 25.92,
-          "v": 713900
-        },
-        {
-          "d": "2026-08-14",
-          "o": 26.09,
-          "h": 26.85,
-          "l": 25.92,
-          "c": 26.73,
-          "v": 583700
-        },
-        {
-          "d": "2026-08-17",
-          "o": 27.02,
-          "h": 27.03,
-          "l": 26.21,
-          "c": 26.35,
-          "v": 596300
-        },
-        {
-          "d": "2026-08-18",
-          "o": 26.61,
-          "h": 26.77,
-          "l": 26.22,
-          "c": 26.65,
-          "v": 865700
-        },
-        {
-          "d": "2026-08-19",
-          "o": 27.0,
-          "h": 27.11,
-          "l": 26.13,
-          "c": 26.37,
-          "v": 1635300
-        },
-        {
-          "d": "2026-08-20",
-          "o": 26.56,
-          "h": 26.9,
-          "l": 25.57,
-          "c": 26.1,
-          "v": 1400000
-        },
-        {
-          "d": "2026-08-21",
-          "o": 26.04,
-          "h": 26.05,
-          "l": 23.99,
-          "c": 24.2,
-          "v": 1831600
-        },
-        {
-          "d": "2026-08-24",
-          "o": 24.06,
-          "h": 24.45,
-          "l": 23.59,
-          "c": 24.21,
-          "v": 1255600
-        },
-        {
-          "d": "2026-08-25",
-          "o": 23.8,
-          "h": 24.11,
-          "l": 23.52,
-          "c": 24.04,
-          "v": 631600
-        },
-        {
-          "d": "2026-08-26",
-          "o": 24.07,
-          "h": 24.95,
-          "l": 23.87,
-          "c": 24.24,
-          "v": 576200
-        },
-        {
-          "d": "2026-08-27",
-          "o": 24.44,
-          "h": 24.58,
-          "l": 23.89,
-          "c": 24.55,
-          "v": 418000
-        },
-        {
-          "d": "2026-08-28",
-          "o": 24.7,
-          "h": 24.71,
-          "l": 23.92,
-          "c": 24.23,
-          "v": 1147500
-        },
-        {
-          "d": "2026-08-31",
-          "o": 24.68,
-          "h": 24.76,
-          "l": 23.92,
-          "c": 24.16,
-          "v": 856300
-        },
-        {
-          "d": "2026-09-01",
-          "o": 24.39,
-          "h": 25.18,
-          "l": 24.19,
-          "c": 25.12,
-          "v": 667600
-        },
-        {
-          "d": "2026-09-02",
-          "o": 24.84,
-          "h": 25.26,
-          "l": 24.45,
-          "c": 25.12,
-          "v": 660400
-        },
-        {
-          "d": "2026-09-03",
-          "o": 25.28,
-          "h": 26.56,
-          "l": 24.83,
-          "c": 26.29,
-          "v": 1134000
-        },
-        {
-          "d": "2026-09-04",
-          "o": 26.13,
-          "h": 26.23,
-          "l": 25.78,
-          "c": 26.06,
-          "v": 772800
-        },
-        {
-          "d": "2026-09-08",
-          "o": 26.55,
-          "h": 27.37,
-          "l": 26.22,
-          "c": 26.76,
-          "v": 1021800
-        },
-        {
-          "d": "2026-09-09",
-          "o": 25.26,
-          "h": 25.45,
-          "l": 23.79,
-          "c": 24.1,
-          "v": 6605300
-        },
-        {
-          "d": "2026-09-10",
-          "o": 24.03,
-          "h": 24.97,
-          "l": 23.54,
-          "c": 24.96,
-          "v": 18909800
-        },
-        {
-          "d": "2026-09-11",
-          "o": 24.97,
-          "h": 25.16,
-          "l": 24.02,
-          "c": 24.23,
-          "v": 2574300
-        },
-        {
-          "d": "2026-09-14",
-          "o": 24.26,
-          "h": 24.44,
-          "l": 23.63,
-          "c": 23.82,
-          "v": 1277400
-        },
-        {
-          "d": "2026-09-15",
-          "o": 24.25,
-          "h": 24.44,
-          "l": 23.91,
-          "c": 24.35,
-          "v": 1134800
-        },
-        {
-          "d": "2026-09-16",
-          "o": 24.42,
-          "h": 24.71,
-          "l": 22.69,
-          "c": 22.79,
-          "v": 2182800
-        },
-        {
-          "d": "2026-09-17",
-          "o": 22.75,
-          "h": 23.19,
-          "l": 22.75,
-          "c": 22.79,
-          "v": 835000
-        },
-        {
-          "d": "2026-09-18",
-          "o": 22.92,
-          "h": 23.56,
-          "l": 22.82,
-          "c": 22.97,
-          "v": 2790300
-        },
-        {
-          "d": "2026-09-21",
-          "o": 22.68,
-          "h": 23.08,
-          "l": 22.23,
-          "c": 22.95,
-          "v": 1042300
-        },
-        {
-          "d": "2026-09-22",
-          "o": 22.73,
-          "h": 23.26,
-          "l": 22.69,
-          "c": 22.9,
-          "v": 1088100
-        },
-        {
-          "d": "2026-09-23",
-          "o": 23.29,
-          "h": 23.58,
-          "l": 22.94,
-          "c": 23.27,
-          "v": 1639100
-        },
-        {
-          "d": "2026-09-24",
-          "o": 23.28,
-          "h": 23.58,
-          "l": 22.61,
-          "c": 23.08,
-          "v": 2375300
-        },
-        {
-          "d": "2026-09-25",
-          "o": 22.69,
-          "h": 22.83,
-          "l": 21.62,
-          "c": 21.81,
-          "v": 2011300
-        },
-        {
-          "d": "2026-09-28",
-          "o": 22.47,
-          "h": 22.47,
-          "l": 21.52,
-          "c": 21.9,
-          "v": 1455300
-        },
-        {
-          "d": "2026-09-29",
-          "o": 21.52,
-          "h": 21.91,
-          "l": 21.34,
-          "c": 21.64,
-          "v": 1496200
-        },
-        {
-          "d": "2026-09-30",
-          "o": 21.73,
-          "h": 22.08,
-          "l": 21.34,
-          "c": 21.34,
-          "v": 2455600
-        },
-        {
-          "d": "2026-10-01",
-          "o": 21.25,
-          "h": 21.69,
-          "l": 21.02,
-          "c": 21.54,
-          "v": 1066100
-        },
-        {
-          "d": "2026-10-02",
-          "o": 21.45,
-          "h": 21.9,
-          "l": 21.24,
-          "c": 21.57,
-          "v": 523800
-        },
-        {
-          "d": "2026-10-05",
-          "o": 21.27,
-          "h": 22.24,
-          "l": 21.27,
-          "c": 21.79,
-          "v": 881600
-        },
-        {
-          "d": "2026-10-06",
-          "o": 21.86,
-          "h": 22.42,
-          "l": 21.75,
-          "c": 22.05,
-          "v": 904500
-        },
-        {
-          "d": "2026-10-07",
-          "o": 23.3,
-          "h": 24.34,
-          "l": 22.93,
-          "c": 23.68,
-          "v": 4599800
-        },
-        {
-          "d": "2026-10-08",
-          "o": 24.0,
-          "h": 24.19,
-          "l": 23.7,
-          "c": 23.94,
-          "v": 1746300
-        },
-        {
-          "d": "2026-10-09",
-          "o": 23.93,
-          "h": 24.31,
-          "l": 23.8,
-          "c": 24.24,
-          "v": 1677200
-        },
-        {
-          "d": "2026-10-12",
-          "o": 24.23,
-          "h": 24.49,
-          "l": 23.96,
-          "c": 24.05,
-          "v": 1203800
-        },
-        {
-          "d": "2026-10-13",
-          "o": 24.37,
-          "h": 24.77,
-          "l": 24.31,
-          "c": 24.44,
-          "v": 2097000
-        },
-        {
-          "d": "2026-10-14",
-          "o": 24.18,
-          "h": 24.49,
-          "l": 22.69,
-          "c": 23.1,
-          "v": 2402400
-        },
-        {
-          "d": "2026-10-15",
-          "o": 23.0,
-          "h": 23.19,
-          "l": 22.02,
-          "c": 22.3,
-          "v": 3623200
-        },
-        {
-          "d": "2026-10-16",
-          "o": 22.27,
-          "h": 23.18,
-          "l": 22.27,
-          "c": 22.93,
-          "v": 2405500
-        },
-        {
-          "d": "2026-10-19",
-          "o": 22.79,
-          "h": 23.06,
-          "l": 22.44,
-          "c": 22.68,
-          "v": 2207000
-        },
-        {
-          "d": "2026-10-20",
-          "o": 22.8,
-          "h": 23.02,
-          "l": 22.55,
-          "c": 22.65,
-          "v": 2064700
-        },
-        {
-          "d": "2026-10-21",
-          "o": 22.39,
-          "h": 23.12,
-          "l": 22.15,
-          "c": 22.29,
-          "v": 1574200
-        },
-        {
-          "d": "2026-10-22",
-          "o": 22.33,
-          "h": 22.59,
-          "l": 20.55,
-          "c": 20.71,
-          "v": 2968800
-        },
-        {
-          "d": "2026-10-23",
-          "o": 20.46,
-          "h": 21.58,
-          "l": 20.3,
-          "c": 20.36,
-          "v": 2574900
-        },
-        {
-          "d": "2026-10-26",
-          "o": 20.05,
-          "h": 20.92,
-          "l": 20.03,
-          "c": 20.82,
-          "v": 1821700
-        },
-        {
-          "d": "2026-10-27",
-          "o": 20.89,
-          "h": 21.4,
-          "l": 20.74,
-          "c": 21.37,
-          "v": 1880200
-        },
-        {
-          "d": "2026-10-28",
-          "o": 21.59,
-          "h": 21.69,
-          "l": 21.05,
-          "c": 21.17,
-          "v": 1180600
-        },
-        {
-          "d": "2026-10-29",
-          "o": 21.04,
-          "h": 21.37,
-          "l": 20.7,
-          "c": 20.94,
-          "v": 1050800
-        },
-        {
-          "d": "2026-10-30",
-          "o": 20.8,
-          "h": 21.32,
-          "l": 20.78,
-          "c": 20.93,
-          "v": 846200
-        },
-        {
-          "d": "2026-11-02",
-          "o": 20.74,
-          "h": 20.89,
-          "l": 20.03,
-          "c": 20.09,
-          "v": 1777900
-        },
-        {
-          "d": "2026-11-03",
-          "o": 20.04,
-          "h": 20.57,
-          "l": 19.67,
-          "c": 19.82,
-          "v": 1698200
-        },
-        {
-          "d": "2026-11-04",
-          "o": 19.52,
-          "h": 19.7,
-          "l": 18.29,
-          "c": 19.1,
-          "v": 3130400
-        },
-        {
-          "d": "2026-11-05",
-          "o": 18.78,
-          "h": 19.57,
-          "l": 18.01,
-          "c": 18.09,
-          "v": 2222100
-        },
-        {
-          "d": "2026-11-06",
-          "o": 18.06,
-          "h": 18.45,
-          "l": 17.47,
-          "c": 17.55,
-          "v": 2021900
-        },
-        {
-          "d": "2026-11-09",
-          "o": 17.84,
-          "h": 18.58,
-          "l": 17.54,
-          "c": 18.42,
-          "v": 1637900
-        },
-        {
-          "d": "2026-11-10",
-          "o": 18.34,
-          "h": 19.14,
-          "l": 18.28,
-          "c": 18.96,
-          "v": 1447100
-        },
-        {
-          "d": "2026-11-11",
-          "o": 19.3,
-          "h": 19.57,
-          "l": 19.08,
-          "c": 19.24,
-          "v": 1650700
-        },
-        {
-          "d": "2026-11-12",
-          "o": 19.36,
-          "h": 19.55,
-          "l": 19.12,
-          "c": 19.27,
-          "v": 1165000
-        },
-        {
-          "d": "2026-11-13",
-          "o": 19.22,
-          "h": 19.47,
-          "l": 18.95,
-          "c": 19.25,
-          "v": 951100
-        },
-        {
-          "d": "2026-11-16",
-          "o": 18.86,
-          "h": 19.08,
-          "l": 18.64,
-          "c": 18.87,
-          "v": 1106800
-        },
-        {
-          "d": "2026-11-17",
-          "o": 19.16,
-          "h": 19.44,
-          "l": 18.72,
-          "c": 18.72,
-          "v": 1058900
-        },
-        {
-          "d": "2026-11-18",
-          "o": 18.83,
-          "h": 19.04,
-          "l": 18.39,
-          "c": 18.79,
-          "v": 1463800
-        },
-        {
-          "d": "2026-11-19",
-          "o": 18.9,
-          "h": 19.24,
-          "l": 17.86,
-          "c": 17.88,
-          "v": 1305200
-        },
-        {
-          "d": "2026-11-20",
-          "o": 17.64,
-          "h": 17.85,
-          "l": 17.35,
-          "c": 17.4,
-          "v": 1744800
-        },
-        {
-          "d": "2026-11-23",
-          "o": 17.64,
-          "h": 18.07,
-          "l": 17.36,
-          "c": 17.47,
-          "v": 1394500
-        },
-        {
-          "d": "2026-11-24",
-          "o": 17.59,
-          "h": 17.7,
-          "l": 17.04,
-          "c": 17.36,
-          "v": 865600
-        },
-        {
-          "d": "2026-11-25",
-          "o": 17.09,
-          "h": 17.58,
-          "l": 17.0,
-          "c": 17.53,
-          "v": 1731400
-        },
-        {
-          "d": "2026-11-27",
-          "o": 17.63,
-          "h": 17.87,
-          "l": 17.45,
-          "c": 17.54,
-          "v": 406300
-        },
-        {
-          "d": "2026-11-30",
-          "o": 17.6,
-          "h": 18.17,
-          "l": 17.49,
-          "c": 18.09,
-          "v": 1516200
-        },
-        {
-          "d": "2026-12-01",
-          "o": 18.46,
-          "h": 19.01,
-          "l": 18.32,
-          "c": 18.79,
-          "v": 1197300
-        },
-        {
-          "d": "2026-12-02",
-          "o": 19.02,
-          "h": 19.25,
-          "l": 18.58,
-          "c": 18.66,
-          "v": 1028000
-        },
-        {
-          "d": "2026-12-03",
-          "o": 18.4,
-          "h": 18.63,
-          "l": 18.2,
-          "c": 18.41,
-          "v": 684800
-        },
-        {
-          "d": "2026-12-04",
-          "o": 18.18,
-          "h": 18.31,
-          "l": 17.7,
-          "c": 17.81,
-          "v": 821200
-        },
-        {
-          "d": "2026-12-07",
-          "o": 15.45,
-          "h": 15.59,
-          "l": 11.43,
-          "c": 11.44,
-          "v": 14501500
-        },
-        {
-          "d": "2026-12-08",
-          "o": 12.58,
-          "h": 12.7,
-          "l": 11.09,
-          "c": 11.75,
-          "v": 10651500
-        }
-      ],
-      "governance": {
-        "score": 2,
-        "max_score": 5,
-        "label": "SOLID / WATCH",
-        "cash_conversion": 1.56,
-        "roe_pct": 11.1,
-        "share_chg_pct": 14.8,
-        "sbc_fcf_pct": null,
-        "insider_own_pct": 67.05,
-        "net_insider_buys": -7,
-        "overall_risk": 8,
-        "board_risk": 10,
-        "audit_risk": 8,
-        "comp_risk": 4,
-        "flags": [
-          "Share dilution (+14.8% YoY)",
-          "High ISS Governance Risk (8/10)"
-        ]
-      },
-      "options_chain": {
-        "expiry": "2027-01-15",
-        "dte": 37,
-        "call": {
-          "strike": 20.0,
-          "bid": 0.0,
-          "ask": 0.0,
-          "mid": 0.07,
-          "iv_pct": 50.0,
-          "oi": 0
-        },
-        "put": {
-          "strike": 17.5,
-          "bid": 0.0,
-          "ask": 0.0,
-          "mid": 4.94,
-          "iv_pct": 0.0,
-          "oi": 0
-        }
-      },
-      "signals": {
-        "value": {
-          "signal": "SELL",
-          "reason": "MoS -625.3% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "SELL",
@@ -117965,7 +117108,7 @@
           "ask": 0.0,
           "mid": 3.53,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 9
         },
         "put": {
           "strike": 57.0,
@@ -117973,7 +117116,7 @@
           "ask": 0.0,
           "mid": 0.73,
           "iv_pct": 6.3,
-          "oi": 0
+          "oi": 6
         }
       },
       "signals": {
@@ -117984,6 +117127,841 @@
         "technical": {
           "signal": "HOLD",
           "reason": "NEUTRAL TAPE \u2022 Above 200-SMA"
+        }
+      }
+    },
+    "BP": {
+      "ticker": "BP",
+      "name": "BP p.l.c.",
+      "currency": "USD",
+      "sector": "Energy",
+      "price": 44.62,
+      "chg_pct": 0.36,
+      "dividend": {
+        "is_payer": true,
+        "yield_pct": 4.66,
+        "annual_rate": 2.08,
+        "payout_ratio": 21.9,
+        "ex_div_date": "2026-11-13",
+        "days_to_ex_div": -26
+      },
+      "catalysts": {
+        "earnings_date": "2027-02-09",
+        "days_to_earnings": 62
+      },
+      "safety": {
+        "passed": true,
+        "issues": [],
+        "altman_z": null,
+        "altman_model": null,
+        "interest_coverage": 2.51,
+        "piotroski_f": 6,
+        "beneish_flag": false,
+        "sec_audit": {
+          "jurisdiction": "US (SEC EDGAR)",
+          "flag": false,
+          "status": "Clean (No NT or Item 4.01/4.02 flags in 60d)",
+          "recent_filings": []
+        }
+      },
+      "valuation": {
+        "model": "Mid-Cycle Normalized EV/EBIT",
+        "intrinsic_value": 46.68,
+        "net_cash_per_share": 0.0,
+        "margin_of_safety_pct": 4.4,
+        "moody_stability": "N/A (<2Y Statements)",
+        "buffett_score": 75,
+        "fisher_score": 100,
+        "greenblatt_score": 70,
+        "canslim_score": 100,
+        "canslim_c_pass": true,
+        "canslim_a_pass": true,
+        "q_eps_growth": 304.5,
+        "ann_eps_growth": 305.0,
+        "roe_pct": 13.4
+      },
+      "technicals": {
+        "sma50": 46.07,
+        "sma200": 43.91,
+        "rsi2": 77.5,
+        "rsi14": 48.9,
+        "atr14": 0.84,
+        "high_52w": 51.49,
+        "low_52w": 33.22,
+        "darvas_high": 46.04,
+        "darvas_low": 42.27,
+        "volume_poc": 44.26,
+        "wyckoff_signal": "DISTRIBUTION",
+        "wyckoff_vol_ratio": 0.58,
+        "track_a": "BUY PULLBACK",
+        "track_b": "LOCKED (SIDEWAYS REGIME)"
+      },
+      "ohlcv": [
+        {
+          "d": "2026-08-03",
+          "o": 43.97,
+          "h": 44.56,
+          "l": 43.71,
+          "c": 44.26,
+          "v": 10673900
+        },
+        {
+          "d": "2026-08-04",
+          "o": 43.22,
+          "h": 43.31,
+          "l": 42.19,
+          "c": 42.44,
+          "v": 13295400
+        },
+        {
+          "d": "2026-08-05",
+          "o": 42.85,
+          "h": 42.88,
+          "l": 41.16,
+          "c": 41.21,
+          "v": 9935700
+        },
+        {
+          "d": "2026-08-06",
+          "o": 41.94,
+          "h": 42.37,
+          "l": 41.48,
+          "c": 42.23,
+          "v": 6095800
+        },
+        {
+          "d": "2026-08-07",
+          "o": 41.79,
+          "h": 41.99,
+          "l": 41.53,
+          "c": 41.63,
+          "v": 4080400
+        },
+        {
+          "d": "2026-08-10",
+          "o": 41.94,
+          "h": 43.01,
+          "l": 41.88,
+          "c": 42.88,
+          "v": 8415600
+        },
+        {
+          "d": "2026-08-11",
+          "o": 42.93,
+          "h": 43.42,
+          "l": 42.87,
+          "c": 43.16,
+          "v": 4767300
+        },
+        {
+          "d": "2026-08-12",
+          "o": 42.51,
+          "h": 43.11,
+          "l": 42.45,
+          "c": 42.93,
+          "v": 5883900
+        },
+        {
+          "d": "2026-08-13",
+          "o": 42.46,
+          "h": 42.95,
+          "l": 42.25,
+          "c": 42.83,
+          "v": 6208700
+        },
+        {
+          "d": "2026-08-14",
+          "o": 42.52,
+          "h": 42.77,
+          "l": 42.27,
+          "c": 42.53,
+          "v": 6482100
+        },
+        {
+          "d": "2026-08-17",
+          "o": 42.46,
+          "h": 42.97,
+          "l": 42.26,
+          "c": 42.85,
+          "v": 8913100
+        },
+        {
+          "d": "2026-08-18",
+          "o": 43.46,
+          "h": 43.6,
+          "l": 43.17,
+          "c": 43.41,
+          "v": 9672200
+        },
+        {
+          "d": "2026-08-19",
+          "o": 43.78,
+          "h": 44.23,
+          "l": 43.62,
+          "c": 43.73,
+          "v": 9399300
+        },
+        {
+          "d": "2026-08-20",
+          "o": 44.85,
+          "h": 45.44,
+          "l": 44.74,
+          "c": 45.14,
+          "v": 10746500
+        },
+        {
+          "d": "2026-08-21",
+          "o": 45.21,
+          "h": 45.43,
+          "l": 44.68,
+          "c": 44.76,
+          "v": 8914600
+        },
+        {
+          "d": "2026-08-24",
+          "o": 44.12,
+          "h": 44.38,
+          "l": 43.55,
+          "c": 43.74,
+          "v": 7543500
+        },
+        {
+          "d": "2026-08-25",
+          "o": 43.46,
+          "h": 43.55,
+          "l": 42.8,
+          "c": 42.86,
+          "v": 7145200
+        },
+        {
+          "d": "2026-08-26",
+          "o": 42.21,
+          "h": 43.03,
+          "l": 42.18,
+          "c": 42.5,
+          "v": 11526000
+        },
+        {
+          "d": "2026-08-27",
+          "o": 42.54,
+          "h": 42.64,
+          "l": 41.87,
+          "c": 42.34,
+          "v": 11738500
+        },
+        {
+          "d": "2026-08-28",
+          "o": 42.01,
+          "h": 42.16,
+          "l": 41.72,
+          "c": 42.15,
+          "v": 12326100
+        },
+        {
+          "d": "2026-08-31",
+          "o": 42.89,
+          "h": 43.35,
+          "l": 42.41,
+          "c": 42.87,
+          "v": 13474300
+        },
+        {
+          "d": "2026-09-01",
+          "o": 43.81,
+          "h": 44.55,
+          "l": 43.59,
+          "c": 44.47,
+          "v": 16492200
+        },
+        {
+          "d": "2026-09-02",
+          "o": 43.61,
+          "h": 44.22,
+          "l": 43.53,
+          "c": 43.93,
+          "v": 7760700
+        },
+        {
+          "d": "2026-09-03",
+          "o": 43.91,
+          "h": 44.05,
+          "l": 43.56,
+          "c": 43.58,
+          "v": 5811000
+        },
+        {
+          "d": "2026-09-04",
+          "o": 43.76,
+          "h": 44.01,
+          "l": 42.94,
+          "c": 43.81,
+          "v": 7058100
+        },
+        {
+          "d": "2026-09-08",
+          "o": 44.86,
+          "h": 45.4,
+          "l": 44.5,
+          "c": 44.88,
+          "v": 6118600
+        },
+        {
+          "d": "2026-09-09",
+          "o": 45.8,
+          "h": 45.89,
+          "l": 44.91,
+          "c": 45.68,
+          "v": 11937800
+        },
+        {
+          "d": "2026-09-10",
+          "o": 46.13,
+          "h": 46.3,
+          "l": 45.46,
+          "c": 46.08,
+          "v": 7769700
+        },
+        {
+          "d": "2026-09-11",
+          "o": 46.02,
+          "h": 46.38,
+          "l": 45.75,
+          "c": 46.1,
+          "v": 5631500
+        },
+        {
+          "d": "2026-09-14",
+          "o": 46.64,
+          "h": 46.8,
+          "l": 45.66,
+          "c": 45.93,
+          "v": 11568400
+        },
+        {
+          "d": "2026-09-15",
+          "o": 45.96,
+          "h": 47.04,
+          "l": 45.85,
+          "c": 46.96,
+          "v": 12366800
+        },
+        {
+          "d": "2026-09-16",
+          "o": 46.72,
+          "h": 46.79,
+          "l": 45.24,
+          "c": 45.38,
+          "v": 9325500
+        },
+        {
+          "d": "2026-09-17",
+          "o": 45.06,
+          "h": 45.73,
+          "l": 45.01,
+          "c": 45.42,
+          "v": 7693200
+        },
+        {
+          "d": "2026-09-18",
+          "o": 44.7,
+          "h": 45.07,
+          "l": 44.54,
+          "c": 44.58,
+          "v": 11218000
+        },
+        {
+          "d": "2026-09-21",
+          "o": 44.71,
+          "h": 44.71,
+          "l": 43.12,
+          "c": 43.16,
+          "v": 16542600
+        },
+        {
+          "d": "2026-09-22",
+          "o": 42.71,
+          "h": 43.6,
+          "l": 42.47,
+          "c": 43.1,
+          "v": 8741800
+        },
+        {
+          "d": "2026-09-23",
+          "o": 43.82,
+          "h": 44.57,
+          "l": 43.63,
+          "c": 44.49,
+          "v": 8702200
+        },
+        {
+          "d": "2026-09-24",
+          "o": 45.0,
+          "h": 45.55,
+          "l": 44.09,
+          "c": 44.41,
+          "v": 13053500
+        },
+        {
+          "d": "2026-09-25",
+          "o": 44.01,
+          "h": 44.47,
+          "l": 43.81,
+          "c": 44.15,
+          "v": 7827000
+        },
+        {
+          "d": "2026-09-28",
+          "o": 44.8,
+          "h": 45.15,
+          "l": 44.37,
+          "c": 44.43,
+          "v": 7516600
+        },
+        {
+          "d": "2026-09-29",
+          "o": 43.36,
+          "h": 44.04,
+          "l": 43.35,
+          "c": 43.52,
+          "v": 5155400
+        },
+        {
+          "d": "2026-09-30",
+          "o": 43.5,
+          "h": 44.42,
+          "l": 43.44,
+          "c": 43.99,
+          "v": 7325300
+        },
+        {
+          "d": "2026-10-01",
+          "o": 43.57,
+          "h": 44.59,
+          "l": 43.56,
+          "c": 44.5,
+          "v": 11632700
+        },
+        {
+          "d": "2026-10-02",
+          "o": 44.05,
+          "h": 44.89,
+          "l": 44.01,
+          "c": 44.79,
+          "v": 7559300
+        },
+        {
+          "d": "2026-10-05",
+          "o": 44.52,
+          "h": 45.02,
+          "l": 44.09,
+          "c": 44.62,
+          "v": 8784200
+        },
+        {
+          "d": "2026-10-06",
+          "o": 44.25,
+          "h": 45.21,
+          "l": 44.12,
+          "c": 45.01,
+          "v": 13156700
+        },
+        {
+          "d": "2026-10-07",
+          "o": 45.13,
+          "h": 45.56,
+          "l": 44.45,
+          "c": 44.51,
+          "v": 6336600
+        },
+        {
+          "d": "2026-10-08",
+          "o": 46.04,
+          "h": 46.56,
+          "l": 45.92,
+          "c": 46.36,
+          "v": 9563400
+        },
+        {
+          "d": "2026-10-09",
+          "o": 46.31,
+          "h": 46.82,
+          "l": 46.08,
+          "c": 46.25,
+          "v": 8422500
+        },
+        {
+          "d": "2026-10-12",
+          "o": 46.91,
+          "h": 47.26,
+          "l": 46.66,
+          "c": 46.73,
+          "v": 7058000
+        },
+        {
+          "d": "2026-10-13",
+          "o": 47.99,
+          "h": 48.74,
+          "l": 47.81,
+          "c": 48.53,
+          "v": 12207400
+        },
+        {
+          "d": "2026-10-14",
+          "o": 48.51,
+          "h": 48.98,
+          "l": 48.46,
+          "c": 48.81,
+          "v": 9883500
+        },
+        {
+          "d": "2026-10-15",
+          "o": 49.21,
+          "h": 49.24,
+          "l": 48.27,
+          "c": 48.44,
+          "v": 7853300
+        },
+        {
+          "d": "2026-10-16",
+          "o": 49.35,
+          "h": 50.27,
+          "l": 49.2,
+          "c": 50.21,
+          "v": 11456200
+        },
+        {
+          "d": "2026-10-19",
+          "o": 49.45,
+          "h": 50.03,
+          "l": 49.24,
+          "c": 49.44,
+          "v": 7184500
+        },
+        {
+          "d": "2026-10-20",
+          "o": 49.9,
+          "h": 49.99,
+          "l": 48.5,
+          "c": 49.39,
+          "v": 11299000
+        },
+        {
+          "d": "2026-10-21",
+          "o": 49.73,
+          "h": 50.13,
+          "l": 49.48,
+          "c": 49.85,
+          "v": 10980500
+        },
+        {
+          "d": "2026-10-22",
+          "o": 50.29,
+          "h": 50.42,
+          "l": 49.2,
+          "c": 50.05,
+          "v": 7578400
+        },
+        {
+          "d": "2026-10-23",
+          "o": 50.62,
+          "h": 51.49,
+          "l": 50.55,
+          "c": 51.32,
+          "v": 9155000
+        },
+        {
+          "d": "2026-10-26",
+          "o": 50.42,
+          "h": 51.27,
+          "l": 50.41,
+          "c": 50.53,
+          "v": 7831100
+        },
+        {
+          "d": "2026-10-27",
+          "o": 50.09,
+          "h": 50.53,
+          "l": 48.89,
+          "c": 48.93,
+          "v": 7069700
+        },
+        {
+          "d": "2026-10-28",
+          "o": 49.26,
+          "h": 50.48,
+          "l": 49.09,
+          "c": 49.79,
+          "v": 12403800
+        },
+        {
+          "d": "2026-10-29",
+          "o": 50.47,
+          "h": 50.7,
+          "l": 49.87,
+          "c": 50.35,
+          "v": 7296600
+        },
+        {
+          "d": "2026-10-30",
+          "o": 49.76,
+          "h": 50.83,
+          "l": 49.74,
+          "c": 50.39,
+          "v": 9866100
+        },
+        {
+          "d": "2026-11-02",
+          "o": 49.38,
+          "h": 49.5,
+          "l": 47.74,
+          "c": 47.88,
+          "v": 8716300
+        },
+        {
+          "d": "2026-11-03",
+          "o": 47.53,
+          "h": 47.81,
+          "l": 47.31,
+          "c": 47.59,
+          "v": 6776000
+        },
+        {
+          "d": "2026-11-04",
+          "o": 47.39,
+          "h": 47.39,
+          "l": 45.26,
+          "c": 45.61,
+          "v": 12384300
+        },
+        {
+          "d": "2026-11-05",
+          "o": 46.01,
+          "h": 46.43,
+          "l": 44.67,
+          "c": 44.7,
+          "v": 9600000
+        },
+        {
+          "d": "2026-11-06",
+          "o": 44.26,
+          "h": 44.9,
+          "l": 44.07,
+          "c": 44.53,
+          "v": 7021200
+        },
+        {
+          "d": "2026-11-09",
+          "o": 44.47,
+          "h": 44.91,
+          "l": 44.02,
+          "c": 44.59,
+          "v": 8204600
+        },
+        {
+          "d": "2026-11-10",
+          "o": 43.77,
+          "h": 44.65,
+          "l": 43.38,
+          "c": 44.58,
+          "v": 7451100
+        },
+        {
+          "d": "2026-11-11",
+          "o": 45.24,
+          "h": 45.3,
+          "l": 44.85,
+          "c": 45.26,
+          "v": 5223400
+        },
+        {
+          "d": "2026-11-12",
+          "o": 45.31,
+          "h": 46.04,
+          "l": 45.08,
+          "c": 45.82,
+          "v": 5992100
+        },
+        {
+          "d": "2026-11-13",
+          "o": 45.55,
+          "h": 45.75,
+          "l": 45.24,
+          "c": 45.7,
+          "v": 5217700
+        },
+        {
+          "d": "2026-11-16",
+          "o": 45.32,
+          "h": 45.34,
+          "l": 44.87,
+          "c": 44.92,
+          "v": 3883400
+        },
+        {
+          "d": "2026-11-17",
+          "o": 45.25,
+          "h": 45.49,
+          "l": 44.68,
+          "c": 44.85,
+          "v": 3857900
+        },
+        {
+          "d": "2026-11-18",
+          "o": 44.59,
+          "h": 44.7,
+          "l": 43.08,
+          "c": 43.25,
+          "v": 12518100
+        },
+        {
+          "d": "2026-11-19",
+          "o": 43.83,
+          "h": 44.08,
+          "l": 43.02,
+          "c": 43.21,
+          "v": 11866100
+        },
+        {
+          "d": "2026-11-20",
+          "o": 43.19,
+          "h": 43.43,
+          "l": 42.6,
+          "c": 42.75,
+          "v": 12147300
+        },
+        {
+          "d": "2026-11-23",
+          "o": 42.92,
+          "h": 42.99,
+          "l": 42.27,
+          "c": 42.43,
+          "v": 6607900
+        },
+        {
+          "d": "2026-11-24",
+          "o": 42.75,
+          "h": 43.26,
+          "l": 42.48,
+          "c": 42.77,
+          "v": 6284500
+        },
+        {
+          "d": "2026-11-25",
+          "o": 42.9,
+          "h": 43.32,
+          "l": 42.6,
+          "c": 43.0,
+          "v": 6618200
+        },
+        {
+          "d": "2026-11-27",
+          "o": 43.48,
+          "h": 43.53,
+          "l": 43.09,
+          "c": 43.25,
+          "v": 3867500
+        },
+        {
+          "d": "2026-11-30",
+          "o": 43.7,
+          "h": 43.88,
+          "l": 43.57,
+          "c": 43.58,
+          "v": 6346300
+        },
+        {
+          "d": "2026-12-01",
+          "o": 44.43,
+          "h": 44.82,
+          "l": 44.25,
+          "c": 44.41,
+          "v": 6378600
+        },
+        {
+          "d": "2026-12-02",
+          "o": 44.86,
+          "h": 45.39,
+          "l": 44.8,
+          "c": 44.96,
+          "v": 4571100
+        },
+        {
+          "d": "2026-12-03",
+          "o": 44.34,
+          "h": 44.74,
+          "l": 44.06,
+          "c": 44.08,
+          "v": 3802100
+        },
+        {
+          "d": "2026-12-04",
+          "o": 44.41,
+          "h": 44.47,
+          "l": 44.02,
+          "c": 44.23,
+          "v": 5585900
+        },
+        {
+          "d": "2026-12-07",
+          "o": 44.61,
+          "h": 44.84,
+          "l": 44.37,
+          "c": 44.46,
+          "v": 4488700
+        },
+        {
+          "d": "2026-12-08",
+          "o": 44.54,
+          "h": 44.71,
+          "l": 44.15,
+          "c": 44.62,
+          "v": 5543300
+        }
+      ],
+      "governance": {
+        "score": 3,
+        "max_score": 5,
+        "label": "SOLID / WATCH",
+        "cash_conversion": 445.33,
+        "roe_pct": 13.4,
+        "share_chg_pct": -2.99,
+        "sbc_fcf_pct": 9.6,
+        "insider_own_pct": 0.01,
+        "net_insider_buys": 0,
+        "overall_risk": null,
+        "board_risk": null,
+        "audit_risk": null,
+        "comp_risk": null,
+        "flags": []
+      },
+      "options_chain": {
+        "expiry": "2027-01-22",
+        "dte": 44,
+        "call": {
+          "strike": 47.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.9,
+          "iv_pct": 3.1,
+          "oi": 1
+        },
+        "put": {
+          "strike": 43.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.19,
+          "iv_pct": 3.1,
+          "oi": 1
+        }
+      },
+      "signals": {
+        "value": {
+          "signal": "HOLD",
+          "reason": "MoS +4.4% \u2022 F-Score 6/9"
+        },
+        "technical": {
+          "signal": "SELL",
+          "reason": "DISTRIBUTION \u2022 Above 200-SMA"
         }
       }
     },
@@ -118810,7 +118788,7 @@
           "ask": 0.0,
           "mid": 6.7,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 88
         },
         "put": {
           "strike": 560.0,
@@ -118818,7 +118796,7 @@
           "ask": 0.0,
           "mid": 7.0,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 6
         }
       },
       "signals": {
@@ -118876,9 +118854,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 24.99,
+        "intrinsic_value": 25.02,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -16.1,
+        "margin_of_safety_pct": -15.9,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 71,
@@ -119655,21 +119633,21 @@
           "ask": 0.0,
           "mid": 0.7,
           "iv_pct": 6.3,
-          "oi": 0
+          "oi": 4
         },
         "put": {
           "strike": 28.0,
-          "bid": 1.23,
-          "ask": 1.69,
-          "mid": 1.46,
-          "iv_pct": 54.1,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.42,
+          "iv_pct": 3.1,
+          "oi": 2
         }
       },
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -16.1% \u2022 F-Score 6/9 \u2022 Safety Flag"
+          "reason": "MoS -15.9% \u2022 F-Score 6/9 \u2022 Safety Flag"
         },
         "technical": {
           "signal": "HOLD",
@@ -120499,14 +120477,14 @@
           "ask": 0.0,
           "mid": 1.19,
           "iv_pct": 1.6,
-          "oi": 0
+          "oi": 5
         },
         "put": {
           "strike": 13.0,
-          "bid": 0.9,
-          "ask": 1.15,
-          "mid": 1.02,
-          "iv_pct": 62.9,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.04,
+          "iv_pct": 1.6,
           "oi": 1
         }
       },
@@ -122158,18 +122136,18 @@
         "dte": 44,
         "call": {
           "strike": 180.0,
-          "bid": 10.9,
-          "ask": 17.9,
-          "mid": 14.4,
-          "iv_pct": 60.6,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.2,
+          "iv_pct": 0.8,
           "oi": 1
         },
         "put": {
           "strike": 125.0,
-          "bid": 0.2,
-          "ask": 1.8,
-          "mid": 1.0,
-          "iv_pct": 67.0,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.65,
+          "iv_pct": 25.0,
           "oi": 1
         }
       },
@@ -123001,18 +122979,18 @@
         "dte": 44,
         "call": {
           "strike": 26.0,
-          "bid": 1.31,
-          "ask": 2.12,
-          "mid": 1.72,
-          "iv_pct": 36.6,
-          "oi": 2
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.02,
+          "iv_pct": 0.0,
+          "oi": 28
         },
         "put": {
           "strike": 26.0,
-          "bid": 0.44,
-          "ask": 1.4,
-          "mid": 0.92,
-          "iv_pct": 53.3,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.96,
+          "iv_pct": 3.1,
           "oi": 1
         }
       },
@@ -123063,9 +123041,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 27.91,
+        "intrinsic_value": 27.93,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -69.5,
+        "margin_of_safety_pct": -69.4,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -123835,7 +123813,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -69.5% \u2022 F-Score 7/9"
+          "reason": "MoS -69.4% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -124662,18 +124640,18 @@
         "dte": 44,
         "call": {
           "strike": 230.0,
-          "bid": 28.8,
-          "ask": 31.5,
-          "mid": 30.15,
-          "iv_pct": 93.1,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 30.03,
+          "iv_pct": 0.0,
+          "oi": 2
         },
         "put": {
           "strike": 225.0,
-          "bid": 23.7,
-          "ask": 27.9,
-          "mid": 25.8,
-          "iv_pct": 89.6,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 19.15,
+          "iv_pct": 1.6,
           "oi": 2
         }
       },
@@ -126322,18 +126300,18 @@
         "dte": 37,
         "call": {
           "strike": 35.0,
-          "bid": 0.7,
-          "ask": 1.1,
-          "mid": 0.9,
-          "iv_pct": 35.2,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.85,
+          "iv_pct": 3.1,
           "oi": 498
         },
         "put": {
           "strike": 33.0,
-          "bid": 0.8,
-          "ask": 1.5,
-          "mid": 1.15,
-          "iv_pct": 45.2,
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.97,
+          "iv_pct": 3.1,
           "oi": 3392
         }
       },
@@ -127164,19 +127142,19 @@
         "dte": 44,
         "call": {
           "strike": 90.0,
-          "bid": 11.1,
-          "ask": 15.4,
-          "mid": 13.25,
-          "iv_pct": 101.8,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 13.0,
+          "iv_pct": 0.0,
+          "oi": 14
         },
         "put": {
           "strike": 90.0,
-          "bid": 11.1,
-          "ask": 11.9,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 11.5,
-          "iv_pct": 94.5,
-          "oi": 10
+          "iv_pct": 0.8,
+          "oi": 69
         }
       },
       "signals": {
