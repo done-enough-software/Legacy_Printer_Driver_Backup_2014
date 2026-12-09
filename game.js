@@ -909,11 +909,27 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const nowSec = Math.floor(Date.now() / 1000);
     const fromSec = nowSec - (300 * 86400);
 
-    const yhPromise = isCaTicker
-      ? fetch(["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(["https:", "", "query1" + ".finance" + ".yahoo.com", "v8", "finance", "chart", raw].join("/") + "?range=1y&interval=1d"))
-          .then(r => r.ok ? r.json() : null)
-          .catch(() => null)
-      : Promise.resolve(null);
+    const yhTarget = ["https:", "", "query1" + ".finance" + ".yahoo.com", "v8", "finance", "chart", `${encodeURIComponent(raw)}?range=1y&interval=1d`].join("/");
+  const yhPromise = isCaTicker
+    ? (async () => {
+        const proxies = [
+          ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(yhTarget),
+          ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(yhTarget),
+          ["https:", "", "api" + ".codetabs.com", "v1", "proxy?quest="].join("/") + encodeURIComponent(yhTarget)
+        ];
+        for (const u of proxies) {
+          try {
+            const r = await fetch(u);
+            if (r.ok) {
+              const j = await r.json();
+              if (j?.chart?.result?.[0]?.meta?.regularMarketPrice) return j;
+            }
+          } catch {}
+        }
+        return null;
+      })()
+    : Promise.resolve(null);
+
 
     const [qRes, mRes, pRes, cRes, yhJson] = await Promise.all([
       fetch(`${base}/quote?symbol=${sym}&token=${fk}`).catch(() => null),
