@@ -833,7 +833,7 @@ def analyze_ticker(ticker: str, regime: str):
     ohlcv_90d = [
         {"d": idx.strftime("%Y-%m-%d"), "o": round(float(r["Open"]), 2), "h": round(float(r["High"]), 2),
          "l": round(float(r["Low"]), 2), "c": round(float(r["Close"]), 2), "v": int(r["Volume"])}
-        for idx, r in hist.tail(90).iterrows()
+        for idx, r in hist.tail(252).iterrows()
     ]
 
     # --- 5-Pillar Management & Board Stewardship ---
