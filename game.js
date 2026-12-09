@@ -795,9 +795,11 @@ function selectStock(s) {
 function renderChart(s) {
   const ctx = document.getElementById("priceChart").getContext("2d");
   if (priceChart) priceChart.destroy();
-  const labels = s.ohlcv.map(b => b.d);
-  const closes = s.ohlcv.map(b => b.c);
-  const pocLine = s.ohlcv.map(() => s.technicals.volume_poc);
+  const bars90 = (s.ohlcv || []).slice(-90);
+  const labels = bars90.map(b => b.d);
+  const closes = bars90.map(b => b.c);
+  const pocLine = bars90.map(() => s.technicals.volume_poc);
+
 
   priceChart = new Chart(ctx, {
     type: "line",
@@ -1670,34 +1672,36 @@ async function fetchYahooChartSeries(ticker, range, interval) {
   const target = ["https:", "", host, "v8", "finance", "chart", `${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`].join("/");
   const proxies = [
     ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(target),
-    ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(target),
-    ["https:", "", "api" + ".codetabs.com", "v1", "proxy?quest="].join("/") + encodeURIComponent(target)
+    ["https:", "", "api.allorigins.win", "get?url="].join("/") + encodeURIComponent(target),
+    ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(target)
   ];
-  for (const u of proxies) {
-    try {
-      const r = await fetch(u);
-      if (!r.ok) continue;
-      const j = await r.json();
+  try {
+    const pts = await Promise.any(proxies.map(async (u) => {
+      const r = await fetch(u, { signal: AbortSignal.timeout(4000) });
+      if (!r.ok) throw new Error("bad status");
+      let j = await r.json();
+      if (j && typeof j.contents === "string") j = JSON.parse(j.contents);
       const res = j?.chart?.result?.[0];
       const ts = res?.timestamp || [];
       const closes = res?.indicators?.quote?.[0]?.close || [];
-      const pts = [];
+      const parsed = [];
       for (let i = 0; i < ts.length; i++) {
         if (closes[i] != null && !Number.isNaN(closes[i])) {
           const dt = new Date(ts[i] * 1000);
           const lbl = interval === "5m"
             ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
             : dt.toISOString().slice(0, 10);
-          pts.push({ d: lbl, c: +Number(closes[i]).toFixed(2) });
+          parsed.push({ d: lbl, c: +Number(closes[i]).toFixed(2) });
         }
       }
-      if (pts.length >= 2) {
-        maHistoryCache[cacheKey] = pts;
-        return pts;
-      }
-    } catch {}
+      if (parsed.length < 2) throw new Error("no bars");
+      return parsed;
+    }));
+    maHistoryCache[cacheKey] = pts;
+    return pts;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 function calcSMAArray(values, period) {
@@ -1722,6 +1726,71 @@ function calcEMAArray(values, period) {
     out[i] = +ema.toFixed(2);
   }
   return out;
+}
+
+function drawMACanvas(s, reqRange, dailyPts, intraPts) {
+  const fullCloses = dailyPts.map(p => p.c);
+  const fullSma10 = calcSMAArray(fullCloses, 10);
+  const fullEma21 = calcEMAArray(fullCloses, 21);
+  const fullSma50 = calcSMAArray(fullCloses, 50);
+  const fullSma150 = calcSMAArray(fullCloses, 150);
+  const fullSma200 = calcSMAArray(fullCloses, 200);
+
+  let labels = [], priceData = [], s10 = [], e21 = [], s50 = [], s150 = [], s200 = [];
+  if (reqRange === "1D") {
+    const pts = (intraPts && intraPts.length >= 2) ? intraPts : dailyPts.slice(-2);
+    labels = pts.map(p => p.d);
+    priceData = pts.map(p => p.c);
+    const lastIdx = fullCloses.length - 1;
+    s10 = pts.map(() => fullSma10[lastIdx]);
+    e21 = pts.map(() => fullEma21[lastIdx]);
+    s50 = pts.map(() => fullSma50[lastIdx]);
+    s150 = pts.map(() => fullSma150[lastIdx]);
+    s200 = pts.map(() => fullSma200[lastIdx]);
+  } else {
+    const sliceMap = { "1W": 5, "1M": 21, "1Y": 252, "5Y": 1260 };
+    const n = sliceMap[reqRange] || 252;
+    const start = Math.max(0, dailyPts.length - n);
+    labels = dailyPts.slice(start).map(p => p.d);
+    priceData = fullCloses.slice(start);
+    s10 = fullSma10.slice(start);
+    e21 = fullEma21.slice(start);
+    s50 = fullSma50.slice(start);
+    s150 = fullSma150.slice(start);
+    s200 = fullSma200.slice(start);
+  }
+
+  const canvas = document.getElementById("maTrendCanvas");
+  if (!canvas) return;
+  if (maTrendChart) maTrendChart.destroy();
+
+  maTrendChart = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: `Price (${s.currency})`, data: priceData, borderColor: "#ffffff", borderWidth: 2.2, pointRadius: 0, tension: 0.1 },
+        { label: "10-Day SMA", data: s10, borderColor: "#38bdf8", borderWidth: 1.5, pointRadius: 0, tension: 0.1 },
+        { label: "21-Day EMA", data: e21, borderColor: "#10b981", borderWidth: 1.5, pointRadius: 0, tension: 0.1 },
+        { label: "50-Day SMA", data: s50, borderColor: "#f59e0b", borderWidth: 1.6, pointRadius: 0, tension: 0.1 },
+        { label: "150-Day SMA", data: s150, borderColor: "#a855f7", borderWidth: 1.6, pointRadius: 0, tension: 0.1 },
+        { label: "200-Day SMA", data: s200, borderColor: "#ef4444", borderWidth: 1.8, pointRadius: 0, tension: 0.1 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: "#e2e8f0", font: { size: 11 }, usePointStyle: true, boxWidth: 8 } }
+      },
+      scales: {
+        x: { ticks: { color: "#64748b", maxTicksLimit: 8 }, grid: { color: "#1e293b" } },
+        y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+      }
+    }
+  });
 }
 
 async function renderMultiTimeframeMAChart(s, rangeOverride) {
@@ -1750,7 +1819,7 @@ async function renderMultiTimeframeMAChart(s, rangeOverride) {
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
         <div class="font-bold text-white text-sm">${s.ticker} Multi-Timeframe Price & Moving Averages</div>
-        <div id="maChartStatus" class="text-[11px] text-slate-400">Loading ${maActiveRange} bars & 10/21/50/150/200 MAs...</div>
+        <div id="maChartStatus" class="text-[11px] text-slate-400">${maActiveRange} View • Click any legend pill below to toggle lines</div>
       </div>
       <div class="flex items-center gap-1.5">${btnsHtml}</div>
     </div>
@@ -1759,79 +1828,28 @@ async function renderMultiTimeframeMAChart(s, rangeOverride) {
 
   const reqTicker = s.ticker;
   const reqRange = maActiveRange;
-  let dailyPts = await fetchYahooChartSeries(reqTicker, "6y", "1d");
-  if (!dailyPts && Array.isArray(s.ohlcv) && s.ohlcv.length) {
-    dailyPts = s.ohlcv.map(b => ({ d: b.d, c: Number(b.c) }));
-  }
-  if (!dailyPts || !dailyPts.length || !selectedStock || selectedStock.ticker !== reqTicker || maActiveRange !== reqRange) return;
+  const localPts = Array.isArray(s.ohlcv) ? s.ohlcv.map(b => ({ d: b.d, c: Number(b.c) })) : [];
 
-  const fullCloses = dailyPts.map(p => p.c);
-  const fullSma10 = calcSMAArray(fullCloses, 10);
-  const fullEma21 = calcEMAArray(fullCloses, 21);
-  const fullSma50 = calcSMAArray(fullCloses, 50);
-  const fullSma150 = calcSMAArray(fullCloses, 150);
-  const fullSma200 = calcSMAArray(fullCloses, 200);
-
-  let labels = [], priceData = [], s10 = [], e21 = [], s50 = [], s150 = [], s200 = [];
-
-  if (reqRange === "1D") {
-    const intra = await fetchYahooChartSeries(reqTicker, "1d", "5m");
-    if (!selectedStock || selectedStock.ticker !== reqTicker || maActiveRange !== reqRange) return;
-    const pts = (intra && intra.length >= 2) ? intra : dailyPts.slice(-2);
-    labels = pts.map(p => p.d);
-    priceData = pts.map(p => p.c);
-    const lastIdx = fullCloses.length - 1;
-    s10 = pts.map(() => fullSma10[lastIdx]);
-    e21 = pts.map(() => fullEma21[lastIdx]);
-    s50 = pts.map(() => fullSma50[lastIdx]);
-    s150 = pts.map(() => fullSma150[lastIdx]);
-    s200 = pts.map(() => fullSma200[lastIdx]);
-  } else {
-    const sliceMap = { "1W": 5, "1M": 21, "1Y": 252, "5Y": 1260 };
-    const n = sliceMap[reqRange] || 252;
-    const start = Math.max(0, dailyPts.length - n);
-    labels = dailyPts.slice(start).map(p => p.d);
-    priceData = fullCloses.slice(start);
-    s10 = fullSma10.slice(start);
-    e21 = fullEma21.slice(start);
-    s50 = fullSma50.slice(start);
-    s150 = fullSma150.slice(start);
-    s200 = fullSma200.slice(start);
+  // 1. Instant 0ms render from local data.json bars
+  if (localPts.length >= 2) {
+    drawMACanvas(s, reqRange, maHistoryCache[`${reqTicker}_6y_1d`] || localPts, maHistoryCache[`${reqTicker}_1d_5m`] || null);
   }
 
-  const stEl = document.getElementById("maChartStatus");
-  if (stEl) stEl.textContent = `${reqRange} View • Click any legend pill below to toggle lines`;
+  // 2. Background parallel fetch (max 4s) for 6Y daily history and/or 1D intraday bars
+  const need6y = !maHistoryCache[`${reqTicker}_6y_1d`];
+  const need1d = reqRange === "1D" && !maHistoryCache[`${reqTicker}_1d_5m`];
+  if (!need6y && !need1d) return;
 
-  const canvas = document.getElementById("maTrendCanvas");
-  if (!canvas) return;
-  if (maTrendChart) maTrendChart.destroy();
+  const [daily6y, intra1d] = await Promise.all([
+    need6y ? fetchYahooChartSeries(reqTicker, "6y", "1d") : Promise.resolve(maHistoryCache[`${reqTicker}_6y_1d`]),
+    need1d ? fetchYahooChartSeries(reqTicker, "1d", "5m") : Promise.resolve(maHistoryCache[`${reqTicker}_1d_5m`] || null)
+  ]);
 
-  maTrendChart = new Chart(canvas.getContext("2d"), {
-    type: "line",
-    data: {
-      labels,
-      datasets: [
-        { label: `Price (${s.currency})`, data: priceData, borderColor: "#ffffff", borderWidth: 2.2, pointRadius: 0, tension: 0.1 },
-        { label: "10-Day SMA", data: s10, borderColor: "#38bdf8", borderWidth: 1.5, pointRadius: 0, tension: 0.1 },
-        { label: "21-Day EMA", data: e21, borderColor: "#10b981", borderWidth: 1.5, pointRadius: 0, tension: 0.1 },
-        { label: "50-Day SMA", data: s50, borderColor: "#f59e0b", borderWidth: 1.6, pointRadius: 0, tension: 0.1 },
-        { label: "150-Day SMA", data: s150, borderColor: "#a855f7", borderWidth: 1.6, pointRadius: 0, tension: 0.1 },
-        { label: "200-Day SMA", data: s200, borderColor: "#ef4444", borderWidth: 1.8, pointRadius: 0, tension: 0.1 }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: "index", intersect: false },
-      plugins: {
-        legend: { labels: { color: "#e2e8f0", font: { size: 11 }, usePointStyle: true, boxWidth: 8 } }
-      },
-      scales: {
-        x: { ticks: { color: "#64748b", maxTicksLimit: 8 }, grid: { color: "#1e293b" } },
-        y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
-      }
-    }
-  });
+  if (!selectedStock || selectedStock.ticker !== reqTicker || maActiveRange !== reqRange) return;
+  const bestDaily = (daily6y && daily6y.length >= 2) ? daily6y : localPts;
+  if (bestDaily.length >= 2) {
+    drawMACanvas(s, reqRange, bestDaily, intra1d);
+  }
 }
 
 
