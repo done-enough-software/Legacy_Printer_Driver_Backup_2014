@@ -242,7 +242,7 @@ def build_macro_radar():
         "moody_cycle": moody_cycle,
         "spx": round(spx_last, 2),
         "spx_200sma": round(spx_200, 2),
-        "tsx": round(safe_float(tsx.iloc[-1] if len(tsx) > 0 else yf.Ticker("^GSPTSE").history(period="5d")["Close"].iloc[-1]), 2),
+        "tsx": round(safe_float(tsx.iloc[-1], 0.0) if len(tsx) > 0 else 0.0, 2),
         "vix": round(vix_last, 2),
         "fear_greed": {
             "score": fg_score,
@@ -1963,8 +1963,8 @@ def main():
         # --- 1924 Wyckoff / Wolf 10 Cardinal Principles Gate for Top 6 ---
         tech = item.get("technicals") or {}
         cat = item.get("catalysts") or {}
-        sma200 = safe_float(tech.get("sma200"))
-        atr14 = safe_float(tech.get("atr14"))
+        sma200 = safe_float(tech.get("sma200"), 0.0)
+        atr14 = safe_float(tech.get("atr14"), 0.0)
         rsi2 = safe_float(tech.get("rsi2"), 50.0)
         rsi14 = safe_float(tech.get("rsi14"), 50.0)
         wyck = str(tech.get("wyckoff_signal") or "")
