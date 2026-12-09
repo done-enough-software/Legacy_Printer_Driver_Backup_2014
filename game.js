@@ -968,7 +968,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           });
         }
       }
-      const prevClose = m.chartPreviousClose || m.previousClose || (validBars.length > 1 ? validBars[validBars.length - 2].c : m.regularMarketPrice);
+      const prevClose = m.regularMarketPreviousClose || m.previousClose || (validBars.length > 1 ? validBars[validBars.length - 2].c : m.regularMarketPrice);
       q = { c: m.regularMarketPrice, pc: prevClose };
       if (!prof?.name) prof = { name: m.longName || m.shortName || raw, finnhubIndustry: isCaTicker ? "Canadian Equities" : "Global Equities", currency: m.currency || (isCaTicker ? "CAD" : "USD") };
       if (validBars.length > 5) {
