@@ -102,7 +102,11 @@ async function init() {
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
     const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v2") || "{}");
-    Object.entries(savedAdhoc).forEach(([k, v]) => { if (!liveCache[k]) liveCache[k] = v; });
+Object.entries(savedAdhoc).forEach(([k, v]) => {
+  const isCa = /\.(TO|V|CN)$/i.test(k);
+  if (!liveCache[k] && v && v.currency === (isCa ? "CAD" : "USD")) liveCache[k] = v;
+});
+
 
     renderMacro();
     renderWatchlist();
@@ -355,7 +359,7 @@ function renderWatchlist() {
     trackBtn.id = "btnTrackTicker";
     trackBtn.type = "button";
     trackBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition whitespace-nowrap";
-    trackBtn.textContent = `+ Track Alert (${trackedTickers.length}/5)`;
+    trackBtn.textContent = `+ Track Alert (${trackedTickers.length}/6)`;
     trackBtn.addEventListener("click", () => addTrackedTicker(document.getElementById("tickerInput").value));
     lookupBtn.parentNode.insertBefore(trackBtn, lookupBtn.nextSibling);
   }
@@ -926,6 +930,10 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     ]);
 
     const yhRes = yhJson?.chart?.result?.[0];
+      if (isCaTicker && !yhRes?.meta?.regularMarketPrice) {
+    throw new Error("TSX quote unavailable right now — try again in a moment");
+  }
+  
       if ((!cJson || cJson.s !== "ok") && yhRes?.meta?.regularMarketPrice) {
       const m = yhRes.meta;
       const qQuote = yhRes.indicators?.quote?.[0] || {};
@@ -973,7 +981,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const calcPayout = (eps > 0 && divY > 0 && last > 0) ? (((last * divY) / 100) / eps) * 100 : null;
     const payout = +(calcPayout !== null && Math.abs(rawPayout - calcPayout) > 25 ? calcPayout : rawPayout).toFixed(1);
 
-    const cur = (prof && prof.currency) ? prof.currency : (raw.endsWith(".TO") ? "CAD" : "USD");
+    const cur = isCaTicker ? "CAD" : ((prof && prof.currency) ? prof.currency : "USD");
     const sector = (prof && prof.finnhubIndustry) ? prof.finnhubIndustry : "US Equity";
 
     const safetyIssues = [];
