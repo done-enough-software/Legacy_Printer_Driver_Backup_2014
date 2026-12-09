@@ -788,9 +788,8 @@ function selectStock(s) {
   `;
 
 
- 
-
   renderChart(s);
+  renderMultiTimeframeMAChart(s);
 }
 
 function renderChart(s) {
@@ -1658,6 +1657,181 @@ function renderMinerviniSim() {
       </div>
     </div>
   `;
+}
+
+let maTrendChart = null;
+let maActiveRange = "1Y";
+const maHistoryCache = {};
+
+async function fetchYahooChartSeries(ticker, range, interval) {
+  const cacheKey = `${ticker}_${range}_${interval}`;
+  if (maHistoryCache[cacheKey]) return maHistoryCache[cacheKey];
+  const host = "query1" + ".finance" + ".yahoo.com";
+  const target = ["https:", "", host, "v8", "finance", "chart", `${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`].join("/");
+  const proxies = [
+    ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(target),
+    ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(target),
+    ["https:", "", "api" + ".codetabs.com", "v1", "proxy?quest="].join("/") + encodeURIComponent(target)
+  ];
+  for (const u of proxies) {
+    try {
+      const r = await fetch(u);
+      if (!r.ok) continue;
+      const j = await r.json();
+      const res = j?.chart?.result?.[0];
+      const ts = res?.timestamp || [];
+      const closes = res?.indicators?.quote?.[0]?.close || [];
+      const pts = [];
+      for (let i = 0; i < ts.length; i++) {
+        if (closes[i] != null && !Number.isNaN(closes[i])) {
+          const dt = new Date(ts[i] * 1000);
+          const lbl = interval === "5m"
+            ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            : dt.toISOString().slice(0, 10);
+          pts.push({ d: lbl, c: +Number(closes[i]).toFixed(2) });
+        }
+      }
+      if (pts.length >= 2) {
+        maHistoryCache[cacheKey] = pts;
+        return pts;
+      }
+    } catch {}
+  }
+  return null;
+}
+
+function calcSMAArray(values, period) {
+  return values.map((_, idx) => {
+    if (idx + 1 < period) return null;
+    let sum = 0;
+    for (let j = idx - period + 1; j <= idx; j++) sum += values[j];
+    return +(sum / period).toFixed(2);
+  });
+}
+
+function calcEMAArray(values, period) {
+  const k = 2 / (period + 1);
+  const out = new Array(values.length).fill(null);
+  if (values.length < period) return out;
+  let sum = 0;
+  for (let i = 0; i < period; i++) sum += values[i];
+  let ema = sum / period;
+  out[period - 1] = +ema.toFixed(2);
+  for (let i = period; i < values.length; i++) {
+    ema = (values[i] - ema) * k + ema;
+    out[i] = +ema.toFixed(2);
+  }
+  return out;
+}
+
+async function renderMultiTimeframeMAChart(s, rangeOverride) {
+  if (!s) return;
+  if (rangeOverride) maActiveRange = rangeOverride;
+  const metricsGrid = document.getElementById("detMetricsGrid");
+  if (!metricsGrid) return;
+
+  let card = document.getElementById("maMultiTimeframeCard");
+  if (!card) {
+    card = document.createElement("div");
+    card.id = "maMultiTimeframeCard";
+    card.className = "mt-4 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3";
+    metricsGrid.parentNode.insertBefore(card, metricsGrid.nextSibling);
+  }
+
+  const ranges = ["1D", "1W", "1M", "1Y", "5Y"];
+  const btnsHtml = ranges.map(r => {
+    const active = r === maActiveRange;
+    return `<button type="button" onclick="renderMultiTimeframeMAChart(selectedStock, '${r}')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+      active ? "bg-indigo-600 text-white" : "bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800"
+    }">${r}</button>`;
+  }).join("");
+
+  card.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="font-bold text-white text-sm">${s.ticker} Multi-Timeframe Price & Moving Averages</div>
+        <div id="maChartStatus" class="text-[11px] text-slate-400">Loading ${maActiveRange} bars & 10/21/50/150/200 MAs...</div>
+      </div>
+      <div class="flex items-center gap-1.5">${btnsHtml}</div>
+    </div>
+    <div class="h-72 w-full"><canvas id="maTrendCanvas"></canvas></div>
+  `;
+
+  const reqTicker = s.ticker;
+  const reqRange = maActiveRange;
+  let dailyPts = await fetchYahooChartSeries(reqTicker, "6y", "1d");
+  if (!dailyPts && Array.isArray(s.ohlcv) && s.ohlcv.length) {
+    dailyPts = s.ohlcv.map(b => ({ d: b.d, c: Number(b.c) }));
+  }
+  if (!dailyPts || !dailyPts.length || !selectedStock || selectedStock.ticker !== reqTicker || maActiveRange !== reqRange) return;
+
+  const fullCloses = dailyPts.map(p => p.c);
+  const fullSma10 = calcSMAArray(fullCloses, 10);
+  const fullEma21 = calcEMAArray(fullCloses, 21);
+  const fullSma50 = calcSMAArray(fullCloses, 50);
+  const fullSma150 = calcSMAArray(fullCloses, 150);
+  const fullSma200 = calcSMAArray(fullCloses, 200);
+
+  let labels = [], priceData = [], s10 = [], e21 = [], s50 = [], s150 = [], s200 = [];
+
+  if (reqRange === "1D") {
+    const intra = await fetchYahooChartSeries(reqTicker, "1d", "5m");
+    if (!selectedStock || selectedStock.ticker !== reqTicker || maActiveRange !== reqRange) return;
+    const pts = (intra && intra.length >= 2) ? intra : dailyPts.slice(-2);
+    labels = pts.map(p => p.d);
+    priceData = pts.map(p => p.c);
+    const lastIdx = fullCloses.length - 1;
+    s10 = pts.map(() => fullSma10[lastIdx]);
+    e21 = pts.map(() => fullEma21[lastIdx]);
+    s50 = pts.map(() => fullSma50[lastIdx]);
+    s150 = pts.map(() => fullSma150[lastIdx]);
+    s200 = pts.map(() => fullSma200[lastIdx]);
+  } else {
+    const sliceMap = { "1W": 5, "1M": 21, "1Y": 252, "5Y": 1260 };
+    const n = sliceMap[reqRange] || 252;
+    const start = Math.max(0, dailyPts.length - n);
+    labels = dailyPts.slice(start).map(p => p.d);
+    priceData = fullCloses.slice(start);
+    s10 = fullSma10.slice(start);
+    e21 = fullEma21.slice(start);
+    s50 = fullSma50.slice(start);
+    s150 = fullSma150.slice(start);
+    s200 = fullSma200.slice(start);
+  }
+
+  const stEl = document.getElementById("maChartStatus");
+  if (stEl) stEl.textContent = `${reqRange} View • Click any legend pill below to toggle lines`;
+
+  const canvas = document.getElementById("maTrendCanvas");
+  if (!canvas) return;
+  if (maTrendChart) maTrendChart.destroy();
+
+  maTrendChart = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: `Price (${s.currency})`, data: priceData, borderColor: "#ffffff", borderWidth: 2.2, pointRadius: 0, tension: 0.1 },
+        { label: "10-Day SMA", data: s10, borderColor: "#38bdf8", borderWidth: 1.5, pointRadius: 0, tension: 0.1 },
+        { label: "21-Day EMA", data: e21, borderColor: "#10b981", borderWidth: 1.5, pointRadius: 0, tension: 0.1 },
+        { label: "50-Day SMA", data: s50, borderColor: "#f59e0b", borderWidth: 1.6, pointRadius: 0, tension: 0.1 },
+        { label: "150-Day SMA", data: s150, borderColor: "#a855f7", borderWidth: 1.6, pointRadius: 0, tension: 0.1 },
+        { label: "200-Day SMA", data: s200, borderColor: "#ef4444", borderWidth: 1.8, pointRadius: 0, tension: 0.1 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: "#e2e8f0", font: { size: 11 }, usePointStyle: true, boxWidth: 8 } }
+      },
+      scales: {
+        x: { ticks: { color: "#64748b", maxTicksLimit: 8 }, grid: { color: "#1e293b" } },
+        y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+      }
+    }
+  });
 }
 
 
