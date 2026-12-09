@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-09 04:45 UTC",
+  "updated_utc": "2026-12-09 05:29 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -7,12 +7,12 @@
       "status": "TRANSITION",
       "note": "Mixed 50/200-SMA alignment",
       "dji": 50738.8,
-      "djt": 20531.0
+      "djt": 20530.96
     },
     "moody_cycle": "RECOVERY / BASE BUILDING",
     "spx": 7257.08,
     "spx_200sma": 7370.92,
-    "tsx": 35425.11,
+    "tsx": 35425.1,
     "vix": 21.83,
     "fear_greed": {
       "score": 38.6,
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.5,
       "boc_date": "2026-12-07",
-      "usdcad": 1.4239
+      "usdcad": 1.4245
     }
   },
   "tracked_watchlist": [
@@ -75,7 +75,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.82,
+        "intrinsic_value": 50.81,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 19.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -8402,7 +8402,7 @@
           "h": 67.78,
           "l": 67.06,
           "c": 67.37,
-          "v": 35238436
+          "v": 35238400
         }
       ],
       "governance": {
@@ -8472,7 +8472,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 147.74,
+        "intrinsic_value": 147.77,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 43.1,
         "moody_stability": "N/A (<2Y Statements)",
@@ -9221,7 +9221,7 @@
           "h": 85.22,
           "l": 83.26,
           "c": 84.04,
-          "v": 1068875
+          "v": 1075200
         }
       ],
       "governance": {
@@ -9293,9 +9293,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.42,
+        "intrinsic_value": 91.43,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 64.5,
+        "margin_of_safety_pct": 64.6,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 70,
@@ -10042,7 +10042,7 @@
           "h": 32.8,
           "l": 31.83,
           "c": 32.41,
-          "v": 585680
+          "v": 592800
         }
       ],
       "governance": {
@@ -10065,7 +10065,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +64.5% \u2022 F-Score 7/9"
+          "reason": "MoS +64.6% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -10529,7 +10529,7 @@
         "cmf_20d": 0.49,
         "flow_score": 7.3,
         "flow_label": "ROTATING",
-        "etf_vol_ratio": 0.28,
+        "etf_vol_ratio": 0.27,
         "leader": "QSR.TO",
         "leader_5d_pct": 5.25,
         "leader_ok": true,
@@ -10537,7 +10537,7 @@
         "sister_5d_pct": 0.87,
         "sister_ok": true,
         "signal": "NEUTRAL (MIXED TAPE)",
-        "activity_score": 0.1
+        "activity_score": 0.05
       },
       {
         "market": "CA",
@@ -10609,7 +10609,7 @@
         "cmf_20d": -0.41,
         "flow_score": -1.46,
         "flow_label": "ROTATING",
-        "etf_vol_ratio": 0.3,
+        "etf_vol_ratio": 0.31,
         "leader": "BHC.TO",
         "leader_5d_pct": 6.14,
         "leader_ok": true,
@@ -10617,7 +10617,7 @@
         "sister_5d_pct": 4.53,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 9.95
+        "activity_score": 10.0
       },
       {
         "market": "CA",
@@ -10630,21 +10630,21 @@
         "flow_score": 10.08,
         "flow_label": "ROTATING",
         "etf_vol_ratio": 0.37,
-        "leader": "CHP-UN.TO",
-        "leader_5d_pct": 2.66,
+        "leader": "REI-UN.TO",
+        "leader_5d_pct": 0.86,
         "leader_ok": true,
-        "sister": "REI-UN.TO",
-        "sister_5d_pct": 0.36,
+        "sister": "CHP-UN.TO",
+        "sister_5d_pct": 2.66,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 0.9
+        "activity_score": 0.83
       }
     ]
   },
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (23:45 ET)",
+    "market_status": "Closed \u2022 After-Hours (00:29 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10652,7 +10652,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4239,
+    "usdcad_used": 1.4245,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -10661,7 +10661,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (23:45 ET)",
+    "market_status": "Closed \u2022 After-Hours (00:29 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -10669,7 +10669,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4239,
+    "usdcad_used": 1.4245,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -10712,7 +10712,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.82,
+        "intrinsic_value": 50.81,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 19.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -16524,7 +16524,7 @@
         "share_chg_pct": 16.64,
         "sbc_fcf_pct": 45.4,
         "insider_own_pct": 17.82,
-        "net_insider_buys": -6,
+        "net_insider_buys": -7,
         "overall_risk": 10,
         "board_risk": 10,
         "audit_risk": 4,
@@ -19077,11 +19077,11 @@
         "dte": 44,
         "call": {
           "strike": 3.5,
-          "bid": 0.23,
-          "ask": 0.3,
-          "mid": 0.27,
-          "iv_pct": 76.2,
-          "oi": 254
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.26,
+          "iv_pct": 6.3,
+          "oi": 0
         },
         "put": {
           "strike": 3.0,
@@ -21599,19 +21599,19 @@
         "dte": 44,
         "call": {
           "strike": 365.0,
-          "bid": 5.95,
-          "ask": 7.25,
-          "mid": 6.6,
-          "iv_pct": 23.7,
-          "oi": 42
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 7.1,
+          "iv_pct": 1.6,
+          "oi": 0
         },
         "put": {
           "strike": 345.0,
-          "bid": 6.85,
-          "ask": 7.7,
-          "mid": 7.28,
-          "iv_pct": 23.8,
-          "oi": 332
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 7.16,
+          "iv_pct": 1.6,
+          "oi": 0
         }
       },
       "signals": {
@@ -31672,14 +31672,14 @@
         "share_chg_pct": 6.74,
         "sbc_fcf_pct": 7.3,
         "insider_own_pct": 0.2,
-        "net_insider_buys": -11,
+        "net_insider_buys": -10,
         "overall_risk": 1,
         "board_risk": 1,
         "audit_risk": 3,
         "comp_risk": 1,
         "flags": [
           "Share dilution (+6.74% YoY)",
-          "Heavy insider selling (-11 net)"
+          "Heavy insider selling (-10 net)"
         ]
       },
       "options_chain": {
@@ -33368,11 +33368,11 @@
         "dte": 37,
         "call": {
           "strike": 535.0,
-          "bid": 6.1,
-          "ask": 7.6,
-          "mid": 6.85,
-          "iv_pct": 21.8,
-          "oi": 407
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 10.15,
+          "iv_pct": 3.1,
+          "oi": 0
         },
         "put": {
           "strike": 500.0,
@@ -35907,11 +35907,11 @@
         },
         "put": {
           "strike": 109.0,
-          "bid": 4.95,
-          "ask": 5.55,
-          "mid": 5.25,
-          "iv_pct": 43.2,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 5.32,
+          "iv_pct": 1.6,
+          "oi": 0
         }
       },
       "signals": {
@@ -37583,11 +37583,11 @@
         "dte": 44,
         "call": {
           "strike": 585.0,
-          "bid": 20.1,
-          "ask": 26.6,
-          "mid": 23.35,
-          "iv_pct": 45.3,
-          "oi": 32
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 42.42,
+          "iv_pct": 3.1,
+          "oi": 0
         },
         "put": {
           "strike": 545.0,
@@ -45970,13 +45970,13 @@
         "share_chg_pct": -0.77,
         "sbc_fcf_pct": 3.5,
         "insider_own_pct": 0.12,
-        "net_insider_buys": -9,
+        "net_insider_buys": -10,
         "overall_risk": 5,
         "board_risk": 8,
         "audit_risk": 8,
         "comp_risk": 1,
         "flags": [
-          "Heavy insider selling (-9 net)"
+          "Heavy insider selling (-10 net)"
         ]
       },
       "options_chain": {
@@ -45992,11 +45992,11 @@
         },
         "put": {
           "strike": 170.0,
-          "bid": 2.07,
-          "ask": 2.51,
-          "mid": 2.29,
-          "iv_pct": 21.9,
-          "oi": 57
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.47,
+          "iv_pct": 3.1,
+          "oi": 0
         }
       },
       "signals": {
@@ -49340,7 +49340,7 @@
         "share_chg_pct": -3.29,
         "sbc_fcf_pct": 5.4,
         "insider_own_pct": 56.26,
-        "net_insider_buys": -4,
+        "net_insider_buys": -2,
         "overall_risk": 10,
         "board_risk": 10,
         "audit_risk": 9,
@@ -50197,19 +50197,19 @@
         "dte": 44,
         "call": {
           "strike": 87.0,
-          "bid": 1.82,
-          "ask": 2.78,
-          "mid": 2.3,
-          "iv_pct": 29.2,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 2.41,
+          "iv_pct": 1.6,
+          "oi": 0
         },
         "put": {
           "strike": 81.0,
-          "bid": 0.38,
-          "ask": 1.32,
-          "mid": 0.85,
-          "iv_pct": 25.9,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.09,
+          "iv_pct": 3.1,
+          "oi": 0
         }
       },
       "signals": {
@@ -51865,11 +51865,11 @@
         "dte": 37,
         "call": {
           "strike": 135.0,
-          "bid": 1.25,
-          "ask": 1.45,
-          "mid": 1.35,
-          "iv_pct": 18.4,
-          "oi": 4233
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.37,
+          "iv_pct": 3.1,
+          "oi": 0
         },
         "put": {
           "strike": 125.0,
@@ -53547,11 +53547,11 @@
         "dte": 37,
         "call": {
           "strike": 130.0,
-          "bid": 1.7,
-          "ask": 2.25,
-          "mid": 1.98,
-          "iv_pct": 23.4,
-          "oi": 1658
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.9,
+          "iv_pct": 3.1,
+          "oi": 0
         },
         "put": {
           "strike": 120.0,
@@ -55219,13 +55219,13 @@
         "share_chg_pct": 0.04,
         "sbc_fcf_pct": 7.0,
         "insider_own_pct": 0.08,
-        "net_insider_buys": -7,
+        "net_insider_buys": -8,
         "overall_risk": 4,
         "board_risk": 7,
         "audit_risk": 4,
         "comp_risk": 4,
         "flags": [
-          "Heavy insider selling (-7 net)"
+          "Heavy insider selling (-8 net)"
         ]
       },
       "options_chain": {
@@ -56083,11 +56083,11 @@
         },
         "put": {
           "strike": 350.0,
-          "bid": 11.3,
-          "ask": 12.85,
-          "mid": 12.07,
-          "iv_pct": 36.3,
-          "oi": 4
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 12.38,
+          "iv_pct": 1.6,
+          "oi": 0
         }
       },
       "signals": {
@@ -56919,19 +56919,19 @@
         "dte": 44,
         "call": {
           "strike": 300.0,
-          "bid": 5.4,
-          "ask": 6.9,
-          "mid": 6.15,
-          "iv_pct": 26.2,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.51,
+          "iv_pct": 1.6,
+          "oi": 0
         },
         "put": {
           "strike": 280.0,
-          "bid": 4.65,
-          "ask": 8.0,
-          "mid": 6.33,
-          "iv_pct": 31.8,
-          "oi": 1
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.3,
+          "iv_pct": 3.1,
+          "oi": 0
         }
       },
       "signals": {
@@ -59436,7 +59436,7 @@
         "share_chg_pct": -0.23,
         "sbc_fcf_pct": 4.6,
         "insider_own_pct": 0.1,
-        "net_insider_buys": -2,
+        "net_insider_buys": -3,
         "overall_risk": 1,
         "board_risk": 3,
         "audit_risk": 1,
@@ -62043,7 +62043,7 @@
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
         "intrinsic_value": 85.52,
-        "net_cash_per_share": 5.354916915893554,
+        "net_cash_per_share": 5.356044654846191,
         "margin_of_safety_pct": -151.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 86,
@@ -62791,7 +62791,7 @@
           "h": 217.6,
           "l": 208.58,
           "c": 215.07,
-          "v": 1325992
+          "v": 1342600
         }
       ],
       "governance": {
@@ -62860,7 +62860,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 6544.38,
+        "intrinsic_value": 6545.15,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 53.4,
         "moody_stability": "N/A (<2Y Statements)",
@@ -62886,7 +62886,7 @@
         "darvas_low": 2988.05,
         "volume_poc": 2452.69,
         "wyckoff_signal": "DISTRIBUTION",
-        "wyckoff_vol_ratio": 0.37,
+        "wyckoff_vol_ratio": 0.38,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -63609,7 +63609,7 @@
           "h": 3142.79,
           "l": 3030.37,
           "c": 3052.76,
-          "v": 56956
+          "v": 59700
         }
       ],
       "governance": {
@@ -63678,9 +63678,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.42,
+        "intrinsic_value": 91.43,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 64.5,
+        "margin_of_safety_pct": 64.6,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 70,
@@ -64427,7 +64427,7 @@
           "h": 32.8,
           "l": 31.83,
           "c": 32.41,
-          "v": 585680
+          "v": 592800
         }
       ],
       "governance": {
@@ -64450,7 +64450,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +64.5% \u2022 F-Score 7/9"
+          "reason": "MoS +64.6% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -64494,8 +64494,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 256.1,
-        "net_cash_per_share": 14.341492910385131,
+        "intrinsic_value": 256.13,
+        "net_cash_per_share": 14.344513211250305,
         "margin_of_safety_pct": 4.2,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
@@ -65243,7 +65243,7 @@
           "h": 246.28,
           "l": 242.56,
           "c": 245.34,
-          "v": 113405
+          "v": 113400
         }
       ],
       "governance": {
@@ -65312,8 +65312,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 631.12,
-        "net_cash_per_share": 33.11218571662903,
+        "intrinsic_value": 631.15,
+        "net_cash_per_share": 33.11915910243988,
         "margin_of_safety_pct": 56.8,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
@@ -66061,7 +66061,7 @@
           "h": 276.61,
           "l": 259.44,
           "c": 272.73,
-          "v": 499302
+          "v": 505600
         }
       ],
       "governance": {
@@ -66879,7 +66879,7 @@
           "h": 270.66,
           "l": 267.04,
           "c": 269.97,
-          "v": 3444344
+          "v": 3454400
         }
       ],
       "governance": {
@@ -67698,7 +67698,7 @@
           "h": 162.01,
           "l": 158.99,
           "c": 161.51,
-          "v": 5075954
+          "v": 5098100
         }
       ],
       "governance": {
@@ -68516,7 +68516,7 @@
           "h": 228.88,
           "l": 225.26,
           "c": 227.68,
-          "v": 717662
+          "v": 725400
         }
       ],
       "governance": {
@@ -69334,7 +69334,7 @@
           "h": 119.23,
           "l": 117.77,
           "c": 119.19,
-          "v": 3904284
+          "v": 3914100
         }
       ],
       "governance": {
@@ -70154,7 +70154,7 @@
           "h": 211.86,
           "l": 209.2,
           "c": 209.94,
-          "v": 1613864
+          "v": 1621600
         }
       ],
       "governance": {
@@ -70972,7 +70972,7 @@
           "h": 67.78,
           "l": 67.06,
           "c": 67.37,
-          "v": 35238436
+          "v": 35238400
         }
       ],
       "governance": {
@@ -71788,7 +71788,7 @@
           "h": 97.89,
           "l": 96.96,
           "c": 97.63,
-          "v": 4251465
+          "v": 4260000
         }
       ],
       "governance": {
@@ -71881,7 +71881,7 @@
         "darvas_low": 163.91,
         "volume_poc": 182.59,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.55,
+        "wyckoff_vol_ratio": 1.58,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -72604,7 +72604,7 @@
           "h": 176.76,
           "l": 174.19,
           "c": 175.72,
-          "v": 623816
+          "v": 793300
         }
       ],
       "governance": {
@@ -73420,7 +73420,7 @@
           "h": 40.2,
           "l": 39.54,
           "c": 39.97,
-          "v": 3311480
+          "v": 3321500
         }
       ],
       "governance": {
@@ -74238,7 +74238,7 @@
           "h": 63.23,
           "l": 62.46,
           "c": 62.96,
-          "v": 1274963
+          "v": 1275000
         }
       ],
       "governance": {
@@ -74308,9 +74308,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 117.2,
-        "net_cash_per_share": 9.299895601272583,
-        "margin_of_safety_pct": -118.6,
+        "intrinsic_value": 117.23,
+        "net_cash_per_share": 9.301854147911072,
+        "margin_of_safety_pct": -118.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
         "fisher_score": 100,
@@ -75057,7 +75057,7 @@
           "h": 259.24,
           "l": 254.89,
           "c": 256.19,
-          "v": 912114
+          "v": 924100
         }
       ],
       "governance": {
@@ -75080,7 +75080,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -118.6% \u2022 F-Score 7/9"
+          "reason": "MoS -118.5% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -75124,8 +75124,8 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 48.86,
-        "net_cash_per_share": 0.7975408172607422,
+        "intrinsic_value": 48.87,
+        "net_cash_per_share": 0.7977087783813477,
         "margin_of_safety_pct": -4.9,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 100,
@@ -75873,7 +75873,7 @@
           "h": 52.4,
           "l": 50.92,
           "c": 51.26,
-          "v": 3544819
+          "v": 3551500
         }
       ],
       "governance": {
@@ -75940,9 +75940,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 39.94,
+        "intrinsic_value": 39.95,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -136.6,
+        "margin_of_safety_pct": -136.5,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 64,
         "fisher_score": 49,
@@ -76689,7 +76689,7 @@
           "h": 96.86,
           "l": 94.36,
           "c": 94.5,
-          "v": 789142
+          "v": 789100
         }
       ],
       "governance": {
@@ -76712,7 +76712,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -136.6% \u2022 F-Score 6/9"
+          "reason": "MoS -136.5% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -76725,8 +76725,8 @@
       "name": "TECK RESOURCES LIMITED CL B",
       "currency": "CAD",
       "sector": "Basic Materials",
-      "price": 79.52,
-      "chg_pct": -0.03,
+      "price": null,
+      "chg_pct": null,
       "dividend": {
         "is_payer": true,
         "yield_pct": 0.63,
@@ -76758,7 +76758,7 @@
         "model": "Mid-Cycle Normalized EV/EBIT",
         "intrinsic_value": 9.2,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -764.3,
+        "margin_of_safety_pct": null,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 81,
         "fisher_score": 100,
@@ -76771,9 +76771,9 @@
         "roe_pct": 13.6
       },
       "technicals": {
-        "sma50": 85.63,
-        "sma200": 84.65,
-        "rsi2": 22.0,
+        "sma50": null,
+        "sma200": null,
+        "rsi2": 22.4,
         "rsi14": 47.2,
         "atr14": 3.06,
         "high_52w": 99.91,
@@ -76782,7 +76782,7 @@
         "darvas_low": 68.72,
         "volume_poc": 92.17,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.93,
+        "wyckoff_vol_ratio": 0.97,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -77504,7 +77504,7 @@
           "o": 81.0,
           "h": 81.0,
           "l": 79.12,
-          "c": 79.52,
+          "c": null,
           "v": 597274
         }
       ],
@@ -77527,8 +77527,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -764.3% \u2022 F-Score 6/9"
+          "signal": "HOLD",
+          "reason": "MoS +nan% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -78321,7 +78321,7 @@
           "h": 200.32,
           "l": 196.96,
           "c": 197.27,
-          "v": 456142
+          "v": 456100
         }
       ],
       "governance": {
@@ -79137,7 +79137,7 @@
           "h": 180.87,
           "l": 176.88,
           "c": 178.13,
-          "v": 1149803
+          "v": 1160600
         }
       ],
       "governance": {
@@ -79230,7 +79230,7 @@
         "darvas_low": 128.64,
         "volume_poc": 123.26,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.9,
+        "wyckoff_vol_ratio": 1.89,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -79950,10 +79950,10 @@
         {
           "d": "2026-12-08",
           "o": 134.11,
-          "h": 134.18,
-          "l": 130.79,
+          "h": 134.19,
+          "l": 130.78,
           "c": 131.38,
-          "v": 1565808
+          "v": 1572800
         }
       ],
       "governance": {
@@ -80769,7 +80769,7 @@
           "h": 204.12,
           "l": 201.0,
           "c": 202.95,
-          "v": 326145
+          "v": 326100
         }
       ],
       "governance": {
@@ -80838,7 +80838,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 286.39,
+        "intrinsic_value": 286.42,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 53.6,
         "moody_stability": "N/A (<2Y Statements)",
@@ -81587,7 +81587,7 @@
           "h": 134.85,
           "l": 130.82,
           "c": 132.93,
-          "v": 785185
+          "v": 785100
         }
       ],
       "governance": {
@@ -82405,7 +82405,7 @@
           "h": 191.89,
           "l": 186.65,
           "c": 189.54,
-          "v": 197286
+          "v": 197900
         }
       ],
       "governance": {
@@ -83219,9 +83219,9 @@
           "d": "2026-12-08",
           "o": 224.01,
           "h": 224.01,
-          "l": 220.66,
+          "l": 220.67,
           "c": 221.77,
-          "v": 502520
+          "v": 508600
         }
       ],
       "governance": {
@@ -83290,7 +83290,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 78.13,
+        "intrinsic_value": 78.14,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": -44.8,
         "moody_stability": "N/A (<2Y Statements)",
@@ -84039,7 +84039,7 @@
           "h": 114.12,
           "l": 112.63,
           "c": 113.14,
-          "v": 605931
+          "v": 611600
         }
       ],
       "governance": {
@@ -84109,7 +84109,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 145.47,
+        "intrinsic_value": 145.48,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 38.3,
         "moody_stability": "N/A (<2Y Statements)",
@@ -84858,7 +84858,7 @@
           "h": 90.46,
           "l": 89.55,
           "c": 89.75,
-          "v": 821879
+          "v": 821900
         }
       ],
       "governance": {
@@ -85674,7 +85674,7 @@
           "h": 153.25,
           "l": 147.54,
           "c": 153.15,
-          "v": 713629
+          "v": 724100
         }
       ],
       "governance": {
@@ -86494,7 +86494,7 @@
           "h": 48.22,
           "l": 47.45,
           "c": 47.75,
-          "v": 1392001
+          "v": 1411200
         }
       ],
       "governance": {
@@ -86589,7 +86589,7 @@
         "darvas_low": 68.63,
         "volume_poc": 61.61,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.95,
+        "wyckoff_vol_ratio": 0.93,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -87312,7 +87312,7 @@
           "h": 72.04,
           "l": 70.61,
           "c": 70.69,
-          "v": 1352443
+          "v": 1535600
         }
       ],
       "governance": {
@@ -87379,7 +87379,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 147.74,
+        "intrinsic_value": 147.77,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 43.1,
         "moody_stability": "N/A (<2Y Statements)",
@@ -88128,7 +88128,7 @@
           "h": 85.22,
           "l": 83.26,
           "c": 84.04,
-          "v": 1068875
+          "v": 1075200
         }
       ],
       "governance": {
@@ -88946,7 +88946,7 @@
           "h": 95.71,
           "l": 94.81,
           "c": 95.15,
-          "v": 577246
+          "v": 584100
         }
       ],
       "governance": {
@@ -89039,7 +89039,7 @@
         "darvas_low": 109.46,
         "volume_poc": 96.95,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.97,
+        "wyckoff_vol_ratio": 0.95,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -89762,7 +89762,7 @@
           "h": 120.35,
           "l": 118.73,
           "c": 119.18,
-          "v": 280790
+          "v": 330100
         }
       ],
       "governance": {
@@ -90580,7 +90580,7 @@
           "h": 48.03,
           "l": 47.25,
           "c": 47.26,
-          "v": 360522
+          "v": 365800
         }
       ],
       "governance": {
@@ -91400,7 +91400,7 @@
           "h": 30.88,
           "l": 30.37,
           "c": 30.67,
-          "v": 2541471
+          "v": 2547900
         }
       ],
       "governance": {
@@ -92219,7 +92219,7 @@
           "h": 14.66,
           "l": 14.37,
           "c": 14.39,
-          "v": 4173904
+          "v": 4173900
         }
       ],
       "governance": {
@@ -93037,10 +93037,10 @@
         {
           "d": "2026-12-08",
           "o": 51.36,
-          "h": 52.44,
+          "h": 52.45,
           "l": 51.36,
           "c": 51.92,
-          "v": 1424114
+          "v": 1432600
         }
       ],
       "governance": {
@@ -93859,7 +93859,7 @@
           "h": 62.0,
           "l": 60.88,
           "c": 61.39,
-          "v": 622900
+          "v": 645000
         }
       ],
       "governance": {
@@ -94677,7 +94677,7 @@
           "h": 85.97,
           "l": 85.01,
           "c": 85.05,
-          "v": 1739539
+          "v": 1739500
         }
       ],
       "governance": {
@@ -95493,7 +95493,7 @@
           "h": 58.9,
           "l": 57.81,
           "c": 57.91,
-          "v": 1363327
+          "v": 1418400
         }
       ],
       "governance": {
@@ -96309,7 +96309,7 @@
           "h": 75.28,
           "l": 73.87,
           "c": 73.91,
-          "v": 1003204
+          "v": 1011100
         }
       ],
       "governance": {
@@ -97125,7 +97125,7 @@
           "h": 92.26,
           "l": 91.12,
           "c": 91.41,
-          "v": 387935
+          "v": 389800
         }
       ],
       "governance": {
@@ -97197,7 +97197,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 143.97,
+        "intrinsic_value": 143.98,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 91.2,
         "moody_stability": "N/A (<2Y Statements)",
@@ -97946,7 +97946,7 @@
           "h": 12.96,
           "l": 12.51,
           "c": 12.62,
-          "v": 343157
+          "v": 343200
         }
       ],
       "governance": {
@@ -98765,9 +98765,9 @@
           "d": "2026-12-08",
           "o": 21.69,
           "h": 21.81,
-          "l": 21.46,
+          "l": 21.45,
           "c": 21.47,
-          "v": 524631
+          "v": 526500
         }
       ],
       "governance": {
@@ -98862,7 +98862,7 @@
         "darvas_low": 28.11,
         "volume_poc": 30.32,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.06,
+        "wyckoff_vol_ratio": 1.07,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -99585,7 +99585,7 @@
           "h": 30.82,
           "l": 30.33,
           "c": 30.45,
-          "v": 159131
+          "v": 163100
         }
       ],
       "governance": {
@@ -99623,11 +99623,11 @@
       "name": "CHARTWELL RETIREMENT RESIDENCES",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": 22.06,
-      "chg_pct": 0.23,
+      "price": null,
+      "chg_pct": null,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.81,
+        "yield_pct": 2.84,
         "annual_rate": 0.62,
         "payout_ratio": 61.8,
         "ex_div_date": "2026-11-30",
@@ -99656,7 +99656,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 13.75,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -60.4,
+        "margin_of_safety_pct": null,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 60,
         "fisher_score": 90,
@@ -99669,18 +99669,18 @@
         "roe_pct": 7.6
       },
       "technicals": {
-        "sma50": 20.94,
-        "sma200": 21.2,
-        "rsi2": 35.1,
-        "rsi14": 57.1,
+        "sma50": null,
+        "sma200": null,
+        "rsi2": 30.3,
+        "rsi14": 56.6,
         "atr14": 0.52,
         "high_52w": 23.38,
         "low_52w": 19.22,
         "darvas_high": 23.11,
         "darvas_low": 20.61,
         "volume_poc": 21.04,
-        "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.53,
+        "wyckoff_signal": "NEUTRAL TAPE",
+        "wyckoff_vol_ratio": 1.71,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -100402,7 +100402,7 @@
           "o": 22.09,
           "h": 22.24,
           "l": 21.96,
-          "c": 22.06,
+          "c": null,
           "v": 485216
         }
       ],
@@ -100427,12 +100427,12 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "SELL",
-          "reason": "MoS -60.4% \u2022 F-Score 4/9"
+          "signal": "HOLD",
+          "reason": "MoS +nan% \u2022 F-Score 4/9"
         },
         "technical": {
-          "signal": "BUY",
-          "reason": "ACCUMULATION \u2022 Above 200-SMA"
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
         }
       }
     },
@@ -100441,11 +100441,11 @@
       "name": "CDN APARTMENT UN",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": 31.64,
-      "chg_pct": 0.22,
+      "price": null,
+      "chg_pct": null,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 4.9,
+        "yield_pct": 4.91,
         "annual_rate": 1.55,
         "payout_ratio": 41.4,
         "ex_div_date": "2026-11-30",
@@ -100474,7 +100474,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 51.28,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 38.3,
+        "margin_of_safety_pct": null,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 49,
         "fisher_score": 65,
@@ -100487,18 +100487,18 @@
         "roe_pct": -3.8
       },
       "technicals": {
-        "sma50": 31.18,
-        "sma200": 34.04,
-        "rsi2": 71.7,
-        "rsi14": 56.3,
+        "sma50": null,
+        "sma200": null,
+        "rsi2": 66.5,
+        "rsi14": 55.7,
         "atr14": 0.6,
         "high_52w": 40.01,
         "low_52w": 29.56,
         "darvas_high": 31.98,
         "darvas_low": 29.56,
         "volume_poc": 31.52,
-        "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.41,
+        "wyckoff_signal": "NEUTRAL TAPE",
+        "wyckoff_vol_ratio": 1.35,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -101220,7 +101220,7 @@
           "o": 31.6,
           "h": 31.68,
           "l": 31.27,
-          "c": 31.64,
+          "c": null,
           "v": 421329
         }
       ],
@@ -101246,11 +101246,11 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +38.3% \u2022 F-Score 5/9"
+          "reason": "MoS +nan% \u2022 F-Score 5/9"
         },
         "technical": {
-          "signal": "BUY",
-          "reason": "ACCUMULATION \u2022 Below 200-SMA"
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
         }
       }
     },
@@ -101259,11 +101259,11 @@
       "name": "RIOCAN REAL EST UN",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": 22.28,
-      "chg_pct": 0.41,
+      "price": null,
+      "chg_pct": null,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.21,
+        "yield_pct": 5.22,
         "annual_rate": 1.16,
         "payout_ratio": 77.7,
         "ex_div_date": "2026-11-30",
@@ -101292,7 +101292,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 20.48,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -8.8,
+        "margin_of_safety_pct": null,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 76,
         "fisher_score": 46,
@@ -101305,18 +101305,18 @@
         "roe_pct": 6.9
       },
       "technicals": {
-        "sma50": 21.32,
-        "sma200": 21.27,
-        "rsi2": 49.4,
-        "rsi14": 62.5,
+        "sma50": null,
+        "sma200": null,
+        "rsi2": 29.4,
+        "rsi14": 60.9,
         "atr14": 0.32,
         "high_52w": 23.25,
         "low_52w": 18.06,
         "darvas_high": 22.64,
         "darvas_low": 21.14,
         "volume_poc": 21.2,
-        "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.62,
+        "wyckoff_signal": "NEUTRAL TAPE",
+        "wyckoff_vol_ratio": 1.54,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -102038,7 +102038,7 @@
           "o": 22.2,
           "h": 22.31,
           "l": 22.07,
-          "c": 22.28,
+          "c": null,
           "v": 675641
         }
       ],
@@ -102062,11 +102062,11 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS -8.8% \u2022 F-Score 6/9"
+          "reason": "MoS +nan% \u2022 F-Score 6/9"
         },
         "technical": {
-          "signal": "BUY",
-          "reason": "ACCUMULATION \u2022 Above 200-SMA"
+          "signal": "HOLD",
+          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
         }
       }
     },
@@ -102855,7 +102855,7 @@
           "h": 30.35,
           "l": 29.98,
           "c": 30.1,
-          "v": 187962
+          "v": 189000
         }
       ],
       "governance": {
@@ -102891,11 +102891,11 @@
       "name": "DREAM INDUSTRIAL REIT",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": 12.77,
-      "chg_pct": -0.78,
+      "price": null,
+      "chg_pct": null,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.64,
+        "yield_pct": 5.57,
         "annual_rate": 0.72,
         "payout_ratio": 66.8,
         "ex_div_date": "2026-11-30",
@@ -102924,7 +102924,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 14.77,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 13.5,
+        "margin_of_safety_pct": null,
         "moody_stability": "N/A (<2Y Statements)",
         "buffett_score": 73,
         "fisher_score": 100,
@@ -102937,10 +102937,10 @@
         "roe_pct": 3.9
       },
       "technicals": {
-        "sma50": 12.82,
-        "sma200": 13.43,
-        "rsi2": 23.4,
-        "rsi14": 46.7,
+        "sma50": null,
+        "sma200": null,
+        "rsi2": 37.3,
+        "rsi14": 49.7,
         "atr14": 0.23,
         "high_52w": 14.85,
         "low_52w": 11.81,
@@ -102948,7 +102948,7 @@
         "darvas_low": 12.56,
         "volume_poc": 12.76,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.85,
+        "wyckoff_vol_ratio": 0.9,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -103670,7 +103670,7 @@
           "o": 12.93,
           "h": 12.93,
           "l": 12.73,
-          "c": 12.77,
+          "c": null,
           "v": 394064
         }
       ],
@@ -103697,7 +103697,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +13.5% \u2022 F-Score 4/9"
+          "reason": "MoS +nan% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -104492,7 +104492,7 @@
           "h": 23.47,
           "l": 23.37,
           "c": 23.47,
-          "v": 603407
+          "v": 603400
         }
       ],
       "governance": {
@@ -105346,19 +105346,19 @@
         "dte": 44,
         "call": {
           "strike": 12.0,
-          "bid": 0.52,
-          "ask": 0.7,
-          "mid": 0.61,
-          "iv_pct": 55.4,
-          "oi": 142
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.6,
+          "iv_pct": 3.1,
+          "oi": 0
         },
         "put": {
           "strike": 10.5,
-          "bid": 0.11,
-          "ask": 0.36,
-          "mid": 0.23,
-          "iv_pct": 50.0,
-          "oi": 44
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.31,
+          "iv_pct": 6.3,
+          "oi": 0
         }
       },
       "signals": {
@@ -106183,11 +106183,11 @@
         "dte": 44,
         "call": {
           "strike": 13.0,
-          "bid": 0.92,
-          "ask": 1.08,
-          "mid": 1.0,
-          "iv_pct": 64.3,
-          "oi": 5
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.99,
+          "iv_pct": 3.1,
+          "oi": 0
         },
         "put": {
           "strike": 12.0,
@@ -106994,7 +106994,7 @@
           "h": 56.63,
           "l": 55.45,
           "c": 56.51,
-          "v": 783749
+          "v": 792600
         }
       ],
       "governance": {
@@ -107844,11 +107844,11 @@
         "dte": 44,
         "call": {
           "strike": 325.0,
-          "bid": 24.0,
-          "ask": 27.85,
-          "mid": 25.93,
-          "iv_pct": 67.0,
-          "oi": 4
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 25.3,
+          "iv_pct": 1.6,
+          "oi": 0
         },
         "put": {
           "strike": 300.0,
@@ -114579,14 +114579,14 @@
         "share_chg_pct": -1.48,
         "sbc_fcf_pct": 56.9,
         "insider_own_pct": 0.29,
-        "net_insider_buys": -7,
+        "net_insider_buys": -8,
         "overall_risk": 4,
         "board_risk": 2,
         "audit_risk": 1,
         "comp_risk": 4,
         "flags": [
           "High SBC/FCF (56.9%)",
-          "Heavy insider selling (-7 net)"
+          "Heavy insider selling (-8 net)"
         ]
       },
       "options_chain": {
@@ -115437,11 +115437,11 @@
         },
         "put": {
           "strike": 45.0,
-          "bid": 0.25,
-          "ask": 1.0,
-          "mid": 0.62,
-          "iv_pct": 35.0,
-          "oi": 12
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.65,
+          "iv_pct": 6.3,
+          "oi": 0
         }
       },
       "signals": {
@@ -116284,11 +116284,11 @@
         },
         "put": {
           "strike": 9.0,
-          "bid": 0.2,
-          "ask": 0.9,
-          "mid": 0.55,
-          "iv_pct": 70.1,
-          "oi": 202
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.62,
+          "iv_pct": 6.3,
+          "oi": 0
         }
       },
       "signals": {
@@ -117121,18 +117121,18 @@
         "call": {
           "strike": 20.0,
           "bid": 0.0,
-          "ask": 1.75,
-          "mid": 1.75,
-          "iv_pct": 182.2,
-          "oi": 21
+          "ask": 0.0,
+          "mid": 0.07,
+          "iv_pct": 50.0,
+          "oi": 0
         },
         "put": {
           "strike": 17.5,
-          "bid": 4.8,
-          "ask": 7.0,
-          "mid": 5.9,
-          "iv_pct": 88.3,
-          "oi": 5
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 4.94,
+          "iv_pct": 0.0,
+          "oi": 0
         }
       },
       "signals": {
@@ -117961,19 +117961,19 @@
         "dte": 44,
         "call": {
           "strike": 63.0,
-          "bid": 2.56,
-          "ask": 4.5,
+          "bid": 0.0,
+          "ask": 0.0,
           "mid": 3.53,
-          "iv_pct": 56.5,
-          "oi": 2
+          "iv_pct": 1.6,
+          "oi": 0
         },
         "put": {
           "strike": 57.0,
-          "bid": 0.1,
-          "ask": 3.6,
-          "mid": 1.85,
-          "iv_pct": 69.6,
-          "oi": 6
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.73,
+          "iv_pct": 6.3,
+          "oi": 0
         }
       },
       "signals": {
@@ -118806,19 +118806,19 @@
         "dte": 44,
         "call": {
           "strike": 595.0,
-          "bid": 5.8,
-          "ask": 8.35,
-          "mid": 7.07,
-          "iv_pct": 19.0,
-          "oi": 87
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 6.7,
+          "iv_pct": 1.6,
+          "oi": 0
         },
         "put": {
           "strike": 560.0,
-          "bid": 5.0,
-          "ask": 7.6,
-          "mid": 6.3,
-          "iv_pct": 18.4,
-          "oi": 5
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 7.0,
+          "iv_pct": 1.6,
+          "oi": 0
         }
       },
       "signals": {
@@ -119651,11 +119651,11 @@
         "dte": 44,
         "call": {
           "strike": 32.0,
-          "bid": 0.65,
-          "ask": 0.97,
-          "mid": 0.81,
-          "iv_pct": 50.2,
-          "oi": 4
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 0.7,
+          "iv_pct": 6.3,
+          "oi": 0
         },
         "put": {
           "strike": 28.0,
@@ -120495,11 +120495,11 @@
         "dte": 44,
         "call": {
           "strike": 13.5,
-          "bid": 1.0,
-          "ask": 1.3,
-          "mid": 1.15,
-          "iv_pct": 67.5,
-          "oi": 3
+          "bid": 0.0,
+          "ask": 0.0,
+          "mid": 1.19,
+          "iv_pct": 1.6,
+          "oi": 0
         },
         "put": {
           "strike": 13.0,
@@ -121308,7 +121308,7 @@
           "h": 16.28,
           "l": 16.09,
           "c": 16.23,
-          "v": 813616
+          "v": 820500
         }
       ],
       "governance": {
@@ -125472,10 +125472,10 @@
         {
           "d": "2026-12-08",
           "o": 82.61,
-          "h": 82.89,
+          "h": 82.9,
           "l": 82.51,
           "c": 82.69,
-          "v": 1369167
+          "v": 1370900
         }
       ],
       "governance": {
