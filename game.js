@@ -981,7 +981,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const calcPayout = (eps > 0 && divY > 0 && last > 0) ? (((last * divY) / 100) / eps) * 100 : null;
     const payout = +(calcPayout !== null && Math.abs(rawPayout - calcPayout) > 25 ? calcPayout : rawPayout).toFixed(1);
 
-    const cur = isCaTicker ? "CAD" : ((prof && prof.currency) ? prof.currency : "USD");
+    const cur = isCaTicker ? "CAD" : "USD";
     const sector = (prof && prof.finnhubIndustry) ? prof.finnhubIndustry : "US Equity";
 
     const safetyIssues = [];
