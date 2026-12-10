@@ -1021,6 +1021,20 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     if alerts:
         _send_push(app_id, rest_key, "Market Telemetry Macro Alert", " | ".join(alerts[:4]), [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}])
 
+        liv_events = new_data.get("livermore_sim", {}).get("last_events", [])
+    min_events = new_data.get("minervini_sim", {}).get("last_events", [])
+    bot_events = liv_events + min_events
+    if bot_events:
+        alerts.extend(bot_events)
+        _send_push(
+            app_id,
+            rest_key,
+            f"Bot Trade Executed ({len(bot_events)})",
+            " | ".join(bot_events[:3]),
+            [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
+        )
+
+    
     prev_map = {s["ticker"]: s for s in (prev_data.get("watchlist", []) + prev_data.get("tracked_watchlist", []))}
     seen = set()
     for s in (new_data.get("tracked_watchlist", []) + new_data.get("watchlist", [])):
