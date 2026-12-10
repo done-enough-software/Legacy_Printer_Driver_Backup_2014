@@ -439,7 +439,7 @@ def compute_dual_signals(safety_passed: bool, f_score: int, mos: float,
 
 def analyze_ticker(ticker: str, regime: str):
     tk = yf.Ticker(ticker)
-    hist = tk.history(period="1y", interval="1d", auto_adjust=False)
+    hist = tk.history(period="2y", interval="1d", auto_adjust=False)
     if hist.empty or len(hist) < 15:
         return None
 
@@ -833,7 +833,7 @@ def analyze_ticker(ticker: str, regime: str):
     ohlcv_90d = [
         {"d": idx.strftime("%Y-%m-%d"), "o": round(float(r["Open"]), 2), "h": round(float(r["High"]), 2),
          "l": round(float(r["Low"]), 2), "c": round(float(r["Close"]), 2), "v": int(r["Volume"])}
-        for idx, r in hist.tail(252).iterrows()
+        for idx, r in hist.tail(504).iterrows()
     ]
 
     # --- 5-Pillar Management & Board Stewardship ---
