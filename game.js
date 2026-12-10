@@ -1669,61 +1669,61 @@ async function fetchYahooChartSeries(ticker, range, interval) {
   const cacheKey = `${ticker}_${range}_${interval}`;
   if (maHistoryCache[cacheKey]) return maHistoryCache[cacheKey];
   const host = "query1" + ".finance" + ".yahoo.com";
-  const target = ["https:", "", host, "v8", "finance", "chart", `${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`].join("/");
-  const proxies = [
-    ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(target),
-    ["https:", "", "api.allorigins.win", "get?url="].join("/") + encodeURIComponent(target),
-    ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(target)
+  const target = `https://${host}/v8/finance/chart/${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`;
+  const urls = [
+    `https://corsproxy.io{encodeURIComponent(target)}`,
+    `https://allorigins.win{encodeURIComponent(target)}`
   ];
-  try {
-    const pts = await Promise.any(proxies.map(async (u) => {
-      const r = await fetch(u, { signal: AbortSignal.timeout(4000) });
-      if (!r.ok) throw new Error("bad status");
-      let j = await r.json();
-      if (j && typeof j.contents === "string") j = JSON.parse(j.contents);
-      const res = j?.chart?.result?.[0];
-      const ts = res?.timestamp || [];
-      const closes = res?.indicators?.quote?.[0]?.close || [];
-      const parsed = [];
-      for (let i = 0; i < ts.length; i++) {
-        if (closes[i] != null && !Number.isNaN(closes[i])) {
-          const dt = new Date(ts[i] * 1000);
+  for (const url of urls) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!r.ok) continue;
+      const j = await r.json();
+      const res = j && j.chart && j.chart.result && j.chart.result[0];
+      if (!res || !Array.isArray(res.timestamp)) continue;
+      const closes = res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].close;
+      if (!Array.isArray(closes)) continue;
+      const pts = [];
+      for (let i = 0; i < res.timestamp.length; i++) {
+        const c = closes[i];
+        if (typeof c === "number" && Number.isFinite(c)) {
+          const dt = new Date(res.timestamp[i] * 1000);
           const lbl = interval === "5m"
             ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
             : dt.toISOString().slice(0, 10);
-          parsed.push({ d: lbl, c: +Number(closes[i]).toFixed(2) });
+          pts.push({ d: lbl, c: +c.toFixed(2) });
         }
       }
-      if (parsed.length < 2) throw new Error("no bars");
-      return parsed;
-    }));
-    maHistoryCache[cacheKey] = pts;
-    return pts;
-  } catch {
-    return null;
+      if (pts.length >= 2) {
+        maHistoryCache[cacheKey] = pts;
+        return pts;
+      }
+    } catch (_) {}
   }
+  return null;
 }
 
 function calcSMAArray(values, period) {
   return values.map((_, idx) => {
-    const start = Math.max(0, idx - period + 1);
-    const count = idx - start + 1;
+    if (idx + 1 < period) return null;
     let sum = 0;
-    for (let j = start; j <= idx; j++) sum += values[j];
-    return +(sum / count).toFixed(2);
+    for (let j = idx - period + 1; j <= idx; j++) sum += values[j];
+    return +(sum / period).toFixed(2);
   });
 }
 
 function calcEMAArray(values, period) {
-  const k = 2 / (period + 1);
   if (!values.length) return [];
+  const k = 2 / (period + 1);
   let ema = values[0];
   return values.map((v, i) => {
     if (i > 0) ema = (v - ema) * k + ema;
     return +ema.toFixed(2);
   });
 }
-
 
 function drawMACanvas(s, reqRange, dailyPts, intraPts) {
   const fullCloses = dailyPts.map(p => p.c);
@@ -1849,8 +1849,3 @@ async function renderMultiTimeframeMAChart(s, rangeOverride) {
 }
 
 init();
-
-
-
-init();
-
