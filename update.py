@@ -971,7 +971,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         {"step": "1. Circle of Competence", "passed": step1_ok, "detail": f"Outside Buffett Circle ({sector} / {industry})" if outside_circle else f"{sector} • {len(op_margins)}Y steady operating history"},
         {"step": "2. Durable Moat", "passed": step2_ok, "detail": f"ROE {roe_pct}% (req ≥15%) • Avg Op Margin {avg_op_margin}% (swing {margin_swing}%)"},
         {"step": "3. Cash & Debt Discipline", "passed": step3_ok, "detail": f"OCF ≥ 90% Net Income • Interest Cov {interest_coverage or 'N/A'}x"},
-        {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {margin_of_safety:+.1f}%"},
+        {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {mos_val:+.1f}%"},
+
     ]
 
     would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
