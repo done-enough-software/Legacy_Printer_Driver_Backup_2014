@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v3") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v4") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -1267,12 +1267,22 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   const avgVol10D = Number(m["10DayAverageTradingVolume"] || 0) * 1e6;
   const dollarVolM = (avgVol10D * last) / 1e6;
   const hasInstData = instPctLive > 0;
-  const csILive = hasInstData
+    const csILive = hasInstData
     ? (instPctLive >= 20 && instPctLive <= 85)
-    : (mktCapM >= 2000 && dollarVolM >= 20);
+    : ((mktCapM >= 2000 && dollarVolM >= 20) || dollarVolM >= 25);
   const csIDetailLive = hasInstData
     ? `Institutional Ownership ${instPctLive}% (sweet spot: 20%–85%)`
-    : `Institutional Liquidity: $${(mktCapM / 1000).toFixed(1)}B Cap • $${dollarVolM.toFixed(0)}M/day Vol (Finnhub free tier omits % held)`;
+    : `Institutional Liquidity: ${mktCapM > 0 ? `$${(mktCapM / 1000).toFixed(1)}B Cap • ` : ""}$${dollarVolM.toFixed(0)}M/day Vol (Finnhub free tier omits % held)`;
+
+  const hasCandleVol = bars.some(b => b.v > 0);
+  const finnhubRelVol = (m["10DayAverageTradingVolume"] && m["3MonthAverageTradingVolume"])
+    ? +(m["10DayAverageTradingVolume"] / m["3MonthAverageTradingVolume"]).toFixed(2)
+    : null;
+  const effVolRatio = hasCandleVol ? volRatio : finnhubRelVol;
+  const volLabel = hasCandleVol
+    ? `20D Up/Down Vol Ratio ${effVolRatio ?? "N/A"}x (req ≥1.10x institutional accumulation)`
+    : `10D/3M Relative Vol ${effVolRatio ?? "N/A"}x (req ≥1.05x accumulation; live candle vol throttled)`;
+
   const csCLive = qEpsLive >= 25 || (qEpsLive >= 18 && qRevLive >= 20);
   const csALive = annEpsLive >= 25 || roeLive >= 17;
   const regimeLive = (telemetry?.macro?.regime || "SIDEWAYS").toUpperCase();
@@ -1281,11 +1291,12 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     { step: "C — Current Quarterly EPS", passed: csCLive, detail: `Q-EPS Growth ${qEpsLive}% (req ≥25%, or ≥18% w/ ≥20% Rev; Q-Rev ${qRevLive}%)` },
     { step: "A — Annual Earnings / ROE", passed: csALive, detail: `Annual EPS Growth ${annEpsLive}% (req ≥25%) • ROE ${roeLive}% (req ≥17%)` },
     { step: "N — New Highs / Breakout Zone", passed: pctOffHighLive <= 15, detail: `${pctOffHighLive}% below 52W High (${h52 ?? "N/A"}) • Must be within 15% of high` },
-    { step: "S — Supply & Demand (Volume)", passed: volRatio != null && volRatio >= 1.1, detail: `20D Up/Down Vol Ratio ${volRatio ?? "N/A"}x (req ≥1.10x institutional accumulation)` },
+    { step: "S — Supply & Demand (Volume)", passed: effVolRatio != null && effVolRatio >= (hasCandleVol ? 1.1 : 1.05), detail: volLabel },
     { step: "L — Leader vs. Laggard", passed: last > sma50 && last > sma200, detail: `Price ${last} vs 50-SMA (${sma50?.toFixed?.(2) ?? "N/A"}) & 200-SMA (${sma200?.toFixed?.(2) ?? "N/A"})` },
     { step: "I — Institutional Sponsorship", passed: csILive, detail: csIDetailLive },
     { step: "M — Market Direction", passed: regimeLive !== "BEAR", detail: `Market Regime: ${regimeLive} (O'Neil avoids buying breakouts in BEAR regimes)` }
   ];
+
 
 
 
@@ -1360,9 +1371,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v3") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v4") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v3", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v4", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
