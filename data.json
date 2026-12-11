@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11 22:28 UTC",
+  "updated_utc": "2026-12-11 22:44 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -47771,7 +47771,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:28 ET)",
+    "market_status": "Closed \u2022 After-Hours (17:44 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -47788,7 +47788,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:28 ET)",
+    "market_status": "Closed \u2022 After-Hours (17:44 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
