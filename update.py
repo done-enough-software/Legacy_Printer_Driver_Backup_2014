@@ -758,7 +758,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                 model_used = "Distressed Negative-Equity Floor"
 
         margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
-    would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
+    
 
 
 
