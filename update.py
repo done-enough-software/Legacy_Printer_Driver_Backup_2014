@@ -972,8 +972,27 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     ]
     would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
 
-    would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
-    
+    # --- Authentic William O'Neil CAN SLIM 7-Letter Audit ---
+    pct_off_high = round(((high_52w - price) / high_52w) * 100.0, 1) if (high_52w and high_52w > 0) else 100.0
+    inst_pct = round(float(info.get("heldPercentInstitutions") or 0) * 100.0, 1)
+    q_rev_g = round(float(info.get("revenueGrowth") or 0) * 100.0, 1)
+    cs_n_pass = pct_off_high <= 15.0
+    cs_s_pass = vol_ratio is not None and vol_ratio >= 1.1
+    cs_l_pass = price > sma50 and price > sma200
+    cs_i_pass = 20.0 <= inst_pct <= 85.0
+    cs_m_pass = str(regime).upper() != "BEAR"
+
+    oneil_checks = [
+        {"step": "C — Current Quarterly EPS", "passed": canslim_c_pass, "detail": f"Q-EPS Growth {q_eps_g}% (req ≥25%, or ≥18% w/ ≥20% Rev; Q-Rev {q_rev_g}%)"},
+        {"step": "A — Annual Earnings / ROE", "passed": canslim_a_pass, "detail": f"Annual EPS Growth {ann_eps_g}% (req ≥25%) • ROE {roe_num:.1f}% (req ≥17%)"},
+        {"step": "N — New Highs / Breakout Zone", "passed": cs_n_pass, "detail": f"{pct_off_high}% below 52W High ({round(high_52w, 2)}) • Must be within 15% of high"},
+        {"step": "S — Supply & Demand (Volume)", "passed": cs_s_pass, "detail": f"20D Up/Down Vol Ratio {vol_ratio}x (req ≥1.10x institutional accumulation)"},
+        {"step": "L — Leader vs. Laggard", "passed": cs_l_pass, "detail": f"Price {price} vs 50-SMA ({round(sma50, 2)}) & 200-SMA ({round(sma200, 2)})"},
+        {"step": "I — Institutional Sponsorship", "passed": cs_i_pass, "detail": f"Institutional Ownership {inst_pct}% (sweet spot: 20%–85%)"},
+        {"step": "M — Market Direction", "passed": cs_m_pass, "detail": f"Market Regime: {regime} (O'Neil avoids buying breakouts in BEAR regimes)"},
+    ]
+    would_oneil_buy = safety_passed and all(c["passed"] for c in oneil_checks)
+
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
         "price": price, "chg_pct": chg_pct,
@@ -981,10 +1000,11 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                      "payout_ratio": payout_ratio, "ex_div_date": ex_div_str, "days_to_ex_div": days_to_ex_div},
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
         "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z, "altman_model": altman_model,
-                     "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
+                   "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
         "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
                       "would_buffett_buy": would_buffett_buy, "owner_earn_yield": owner_earn_yield, "us_10y_yield": us_10y, "treasury_spread": treasury_spread,
-                      "buffett_checks": buffett_checks, "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass,
+                      "buffett_checks": buffett_checks, "would_oneil_buy": would_oneil_buy, "oneil_checks": oneil_checks,
+                      "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass,
                       "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
