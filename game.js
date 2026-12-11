@@ -947,26 +947,127 @@ function computeLiveRSI(closes, period) {
   return +(100 - (100 / (1 + rs))).toFixed(1);
 }
 
-async function fetchReportedAudits(ticker, fhKey, price, mktCapMillions) {
+async function fetchReportedAudits(ticker, price, mktCapMillions) {
   try {
-    const base = ["https:", "", "finnhub.io", "api", "v1", "stock", "financials-reported?symbol="].join("/");
-    const url = `${base}${encodeURIComponent(ticker)}&freq=annual&token=${fhKey}`;
+    const clean = String(ticker || "").trim().toUpperCase();
+    if (!clean || /\.(TO|V|CN)$/i.test(clean)) return null;
 
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    const json = await res.json();
-    const filings = (json?.data || []).filter(d => d?.report?.bs && d?.report?.ic);
-    if (filings.length === 0) return null;
-
-    const pick = (arr, names) => {
-      if (!Array.isArray(arr)) return null;
-      for (const name of names) {
-        const target = name.toLowerCase();
-        const hit = arr.find(x => (x.concept || "").toLowerCase() === target || (x.concept || "").toLowerCase().endsWith(`_${target}`));
-        if (hit && typeof hit.value === "number" && !Number.isNaN(hit.value)) return hit.value;
+    // 1. Load or fetch SEC Ticker -> 10-digit CIK map (cached in localStorage)
+    let cikMap = null;
+    try {
+      const rawCache = localStorage.getItem("sec_cik_map_v1");
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache);
+        if (parsed && parsed.map && (Date.now() - (parsed.ts || 0) < 7 * 86400000)) {
+          cikMap = parsed.map;
+        }
       }
-      return null;
+    } catch {}
+
+    if (!cikMap) {
+      const secTickersUrl = ["https:", "", "www.sec.gov", "files", "company_tickers.json"].join("/");
+      const proxyUrl = ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(secTickersUrl);
+      const tRes = await fetch(proxyUrl);
+      if (!tRes.ok) return null;
+      const tJson = await tRes.json();
+      cikMap = {};
+      Object.values(tJson || {}).forEach(row => {
+        if (row && row.ticker && row.cik_str != null) {
+          cikMap[String(row.ticker).toUpperCase()] = String(row.cik_str).padStart(10, "0");
+        }
+      });
+      try {
+        localStorage.setItem("sec_cik_map_v1", JSON.stringify({ ts: Date.now(), map: cikMap }));
+      } catch {}
+    }
+
+    const cik = cikMap[clean] || cikMap[clean.replace(".", "-")];
+    if (!cik) return null;
+
+    // 2. Fetch official 10-K GAAP facts directly from data.sec.gov (supports browser CORS natively)
+    const factsUrl = ["https:", "", "data.sec.gov", "api", "xbrl", "companyfacts", `CIK${cik}.json`].join("/");
+    const fRes = await fetch(factsUrl);
+    if (!fRes.ok) return null;
+    const fJson = await fRes.json();
+    const usGaap = fJson?.facts?.["us-gaap"] || {};
+    const dei = fJson?.facts?.["dei"] || {};
+
+    // Helper: extract latest 2 annual (10-K) values for a list of GAAP tags
+    const getAnnualPair = (tags, unitType = "USD") => {
+      for (const tag of tags) {
+        const node = usGaap[tag] || dei[tag];
+        const items = node?.units?.[unitType];
+        if (!Array.isArray(items)) continue;
+        const annual = items
+          .filter(x => (x.form === "10-K" || x.form === "20-F") && typeof x.val === "number" && !Number.isNaN(x.val) && x.fy)
+          .sort((a, b) => (b.fy - a.fy) || String(b.end || "").localeCompare(String(a.end || "")));
+        const byFy = [];
+        const seenFy = new Set();
+        for (const row of annual) {
+          if (!seenFy.has(row.fy)) {
+            seenFy.add(row.fy);
+            byFy.push(row.val);
+          }
+          if (byFy.length === 2) break;
+        }
+        if (byFy.length > 0) return byFy;
+      }
+      return [null, null];
     };
+
+    const [assets, pAssets] = getAnnualPair(["Assets"]);
+    const [currAssets, pCurrAssets] = getAnnualPair(["AssetsCurrent"]);
+    const [currLiab, pCurrLiab] = getAnnualPair(["LiabilitiesCurrent"]);
+    const [equity] = getAnnualPair(["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"]);
+    const [rawLiab] = getAnnualPair(["Liabilities"]);
+    const totalLiab = rawLiab ?? (assets != null && equity != null ? assets - equity : null);
+    const [retainedEarn] = getAnnualPair(["RetainedEarningsAccumulatedDeficit", "RetainedEarnings"]);
+    const [ltDebt, pLtDebt] = getAnnualPair(["LongTermDebtNoncurrent", "LongTermDebt"]);
+    const [shares, pShares] = getAnnualPair(["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"], "shares");
+
+    const [rev, pRev] = getAnnualPair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax"]);
+    const [grossProfit, pGrossProfit] = getAnnualPair(["GrossProfit"]);
+    const [ebit] = getAnnualPair(["OperatingIncomeLoss"]);
+    const [rawIntExp] = getAnnualPair(["InterestExpense", "InterestExpenseDebt", "InterestIncomeExpenseNet"]);
+    const intExp = rawIntExp != null ? Math.abs(rawIntExp) : 0;
+    const [netInc, pNetInc] = getAnnualPair(["NetIncomeLoss"]);
+    const [ocf] = getAnnualPair(["NetCashProvidedByUsedInOperatingActivities"]);
+
+    // 3. Interest Coverage (Moody)
+    const interestCoverage = (ebit != null && intExp > 0) ? +(ebit / intExp).toFixed(2) : null;
+
+    // 4. Altman Z-Score
+    let altmanZ = null;
+    const mktCapDollars = mktCapMillions > 0 ? mktCapMillions * 1e6 : (shares && price ? shares * price : null);
+    if (assets && assets > 0 && currAssets != null && currLiab != null && retainedEarn != null && ebit != null && totalLiab && totalLiab > 0 && rev != null && mktCapDollars) {
+      const wc = currAssets - currLiab;
+      const z = 1.2 * (wc / assets) + 1.4 * (retainedEarn / assets) + 3.3 * (ebit / assets) + 0.6 * (mktCapDollars / totalLiab) + 1.0 * (rev / assets);
+      altmanZ = +z.toFixed(2);
+    }
+
+    // 5. Piotroski F-Score (0-9)
+    let fScore = null;
+    if (assets && assets > 0 && pAssets && pAssets > 0 && netInc != null && pNetInc != null && ocf != null) {
+      let pts = 0;
+      const roa = netInc / assets;
+      const pRoa = pNetInc / pAssets;
+      if (roa > 0) pts++;
+      if (ocf > 0) pts++;
+      if (roa > pRoa) pts++;
+      if (ocf > netInc) pts++;
+      if (((ltDebt ?? 0) / assets) <= ((pLtDebt ?? 0) / pAssets)) pts++;
+      if (currAssets != null && currLiab > 0 && pCurrAssets != null && pCurrLiab > 0 && (currAssets / currLiab) > (pCurrAssets / pCurrLiab)) pts++;
+      if (shares == null || pShares == null || shares <= pShares * 1.01) pts++;
+      if (grossProfit != null && rev > 0 && pGrossProfit != null && pRev > 0 && (grossProfit / rev) > (pGrossProfit / pRev)) pts++;
+      if (rev != null && pRev != null && (rev / assets) > (pRev / pAssets)) pts++;
+      fScore = pts;
+    }
+
+    return { altmanZ, interestCoverage, fScore, ocf, netInc };
+  } catch {
+    return null;
+  }
+}
 
     const c = filings[0].report;
     const p = filings[1]?.report || null;
@@ -1266,7 +1367,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       ? `${opMargin >= 12 ? "STEADY" : "THIN / CYCLICAL"} (${opMargin.toFixed(1)}% OpM • OpRatio ${(100 - opMargin).toFixed(1)}%)`
       : (netMargin !== null ? `Net Margin ${netMargin.toFixed(1)}%` : "N/A (Live Metric)");
 
-    const reported = await fetchReportedAudits(raw, fhKey, last, Number(prof?.marketCap || 0));
+    const reported = await fetchReportedAudits(raw, last, Number(prof?.marketCap || 0));
     const altmanZLive = reported?.altmanZ ?? null;
     const intCovLive = reported?.interestCoverage ?? null;
     const fScoreLive = reported?.fScore ?? null;
