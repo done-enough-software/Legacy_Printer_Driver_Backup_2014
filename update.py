@@ -1178,6 +1178,9 @@ def discover_dynamic_candidates(existing_tickers: set) -> tuple[list[str], dict[
             info = yf.Ticker(sym).info or {}
             if str(info.get("quoteType") or "").upper() != "EQUITY":
                 continue
+            if float(info.get("marketCap") or 0) < 5_000_000_000:
+                continue
+
             legal = f" {info.get('longName', '')} {info.get('shortName', '')} ".upper()
             if any(lp in legal for lp in ("L.P.", "LIMITED PARTNERSHIP", " LP ", " LP,", " LP.")):
                 continue
@@ -1292,14 +1295,19 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
         l_5d = l_st["ret_5d"]
         s_5d = s_st["ret_5d"]
 
-        if etf_5d > 0 and l_5d > 0 and s_5d > 0 and l_st["above_sma20"] and s_st["above_sma20"]:
+        both_green = (l_5d > 0 and s_5d > 0)
+        one_green = (l_5d > 0 or s_5d > 0)
+        etf_healthy = (etf_5d > 0 or cmf_20d > 0 or etf_st["above_sma20"])
+
+        if both_green and l_st["above_sma20"] and s_st["above_sma20"] and etf_healthy:
             signal = "BUY (TANDEM BREAKOUT)"
-        elif etf_5d > 0 and (l_5d > 0 or s_5d > 0):
-            signal = "WATCH (SINGLE LEADER)"
-        elif etf_5d < 0 and l_5d < 0 and s_5d < 0:
+        elif both_green or (one_green and etf_healthy):
+            signal = "WATCH (TANDEM / SINGLE LEADER)"
+        elif not one_green and etf_5d < 0:
             signal = "AVOID (SECTOR DISTRIBUTION)"
         else:
             signal = "NEUTRAL (MIXED TAPE)"
+
 
         trend_bonus = 4.0 if (etf_st["above_sma20"] and etf_st["above_sma50"]) else (1.5 if etf_st["above_sma20"] else -3.0)
         flow_score = round((rel_strength_20d * 1.5) + (etf_st["ret_60d"] * 0.25) + (cmf_20d * 25.0) + trend_bonus, 2)
