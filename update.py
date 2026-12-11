@@ -437,7 +437,7 @@ def compute_dual_signals(safety_passed: bool, f_score: int, mos: float,
     }
 
 
-def analyze_ticker(ticker: str, regime: str):
+def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     tk = yf.Ticker(ticker)
     hist = tk.history(period="2y", interval="1d", auto_adjust=False)
     if hist.empty or len(hist) < 15:
@@ -563,23 +563,15 @@ def analyze_ticker(ticker: str, regime: str):
     if ebit is not None and int_exp is not None and abs(int_exp) > 0:
         interest_coverage = round(ebit / abs(int_exp), 2)
 
-    op_margins = []
+        op_margins = []
     for col_i in range(3):
         r_i = get_row(fin, ["Total Revenue"], col_i)
         e_i = get_row(fin, ["Operating Income", "EBIT"], col_i)
         if r_i and e_i is not None and r_i > 0:
             op_margins.append((e_i / r_i) * 100.0)
-    if len(op_margins) >= 2:
-        margin_spread = max(op_margins) - min(op_margins)
-        avg_op_margin = sum(op_margins) / len(op_margins)
-        op_ratio = round(100.0 - avg_op_margin, 1)
-        moody_stability = (
-            f"STEADY ({round(avg_op_margin, 1)}% OpM • OpRatio {op_ratio}%)"
-            if margin_spread <= 6.0 and avg_op_margin > 0
-            else f"CYCLICAL ({round(min(op_margins), 1)}%–{round(max(op_margins), 1)}% OpM swing)"
-        )
-    else:
-        moody_stability = "N/A (<2Y Statements)"
+    avg_op_margin = round(sum(op_margins) / len(op_margins), 1) if op_margins else 0.0
+    margin_swing = round(max(op_margins) - min(op_margins), 1) if len(op_margins) >= 2 else 0.0
+
 
 
     div_rate = safe_float(info.get("dividendRate"), 0.0)
@@ -622,17 +614,14 @@ def analyze_ticker(ticker: str, regime: str):
     roe = safe_float(info.get("returnOnEquity"), 0.0)
     rev_growth = safe_float(info.get("revenueGrowth"), 0.0)
     gross_margin = safe_float(info.get("grossMargins"), 0.0)
-    buffett_score = min(100, max(0, int((roe * 250) + (gross_margin * 60) + (f_score * 4))))
-    fisher_score = min(100, max(0, int((rev_growth * 220) + (gross_margin * 70) + 25)))
-    earn_yield = (ebit / mkt_cap) if (ebit and mkt_cap and mkt_cap > 0) else 0.05
-    greenblatt_score = min(100, max(0, int((earn_yield * 450) + (roe * 150))))
     q_eps_g = round(safe_float(info.get("earningsQuarterlyGrowth"), 0.0) * 100, 1)
     ann_eps_g = round(safe_float(info.get("earningsGrowth"), 0.0) * 100, 1)
     q_rev_g = round(rev_growth * 100, 1)
     roe_pct = round(roe * 100, 1)
     canslim_c_pass = q_eps_g >= 25.0 or (q_eps_g >= 18.0 and q_rev_g >= 20.0)
     canslim_a_pass = (ann_eps_g >= 25.0 or roe_pct >= 17.0)
-    canslim_score = min(100, max(0, int((max(q_eps_g, 0) * 1.4) + (max(ann_eps_g, 0) * 1.1) + (max(roe_pct, 0) * 1.2))))
+
+
 
 
     eps = safe_float(info.get("trailingEps"), 0.0)
@@ -768,7 +757,39 @@ def analyze_ticker(ticker: str, regime: str):
                 intrinsic_value = round(price * 0.50, 2)
                 model_used = "Distressed Negative-Equity Floor"
 
-    margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
+        margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
+
+    # --- Authentic Buffett Owner Earnings & 4-Step Gut Check ---
+    da = get_row(cf, ["Depreciation And Amortization", "Depreciation Amortization Depletion"]) or 0.0
+    if fx_conv != 1.0 and da:
+        da *= fx_conv
+    maint_capex = (abs(capex) * 0.75 * fx_conv) if capex is not None else da
+    owner_earnings = ((net_inc * fx_conv) + da - maint_capex) if net_inc is not None else (fcf if fcf is not None else 0.0)
+    mkt_cap_trade = (mkt_cap * fx_conv) if mkt_cap else None
+    owner_earn_yield = round((owner_earnings / mkt_cap_trade) * 100.0, 2) if (mkt_cap_trade and mkt_cap_trade > 0) else 0.0
+    treasury_spread = round(owner_earn_yield - float(us_10y), 2)
+
+    sec_ind_lower = f"{sector} {industry}".lower()
+    avoid_keywords = (
+        "drug", "pharma", "biotech", "medical devices", "diagnostics",
+        "software", "semiconductor", "internet", "it services", "electronic",
+        "airline", "crypto", "spac", "cannabis"
+    )
+    outside_circle = any(k in sec_ind_lower for k in avoid_keywords) and ticker.upper() != "AAPL"
+    step1_ok = (not outside_circle) and len(op_margins) >= 2
+    step2_ok = roe_pct >= 15.0 and avg_op_margin >= 12.0 and margin_swing <= 8.0
+    step3_ok = (ocf is not None and net_inc is not None and ocf >= net_inc * 0.9) and (interest_coverage is None or interest_coverage >= 5.0)
+    step4_ok = treasury_spread >= 2.0 and margin_of_safety >= 15.0
+
+    buffett_checks = [
+        {"step": "1. Circle of Competence", "passed": step1_ok, "detail": f"Outside Buffett Circle ({sector} / {industry})" if outside_circle else f"{sector} • {len(op_margins)}Y steady operating history"},
+        {"step": "2. Durable Moat", "passed": step2_ok, "detail": f"ROE {roe_pct}% (req ≥15%) • Avg Op Margin {avg_op_margin}% (swing {margin_swing}%)"},
+        {"step": "3. Cash & Debt Discipline", "passed": step3_ok, "detail": f"OCF ≥ 90% Net Income • Interest Cov {interest_coverage or 'N/A'}x"},
+        {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {margin_of_safety:+.1f}%"},
+    ]
+    would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
+
+
 
     sma50 = float(close.rolling(min(50, len(close))).mean().iloc[-1])
     sma200 = float(close.rolling(200).mean().iloc[-1]) if len(close) >= 200 else sma50
@@ -958,9 +979,12 @@ def analyze_ticker(ticker: str, regime: str):
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
         "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z, "altman_model": altman_model,
                      "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
-                "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
-                      "moody_stability": moody_stability, "buffett_score": buffett_score, "fisher_score": fisher_score, "greenblatt_score": greenblatt_score,
-                      "canslim_score": canslim_score, "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass, "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
+        "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
+                      "would_buffett_buy": would_buffett_buy, "owner_earn_yield": owner_earn_yield, "us_10y_yield": us_10y, "treasury_spread": treasury_spread,
+                      "buffett_checks": buffett_checks, "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass,
+                      "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
+
+
 
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
@@ -1899,11 +1923,13 @@ def main():
             prev_data = {}
 
     macro = build_macro_radar()
+    us_10y = macro.get("bonds_credit", {}).get("us_10y") or 4.25
 
     tracked_data = []
     analyzed_map = {}
     for tk in DEFAULT_TRACKED:
-        res = analyze_ticker(tk, macro["regime"])
+        res = analyze_ticker(tk, macro["regime"], us_10y)
+
         if res is None:
             fb_p, fb_pc = _finnhub_quote_fallback(tk)
             if fb_p > 0:
@@ -1953,8 +1979,8 @@ def main():
         val = item.get("valuation") or {}
         tech = item.get("technicals") or {}
         saf = item.get("safety") or {}
-        b_score = float(val.get("buffett_score") or 0)
-        g_score = float(val.get("greenblatt_score") or 0)
+        roe_val = float(val.get("roe_pct") or 0)
+        oe_yield = float(val.get("owner_earn_yield") or 0)
         mos = val.get("margin_of_safety_pct")
         hi, lo = float(tech.get("high_52w") or 0), float(tech.get("low_52w") or 0)
         rng = ((px - lo) / (hi - lo) * 100.0) if hi > lo else 50.0
@@ -1962,9 +1988,9 @@ def main():
         pts = 0
         if saf.get("passed"):
             pts += 1
-        if b_score >= 60.0:
+        if roe_val >= 15.0:
             pts += 1
-        if g_score >= 65.0 or (isinstance(mos, (int, float)) and mos > 0):
+        if oe_yield >= 6.0 or (isinstance(mos, (int, float)) and mos > 0):
             pts += 1
         if (sma50 > 0 and px < sma50) or rng <= 50.0:
             pts += 1
@@ -2012,7 +2038,8 @@ def main():
         elif w10 <= 5:
             pts -= 2
 
-        return (pts, round(b_score + g_score + (gov_score * 5.0) + (w10 * 3.0), 2))
+            return (pts, round(roe_val + (oe_yield * 3.0) + (gov_score * 5.0) + (w10 * 3.0), 2))
+
 
 
 
