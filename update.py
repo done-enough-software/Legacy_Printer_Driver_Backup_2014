@@ -564,13 +564,17 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         interest_coverage = round(ebit / abs(int_exp), 2)
 
     op_margins = []
-    for col_i in range(3):
-        r_i = get_row(fin, ["Total Revenue"], col_i)
-        e_i = get_row(fin, ["Operating Income", "EBIT"], col_i)
+    num_cols = min(4, fin.shape[1]) if fin is not None and not fin.empty else 0
+    for col_i in range(num_cols):
+        r_i = get_row(fin, ["Total Revenue", "Operating Revenue"], col_i)
+        e_i = get_row(fin, ["Operating Income", "Total Operating Income As Reported", "EBIT"], col_i)
         if r_i and e_i is not None and r_i > 0:
             op_margins.append((e_i / r_i) * 100.0)
+    if not op_margins and info.get("operatingMargins") is not None:
+        op_margins = [round(float(info["operatingMargins"]) * 100.0, 1)]
     avg_op_margin = round(sum(op_margins) / len(op_margins), 1) if op_margins else 0.0
     margin_swing = round(max(op_margins) - min(op_margins), 1) if len(op_margins) >= 2 else 0.0
+
 
 
 
@@ -942,39 +946,31 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     }
 
 
-    # --- Authentic Buffett Owner Earnings & 4-Step Gut Check ---
+      # --- Authentic Buffett Owner Earnings & 4-Step Quantitative Check ---
     da = get_row(cf, ["Depreciation And Amortization", "Depreciation Amortization Depletion"]) or 0.0
     if fx_conv != 1.0 and da:
         da *= fx_conv
     maint_capex = (abs(capex) * 0.75 * fx_conv) if capex is not None else da
-    owner_earnings = ((net_inc * fx_conv) + da - maint_capex) if net_inc is not None else (fcf if fcf is not None else 0.0)
-    mkt_cap_trade = (mkt_cap * fx_conv) if mkt_cap else None
-    owner_earn_yield = round((owner_earnings / mkt_cap_trade) * 100.0, 2) if (mkt_cap_trade and mkt_cap_trade > 0) else 0.0
+    owner_earnings = ((net_inc * fx_conv) + da - maint_capex) if net_inc is not None else ((fcf * fx_conv) if fcf is not None else 0.0)
+    owner_earn_yield = round((owner_earnings / mkt_cap) * 100.0, 2) if (mkt_cap and mkt_cap > 0) else 0.0
     treasury_spread = round(owner_earn_yield - float(us_10y), 2)
 
-    sec_ind_lower = f"{sector} {industry}".lower()
-    avoid_keywords = (
-        "drug", "pharma", "biotech", "medical devices", "diagnostics",
-        "software", "semiconductor", "internet", "it services", "electronic",
-        "airline", "crypto", "spac", "cannabis"
-    )
-    outside_circle = any(k in sec_ind_lower for k in avoid_keywords) and ticker.upper() != "AAPL"
-    step1_ok = (not outside_circle) and len(op_margins) >= 2
+    pos_years = sum(1 for m in op_margins if m > 0)
+    step1_ok = len(op_margins) >= 3 and pos_years == len(op_margins)
     roe_num = roe_pct if isinstance(roe_pct, (int, float)) else 0.0
     step2_ok = roe_num >= 15.0 and avg_op_margin >= 12.0 and margin_swing <= 8.0
     step3_ok = (ocf is not None and net_inc is not None and ocf >= net_inc * 0.9) and (interest_coverage is None or interest_coverage >= 5.0)
     margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if isinstance(intrinsic_value, (int, float)) and intrinsic_value > 0 else 0.0
-    mos_val = margin_of_safety if isinstance(margin_of_safety, (int, float)) else 0.0
+    mos_val = margin_of_safety
     step4_ok = treasury_spread >= 2.0 and mos_val >= 15.0
 
-
     buffett_checks = [
-        {"step": "1. Circle of Competence", "passed": step1_ok, "detail": f"Outside Buffett Circle ({sector} / {industry})" if outside_circle else f"{sector} • {len(op_margins)}Y steady operating history"},
-        {"step": "2. Durable Moat", "passed": step2_ok, "detail": f"ROE {roe_pct}% (req ≥15%) • Avg Op Margin {avg_op_margin}% (swing {margin_swing}%)"},
-        {"step": "3. Cash & Debt Discipline", "passed": step3_ok, "detail": f"OCF ≥ 90% Net Income • Interest Cov {interest_coverage or 'N/A'}x"},
+        {"step": "1. Operating Track Record", "passed": step1_ok, "detail": f"{pos_years}/{len(op_margins)} profitable operating years (req ≥3) • Verify Circle of Competence yourself"},
+        {"step": "2. Durable Moat", "passed": step2_ok, "detail": f"ROE {roe_num:.1f}% (req ≥15%) • Avg Op Margin {avg_op_margin}% (swing {margin_swing}%)"},
+        {"step": "3. Cash & Debt Discipline", "passed": step3_ok, "detail": f"OCF ≥ 90% Net Income • Interest Cov {round(interest_coverage, 2) if interest_coverage else 'N/A'}x"},
         {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {mos_val:+.1f}%"},
-
     ]
+    would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
 
     would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
     
