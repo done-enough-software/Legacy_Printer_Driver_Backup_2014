@@ -2,8 +2,8 @@ let telemetry = null;
 let selectedStock = null;
 let priceChart = null;
 const liveCache = {};
-
 const DEFAULT_SIM = {
+
   mode: "TFSA",
   drip: true,
   cashCAD: 100000,
@@ -102,10 +102,13 @@ async function init() {
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
     const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v2") || "{}");
-Object.entries(savedAdhoc).forEach(([k, v]) => {
-  const isCa = /\.(TO|V|CN)$/i.test(k);
-  if (!liveCache[k] && v && v.currency === (isCa ? "CAD" : "USD")) liveCache[k] = v;
-});
+    Object.entries(savedAdhoc).forEach(([k, v]) => {
+      const isCa = /\.(TO|V|CN)$/i.test(k);
+      const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
+      if (!liveCache[k] && v && hasNewAudit && v.currency === (isCa ? "CAD" : "USD")) {
+        liveCache[k] = v;
+      }
+    });
 
 
     renderMacro();
@@ -1257,20 +1260,25 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     { step: "4. Sensible Price (Equity Bond)", passed: spreadLive >= 2.0 && typeof mosPct === "number" && mosPct >= 15, detail: `Earnings Yield ${oeYieldLive}% vs 10Y Treasury ${us10yLive}% (${spreadLive >= 0 ? "+" : ""}${spreadLive}% spread)` }
   ];
 
-  const pctOffHighLive = (h52 && h52 > 0) ? +(((h52 - price) / h52) * 100).toFixed(1) : 100;
+  const pctOffHighLive = (h52 && h52 > 0) ? +(((h52 - last) / h52) * 100).toFixed(1) : 100;
+  const qEpsLive = +(m.epsGrowthQuarterlyYoy || m.epsGrowthTTMYoy || 0).toFixed(1);
+  const annEpsLive = +(m.epsGrowth5Y || m.epsGrowth3Y || m.epsGrowthTTMYoy || 0).toFixed(1);
+  const qRevLive = +(m.revenueGrowthQuarterlyYoy || m.revenueGrowthTTMYoy || 0).toFixed(1);
+  const instPctLive = +(prof?.heldPercentInstitutions || m.institutionalOwnership || 0).toFixed(1);
+  const csCLive = qEpsLive >= 25 || (qEpsLive >= 18 && qRevLive >= 20);
+  const csALive = annEpsLive >= 25 || roeLive >= 17;
+  const regimeLive = (telemetry?.macro?.regime || "SIDEWAYS").toUpperCase();
 
-  const instPctLive = prof?.heldPercentInstitutions?.raw != null ? +(prof.heldPercentInstitutions.raw * 100).toFixed(1) : 0;
-  const qRevLive = fin?.revenueGrowth?.raw != null ? +(fin.revenueGrowth.raw * 100).toFixed(1) : 0;
-  const regimeLive = (window.__dashboardData?.macro?.regime || "SIDEWAYS").toUpperCase();
   const oneilLiveChecks = [
-    { step: "C — Current Quarterly EPS", passed: csC, detail: `Q-EPS Growth ${qEps ?? 0}% (req ≥25%, or ≥18% w/ ≥20% Rev; Q-Rev ${qRevLive}%)` },
-    { step: "A — Annual Earnings / ROE", passed: csA, detail: `Annual EPS Growth ${annEps ?? 0}% (req ≥25%) • ROE ${roeLive}% (req ≥17%)` },
+    { step: "C — Current Quarterly EPS", passed: csCLive, detail: `Q-EPS Growth ${qEpsLive}% (req ≥25%, or ≥18% w/ ≥20% Rev; Q-Rev ${qRevLive}%)` },
+    { step: "A — Annual Earnings / ROE", passed: csALive, detail: `Annual EPS Growth ${annEpsLive}% (req ≥25%) • ROE ${roeLive}% (req ≥17%)` },
     { step: "N — New Highs / Breakout Zone", passed: pctOffHighLive <= 15, detail: `${pctOffHighLive}% below 52W High (${h52 ?? "N/A"}) • Must be within 15% of high` },
     { step: "S — Supply & Demand (Volume)", passed: volRatio != null && volRatio >= 1.1, detail: `20D Up/Down Vol Ratio ${volRatio ?? "N/A"}x (req ≥1.10x institutional accumulation)` },
-    { step: "L — Leader vs. Laggard", passed: price > sma50 && price > sma200, detail: `Price ${price} vs 50-SMA (${sma50?.toFixed?.(2) ?? "N/A"}) & 200-SMA (${sma200?.toFixed?.(2) ?? "N/A"})` },
+    { step: "L — Leader vs. Laggard", passed: last > sma50 && last > sma200, detail: `Price ${last} vs 50-SMA (${sma50?.toFixed?.(2) ?? "N/A"}) & 200-SMA (${sma200?.toFixed?.(2) ?? "N/A"})` },
     { step: "I — Institutional Sponsorship", passed: instPctLive >= 20 && instPctLive <= 85, detail: `Institutional Ownership ${instPctLive}% (sweet spot: 20%–85%)` },
     { step: "M — Market Direction", passed: regimeLive !== "BEAR", detail: `Market Regime: ${regimeLive} (O'Neil avoids buying breakouts in BEAR regimes)` }
   ];
+
 
         return {
           model: modelName,
@@ -1757,10 +1765,12 @@ async function fetchYahooChartSeries(ticker, range, interval) {
   if (maHistoryCache[cacheKey]) return maHistoryCache[cacheKey];
   const host = "query1" + ".finance" + ".yahoo.com";
   const target = `https://${host}/v8/finance/chart/${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`;
-  const urls = [
-    `https://corsproxy.io{encodeURIComponent(target)}`,
-    `https://allorigins.win{encodeURIComponent(target)}`
+    const urls = [
+    ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(target),
+    ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(target)
   ];
+
+
   for (const url of urls) {
     try {
       const ctrl = new AbortController();
