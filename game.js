@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v4") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v5") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -947,6 +947,94 @@ function computeLiveRSI(closes, period) {
   return +(100 - (100 / (1 + rs))).toFixed(1);
 }
 
+async function fetchReportedAudits(ticker, fhKey, price, mktCapMillions) {
+  try {
+    const base = ["https:", "", "finnhub.io", "api", "v1", "stock", "financials-reported?symbol="].join("/");
+    const url = `${base}${encodeURIComponent(ticker)}&freq=annual&token=${fhKey}`;
+
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const json = await res.json();
+    const filings = (json?.data || []).filter(d => d?.report?.bs && d?.report?.ic);
+    if (filings.length === 0) return null;
+
+    const pick = (arr, names) => {
+      if (!Array.isArray(arr)) return null;
+      for (const name of names) {
+        const target = name.toLowerCase();
+        const hit = arr.find(x => (x.concept || "").toLowerCase() === target || (x.concept || "").toLowerCase().endsWith(`_${target}`));
+        if (hit && typeof hit.value === "number" && !Number.isNaN(hit.value)) return hit.value;
+      }
+      return null;
+    };
+
+    const c = filings[0].report;
+    const p = filings[1]?.report || null;
+
+    // Current year line items
+    const assets = pick(c.bs, ["Assets"]);
+    const currAssets = pick(c.bs, ["AssetsCurrent"]);
+    const currLiab = pick(c.bs, ["LiabilitiesCurrent"]);
+    const totalLiab = pick(c.bs, ["Liabilities"]) ?? (assets != null && pick(c.bs, ["StockholdersEquity"]) != null ? assets - pick(c.bs, ["StockholdersEquity"]) : null);
+    const retainedEarn = pick(c.bs, ["RetainedEarningsAccumulatedDeficit", "RetainedEarnings"]);
+    const ltDebt = pick(c.bs, ["LongTermDebtNoncurrent", "LongTermDebt"]) ?? 0;
+    const shares = pick(c.bs, ["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"]);
+
+    const rev = pick(c.ic, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"]);
+    const grossProfit = pick(c.ic, ["GrossProfit"]);
+    const ebit = pick(c.ic, ["OperatingIncomeLoss"]);
+    const intExp = Math.abs(pick(c.ic, ["InterestExpense", "InterestExpenseDebt"]) || 0);
+    const netInc = pick(c.ic, ["NetIncomeLoss"]);
+    const ocf = pick(c.cf, ["NetCashProvidedByUsedInOperatingActivities"]);
+
+    // 1. Interest Coverage (Moody)
+    const interestCoverage = (ebit != null && intExp > 0) ? +(ebit / intExp).toFixed(2) : null;
+
+    // 2. Altman Z-Score
+    let altmanZ = null;
+    const mktCapDollars = mktCapMillions > 0 ? mktCapMillions * 1e6 : (shares && price ? shares * price : null);
+    if (assets && assets > 0 && currAssets != null && currLiab != null && retainedEarn != null && ebit != null && totalLiab && totalLiab > 0 && rev != null && mktCapDollars) {
+      const wc = currAssets - currLiab;
+      const z = 1.2 * (wc / assets) + 1.4 * (retainedEarn / assets) + 3.3 * (ebit / assets) + 0.6 * (mktCapDollars / totalLiab) + 1.0 * (rev / assets);
+      altmanZ = +z.toFixed(2);
+    }
+
+    // 3. Piotroski F-Score (0-9)
+    let fScore = null;
+    if (p && assets && assets > 0 && netInc != null && ocf != null) {
+      const pAssets = pick(p.bs, ["Assets"]);
+      const pCurrAssets = pick(p.bs, ["AssetsCurrent"]);
+      const pCurrLiab = pick(p.bs, ["LiabilitiesCurrent"]);
+      const pLtDebt = pick(p.bs, ["LongTermDebtNoncurrent", "LongTermDebt"]) ?? 0;
+      const pShares = pick(p.bs, ["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"]);
+      const pRev = pick(p.ic, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"]);
+      const pGrossProfit = pick(p.ic, ["GrossProfit"]);
+      const pNetInc = pick(p.ic, ["NetIncomeLoss"]);
+
+      if (pAssets && pAssets > 0 && pNetInc != null) {
+        let pts = 0;
+        const roa = netInc / assets;
+        const pRoa = pNetInc / pAssets;
+        if (roa > 0) pts++;                                                       // 1. Positive ROA
+        if (ocf > 0) pts++;                                                       // 2. Positive Operating Cash Flow
+        if (roa > pRoa) pts++;                                                    // 3. Increasing ROA
+        if (ocf > netInc) pts++;                                                  // 4. Cash Flow > Net Income (Accruals)
+        if ((ltDebt / assets) <= (pLtDebt / pAssets)) pts++;                      // 5. Lower Long-Term Debt Ratio
+        if (currAssets != null && currLiab > 0 && pCurrAssets != null && pCurrLiab > 0 && (currAssets / currLiab) > (pCurrAssets / pCurrLiab)) pts++; // 6. Higher Current Ratio
+        if (shares == null || pShares == null || shares <= pShares * 1.01) pts++; // 7. No Share Dilution
+        if (grossProfit != null && rev > 0 && pGrossProfit != null && pRev > 0 && (grossProfit / rev) > (pGrossProfit / pRev)) pts++; // 8. Higher Gross Margin
+        if (rev != null && pRev != null && (rev / assets) > (pRev / pAssets)) pts++; // 9. Higher Asset Turnover
+        fScore = pts;
+      }
+    }
+
+    return { altmanZ, interestCoverage, fScore, ocf, netInc };
+  } catch {
+    return null;
+  }
+}
+
+
 document.getElementById("btnLookup").addEventListener("click", async () => {
   const raw = document.getElementById("tickerInput").value.trim().toUpperCase();
   const status = document.getElementById("lookupStatus");
@@ -1178,6 +1266,11 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       ? `${opMargin >= 12 ? "STEADY" : "THIN / CYCLICAL"} (${opMargin.toFixed(1)}% OpM • OpRatio ${(100 - opMargin).toFixed(1)}%)`
       : (netMargin !== null ? `Net Margin ${netMargin.toFixed(1)}%` : "N/A (Live Metric)");
 
+    const reported = await fetchReportedAudits(raw, fhKey, last, Number(prof?.marketCap || 0));
+    const altmanZLive = reported?.altmanZ ?? null;
+    const intCovLive = reported?.interestCoverage ?? null;
+    const fScoreLive = reported?.fScore ?? null;
+
     const adhoc = {
       ticker: raw,
       name: (prof && prof.name) ? prof.name : raw,
@@ -1196,11 +1289,11 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       safety: {
         passed: safetyPassed,
         issues: safetyIssues,
-        altman_z: null,
-        altman_model: null,
+        altman_z: altmanZLive,
+        altman_model: altmanZLive != null ? "Altman Z-Score (10-K)" : null,
+        interest_coverage: intCovLive ?? intCov,
+        piotroski_f: fScoreLive ?? "N/A",
 
-        interest_coverage: intCov,
-        piotroski_f: "N/A",
         beneish_flag: false,
         sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB AUDIT", last_filing: null, flags: [] }
       },
@@ -1254,7 +1347,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         const liveChecks = [
     { step: "1. Operating Track Record", passed: opmLive > 0, detail: `Operating Margin ${opmLive}% • Verify Circle of Competence yourself` },
     { step: "2. Durable Moat", passed: roeLive >= 15 && opmLive >= 12, detail: `ROE ${roeLive}% (req ≥15%) • Op Margin ${opmLive}%` },
-    { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${intCov ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
+    { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${(intCovLive ?? intCov) ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
     { step: "4. Sensible Price (Equity Bond)", passed: spreadLive >= 2.0 && typeof mosPct === "number" && mosPct >= 15, detail: `Earnings Yield ${oeYieldLive}% vs 10Y Treasury ${us10yLive}% (${spreadLive >= 0 ? "+" : ""}${spreadLive}% spread)` }
   ];
 
@@ -1371,9 +1464,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v4") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v5") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v4", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v5", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
