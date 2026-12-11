@@ -758,10 +758,11 @@ function selectStock(s) {
       <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
       <div class="font-bold text-white text-sm">2. Quality & Intrinsic Value</div>
       ${renderDualTrafficLights(s)}
-      <div class="pt-1 flex items-center justify-between">
-        <span>Would <button type="button" onclick="openBuffettModal()" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Buffett</button> Buy?</span>
-        <button type="button" onclick="openBuffettModal()" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_buffett_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">ⓘ</span></button>
+        <div class="pt-1 flex items-center justify-between">
+        <span>Would <span onclick="window.openBuffettModal()" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Buffett</span> Buy?</span>
+        <span onclick="window.openBuffettModal()" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_buffett_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">ⓘ</span></span>
       </div>
+
       <div>Owner Earnings Yield: <strong>${s.valuation?.owner_earn_yield ?? "N/A"}%</strong> <span class="text-xs text-slate-400">(10Y Treasury: ${s.valuation?.us_10y_yield ?? "N/A"}%)</span></div>
       <div>O'Neil CAN SLIM (C/A): <strong>${s.valuation?.canslim_c_pass && s.valuation?.canslim_a_pass ? "PASS" : "WATCH"}</strong> <span class="text-xs text-slate-400">(C: ${s.valuation?.canslim_c_pass ? "✓" : "✗"} Q-EPS ${s.valuation?.q_eps_growth ?? 0}% • A: ${s.valuation?.canslim_a_pass ? "✓" : "✗"} ROE ${s.valuation?.roe_pct ?? 0}%)</span></div>
       <div class="mb-1"><span class="inline-block px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-semibold">Model: ${s.valuation.model}</span></div>
@@ -791,7 +792,7 @@ function selectStock(s) {
   renderMultiTimeframeMAChart(s);
 }
 
-function openBuffettModal() {
+window.openBuffettModal = function() {
   if (!selectedStock) return;
   const s = selectedStock;
   const v = s.valuation || {};
