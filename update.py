@@ -563,7 +563,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     if ebit is not None and int_exp is not None and abs(int_exp) > 0:
         interest_coverage = round(ebit / abs(int_exp), 2)
 
-        op_margins = []
+    op_margins = []
     for col_i in range(3):
         r_i = get_row(fin, ["Total Revenue"], col_i)
         e_i = get_row(fin, ["Operating Income", "EBIT"], col_i)
