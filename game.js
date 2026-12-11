@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v5") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v6") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -977,11 +977,24 @@ async function fetchReportedAudits(ticker, price, mktCapMillions) {
     const cik = cikMap[clean] || cikMap[clean.replace(".", "-")];
     if (!cik) return null;
 
-    // 2. Fetch official 10-K GAAP facts directly from data.sec.gov (supports browser CORS natively)
+       // 2. Fetch official 10-K GAAP facts via CORS proxy (supplies valid server User-Agent required by SEC EDGAR)
     const factsUrl = ["https:", "", "data.sec.gov", "api", "xbrl", "companyfacts", `CIK${cik}.json`].join("/");
-    const fRes = await fetch(factsUrl);
-    if (!fRes.ok) return null;
-    const fJson = await fRes.json();
+    const factProxies = [
+      ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(factsUrl),
+      ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(factsUrl)
+    ];
+    let fJson = null;
+    for (const u of factProxies) {
+      try {
+        const fRes = await fetch(u);
+        if (fRes.ok) {
+          const parsed = await fRes.json();
+          if (parsed && parsed.facts) { fJson = parsed; break; }
+        }
+      } catch {}
+    }
+    if (!fJson) return null;
+
     const usGaap = fJson?.facts?.["us-gaap"] || {};
     const dei = fJson?.facts?.["dei"] || {};
 
@@ -1491,9 +1504,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v5") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v6") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v5", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v6", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
