@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v6") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v7") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -952,7 +952,6 @@ async function fetchReportedAudits(ticker, price, mktCapMillions) {
     const clean = String(ticker || "").trim().toUpperCase();
     if (!clean || /\.(TO|V|CN)$/i.test(clean)) return null;
 
-    // 1. Load or fetch SEC Ticker -> 10-digit CIK map (cached in localStorage)
     let cikMap = null;
     try {
       const rawCache = localStorage.getItem("sec_cik_map_v1");
@@ -964,7 +963,7 @@ async function fetchReportedAudits(ticker, price, mktCapMillions) {
       }
     } catch {}
 
-       if (!cikMap) {
+    if (!cikMap) {
       const tRes = await fetch("./cik_map.json");
       if (!tRes.ok) return null;
       cikMap = await tRes.json();
@@ -973,76 +972,73 @@ async function fetchReportedAudits(ticker, price, mktCapMillions) {
       } catch {}
     }
 
-
     const cik = cikMap[clean] || cikMap[clean.replace(".", "-")];
     if (!cik) return null;
 
-       // 2. Fetch official 10-K GAAP facts via CORS proxy (supplies valid server User-Agent required by SEC EDGAR)
-    const factsUrl = ["https:", "", "data.sec.gov", "api", "xbrl", "companyfacts", `CIK${cik}.json`].join("/");
-    const factProxies = [
-      ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(factsUrl),
-      ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(factsUrl)
-    ];
-    let fJson = null;
-    for (const u of factProxies) {
-      try {
-        const fRes = await fetch(u);
-        if (fRes.ok) {
-          const parsed = await fRes.json();
-          if (parsed && parsed.facts) { fJson = parsed; break; }
-        }
-      } catch {}
-    }
-    if (!fJson) return null;
-
-    const usGaap = fJson?.facts?.["us-gaap"] || {};
-    const dei = fJson?.facts?.["dei"] || {};
-
-    // Helper: extract latest 2 annual (10-K) values for a list of GAAP tags
-    const getAnnualPair = (tags, unitType = "USD") => {
+    // Fetch lightweight individual GAAP concepts directly from data.sec.gov (~15KB each, native browser CORS)
+    const getConceptPair = async (tags, unitType = "USD", taxonomy = "us-gaap") => {
       for (const tag of tags) {
-        const node = usGaap[tag] || dei[tag];
-        const items = node?.units?.[unitType];
-        if (!Array.isArray(items)) continue;
-        const annual = items
-          .filter(x => (x.form === "10-K" || x.form === "20-F") && typeof x.val === "number" && !Number.isNaN(x.val) && x.fy)
-          .sort((a, b) => (b.fy - a.fy) || String(b.end || "").localeCompare(String(a.end || "")));
-        const byFy = [];
-        const seenFy = new Set();
-        for (const row of annual) {
-          if (!seenFy.has(row.fy)) {
-            seenFy.add(row.fy);
-            byFy.push(row.val);
+        try {
+          const url = ["https:", "", "data.sec.gov", "api", "xbrl", "companyconcept", `CIK${cik}`, taxonomy, `${tag}.json`].join("/");
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const j = await res.json();
+          const items = j?.units?.[unitType];
+          if (!Array.isArray(items)) continue;
+          const annual = items
+            .filter(x => (x.form === "10-K" || x.form === "20-F") && typeof x.val === "number" && !Number.isNaN(x.val) && x.fy)
+            .sort((a, b) => (b.fy - a.fy) || String(b.end || "").localeCompare(String(a.end || "")));
+          const byFy = [];
+          const seenFy = new Set();
+          for (const row of annual) {
+            if (!seenFy.has(row.fy)) {
+              seenFy.add(row.fy);
+              byFy.push(row.val);
+            }
+            if (byFy.length === 2) break;
           }
-          if (byFy.length === 2) break;
-        }
-        if (byFy.length > 0) return byFy;
+          if (byFy.length > 0) return byFy;
+        } catch {}
       }
       return [null, null];
     };
 
-    const [assets, pAssets] = getAnnualPair(["Assets"]);
-    const [currAssets, pCurrAssets] = getAnnualPair(["AssetsCurrent"]);
-    const [currLiab, pCurrLiab] = getAnnualPair(["LiabilitiesCurrent"]);
-    const [equity] = getAnnualPair(["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"]);
-    const [rawLiab] = getAnnualPair(["Liabilities"]);
+    const [
+      [assets, pAssets],
+      [currAssets, pCurrAssets],
+      [currLiab, pCurrLiab],
+      [equity],
+      [rawLiab],
+      [retainedEarn],
+      [ltDebt, pLtDebt],
+      [shares, pShares],
+      [rev, pRev],
+      [grossProfit, pGrossProfit],
+      [ebit],
+      [rawIntExp],
+      [netInc, pNetInc],
+      [ocf]
+    ] = await Promise.all([
+      getConceptPair(["Assets"]),
+      getConceptPair(["AssetsCurrent"]),
+      getConceptPair(["LiabilitiesCurrent"]),
+      getConceptPair(["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"]),
+      getConceptPair(["Liabilities"]),
+      getConceptPair(["RetainedEarningsAccumulatedDeficit", "RetainedEarnings"]),
+      getConceptPair(["LongTermDebtNoncurrent", "LongTermDebt"]),
+      getConceptPair(["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"], "shares", "dei"),
+      getConceptPair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax"]),
+      getConceptPair(["GrossProfit"]),
+      getConceptPair(["OperatingIncomeLoss"]),
+      getConceptPair(["InterestExpense", "InterestExpenseDebt", "InterestIncomeExpenseNet"]),
+      getConceptPair(["NetIncomeLoss"]),
+      getConceptPair(["NetCashProvidedByUsedInOperatingActivities"])
+    ]);
+
     const totalLiab = rawLiab ?? (assets != null && equity != null ? assets - equity : null);
-    const [retainedEarn] = getAnnualPair(["RetainedEarningsAccumulatedDeficit", "RetainedEarnings"]);
-    const [ltDebt, pLtDebt] = getAnnualPair(["LongTermDebtNoncurrent", "LongTermDebt"]);
-    const [shares, pShares] = getAnnualPair(["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"], "shares");
-
-    const [rev, pRev] = getAnnualPair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax"]);
-    const [grossProfit, pGrossProfit] = getAnnualPair(["GrossProfit"]);
-    const [ebit] = getAnnualPair(["OperatingIncomeLoss"]);
-    const [rawIntExp] = getAnnualPair(["InterestExpense", "InterestExpenseDebt", "InterestIncomeExpenseNet"]);
     const intExp = rawIntExp != null ? Math.abs(rawIntExp) : 0;
-    const [netInc, pNetInc] = getAnnualPair(["NetIncomeLoss"]);
-    const [ocf] = getAnnualPair(["NetCashProvidedByUsedInOperatingActivities"]);
-
-    // 3. Interest Coverage (Moody)
     const interestCoverage = (ebit != null && intExp > 0) ? +(ebit / intExp).toFixed(2) : null;
 
-    // 4. Altman Z-Score
     let altmanZ = null;
     const mktCapDollars = mktCapMillions > 0 ? mktCapMillions * 1e6 : (shares && price ? shares * price : null);
     if (assets && assets > 0 && currAssets != null && currLiab != null && retainedEarn != null && ebit != null && totalLiab && totalLiab > 0 && rev != null && mktCapDollars) {
@@ -1051,7 +1047,6 @@ async function fetchReportedAudits(ticker, price, mktCapMillions) {
       altmanZ = +z.toFixed(2);
     }
 
-    // 5. Piotroski F-Score (0-9)
     let fScore = null;
     if (assets && assets > 0 && pAssets && pAssets > 0 && netInc != null && pNetInc != null && ocf != null) {
       let pts = 0;
@@ -1504,9 +1499,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v6") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v7") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v6", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v7", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
