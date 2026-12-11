@@ -150,8 +150,8 @@ function renderMacro() {
 
   document.getElementById("macroBar").innerHTML = `
     <div class="bg-slate-900 border ${regimeColor} rounded-xl p-3.5">
-      <div class="text-[11px] uppercase text-slate-400">Market Regime & Moody Cycle</div>
-      <div class="text-lg font-extrabold mt-0.5">${m.regime} <span class="text-xs font-semibold text-indigo-300">• ${m.moody_cycle || "EXPANSION"}</span></div>
+      <div class="text-[11px] uppercase text-slate-400">Market Regime</div>
+      <div class="text-lg font-extrabold mt-0.5">${m.regime}</div>
       <div class="text-[11px] font-semibold ${dowBadgeColor} mt-0.5">Dow Theory: ${dow.status || "N/A"} ${dow.dji ? `(DJI ${dow.dji} / DJT ${dow.djt})` : ""}</div>
       <p class="text-[11px] text-slate-300 mt-1 leading-snug">${m.regime_note}</p>
     </div>
@@ -757,18 +757,17 @@ function selectStock(s) {
     </div>
       <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
       <div class="font-bold text-white text-sm">2. Quality & Intrinsic Value</div>
-        ${renderDualTrafficLights(s)}
-
-      <div>Buffett Quality Score: <strong>${s.valuation.buffett_score} / 100</strong></div>
-      <div>Fisher Growth Score: <strong>${s.valuation.fisher_score} / 100</strong></div>
-      <div>Greenblatt Magic Score: <strong>${s.valuation.greenblatt_score} / 100</strong></div>
-      <div>O'Neil CAN SLIM (C/A): <strong>${s.valuation.canslim_score ?? "N/A"} / 100</strong> <span class="text-xs text-slate-400">(C: ${s.valuation.canslim_c_pass ? "✓" : "✗"} Q-EPS ${s.valuation.q_eps_growth ?? 0}% • A: ${s.valuation.canslim_a_pass ? "✓" : "✗"} ROE ${s.valuation.roe_pct ?? 0}%)</span></div>
+      ${renderDualTrafficLights(s)}
+      <div class="pt-1 flex items-center justify-between">
+        <span>Would <button type="button" onclick="openBuffettModal()" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Buffett</button> Buy?</span>
+        <button type="button" onclick="openBuffettModal()" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_buffett_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">ⓘ</span></button>
+      </div>
+      <div>Owner Earnings Yield: <strong>${s.valuation?.owner_earn_yield ?? "N/A"}%</strong> <span class="text-xs text-slate-400">(10Y Treasury: ${s.valuation?.us_10y_yield ?? "N/A"}%)</span></div>
+      <div>O'Neil CAN SLIM (C/A): <strong>${s.valuation?.canslim_c_pass && s.valuation?.canslim_a_pass ? "PASS" : "WATCH"}</strong> <span class="text-xs text-slate-400">(C: ${s.valuation?.canslim_c_pass ? "✓" : "✗"} Q-EPS ${s.valuation?.q_eps_growth ?? 0}% • A: ${s.valuation?.canslim_a_pass ? "✓" : "✗"} ROE ${s.valuation?.roe_pct ?? 0}%)</span></div>
       <div class="mb-1"><span class="inline-block px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-semibold">Model: ${s.valuation.model}</span></div>
       <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong>${s.valuation.net_cash_per_share > 0 ? ` <span class="text-xs text-emerald-400">(incl. ${s.valuation.net_cash_per_share} ${s.currency}/sh Net Cash)</span>` : ""}</div>
-      <div>Moody Earning Power: <strong>${s.valuation.moody_stability || "N/A"}</strong></div>
-    <div class="pt-1.5 font-bold text-emerald-400">System Verdict: ${(() => { const v = s.valuation || {}; const t = s.technicals || {}; const bStr = String(v.buffett_score || ""); const gStr = String(v.greenblatt_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); const ey = gStr.includes("EY") ? parseFloat(gStr.replace(/[^0-9.-]/g, "")) : 0; const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; let pts = 0; if (s.safety && s.safety.passed) pts++; if ((!isNaN(roe) && (bStr.includes("ROE") ? roe >= 15 : roe >= 60))) pts++; if (ey > 4.94 || (typeof v.margin_of_safety_pct === "number" && v.margin_of_safety_pct > 0)) pts++; if ((t.sma50 && s.price < t.sma50) || rng <= 50) pts++; if (rng <= 15) return "WAIT FOR BASE / REVERSAL (" + pts + "/4 • Knife Guard)"; return (pts === 4 ? "ACCUMULATE" : (pts >= 2 ? "HOLD / WATCH" : "AVOID / TRIM")) + " (" + pts + "/4 Pillars)"; })()}</div>  
-      <div class="text-slate-300 pt-1">School Group Role: <strong>${(() => { const v = s.valuation || {}; const bStr = String(v.buffett_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); if (!isNaN(roe) && (bStr.includes("ROE") ? roe >= 20 : roe >= 70)) return "SECTOR LEADER (High Capital Efficiency)"; if (!isNaN(roe) && (bStr.includes("ROE") ? roe >= 12 : roe >= 50)) return "CONTENDER (Solid Peer)"; return "SECTOR LAGGARD (School Rule: Avoid Laggards)"; })()}</strong></div>
     </div>
+
     <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
       <div class="font-bold text-white text-sm">3. Technicals & Volume POC</div>
       <div>50-SMA / 200-SMA: <strong>${s.technicals.sma50} / ${s.technicals.sma200}</strong></div>
@@ -777,7 +776,7 @@ function selectStock(s) {
       <div>Wyckoff Tape (20D): <strong class="${String(s.technicals.wyckoff_signal || "").startsWith("ACCUMULATION") ? "text-emerald-400" : (String(s.technicals.wyckoff_signal || "").startsWith("DISTRIBUTION") ? "text-rose-400" : "text-slate-200")}">${s.technicals.wyckoff_signal || "NEUTRAL TAPE"} ${s.technicals.wyckoff_vol_ratio ? `(${s.technicals.wyckoff_vol_ratio}x Up/Dn)` : ""}</strong></div>
       <div>Darvas 20D Box: <strong>${s.technicals.darvas_low} – ${s.technicals.darvas_high}</strong></div>
       <div>Gann 50% Swing Midpoint: <strong>${s.technicals.high_52w && s.technicals.low_52w ? ((s.technicals.high_52w + s.technicals.low_52w) / 2).toFixed(2) : "N/A"}</strong></div>
-      <div>14-Methods Signal: <strong>${(() => { const t = s.technicals || {}; const v = s.valuation || {}; const bStr = String(v.buffett_score || ""); const roe = bStr.includes("ROE") ? parseFloat(bStr.replace(/[^0-9.-]/g, "")) : parseFloat(bStr); const quality = !isNaN(roe) && (bStr.includes("ROE") ? roe >= 15 : roe >= 60); const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; if (rng <= 25 && quality && s.safety && s.safety.passed) return "PANIC / CAPITULATION ZONE (Quality Pullback)"; if (rng <= 25 && !quality) return "WEAK EARNINGS DROP (Avoid Catching Knife)"; if (t.darvas_low && s.price <= t.darvas_low * 1.02) return "SUPPORT TEST (Tight Stop Below Low)"; if (rng >= 80) return "EXTENDED RALLY (Trail Stop)"; return rng <= 45 ? "NORMAL REACTION (Watch Exhaustion)" : "MID-RANGE SWING"; })()}</strong></div>
+      <div>14-Methods Signal: <strong>${(() => { const t = s.technicals || {}; const v = s.valuation || {}; const quality = Number(v.roe_pct || 0) >= 15; const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; if (rng <= 25 && quality && s.safety && s.safety.passed) return "PANIC / CAPITULATION ZONE (Quality Pullback)"; if (rng <= 25 && !quality) return "WEAK EARNINGS DROP (Avoid Catching Knife)"; if (t.darvas_low && s.price <= t.darvas_low * 1.02) return "SUPPORT TEST (Tight Stop Below Low)"; if (rng >= 80) return "EXTENDED RALLY (Trail Stop)"; return rng <= 45 ? "NORMAL REACTION (Watch Exhaustion)" : "MID-RANGE SWING"; })()}</strong></div>
       <div>School Risk Guardrail: <strong>Stop ${(s.price - 2 * (s.technicals.atr14 || s.price * 0.02)).toFixed(2)} | Move to Breakeven at ${(s.price + (s.technicals.atr14 || s.price * 0.02)).toFixed(2)}</strong></div>
       <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
     </div>
@@ -791,6 +790,53 @@ function selectStock(s) {
   renderChart(s);
   renderMultiTimeframeMAChart(s);
 }
+
+function openBuffettModal() {
+  if (!selectedStock) return;
+  const s = selectedStock;
+  const v = s.valuation || {};
+  const checks = Array.isArray(v.buffett_checks) ? v.buffett_checks : [];
+  const passed = Boolean(v.would_buffett_buy);
+
+  let modal = document.getElementById("buffettTooltipModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "buffettTooltipModal";
+    modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4";
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+    document.body.appendChild(modal);
+  }
+
+  const rowsHtml = checks.length
+    ? checks.map(c => `
+        <div class="p-2.5 rounded-lg bg-slate-900 border ${c.passed ? "border-emerald-700/50" : "border-slate-800"}">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-white">${c.step}</span>
+            <span class="${c.passed ? "text-emerald-400" : "text-rose-400"}">${c.passed ? "✓ PASS" : "✗ FAIL"}</span>
+          </div>
+          <div class="text-[11px] text-slate-300 mt-1">${c.detail}</div>
+        </div>
+      `).join("")
+    : `<div class="text-xs text-slate-400">Run update.py to populate full Owner Earnings & 4-Step audit data for ${s.ticker}.</div>`;
+
+  modal.innerHTML = `
+    <div class="bg-slate-950 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div>
+          <div class="text-sm font-extrabold text-white">Would Buffett Buy ${s.ticker}? — <span class="${passed ? "text-emerald-400" : "text-rose-400"}">${passed ? "YES" : "NO"}</span></div>
+          <div class="text-[11px] text-slate-400">Owner Earnings & 4-Step Qualitative/Quantitative Gut Check</div>
+        </div>
+        <button type="button" onclick="document.getElementById('buffettTooltipModal').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg font-bold px-2 cursor-pointer">×</button>
+      </div>
+      <div class="space-y-2">${rowsHtml}</div>
+      <div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+        Rule: Requires all 4 checks + all Defense & Audit safety gates to pass.
+      </div>
+    </div>
+  `;
+  modal.classList.remove("hidden");
+}
+
 
 function renderChart(s) {
   const ctx = document.getElementById("priceChart").getContext("2d");
@@ -1190,17 +1236,33 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           }
         }
 
-        const mosPct = (iv && iv > 0) ? +(((iv - last) / iv) * 100).toFixed(1) : "N/A";
+                const mosPct = (iv && iv > 0) ? +(((iv - last) / iv) * 100).toFixed(1) : "N/A";
+        const us10yLive = (telemetry?.macro?.bonds_credit?.us_10y) || 4.25;
+        const oeYieldLive = ey ?? 0;
+        const spreadLive = +(oeYieldLive - us10yLive).toFixed(2);
+        const roeLive = roe !== null ? +roe.toFixed(1) : 0;
+        const opmLive = opMargin !== null ? +opMargin.toFixed(1) : 0;
+        const outsideCircle = /drug|pharma|biotech|medical|software|semiconductor|internet|airline|crypto|spac|cannabis/i.test(`${sector} ${prof?.name || ""}`) && raw !== "AAPL";
+        const liveChecks = [
+          { step: "1. Circle of Competence", passed: !outsideCircle, detail: outsideCircle ? `Outside Buffett Circle (${sector})` : `${sector} (Within Circle of Competence)` },
+          { step: "2. Durable Moat", passed: roeLive >= 15 && opmLive >= 12, detail: `ROE ${roeLive}% (req ≥15%) • Op Margin ${opmLive}%` },
+          { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${intCov ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
+          { step: "4. Sensible Price (Equity Bond)", passed: spreadLive >= 2.0 && typeof mosPct === "number" && mosPct >= 15, detail: `Earnings Yield ${oeYieldLive}% vs 10Y Treasury ${us10yLive}% (${spreadLive >= 0 ? "+" : ""}${spreadLive}% spread)` }
+        ];
+
         return {
           model: modelName,
           intrinsic_value: iv ?? "N/A",
           net_cash_per_share: netCashPs,
           margin_of_safety_pct: mosPct,
-          moody_stability: moodyStability,
-          buffett_score: roe !== null ? `ROE ${roe.toFixed(1)}%` : "-",
-          fisher_score: "-",
-          greenblatt_score: ey !== null ? `EY ${ey}%` : "N/A"
+          would_buffett_buy: safetyPassed && liveChecks.every(c => c.passed),
+          owner_earn_yield: oeYieldLive,
+          us_10y_yield: us10yLive,
+          treasury_spread: spreadLive,
+          buffett_checks: liveChecks,
+          roe_pct: roeLive
         };
+
       })(),
 
       technicals: {
