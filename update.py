@@ -758,35 +758,6 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                 model_used = "Distressed Negative-Equity Floor"
 
         margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
-
-    # --- Authentic Buffett Owner Earnings & 4-Step Gut Check ---
-    da = get_row(cf, ["Depreciation And Amortization", "Depreciation Amortization Depletion"]) or 0.0
-    if fx_conv != 1.0 and da:
-        da *= fx_conv
-    maint_capex = (abs(capex) * 0.75 * fx_conv) if capex is not None else da
-    owner_earnings = ((net_inc * fx_conv) + da - maint_capex) if net_inc is not None else (fcf if fcf is not None else 0.0)
-    mkt_cap_trade = (mkt_cap * fx_conv) if mkt_cap else None
-    owner_earn_yield = round((owner_earnings / mkt_cap_trade) * 100.0, 2) if (mkt_cap_trade and mkt_cap_trade > 0) else 0.0
-    treasury_spread = round(owner_earn_yield - float(us_10y), 2)
-
-    sec_ind_lower = f"{sector} {industry}".lower()
-    avoid_keywords = (
-        "drug", "pharma", "biotech", "medical devices", "diagnostics",
-        "software", "semiconductor", "internet", "it services", "electronic",
-        "airline", "crypto", "spac", "cannabis"
-    )
-    outside_circle = any(k in sec_ind_lower for k in avoid_keywords) and ticker.upper() != "AAPL"
-    step1_ok = (not outside_circle) and len(op_margins) >= 2
-    step2_ok = roe_pct >= 15.0 and avg_op_margin >= 12.0 and margin_swing <= 8.0
-    step3_ok = (ocf is not None and net_inc is not None and ocf >= net_inc * 0.9) and (interest_coverage is None or interest_coverage >= 5.0)
-    step4_ok = treasury_spread >= 2.0 and margin_of_safety >= 15.0
-
-    buffett_checks = [
-        {"step": "1. Circle of Competence", "passed": step1_ok, "detail": f"Outside Buffett Circle ({sector} / {industry})" if outside_circle else f"{sector} • {len(op_margins)}Y steady operating history"},
-        {"step": "2. Durable Moat", "passed": step2_ok, "detail": f"ROE {roe_pct}% (req ≥15%) • Avg Op Margin {avg_op_margin}% (swing {margin_swing}%)"},
-        {"step": "3. Cash & Debt Discipline", "passed": step3_ok, "detail": f"OCF ≥ 90% Net Income • Interest Cov {interest_coverage or 'N/A'}x"},
-        {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {margin_of_safety:+.1f}%"},
-    ]
     would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
 
 
@@ -970,6 +941,39 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         "flags": gov_flags
     }
 
+
+    # --- Authentic Buffett Owner Earnings & 4-Step Gut Check ---
+    da = get_row(cf, ["Depreciation And Amortization", "Depreciation Amortization Depletion"]) or 0.0
+    if fx_conv != 1.0 and da:
+        da *= fx_conv
+    maint_capex = (abs(capex) * 0.75 * fx_conv) if capex is not None else da
+    owner_earnings = ((net_inc * fx_conv) + da - maint_capex) if net_inc is not None else (fcf if fcf is not None else 0.0)
+    mkt_cap_trade = (mkt_cap * fx_conv) if mkt_cap else None
+    owner_earn_yield = round((owner_earnings / mkt_cap_trade) * 100.0, 2) if (mkt_cap_trade and mkt_cap_trade > 0) else 0.0
+    treasury_spread = round(owner_earn_yield - float(us_10y), 2)
+
+    sec_ind_lower = f"{sector} {industry}".lower()
+    avoid_keywords = (
+        "drug", "pharma", "biotech", "medical devices", "diagnostics",
+        "software", "semiconductor", "internet", "it services", "electronic",
+        "airline", "crypto", "spac", "cannabis"
+    )
+    outside_circle = any(k in sec_ind_lower for k in avoid_keywords) and ticker.upper() != "AAPL"
+    step1_ok = (not outside_circle) and len(op_margins) >= 2
+    step2_ok = roe_pct >= 15.0 and avg_op_margin >= 12.0 and margin_swing <= 8.0
+    step3_ok = (ocf is not None and net_inc is not None and ocf >= net_inc * 0.9) and (interest_coverage is None or interest_coverage >= 5.0)
+    mos_val = margin_of_safety if isinstance(margin_of_safety, (int, float)) else 0.0
+    step4_ok = treasury_spread >= 2.0 and mos_val >= 15.0
+
+
+    buffett_checks = [
+        {"step": "1. Circle of Competence", "passed": step1_ok, "detail": f"Outside Buffett Circle ({sector} / {industry})" if outside_circle else f"{sector} • {len(op_margins)}Y steady operating history"},
+        {"step": "2. Durable Moat", "passed": step2_ok, "detail": f"ROE {roe_pct}% (req ≥15%) • Avg Op Margin {avg_op_margin}% (swing {margin_swing}%)"},
+        {"step": "3. Cash & Debt Discipline", "passed": step3_ok, "detail": f"OCF ≥ 90% Net Income • Interest Cov {interest_coverage or 'N/A'}x"},
+        {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {margin_of_safety:+.1f}%"},
+    ]
+
+    would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
     
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
@@ -983,9 +987,6 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                       "would_buffett_buy": would_buffett_buy, "owner_earn_yield": owner_earn_yield, "us_10y_yield": us_10y, "treasury_spread": treasury_spread,
                       "buffett_checks": buffett_checks, "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass,
                       "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
-
-
-
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
                        "atr14": atr14, "high_52w": high_52w, "low_52w": low_52w, "darvas_high": darvas_box_high,
                        "darvas_low": darvas_box_low, "volume_poc": poc_price,
@@ -1959,7 +1960,7 @@ def main():
     raw_candidates = []
     for tk in expanded_watchlist:
 
-        res = analyzed_map[tk] if tk in analyzed_map else analyze_ticker(tk, macro["regime"])
+        res = analyzed_map[tk] if tk in analyzed_map else analyze_ticker(tk, macro["regime"], us_10y)
         if res is not None:
             raw_candidates.append(res)
 
@@ -1967,7 +1968,7 @@ def main():
     livermore_tickers = [t for p in LIVERMORE_SECTOR_POOLS for t in p["pool"]] + dynamic_new_tickers
     for tk in EXTRA_CACHE_TICKERS + livermore_tickers:
         if tk not in analyzed_map:
-            res = analyze_ticker(tk, macro["regime"])
+            res = analyze_ticker(tk, macro["regime"], us_10y)
             if res is not None:
                 analyzed_map[tk] = res
 
