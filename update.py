@@ -963,7 +963,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     roe_num = roe_pct if isinstance(roe_pct, (int, float)) else 0.0
     step2_ok = roe_num >= 15.0 and avg_op_margin >= 12.0 and margin_swing <= 8.0
     step3_ok = (ocf is not None and net_inc is not None and ocf >= net_inc * 0.9) and (interest_coverage is None or interest_coverage >= 5.0)
-    mos_val = locals().get("margin_of_safety") if isinstance(locals().get("margin_of_safety"), (int, float)) else 0.0
+    margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if isinstance(intrinsic_value, (int, float)) and intrinsic_value > 0 else "N/A"
+    mos_val = margin_of_safety if isinstance(margin_of_safety, (int, float)) else 0.0
     step4_ok = treasury_spread >= 2.0 and mos_val >= 15.0
 
 
