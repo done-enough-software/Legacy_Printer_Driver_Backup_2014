@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v2") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v3") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -967,27 +967,25 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const nowSec = Math.floor(Date.now() / 1000);
     const fromSec = nowSec - (300 * 86400);
 
-    const yhTarget = ["https:", "", "query1" + ".finance" + ".yahoo.com", "v8", "finance", "chart", `${encodeURIComponent(raw)}?range=1y&interval=1d`].join("/");
-  const yhPromise = isCaTicker
-    ? (async () => {
-        const proxies = [
-          ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(yhTarget),
-          ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(yhTarget),
-          ["https:", "", "api" + ".codetabs.com", "v1", "proxy?quest="].join("/") + encodeURIComponent(yhTarget)
-        ];
-        for (const u of proxies) {
-          try {
-            const r = await fetch(u);
-            if (r.ok) {
-              const j = await r.json();
-              if (j?.chart?.result?.[0]?.meta?.regularMarketPrice) return j;
-            }
-          } catch {}
-        }
-        return null;
-      })()
-    : Promise.resolve(null);
-
+    
+     const yhTarget = ["https:", "", "query1" + ".finance" + ".yahoo.com", "v8", "finance", "chart", `${encodeURIComponent(raw)}?range=1y&interval=1d`].join("/");
+    const yhPromise = (async () => {
+      const proxies = [
+        ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(yhTarget),
+        ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(yhTarget),
+        ["https:", "", "api" + ".codetabs.com", "v1", "proxy?quest="].join("/") + encodeURIComponent(yhTarget)
+      ];
+      for (const u of proxies) {
+        try {
+          const r = await fetch(u);
+          if (r.ok) {
+            const j = await r.json();
+            if (j?.chart?.result?.[0]?.meta?.regularMarketPrice) return j;
+          }
+        } catch {}
+      }
+      return null;
+    })();
 
     const [qRes, mRes, pRes, cRes, yhJson] = await Promise.all([
       fetch(`${base}/quote?symbol=${sym}&token=${fk}`).catch(() => null),
@@ -1247,13 +1245,13 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           }
         }
 
-                const mosPct = (iv && iv > 0) ? +(((iv - last) / iv) * 100).toFixed(1) : "N/A";
+        const mosPct = (iv && iv > 0) ? +(((iv - last) / iv) * 100).toFixed(1) : "N/A";
         const us10yLive = (telemetry?.macro?.bonds_credit?.us_10y) || 4.25;
         const oeYieldLive = ey ?? 0;
         const spreadLive = +(oeYieldLive - us10yLive).toFixed(2);
         const roeLive = roe !== null ? +roe.toFixed(1) : 0;
         const opmLive = opMargin !== null ? +opMargin.toFixed(1) : 0;
-          const liveChecks = [
+        const liveChecks = [
     { step: "1. Operating Track Record", passed: opmLive > 0, detail: `Operating Margin ${opmLive}% • Verify Circle of Competence yourself` },
     { step: "2. Durable Moat", passed: roeLive >= 15 && opmLive >= 12, detail: `ROE ${roeLive}% (req ≥15%) • Op Margin ${opmLive}%` },
     { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${intCov ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
@@ -1264,7 +1262,17 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   const qEpsLive = +(m.epsGrowthQuarterlyYoy || m.epsGrowthTTMYoy || 0).toFixed(1);
   const annEpsLive = +(m.epsGrowth5Y || m.epsGrowth3Y || m.epsGrowthTTMYoy || 0).toFixed(1);
   const qRevLive = +(m.revenueGrowthQuarterlyYoy || m.revenueGrowthTTMYoy || 0).toFixed(1);
-  const instPctLive = +(prof?.heldPercentInstitutions || m.institutionalOwnership || 0).toFixed(1);
+    const instPctLive = +(prof?.heldPercentInstitutions || m.institutionalOwnership || 0).toFixed(1);
+  const mktCapM = Number(prof?.marketCap || 0);
+  const avgVol10D = Number(m["10DayAverageTradingVolume"] || 0) * 1e6;
+  const dollarVolM = (avgVol10D * last) / 1e6;
+  const hasInstData = instPctLive > 0;
+  const csILive = hasInstData
+    ? (instPctLive >= 20 && instPctLive <= 85)
+    : (mktCapM >= 2000 && dollarVolM >= 20);
+  const csIDetailLive = hasInstData
+    ? `Institutional Ownership ${instPctLive}% (sweet spot: 20%–85%)`
+    : `Institutional Liquidity: $${(mktCapM / 1000).toFixed(1)}B Cap • $${dollarVolM.toFixed(0)}M/day Vol (Finnhub free tier omits % held)`;
   const csCLive = qEpsLive >= 25 || (qEpsLive >= 18 && qRevLive >= 20);
   const csALive = annEpsLive >= 25 || roeLive >= 17;
   const regimeLive = (telemetry?.macro?.regime || "SIDEWAYS").toUpperCase();
@@ -1275,9 +1283,10 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     { step: "N — New Highs / Breakout Zone", passed: pctOffHighLive <= 15, detail: `${pctOffHighLive}% below 52W High (${h52 ?? "N/A"}) • Must be within 15% of high` },
     { step: "S — Supply & Demand (Volume)", passed: volRatio != null && volRatio >= 1.1, detail: `20D Up/Down Vol Ratio ${volRatio ?? "N/A"}x (req ≥1.10x institutional accumulation)` },
     { step: "L — Leader vs. Laggard", passed: last > sma50 && last > sma200, detail: `Price ${last} vs 50-SMA (${sma50?.toFixed?.(2) ?? "N/A"}) & 200-SMA (${sma200?.toFixed?.(2) ?? "N/A"})` },
-    { step: "I — Institutional Sponsorship", passed: instPctLive >= 20 && instPctLive <= 85, detail: `Institutional Ownership ${instPctLive}% (sweet spot: 20%–85%)` },
+    { step: "I — Institutional Sponsorship", passed: csILive, detail: csIDetailLive },
     { step: "M — Market Direction", passed: regimeLive !== "BEAR", detail: `Market Regime: ${regimeLive} (O'Neil avoids buying breakouts in BEAR regimes)` }
   ];
+
 
 
         return {
@@ -1351,9 +1360,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v2") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v3") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v2", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v3", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
