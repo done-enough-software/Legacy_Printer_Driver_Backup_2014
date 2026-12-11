@@ -2042,10 +2042,7 @@ def main():
         elif w10 <= 5:
             pts -= 2
 
-            return (pts, round(roe_val + (oe_yield * 3.0) + (gov_score * 5.0) + (w10 * 3.0), 2))
-
-
-
+    return (pts, round(roe_val + (oe_yield * 3.0) + (gov_score * 5.0) + (w10 * 3.0), 2))
 
     eligible = [x for x in raw_candidates if next(iter(_rank_best(x))) > -900]
     us_eligible = [x for x in eligible if str(x.get("currency") or "").upper() == "USD" and not str(x.get("ticker") or "").endswith(".TO")]
