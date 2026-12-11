@@ -755,24 +755,27 @@ function selectStock(s) {
       <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
       <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
     </div>
-          <div id="sec2CardWrap" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+              <div id="sec2CardWrap" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
       <div id="sec2Front" class="space-y-1.5">
         <div class="font-bold text-white text-sm">2. Quality & Intrinsic Value</div>
         ${renderDualTrafficLights(s)}
         <div class="pt-1 flex items-center justify-between">
-          <span>Would <span onclick="window.flipBuffettCard(true)" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Buffett</span> Buy?</span>
-          <span onclick="window.flipBuffettCard(true)" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_buffett_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
+          <span>Would <span onclick="window.flipSec2Card('buffett')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Buffett</span> Buy?</span>
+          <span onclick="window.flipSec2Card('buffett')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_buffett_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
         </div>
         <div>Owner Earnings Yield: <strong>${s.valuation?.owner_earn_yield ?? "N/A"}%</strong> <span class="text-xs text-slate-400">(10Y Treasury: ${s.valuation?.us_10y_yield ?? "N/A"}%)</span></div>
-        <div>O'Neil CAN SLIM (C/A): <strong>${s.valuation?.canslim_c_pass && s.valuation?.canslim_a_pass ? "PASS" : "WATCH"}</strong> <span class="text-xs text-slate-400">(C: ${s.valuation?.canslim_c_pass ? "✓" : "✗"} Q-EPS ${s.valuation?.q_eps_growth ?? 0}% • A: ${s.valuation?.canslim_a_pass ? "✓" : "✗"} ROE ${s.valuation?.roe_pct ?? 0}%)</span></div>
+        <div class="pt-0.5 flex items-center justify-between">
+          <span>Would <span onclick="window.flipSec2Card('oneil')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">O'Neil</span> Buy?</span>
+          <span onclick="window.flipSec2Card('oneil')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_oneil_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
+        </div>
         <div class="mb-1"><span class="inline-block px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-semibold">Model: ${s.valuation.model}</span></div>
         <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong>${s.valuation.net_cash_per_share > 0 ? ` <span class="text-xs text-emerald-400">(incl. ${s.valuation.net_cash_per_share} ${s.currency}/sh Net Cash)</span>` : ""}</div>
       </div>
 
-      <div id="sec2Back" class="hidden space-y-2">
+      <div id="sec2BackBuffett" class="hidden space-y-2">
         <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
           <div class="text-xs font-extrabold text-white">Would Buffett Buy ${s.ticker}? — <span class="${s.valuation?.would_buffett_buy ? "text-emerald-400" : "text-rose-400"}">${s.valuation?.would_buffett_buy ? "YES" : "NO"}</span></div>
-          <span onclick="window.flipBuffettCard(false)" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
+          <span onclick="window.flipSec2Card('front')" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
         </div>
         ${Array.isArray(s.valuation?.buffett_checks) && s.valuation.buffett_checks.length
           ? s.valuation.buffett_checks.map(c => `
@@ -786,7 +789,27 @@ function selectStock(s) {
             `).join("")
           : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load Owner Earnings & 4-Step checks.</div>`}
       </div>
+
+      <div id="sec2BackOneil" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="text-xs font-extrabold text-white">Would O'Neil Buy ${s.ticker}? — <span class="${s.valuation?.would_oneil_buy ? "text-emerald-400" : "text-rose-400"}">${s.valuation?.would_oneil_buy ? "YES" : "NO"}</span></div>
+          <span onclick="window.flipSec2Card('front')" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
+        </div>
+        ${Array.isArray(s.valuation?.oneil_checks) && s.valuation.oneil_checks.length
+          ? s.valuation.oneil_checks.map(c => `
+              <div class="p-1.5 rounded bg-slate-900 border ${c.passed ? "border-emerald-700/50" : "border-slate-800"}">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-white">${c.step}</span>
+                  <span class="${c.passed ? "text-emerald-400" : "text-rose-400"}">${c.passed ? "✓ PASS" : "✗ FAIL"}</span>
+                </div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${c.detail}</div>
+              </div>
+            `).join("")
+          : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load CAN SLIM 7-letter checks.</div>`}
+      </div>
     </div>
+
+              
 
 
     <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
@@ -812,12 +835,14 @@ function selectStock(s) {
   renderMultiTimeframeMAChart(s);
 }
 
-window.flipBuffettCard = function(showBack) {
+window.flipSec2Card = function(view) {
   const front = document.getElementById("sec2Front");
-  const back = document.getElementById("sec2Back");
-  if (!front || !back) return;
-  front.classList.toggle("hidden", showBack);
-  back.classList.toggle("hidden", !showBack);
+  const buffett = document.getElementById("sec2BackBuffett");
+  const oneil = document.getElementById("sec2BackOneil");
+  if (!front || !buffett || !oneil) return;
+  front.classList.toggle("hidden", view !== "front");
+  buffett.classList.toggle("hidden", view !== "buffett");
+  oneil.classList.toggle("hidden", view !== "oneil");
 };
 
   
