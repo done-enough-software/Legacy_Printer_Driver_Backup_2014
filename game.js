@@ -1250,13 +1250,27 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         const spreadLive = +(oeYieldLive - us10yLive).toFixed(2);
         const roeLive = roe !== null ? +roe.toFixed(1) : 0;
         const opmLive = opMargin !== null ? +opMargin.toFixed(1) : 0;
-        const outsideCircle = /drug|pharma|biotech|medical|software|semiconductor|internet|airline|crypto|spac|cannabis/i.test(`${sector} ${prof?.name || ""}`) && raw !== "AAPL";
-        const liveChecks = [
-          { step: "1. Circle of Competence", passed: !outsideCircle, detail: outsideCircle ? `Outside Buffett Circle (${sector})` : `${sector} (Within Circle of Competence)` },
-          { step: "2. Durable Moat", passed: roeLive >= 15 && opmLive >= 12, detail: `ROE ${roeLive}% (req ≥15%) • Op Margin ${opmLive}%` },
-          { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${intCov ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
-          { step: "4. Sensible Price (Equity Bond)", passed: spreadLive >= 2.0 && typeof mosPct === "number" && mosPct >= 15, detail: `Earnings Yield ${oeYieldLive}% vs 10Y Treasury ${us10yLive}% (${spreadLive >= 0 ? "+" : ""}${spreadLive}% spread)` }
-        ];
+          const liveChecks = [
+    { step: "1. Operating Track Record", passed: opmLive > 0, detail: `Operating Margin ${opmLive}% • Verify Circle of Competence yourself` },
+    { step: "2. Durable Moat", passed: roeLive >= 15 && opmLive >= 12, detail: `ROE ${roeLive}% (req ≥15%) • Op Margin ${opmLive}%` },
+    { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${intCov ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
+    { step: "4. Sensible Price (Equity Bond)", passed: spreadLive >= 2.0 && typeof mosPct === "number" && mosPct >= 15, detail: `Earnings Yield ${oeYieldLive}% vs 10Y Treasury ${us10yLive}% (${spreadLive >= 0 ? "+" : ""}${spreadLive}% spread)` }
+  ];
+
+  const pctOffHighLive = (h52 && h52 > 0) ? +(((h52 - price) / h52) * 100).toFixed(1) : 100;
+
+  const instPctLive = prof?.heldPercentInstitutions?.raw != null ? +(prof.heldPercentInstitutions.raw * 100).toFixed(1) : 0;
+  const qRevLive = fin?.revenueGrowth?.raw != null ? +(fin.revenueGrowth.raw * 100).toFixed(1) : 0;
+  const regimeLive = (window.__dashboardData?.macro?.regime || "SIDEWAYS").toUpperCase();
+  const oneilLiveChecks = [
+    { step: "C — Current Quarterly EPS", passed: csC, detail: `Q-EPS Growth ${qEps ?? 0}% (req ≥25%, or ≥18% w/ ≥20% Rev; Q-Rev ${qRevLive}%)` },
+    { step: "A — Annual Earnings / ROE", passed: csA, detail: `Annual EPS Growth ${annEps ?? 0}% (req ≥25%) • ROE ${roeLive}% (req ≥17%)` },
+    { step: "N — New Highs / Breakout Zone", passed: pctOffHighLive <= 15, detail: `${pctOffHighLive}% below 52W High (${h52 ?? "N/A"}) • Must be within 15% of high` },
+    { step: "S — Supply & Demand (Volume)", passed: volRatio != null && volRatio >= 1.1, detail: `20D Up/Down Vol Ratio ${volRatio ?? "N/A"}x (req ≥1.10x institutional accumulation)` },
+    { step: "L — Leader vs. Laggard", passed: price > sma50 && price > sma200, detail: `Price ${price} vs 50-SMA (${sma50?.toFixed?.(2) ?? "N/A"}) & 200-SMA (${sma200?.toFixed?.(2) ?? "N/A"})` },
+    { step: "I — Institutional Sponsorship", passed: instPctLive >= 20 && instPctLive <= 85, detail: `Institutional Ownership ${instPctLive}% (sweet spot: 20%–85%)` },
+    { step: "M — Market Direction", passed: regimeLive !== "BEAR", detail: `Market Regime: ${regimeLive} (O'Neil avoids buying breakouts in BEAR regimes)` }
+  ];
 
         return {
           model: modelName,
@@ -1268,6 +1282,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           us_10y_yield: us10yLive,
           treasury_spread: spreadLive,
           buffett_checks: liveChecks,
+          would_oneil_buy: safetyPassed && oneilLiveChecks.every(c => c.passed),
+          oneil_checks: oneilLiveChecks,
+
           roe_pct: roeLive
         };
 
