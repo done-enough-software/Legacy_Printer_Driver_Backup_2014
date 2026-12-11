@@ -964,22 +964,15 @@ async function fetchReportedAudits(ticker, price, mktCapMillions) {
       }
     } catch {}
 
-    if (!cikMap) {
-      const secTickersUrl = ["https:", "", "www.sec.gov", "files", "company_tickers.json"].join("/");
-      const proxyUrl = ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(secTickersUrl);
-      const tRes = await fetch(proxyUrl);
+       if (!cikMap) {
+      const tRes = await fetch("./cik_map.json");
       if (!tRes.ok) return null;
-      const tJson = await tRes.json();
-      cikMap = {};
-      Object.values(tJson || {}).forEach(row => {
-        if (row && row.ticker && row.cik_str != null) {
-          cikMap[String(row.ticker).toUpperCase()] = String(row.cik_str).padStart(10, "0");
-        }
-      });
+      cikMap = await tRes.json();
       try {
         localStorage.setItem("sec_cik_map_v1", JSON.stringify({ ts: Date.now(), map: cikMap }));
       } catch {}
     }
+
 
     const cik = cikMap[clean] || cikMap[clean.replace(".", "-")];
     if (!cik) return null;
