@@ -2140,6 +2140,12 @@ def main():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(_clean_nan(output), f, indent=2, allow_nan=False)
 
+    cik_map = get_sec_cik_map()
+    if cik_map:
+        with open("cik_map.json", "w", encoding="utf-8") as f:
+            json.dump(cik_map, f)
+
+
 
 if __name__ == "__main__":
     main()
