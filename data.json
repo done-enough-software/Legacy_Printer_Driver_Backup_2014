@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-12 17:33 UTC",
+  "updated_utc": "2026-12-12 18:09 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -47812,7 +47812,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 12:33 ET)",
+    "market_status": "Closed \u2022 Weekend (Sat 13:09 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -47829,7 +47829,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 12:33 ET)",
+    "market_status": "Closed \u2022 Weekend (Sat 13:09 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -86675,7 +86675,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 1000.31,
+        "intrinsic_value": 999.83,
         "net_cash_per_share": 33.12,
         "margin_of_safety_pct": -4.9,
         "would_buffett_buy": false,
