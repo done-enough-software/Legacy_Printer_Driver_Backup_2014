@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v8") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v9") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -947,125 +947,21 @@ function computeLiveRSI(closes, period) {
   return +(100 - (100 / (1 + rs))).toFixed(1);
 }
 
-async function fetchReportedAudits(ticker, price, mktCapMillions) {
+async function fetchReportedAudits(ticker) {
   try {
     const clean = String(ticker || "").trim().toUpperCase();
-    if (!clean || /\.(TO|V|CN)$/i.test(clean)) return null;
+    if (!clean) return null;
 
-    let cikMap = null;
-    try {
-      const rawCache = localStorage.getItem("sec_cik_map_v1");
-      if (rawCache) {
-        const parsed = JSON.parse(rawCache);
-        if (parsed && parsed.map && (Date.now() - (parsed.ts || 0) < 7 * 86400000)) {
-          cikMap = parsed.map;
-        }
-      }
-    } catch {}
-
-    if (!cikMap) {
-      const tRes = await fetch("./cik_map.json");
-      if (!tRes.ok) return null;
-      cikMap = await tRes.json();
-      try {
-        localStorage.setItem("sec_cik_map_v1", JSON.stringify({ ts: Date.now(), map: cikMap }));
-      } catch {}
+    let auditMap = window.__auditCacheMap || null;
+    if (!auditMap) {
+      const res = await fetch("./audit_cache.json");
+      if (!res.ok) return null;
+      auditMap = await res.json();
+      window.__auditCacheMap = auditMap;
     }
 
-    const cik = cikMap[clean] || cikMap[clean.replace(".", "-")];
-    if (!cik) return null;
-
-    // Fetch lightweight individual GAAP concepts directly from data.sec.gov (~15KB each, native browser CORS)
-    const getConceptPair = async (tags, unitType = "USD", taxonomy = "us-gaap") => {
-      for (const tag of tags) {
-        try {
-          const rawUrl = ["https:", "", "data.sec.gov", "api", "xbrl", "companyconcept", `CIK${cik}`, taxonomy, `${tag}.json`].join("/");
-          const url = ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(rawUrl);
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const j = await res.json();
-          const items = j?.units?.[unitType];
-          if (!Array.isArray(items)) continue;
-          const annual = items
-            .filter(x => (x.form === "10-K" || x.form === "20-F") && typeof x.val === "number" && !Number.isNaN(x.val) && x.fy)
-            .sort((a, b) => (b.fy - a.fy) || String(b.end || "").localeCompare(String(a.end || "")));
-          const byFy = [];
-          const seenFy = new Set();
-          for (const row of annual) {
-            if (!seenFy.has(row.fy)) {
-              seenFy.add(row.fy);
-              byFy.push(row.val);
-            }
-            if (byFy.length === 2) break;
-          }
-          if (byFy.length > 0) return byFy;
-        } catch {}
-      }
-      return [null, null];
-    };
-
-    const [
-      [assets, pAssets],
-      [currAssets, pCurrAssets],
-      [currLiab, pCurrLiab],
-      [equity],
-      [rawLiab],
-      [retainedEarn],
-      [ltDebt, pLtDebt],
-      [shares, pShares],
-      [rev, pRev],
-      [grossProfit, pGrossProfit],
-      [ebit],
-      [rawIntExp],
-      [netInc, pNetInc],
-      [ocf]
-    ] = await Promise.all([
-      getConceptPair(["Assets"]),
-      getConceptPair(["AssetsCurrent"]),
-      getConceptPair(["LiabilitiesCurrent"]),
-      getConceptPair(["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"]),
-      getConceptPair(["Liabilities"]),
-      getConceptPair(["RetainedEarningsAccumulatedDeficit", "RetainedEarnings"]),
-      getConceptPair(["LongTermDebtNoncurrent", "LongTermDebt"]),
-      getConceptPair(["CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"], "shares", "dei"),
-      getConceptPair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax"]),
-      getConceptPair(["GrossProfit"]),
-      getConceptPair(["OperatingIncomeLoss"]),
-      getConceptPair(["InterestExpense", "InterestExpenseDebt", "InterestIncomeExpenseNet"]),
-      getConceptPair(["NetIncomeLoss"]),
-      getConceptPair(["NetCashProvidedByUsedInOperatingActivities"])
-    ]);
-
-    const totalLiab = rawLiab ?? (assets != null && equity != null ? assets - equity : null);
-    const intExp = rawIntExp != null ? Math.abs(rawIntExp) : 0;
-    const interestCoverage = (ebit != null && intExp > 0) ? +(ebit / intExp).toFixed(2) : null;
-
-    let altmanZ = null;
-    const mktCapDollars = mktCapMillions > 0 ? mktCapMillions * 1e6 : (shares && price ? shares * price : null);
-    if (assets && assets > 0 && currAssets != null && currLiab != null && retainedEarn != null && ebit != null && totalLiab && totalLiab > 0 && rev != null && mktCapDollars) {
-      const wc = currAssets - currLiab;
-      const z = 1.2 * (wc / assets) + 1.4 * (retainedEarn / assets) + 3.3 * (ebit / assets) + 0.6 * (mktCapDollars / totalLiab) + 1.0 * (rev / assets);
-      altmanZ = +z.toFixed(2);
-    }
-
-    let fScore = null;
-    if (assets && assets > 0 && pAssets && pAssets > 0 && netInc != null && pNetInc != null && ocf != null) {
-      let pts = 0;
-      const roa = netInc / assets;
-      const pRoa = pNetInc / pAssets;
-      if (roa > 0) pts++;
-      if (ocf > 0) pts++;
-      if (roa > pRoa) pts++;
-      if (ocf > netInc) pts++;
-      if (((ltDebt ?? 0) / assets) <= ((pLtDebt ?? 0) / pAssets)) pts++;
-      if (currAssets != null && currLiab > 0 && pCurrAssets != null && pCurrLiab > 0 && (currAssets / currLiab) > (pCurrAssets / pCurrLiab)) pts++;
-      if (shares == null || pShares == null || shares <= pShares * 1.01) pts++;
-      if (grossProfit != null && rev > 0 && pGrossProfit != null && pRev > 0 && (grossProfit / rev) > (pGrossProfit / pRev)) pts++;
-      if (rev != null && pRev != null && (rev / assets) > (pRev / pAssets)) pts++;
-      fScore = pts;
-    }
-
-    return { altmanZ, interestCoverage, fScore, ocf, netInc };
+    const hit = auditMap[clean] || auditMap[clean.replace(".", "-")];
+    return hit || null;
   } catch {
     return null;
   }
@@ -1500,9 +1396,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v8") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v9") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v8", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v9", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
