@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@github.com"
-          git add data.json cik_map.json
+          git add data.json cik_map.json audit_cache.json
           git diff --staged --quiet || git commit -m "Sync telemetry $(date -u +'%Y-%m-%d %H:%M UTC')"
           git pull --rebase --autostash origin main
           git push origin main
