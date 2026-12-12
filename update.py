@@ -2,11 +2,14 @@ import os
 import re
 import json
 import math
+import time
+import urllib.request
 import datetime as dt
 import requests
 import numpy as np
 import pandas as pd
 import yfinance as yf
+
 
 WATCHLIST = [
     "TD.TO", "BNS.TO", "BMO.TO", "CM.TO", "ENB.TO", "TRP.TO", "CNQ.TO", "SU.TO",
