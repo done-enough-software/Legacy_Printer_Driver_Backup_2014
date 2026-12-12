@@ -2169,11 +2169,17 @@ def main():
                     "fScore": d.get("f_score"),
                 }
         # Fetch S&P 500 & S&P/TSX 60 constituents from Wikipedia to pre-compute SEC EDGAR audits
-        sp_headers = {"User-Agent": "PersonalStockDashboard/1.0"}
+        sp_headers = {"User-Agent": "Mozilla/5.0"}
         sp_req = urllib.request.Request("https://" + "en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=sp_headers)
         sp_html = urllib.request.urlopen(sp_req, timeout=15).read().decode("utf-8", errors="ignore")
-        sp_tickers = re.findall(r'class="external text"[^>]*>([A-Z]{1,5}(?:\.[A-Z])?)</a>', sp_html)
+        sp_df = pd.read_html(sp_html)[0]
+        sp_tickers = [str(x).strip().upper() for x in sp_df["Symbol"].dropna()]
+        for _, row in sp_df.iterrows():
+            sym_w, cik_w = str(row.get("Symbol") or "").strip().upper(), str(row.get("CIK") or "").strip()
+            if sym_w and cik_w.isdigit():
+                cik_map[sym_w] = cik_map[sym_w.replace(".", "-")] = cik_w.zfill(10)
         universe = sorted(set(sp_tickers) | set(DEFAULT_TRACKED) | set(EXTRA_CACHE_TICKERS))
+
 
         for sym in universe:
             if sym in audit_cache and audit_cache[sym].get("fScore") is not None:
@@ -2217,8 +2223,8 @@ def main():
                 ltd, p_ltd = _pair(["LongTermDebtNoncurrent", "LongTermDebt"])
                 rev, p_rev = _pair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"])
                 gp, p_gp = _pair(["GrossProfit"])
-                ebit, _ = _pair(["OperatingIncomeLoss"])
-                int_exp, _ = _pair(["InterestExpense", "InterestExpenseDebt"])
+                ebit, _ = _pair(["OperatingIncomeLoss", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"])
+                int_exp, _ = _pair(["InterestExpense", "InterestExpenseNonoperating", "InterestAndDebtExpense", "InterestExpenseDebt"])
                 ni, p_ni = _pair(["NetIncomeLoss"])
                 ocf, _ = _pair(["NetCashProvidedByUsedInOperatingActivities"])
 
@@ -2247,6 +2253,36 @@ def main():
             except Exception:
                 continue
 
+        yf_syms = sorted({s.replace(".", "-") if not s.endswith((".TO", ".V", ".CN", ".NE")) else s for s in universe})
+        for i in range(0, len(yf_syms), 100):
+            chunk = yf_syms[i:i + 100]
+            try:
+                raw_dl = yf.download(chunk, period="1y", interval="1d", group_by="ticker", auto_adjust=False, actions=True, progress=False, threads=True)
+                for ysym in chunk:
+                    df_t = raw_dl[ysym].dropna(subset=["Close"]) if isinstance(raw_dl.columns, pd.MultiIndex) and ysym in raw_dl.columns.get_level_values(0) else None
+                    if df_t is None or len(df_t) < 20: continue
+                    c_s, h_s, l_s = df_t["Close"], df_t.get("High", df_t["Close"]), df_t.get("Low", df_t["Close"])
+                    px = float(c_s.iloc[-1])
+                    log_r = np.log(c_s / c_s.shift(1)).dropna().tail(20)
+                    div_12m = float(df_t["Dividends"].sum()) if "Dividends" in df_t else 0.0
+                    tech_patch = {
+                        "sma50": round(float(c_s.tail(50).mean()), 2),
+                        "sma200": round(float(c_s.tail(200).mean()), 2),
+                        "rsi2": round(float(calc_rsi(c_s, 2).iloc[-1]), 1),
+                        "rsi14": round(float(calc_rsi(c_s, 14).iloc[-1]), 1),
+                        "hv20": round(float(log_r.std() * math.sqrt(252) * 100), 1) if len(log_r) >= 10 else None,
+                        "high52": round(float(h_s.max()), 2),
+                        "low52": round(float(l_s.min()), 2),
+                        "divYield": round((div_12m / px) * 100.0, 2) if px > 0 else 0.0,
+                    }
+                    for key_s in (ysym, ysym.replace("-", ".")):
+                        if key_s in audit_cache or key_s in universe:
+                            audit_cache.setdefault(key_s, {}).update(tech_patch)
+            except Exception:
+                continue
+
+
+        
         with open("audit_cache.json", "w", encoding="utf-8") as f:
             json.dump(audit_cache, f)
         print(f"Exported audit_cache.json with {len(audit_cache)} tickers.")
