@@ -1244,7 +1244,8 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         let modelName = `Normalized Earnings Graham DCF (52W: ${rangePct}%)`;
         let iv = null;
 
-        if (/bank|financ|insur/i.test(sector) && bvps > 0) {
+        const isFeeFintech = /^(V|MA|AXP|PYPL|SQ|XYZ|FIS|FI|GPN|ADYEN|SPGI|MCO|MSCI|FDS|CME|ICE|NDAQ|CBOE)$/i.test(raw);
+        if (!isFeeFintech && /bank|financ|insur/i.test(sector) && bvps > 0) {
           modelName = "Bank P/B & ROE Excess Return (Live)";
           const effRoe = roe !== null ? Math.max(0.04, Math.min(0.25, roe / 100)) : 0.09;
           iv = +(bvps * Math.max(0.65, Math.min(2.6, (effRoe - 0.03) / 0.065))).toFixed(2);
