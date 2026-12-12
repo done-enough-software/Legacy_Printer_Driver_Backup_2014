@@ -2157,7 +2157,7 @@ def main():
     try:
         audit_cache = {}
         # Seed from already-analyzed tickers in data.json
-                for sym, d in (output.get("tracked") or {}).items():
+            for sym, d in (output.get("tracked") or {}).items():
 
             if isinstance(d, dict):
                 audit_cache[sym.upper()] = {
