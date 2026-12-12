@@ -2153,6 +2153,103 @@ def main():
         with open("cik_map.json", "w", encoding="utf-8") as f:
             json.dump(cik_map, f)
 
+    # Export lightweight 10-K/annual audit cache (Altman Z'', Interest Coverage, Piotroski F-Score) for S&P 500 + TSX
+    try:
+        audit_cache = {}
+        # Seed from already-analyzed tickers in data.json
+                for sym, d in (output.get("tracked") or {}).items():
+
+            if isinstance(d, dict):
+                audit_cache[sym.upper()] = {
+                    "altmanZ": d.get("altman_z"),
+                    "interestCoverage": d.get("interest_coverage"),
+                    "fScore": d.get("f_score"),
+                }
+        # Fetch S&P 500 & S&P/TSX 60 constituents from Wikipedia to pre-compute SEC EDGAR audits
+        sp_headers = {"User-Agent": "PersonalStockDashboard/1.0"}
+        sp_req = urllib.request.Request("https://" + "en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=sp_headers)
+        sp_html = urllib.request.urlopen(sp_req, timeout=15).read().decode("utf-8", errors="ignore")
+        sp_tickers = re.findall(r'class="external text"[^>]*>([A-Z]{1,5}(?:\.[A-Z])?)</a>', sp_html)
+        universe = sorted(set(sp_tickers) | set(DEFAULT_TRACKED) | set(EXTRA_CACHE_TICKERS))
+
+        for sym in universe:
+            if sym in audit_cache and audit_cache[sym].get("fScore") is not None:
+                continue
+            cik = (cik_map or {}).get(sym) or (cik_map or {}).get(sym.replace(".", "-"))
+            if not cik:
+                continue
+            facts_url = "https://" + f"data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+            f_req = urllib.request.Request(facts_url, headers={"User-Agent": "PersonalStockDashboard/1.0 (audit@local.dev)"})
+            try:
+                with urllib.request.urlopen(f_req, timeout=8) as f_resp:
+                    f_json = json.loads(f_resp.read().decode("utf-8"))
+                gaap = (f_json.get("facts") or {}).get("us-gaap") or {}
+
+                def _pair(tags):
+                    for t in tags:
+                        items = ((gaap.get(t) or {}).get("units") or {}).get("USD") or []
+                        ann = sorted(
+                            [x for x in items if x.get("form") in ("10-K", "20-F") and isinstance(x.get("val"), (int, float)) and x.get("fy")],
+                            key=lambda r: (r.get("fy", 0), str(r.get("end", ""))),
+                            reverse=True,
+                        )
+                        vals, seen = [], set()
+                        for r in ann:
+                            if r["fy"] not in seen:
+                                seen.add(r["fy"])
+                                vals.append(float(r["val"]))
+                            if len(vals) == 2:
+                                break
+                        if vals:
+                            return (vals + [None, None])[:2]
+                    return [None, None]
+
+                assets, p_assets = _pair(["Assets"])
+                ca, p_ca = _pair(["AssetsCurrent"])
+                cl, p_cl = _pair(["LiabilitiesCurrent"])
+                eq, _ = _pair(["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"])
+                liab, _ = _pair(["Liabilities"])
+                t_liab = liab if liab is not None else (assets - eq if assets is not None and eq is not None else None)
+                re_val, _ = _pair(["RetainedEarningsAccumulatedDeficit", "RetainedEarnings"])
+                ltd, p_ltd = _pair(["LongTermDebtNoncurrent", "LongTermDebt"])
+                rev, p_rev = _pair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"])
+                gp, p_gp = _pair(["GrossProfit"])
+                ebit, _ = _pair(["OperatingIncomeLoss"])
+                int_exp, _ = _pair(["InterestExpense", "InterestExpenseDebt"])
+                ni, p_ni = _pair(["NetIncomeLoss"])
+                ocf, _ = _pair(["NetCashProvidedByUsedInOperatingActivities"])
+
+                ic = round(ebit / abs(int_exp), 2) if ebit is not None and int_exp and abs(int_exp) > 0 else None
+                az = None
+                if assets and assets > 0 and ca is not None and cl is not None and re_val is not None and ebit is not None and t_liab and t_liab > 0:
+                    wc = ca - cl
+                    az = round(6.56 * (wc / assets) + 3.26 * (re_val / assets) + 6.72 * (ebit / assets) + 1.05 * ((assets - t_liab) / t_liab), 2)
+
+                fs = None
+                if assets and assets > 0 and p_assets and p_assets > 0 and ni is not None and p_ni is not None and ocf is not None:
+                    pts = 0
+                    roa, p_roa = ni / assets, p_ni / p_assets
+                    if roa > 0: pts += 1
+                    if ocf > 0: pts += 1
+                    if roa > p_roa: pts += 1
+                    if ocf > ni: pts += 1
+                    if ((ltd or 0) / assets) <= ((p_ltd or 0) / p_assets): pts += 1
+                    if ca is not None and cl and cl > 0 and p_ca is not None and p_cl and p_cl > 0 and (ca / cl) > (p_ca / p_cl): pts += 1
+                    if gp is not None and rev and rev > 0 and p_gp is not None and p_rev and p_rev > 0 and (gp / rev) > (p_gp / p_rev): pts += 1
+                    if rev is not None and p_rev is not None and (rev / assets) > (p_rev / p_assets): pts += 1
+                    fs = pts
+
+                audit_cache[sym] = {"altmanZ": az, "interestCoverage": ic, "fScore": fs}
+                time.sleep(0.12)
+            except Exception:
+                continue
+
+        with open("audit_cache.json", "w", encoding="utf-8") as f:
+            json.dump(audit_cache, f)
+        print(f"Exported audit_cache.json with {len(audit_cache)} tickers.")
+    except Exception as e:
+        print("audit_cache export warning:", e)
+
 
 
 if __name__ == "__main__":
