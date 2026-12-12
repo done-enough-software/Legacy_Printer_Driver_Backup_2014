@@ -2218,22 +2218,26 @@ def main():
                 cl, p_cl = _pair(["LiabilitiesCurrent"])
                 eq, _ = _pair(["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"])
                 liab, _ = _pair(["Liabilities"])
-                t_liab = liab if liab is not None else (assets - eq if assets is not None and eq is not None else None)
+                lse, _ = _pair(["LiabilitiesAndStockholdersEquity"])
+                t_liab = liab if liab is not None else ((lse - eq) if (lse is not None and eq is not None) else ((assets - eq) if (assets is not None and eq is not None) else None))
                 re_val, _ = _pair(["RetainedEarningsAccumulatedDeficit", "RetainedEarnings"])
                 ltd, p_ltd = _pair(["LongTermDebtNoncurrent", "LongTermDebt"])
                 rev, p_rev = _pair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"])
                 gp, p_gp = _pair(["GrossProfit"])
                 ebit, _ = _pair(["OperatingIncomeLoss", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"])
                 int_exp, _ = _pair(["InterestExpense", "InterestExpenseNonoperating", "InterestAndDebtExpense", "InterestExpenseDebt"])
+                 if int_exp is None:
+                 net_int, _ = _pair(["InterestIncomeExpenseNonoperatingNet", "InterestIncomeExpenseNet"])
+                 if net_int is not None and net_int < 0:
+                     int_exp = abs(net_int)
                 ni, p_ni = _pair(["NetIncomeLoss"])
                 ocf, _ = _pair(["NetCashProvidedByUsedInOperatingActivities"])
 
                 ic = round(ebit / abs(int_exp), 2) if ebit is not None and int_exp and abs(int_exp) > 0 else None
                 az = None
-                if assets and assets > 0 and ca is not None and cl is not None and re_val is not None and ebit is not None and t_liab and t_liab > 0:
+                if assets and assets > 0 and ca is not None and cl is not None and ebit is not None and t_liab and t_liab > 0:
                     wc = ca - cl
-                    az = round(6.56 * (wc / assets) + 3.26 * (re_val / assets) + 6.72 * (ebit / assets) + 1.05 * ((assets - t_liab) / t_liab), 2)
-
+                    az = round(6.56 * (wc / assets) + 3.26 * ((re_val or 0.0) / assets) + 6.72 * (ebit / assets) + 1.05 * ((assets - t_liab) / t_liab), 2)
                 fs = None
                 if assets and assets > 0 and p_assets and p_assets > 0 and ni is not None and p_ni is not None and ocf is not None:
                     pts = 0
@@ -2264,7 +2268,13 @@ def main():
                     c_s, h_s, l_s = df_t["Close"], df_t.get("High", df_t["Close"]), df_t.get("Low", df_t["Close"])
                     px = float(c_s.iloc[-1])
                     log_r = np.log(c_s / c_s.shift(1)).dropna().tail(20)
-                    div_12m = float(df_t["Dividends"].sum()) if "Dividends" in df_t else 0.0
+                    div_12m = float(df_t["Dividends"].fillna(0).sum()) if "Dividends" in df_t else 0.0
+                    if div_12m == 0.0 and "Adj Close" in df_t and len(df_t) >= 200:
+                        adj_r = float(df_t["Adj Close"].iloc[-1]) / float(df_t["Adj Close"].iloc[0])
+                        raw_r = float(c_s.iloc[-1]) / float(c_s.iloc[0])
+                        if adj_r > raw_r * 1.002 and raw_r > 0:
+                            div_12m = px * ((adj_r / raw_r) - 1.0)
+
                     tech_patch = {
                         "sma50": round(float(c_s.tail(50).mean()), 2),
                         "sma200": round(float(c_s.tail(200).mean()), 2),
