@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v7") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v8") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -979,7 +979,8 @@ async function fetchReportedAudits(ticker, price, mktCapMillions) {
     const getConceptPair = async (tags, unitType = "USD", taxonomy = "us-gaap") => {
       for (const tag of tags) {
         try {
-          const url = ["https:", "", "data.sec.gov", "api", "xbrl", "companyconcept", `CIK${cik}`, taxonomy, `${tag}.json`].join("/");
+          const rawUrl = ["https:", "", "data.sec.gov", "api", "xbrl", "companyconcept", `CIK${cik}`, taxonomy, `${tag}.json`].join("/");
+          const url = ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(rawUrl);
           const res = await fetch(url);
           if (!res.ok) continue;
           const j = await res.json();
@@ -1499,9 +1500,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v7") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v8") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v7", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v8", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
