@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v12") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v13") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
@@ -954,7 +954,7 @@ async function fetchReportedAudits(ticker) {
 
     let auditMap = window.__auditCacheMap || null;
     if (!auditMap) {
-      const res = await fetch("./audit_cache.json");
+      const res = await fetch("./audit_cache.json?v=" + Math.floor(Date.now() / 60000));
       if (!res.ok) return null;
       auditMap = await res.json();
       window.__auditCacheMap = auditMap;
@@ -1399,9 +1399,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v12") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v13") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v12", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v13", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
