@@ -2267,12 +2267,23 @@ def main():
                         df_t = raw_dl[ysym] if ysym in raw_dl.columns.get_level_values(0) else (raw_dl.xs(ysym, axis=1, level=1) if ysym in raw_dl.columns.get_level_values(1) else None)
                     else:
                         df_t = raw_dl if len(chunk) == 1 else None
-                    if df_t is not None:
-                        df_t = df_t.dropna(subset=["Close"])
-
-                    if df_t is None or len(df_t) < 20: continue
-                    c_s, h_s, l_s = df_t["Close"], df_t.get("High", df_t["Close"]), df_t.get("Low", df_t["Close"])
+                    if df_t is None:
+                        continue
+                    df_t = df_t.dropna(subset=["Close"])
+                    if len(df_t) < 20:
+                        continue
+                    c_s = df_t["Close"].astype(float)
+                    h_s = df_t["High"].astype(float) if "High" in df_t else c_s
+                    l_s = df_t["Low"].astype(float) if "Low" in df_t else c_s
                     px = float(c_s.iloc[-1])
+
+                    def _rsi(s, p):
+                        d = s.diff()
+                        g = d.clip(lower=0).ewm(alpha=1.0 / p, min_periods=p, adjust=False).mean()
+                        l = (-d.clip(upper=0)).ewm(alpha=1.0 / p, min_periods=p, adjust=False).mean()
+                        rs = g.iloc[-1] / l.iloc[-1] if float(l.iloc[-1]) > 0 else 100.0
+                        return round(float(100.0 - (100.0 / (1.0 + rs))), 1)
+
                     log_r = np.log(c_s / c_s.shift(1)).dropna().tail(20)
                     div_12m = float(df_t["Dividends"].fillna(0).sum()) if "Dividends" in df_t else 0.0
                     if div_12m == 0.0 and "Adj Close" in df_t and len(df_t) >= 200:
@@ -2284,8 +2295,8 @@ def main():
                     tech_patch = {
                         "sma50": round(float(c_s.tail(50).mean()), 2),
                         "sma200": round(float(c_s.tail(200).mean()), 2),
-                        "rsi2": round(float(calc_rsi(c_s, 2).iloc[-1]), 1),
-                        "rsi14": round(float(calc_rsi(c_s, 14).iloc[-1]), 1),
+                        "rsi2": _rsi(c_s, 2),
+                        "rsi14": _rsi(c_s, 14),
                         "hv20": round(float(log_r.std() * math.sqrt(252) * 100), 1) if len(log_r) >= 10 else None,
                         "high52": round(float(h_s.max()), 2),
                         "low52": round(float(l_s.min()), 2),
@@ -2294,7 +2305,8 @@ def main():
                     for key_s in (ysym, ysym.replace("-", ".")):
                         if key_s in audit_cache or key_s in universe:
                             audit_cache.setdefault(key_s, {}).update(tech_patch)
-            except Exception:
+            except Exception as tech_err:
+                print(f"Bulk tech chunk {i} warning:", tech_err)
                 continue
 
 
