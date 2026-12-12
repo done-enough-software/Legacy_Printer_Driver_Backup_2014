@@ -484,9 +484,9 @@ function buildOptionsStrategyCard(s) {
       </div>`;
   }
   // --- Ed Thorp Beat-the-Market Volatility Edge (IV vs. 20D Realized Vol) & Quarter-Kelly Sizer ---
-  let hv20 = null;
+    let hv20 = typeof t.hv20 === "number" ? t.hv20 : null;
   const bars = s.ohlcv || [];
-  if (bars.length >= 15) {
+  if (bars.length >= 15 && bars.some(b => b.v > 0)) {
     const slice = bars.slice(-21);
     const rets = [];
     for (let i = 1; i < slice.length; i++) {
@@ -1068,7 +1068,8 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const prev = +(q.pc || q.c).toFixed(2);
     const eps = m.epsTTM || m.epsAnnual || 0;
     const ey = (eps > 0 && last > 0) ? +((eps / last) * 100).toFixed(2) : null;
-    const divY = +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
+    const reported = await fetchReportedAudits(raw);
+    const divY = (reported?.divYield > 0) ? +reported.divYield.toFixed(2) : +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
     const rawPayout = m.payoutRatioTTM || m.payoutRatioAnnual || 0;
     const calcPayout = (eps > 0 && divY > 0 && last > 0) ? (((last * divY) / 100) / eps) * 100 : null;
     const payout = +(calcPayout !== null && Math.abs(rawPayout - calcPayout) > 25 ? calcPayout : rawPayout).toFixed(1);
@@ -1129,13 +1130,13 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       });
     }
 
+    const hasRealBars = cJson?.s === "ok" && Array.isArray(cJson.c) && cJson.c.length >= 50;
     const closes = bars.map(b => b.c);
-    const sma50Slice = closes.slice(-50);
-    const sma200Slice = closes.slice(-200);
-    const sma50 = +(sma50Slice.reduce((a, b) => a + b, 0) / sma50Slice.length).toFixed(2);
-    const sma200 = +(sma200Slice.reduce((a, b) => a + b, 0) / sma200Slice.length).toFixed(2);
-    const rsi2 = computeLiveRSI(closes, 2);
-    const rsi14 = computeLiveRSI(closes, 14);
+    const sma50 = hasRealBars ? +(closes.slice(-50).reduce((a, b) => a + b, 0) / 50).toFixed(2) : (reported?.sma50 ?? last);
+    const sma200 = hasRealBars ? +(closes.slice(-200).reduce((a, b) => a + b, 0) / Math.min(200, closes.length)).toFixed(2) : (reported?.sma200 ?? last);
+    const rsi2 = hasRealBars ? computeLiveRSI(closes, 2) : (reported?.rsi2 ?? 50);
+    const rsi14 = hasRealBars ? computeLiveRSI(closes, 14) : (reported?.rsi14 ?? 50);
+
 
     const trs = [];
     for (let i = 1; i < bars.length; i++) {
@@ -1198,7 +1199,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       ? `${opMargin >= 12 ? "STEADY" : "THIN / CYCLICAL"} (${opMargin.toFixed(1)}% OpM • OpRatio ${(100 - opMargin).toFixed(1)}%)`
       : (netMargin !== null ? `Net Margin ${netMargin.toFixed(1)}%` : "N/A (Live Metric)");
 
-    const reported = await fetchReportedAudits(raw, last, Number(prof?.marketCap || 0));
+    
     const altmanZLive = reported?.altmanZ ?? null;
     const intCovLive = reported?.interestCoverage ?? null;
     const fScoreLive = reported?.fScore ?? null;
@@ -1229,7 +1230,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         beneish_flag: false,
         sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB AUDIT", last_filing: null, flags: [] }
       },
-            valuation: (() => {
+      valuation: (() => {
         const bvps = Number(m.bookValuePerShareAnnual || m.bookValuePerShareQuarterly || 0);
         const cashPs = Number(m.cashPerSharePerShareQuarterly || m.cashPerSharePerShareAnnual || 0);
         const rawDebtEq = typeof debtEq === "number" ? debtEq : 0;
@@ -1348,6 +1349,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         sma200,
         rsi2,
         rsi14,
+        hv20: reported?.hv20 ?? null,
         atr14,
         high_52w: h52,
         low_52w: l52,
