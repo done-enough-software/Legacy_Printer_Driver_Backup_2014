@@ -2225,8 +2225,8 @@ def main():
                 rev, p_rev = _pair(["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"])
                 gp, p_gp = _pair(["GrossProfit"])
                 ebit, _ = _pair(["OperatingIncomeLoss", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"])
-                int_exp, _ = _pair(["InterestExpense", "InterestExpenseNonoperating", "InterestAndDebtExpense", "InterestExpenseDebt"])
-                 if int_exp is None:
+            int_exp, _ = _pair(["InterestExpense", "InterestExpenseNonoperating", "InterestAndDebtExpense", "InterestExpenseDebt"])
+            if int_exp is None:
                  net_int, _ = _pair(["InterestIncomeExpenseNonoperatingNet", "InterestIncomeExpenseNet"])
                  if net_int is not None and net_int < 0:
                      int_exp = abs(net_int)
