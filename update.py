@@ -2169,16 +2169,23 @@ def main():
                     "fScore": d.get("f_score"),
                 }
         # Fetch S&P 500 & S&P/TSX 60 constituents from Wikipedia to pre-compute SEC EDGAR audits
-        sp_headers = {"User-Agent": "Mozilla/5.0"}
-        sp_req = urllib.request.Request("https://" + "en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=sp_headers)
-        sp_html = urllib.request.urlopen(sp_req, timeout=15).read().decode("utf-8", errors="ignore")
-        sp_df = pd.read_html(sp_html)[0]
-        sp_tickers = [str(x).strip().upper() for x in sp_df["Symbol"].dropna()]
-        for _, row in sp_df.iterrows():
-            sym_w, cik_w = str(row.get("Symbol") or "").strip().upper(), str(row.get("CIK") or "").strip()
-            if sym_w and cik_w.isdigit():
-                cik_map[sym_w] = cik_map[sym_w.replace(".", "-")] = cik_w.zfill(10)
+        import io
+        sp_tickers = []
+        try:
+            sp_headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+            sp_req = urllib.request.Request("https://" + "en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=sp_headers)
+            sp_html = urllib.request.urlopen(sp_req, timeout=15).read().decode("utf-8", errors="ignore")
+            sp_df = pd.read_html(io.StringIO(sp_html))[0]
+            sp_tickers = [str(x).strip().upper() for x in sp_df["Symbol"].dropna()]
+            for _, row in sp_df.iterrows():
+                sym_w, cik_w = str(row.get("Symbol") or "").strip().upper(), str(row.get("CIK") or "").strip()
+                if sym_w and cik_w.isdigit():
+                    cik_map[sym_w] = cik_map[sym_w.replace(".", "-")] = cik_w.zfill(10)
+        except Exception as wiki_err:
+            print("Wikipedia S&P 500 fallback to cik_map:", wiki_err)
+            sp_tickers = [k.strip().upper() for k in (cik_map or {}).keys() if k.strip()]
         universe = sorted(set(sp_tickers) | set(DEFAULT_TRACKED) | set(EXTRA_CACHE_TICKERS))
+
 
 
         for sym in universe:
