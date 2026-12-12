@@ -2263,7 +2263,13 @@ def main():
             try:
                 raw_dl = yf.download(chunk, period="1y", interval="1d", group_by="ticker", auto_adjust=False, actions=True, progress=False, threads=True)
                 for ysym in chunk:
-                    df_t = raw_dl[ysym].dropna(subset=["Close"]) if isinstance(raw_dl.columns, pd.MultiIndex) and ysym in raw_dl.columns.get_level_values(0) else None
+                    if isinstance(raw_dl.columns, pd.MultiIndex):
+                        df_t = raw_dl[ysym] if ysym in raw_dl.columns.get_level_values(0) else (raw_dl.xs(ysym, axis=1, level=1) if ysym in raw_dl.columns.get_level_values(1) else None)
+                    else:
+                        df_t = raw_dl if len(chunk) == 1 else None
+                    if df_t is not None:
+                        df_t = df_t.dropna(subset=["Close"])
+
                     if df_t is None or len(df_t) < 20: continue
                     c_s, h_s, l_s = df_t["Close"], df_t.get("High", df_t["Close"]), df_t.get("Low", df_t["Close"])
                     px = float(c_s.iloc[-1])
