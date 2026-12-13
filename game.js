@@ -1021,10 +1021,16 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       cRes ? cRes.json().catch(() => null) : null
     ]);
 
+    const reported = await fetchReportedAudits(raw);
     const yhRes = yhJson?.chart?.result?.[0];
-      if (isCaTicker && !yhRes?.meta?.regularMarketPrice) {
-    throw new Error("TSX quote unavailable right now — try again in a moment");
-  }
+    if (isCaTicker && !yhRes?.meta?.regularMarketPrice && !reported?.price) {
+      throw new Error("TSX quote unavailable right now — try again in a moment");
+    }
+    if (isCaTicker && !yhRes?.meta?.regularMarketPrice && reported?.price) {
+      q = { c: reported.price, pc: reported.price };
+      if (!prof?.name) prof = { name: raw, finnhubIndustry: "Canadian Equities", currency: "CAD" };
+    }
+
   
       if ((!cJson || cJson.s !== "ok") && yhRes?.meta?.regularMarketPrice) {
       const m = yhRes.meta;
@@ -1068,7 +1074,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const prev = +(q.pc || q.c).toFixed(2);
     const eps = m.epsTTM || m.epsAnnual || 0;
     const ey = (eps > 0 && last > 0) ? +((eps / last) * 100).toFixed(2) : null;
-    const reported = await fetchReportedAudits(raw);
+    
     const divY = (reported?.divYield > 0) ? +reported.divYield.toFixed(2) : +(m.dividendYieldIndicatedAnnual || 0).toFixed(2);
     const rawPayout = m.payoutRatioTTM || m.payoutRatioAnnual || 0;
     const calcPayout = (eps > 0 && divY > 0 && last > 0) ? (((last * divY) / 100) / eps) * 100 : null;
