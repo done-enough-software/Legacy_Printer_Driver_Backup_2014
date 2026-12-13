@@ -104,7 +104,7 @@ async function init() {
     const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v15") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
-      const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0;
+      const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0 && Array.isArray(v?.valuation?.munger_checks) && v.valuation.munger_checks.length > 0;
       if (!liveCache[k] && v && hasNewAudit && v.currency === (isCa ? "CAD" : "USD")) {
         liveCache[k] = v;
       }
