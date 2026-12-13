@@ -749,15 +749,51 @@ function selectStock(s) {
   }
 
   document.getElementById("detMetricsGrid").innerHTML = `
-    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-      <div class="font-bold text-white text-sm">1. Defense & Audit Gate</div>
-      <div>${s.safety.altman_model === "Z''" ? "Altman Z''-Score" : "Altman Z-Score"}: <strong>${s.safety.altman_z !== null && s.safety.altman_z !== undefined ? `${s.safety.altman_z} (${s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 2.60 : 2.99) ? "Safe" : s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 1.10 : 1.81) ? "Grey" : "Distress"})` : (/financ|bank|insur|reit|real estate|utilit|energy/i.test(s.sector || "") ? "N/A (Sector Exempt)" : "N/A (Incomplete Filing)")}</strong></div>
-      <div>Interest Coverage (Moody): <strong>${s.safety.interest_coverage != null ? `${s.safety.interest_coverage}x EBIT` : "N/A"}</strong></div>
-      <div>Piotroski F-Score: <strong>${s.safety.piotroski_f} / 9</strong></div>
-      <div>Beneish Accrual Flag: <strong>${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong></div>
-      <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
-      <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
+        <div id="sec1CardWrap" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+      <div id="sec1Front" class="space-y-1.5">
+        <div class="font-bold text-white text-sm">1. Defense & Audit Gate</div>
+        <div>${s.safety.altman_model === "Z''" ? "Altman Z''-Score" : "Altman Z-Score"}: <strong>${s.safety.altman_z !== null && s.safety.altman_z !== undefined ? `${s.safety.altman_z} (${s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 2.60 : 2.99) ? "Safe" : s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 1.10 : 1.81) ? "Grey" : "Distress"})` : (/financ|bank|insur|reit|real estate|utilit|energy/i.test(s.sector || "") ? "N/A (Sector Exempt)" : "N/A (Incomplete Filing)")}</strong></div>
+        <div>Interest Coverage (Moody): <strong>${s.safety.interest_coverage != null ? `${s.safety.interest_coverage}x EBIT` : "N/A"}</strong></div>
+        <div class="pt-0.5 flex items-center justify-between gap-2">
+          <span><span onclick="window.flipSec1Card('piotroski')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Piotroski F-Score</span>:</span>
+          <span onclick="window.flipSec1Card('piotroski')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${(() => {
+            const f = Number(s.safety?.piotroski_f);
+            if (!Number.isFinite(f)) return '<span class="text-slate-300 font-bold">N/A</span>';
+            if (f >= 8) return '<span class="text-emerald-400 font-extrabold">Strong</span>';
+            if (f >= 4) return '<span class="text-amber-300 font-extrabold">Average / Stable</span>';
+            return '<span class="text-rose-400 font-extrabold">Weak / Safety Flag</span>';
+          })()} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
+        </div>
+        <div>Beneish Accrual Flag: <strong>${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong></div>
+        <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
+        <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
+      </div>
+
+      <div id="sec1BackPiotroski" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="text-xs font-extrabold text-white">Piotroski 9-Point Audit (${s.ticker}) — ${(() => {
+            const f = Number(s.safety?.piotroski_f);
+            if (!Number.isFinite(f)) return '<span class="text-slate-300">N/A</span>';
+            if (f >= 8) return '<span class="text-emerald-400">Strong</span>';
+            if (f >= 4) return '<span class="text-amber-300">Average / Stable</span>';
+            return '<span class="text-rose-400">Weak / Safety Flag</span>';
+          })()}</div>
+          <span onclick="window.flipSec1Card('front')" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
+        </div>
+        ${Array.isArray(s.safety?.piotroski_checks) && s.safety.piotroski_checks.length
+          ? s.safety.piotroski_checks.map(c => `
+              <div class="p-1.5 rounded bg-slate-900 border ${c.passed ? "border-emerald-700/50" : "border-slate-800"}">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-white">${c.step}</span>
+                  <span class="${c.passed ? "text-emerald-400" : "text-rose-400"}">${c.passed ? "✓ PASS" : "✗ FAIL"}</span>
+                </div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${c.detail}</div>
+              </div>
+            `).join("")
+          : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load the 9-point Piotroski breakdown.</div>`}
+      </div>
     </div>
+
               <div id="sec2CardWrap" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
       <div id="sec2Front" class="space-y-1.5">
         <div class="font-bold text-white text-sm">2. Quality & Intrinsic Value</div>
@@ -837,6 +873,15 @@ function selectStock(s) {
   renderChart(s);
   renderMultiTimeframeMAChart(s);
 }
+
+window.flipSec1Card = function(view) {
+  const front = document.getElementById("sec1Front");
+  const pio = document.getElementById("sec1BackPiotroski");
+  if (!front || !pio) return;
+  front.classList.toggle("hidden", view !== "front");
+  pio.classList.toggle("hidden", view !== "piotroski");
+};
+
 
 window.flipSec2Card = function(view) {
   const front = document.getElementById("sec2Front");
