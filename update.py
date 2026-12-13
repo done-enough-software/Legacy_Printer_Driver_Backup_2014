@@ -560,8 +560,9 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         f_score += 1
     piotroski_checks.append({"step": "6. Higher Current Ratio (ΔLiquidity > 0)", "passed": p6, "detail": "Short-term liquidity (Current Assets / Liabilities) improved YoY"})
 
-    shares = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 0)
-    shares_prev = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 1)
+    shares = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 0) or get_row(fin, ["Diluted Average Shares", "Basic Average Shares"], 0)
+    shares_prev = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 1) or get_row(fin, ["Diluted Average Shares", "Basic Average Shares"], 1)
+
     p7 = shares is not None and shares_prev is not None and shares <= shares_prev
     if p7:
         f_score += 1
