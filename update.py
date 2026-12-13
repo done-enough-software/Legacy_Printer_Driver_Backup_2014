@@ -2246,7 +2246,7 @@ def main():
                 with open("audit_cache.json", "r", encoding="utf-8") as f:
                     loaded = json.load(f)
                 edgar_ts = float(loaded.get("_edgar_updated_ts") or 0)
-                if (time.time() - edgar_ts) < (0):
+                if (time.time() - edgar_ts) < (7 * 86400):
                     prev_audit_cache = {k: v for k, v in loaded.items() if not k.startswith("_")}
             except Exception:
                 prev_audit_cache = {}
