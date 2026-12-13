@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-13 18:48 UTC",
+  "updated_utc": "2026-12-13 21:05 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -49182,7 +49182,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sun 13:48 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 16:05 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -49199,7 +49199,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sun 13:48 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 16:05 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -123481,7 +123481,7 @@
         "share_chg_pct": -5.23,
         "sbc_fcf_pct": 31.7,
         "insider_own_pct": 6.73,
-        "net_insider_buys": -1,
+        "net_insider_buys": 0,
         "overall_risk": 3,
         "board_risk": 5,
         "audit_risk": 7,
@@ -187860,14 +187860,12 @@
         "share_chg_pct": -2.32,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.32,
-        "net_insider_buys": -5,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 7,
         "audit_risk": 9,
         "comp_risk": 8,
-        "flags": [
-          "Heavy insider selling (-5 net)"
-        ]
+        "flags": []
       },
       "options_chain": null,
       "signals": {
@@ -282206,7 +282204,7 @@
         "share_chg_pct": 0.15,
         "sbc_fcf_pct": 5.4,
         "insider_own_pct": 0.19,
-        "net_insider_buys": -2,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 5,
         "audit_risk": 6,
@@ -290767,7 +290765,7 @@
         "share_chg_pct": 0.31,
         "sbc_fcf_pct": 3.7,
         "insider_own_pct": 0.31,
-        "net_insider_buys": -1,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 4,
         "audit_risk": 2,
@@ -600621,7 +600619,7 @@
         "share_chg_pct": 0.39,
         "sbc_fcf_pct": 3.8,
         "insider_own_pct": 7.24,
-        "net_insider_buys": 0,
+        "net_insider_buys": -2,
         "overall_risk": 9,
         "board_risk": 9,
         "audit_risk": 10,
