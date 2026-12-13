@@ -1412,15 +1412,18 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   ];
     const grossMarginLive = Number(m["grossMarginTTM"] ?? m["grossMarginAnnual"] ?? opmLive ?? 0);
     const roicLive = Number(m["roicTTM"] ?? m["roicAnnual"] ?? roeLive ?? 0);
-    const fcfPsLive = Number(m["freeCashFlowPerShareTTM"] ?? m["freeCashFlowPerShareAnnual"] ?? 0);
+    const fcfPsRaw = m["freeCashFlowPerShareTTM"] ?? m["freeCashFlowPerShareAnnual"];
+    const fcfPsLive = fcfPsRaw != null ? Number(fcfPsRaw) : null;
     const netDebtToEbitdaLive = Number(m["netDebtToEBITDA"] ?? m["totalDebt/totalEquityAnnual"] ?? 0);
+    const cannibalLiveOk = fcfPsLive !== null ? fcfPsLive > 0 : (roeLive > 0 && netDebtToEbitdaLive <= 2.5);
     const mungerChecksLive = [
       { step: "1. High Return on Capital (ROIC ≥ 15%)", passed: roicLive >= 15, detail: `Est. ROIC ${roicLive.toFixed(1)}% (compounding engine without heavy leverage)` },
       { step: "2. Pricing Power Moat (Margin)", passed: grossMarginLive >= 40 || opmLive >= 18, detail: `Gross Margin ${grossMarginLive.toFixed(1)}% (req ≥40%) • Op Margin ${opmLive}% (req ≥18%)` },
-      { step: "3. Fortress Balance Sheet (Low Net Debt)", passed: netDebtToEbitdaLive <= 2.5 && fcfPsLive >= 0, detail: `Net Debt/EBITDA ${netDebtToEbitdaLive.toFixed(2)}x • FCF/Share $${fcfPsLive.toFixed(2)}` },
-      { step: "4. Cannibal Discipline (Cash Generation)", passed: fcfPsLive > 0, detail: "Positive Free Cash Flow per share supporting buybacks" },
+      { step: "3. Fortress Balance Sheet (Low Net Debt)", passed: netDebtToEbitdaLive <= 2.5 && (fcfPsLive === null || fcfPsLive >= 0), detail: `Net Debt/EBITDA ${netDebtToEbitdaLive.toFixed(2)}x${fcfPsLive !== null ? ` • FCF/Share $${fcfPsLive.toFixed(2)}` : ""}` },
+      { step: "4. Cannibal Discipline (Cash Generation)", passed: cannibalLiveOk, detail: fcfPsLive !== null ? "Positive Free Cash Flow per share supporting buybacks" : "Positive ROE with low leverage supporting buybacks" },
       { step: "5. Wonderful Business at a Fair Price", passed: typeof mosPct === "number" && mosPct >= -10, detail: `Margin of Safety ${mosPct}% (allows up to 10% premium for elite compounders)` }
     ];
+
     const wouldMungerBuyLive = safetyPassed && mungerChecksLive.every(c => c.passed);
 
   const pctOffHighLive = (h52 && h52 > 0) ? +(((h52 - last) / h52) * 100).toFixed(1) : 100;
