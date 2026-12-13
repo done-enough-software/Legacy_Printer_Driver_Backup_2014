@@ -1024,7 +1024,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         {"step": "3. Cash & Debt Discipline", "passed": step3_ok, "detail": f"OCF ≥ 90% Net Income • Interest Cov {round(interest_coverage, 2) if interest_coverage else 'N/A'}x"},
         {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {mos_val:+.1f}%"},
     ]
-    would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
+
+    would_buffett_buy = all(c["passed"] for c in buffett_checks)
     # --- Charlie Munger Wonderful Business Compounder Audit ---
     tot_debt_m = get_row(bs, ["Total Debt", "Long Term Debt"], 0) or 0.0
     cash_m = get_row(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"], 0) or 0.0
@@ -1052,9 +1053,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         {"step": "4. Cannibal Discipline (No Share Dilution)", "passed": m4_ok, "detail": "Shrinking or flat share count (returns cash via buybacks)"},
         {"step": "5. Wonderful Business at a Fair Price", "passed": m5_ok, "detail": f"Margin of Safety {mos_val}% (allows up to 10% premium for elite compounders)"},
     ]
-    would_munger_buy = safety_passed and all(c["passed"] for c in munger_checks)
-
-    
+    would_munger_buy = all(c["passed"] for c in munger_checks)
+  
     # --- Authentic William O'Neil CAN SLIM 7-Letter Audit ---
     pct_off_high = round(((high_52w - price) / high_52w) * 100.0, 1) if (high_52w and high_52w > 0) else 100.0
     inst_pct = round(float(info.get("heldPercentInstitutions") or 0) * 100.0, 1)
@@ -1074,7 +1074,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         {"step": "I — Institutional Sponsorship", "passed": cs_i_pass, "detail": f"Institutional Ownership {inst_pct}% (sweet spot: 20%–85%)"},
         {"step": "M — Market Direction", "passed": cs_m_pass, "detail": f"Market Regime: {regime} (O'Neil avoids buying breakouts in BEAR regimes)"},
     ]
-    would_oneil_buy = safety_passed and all(c["passed"] for c in oneil_checks)
+        
+    would_oneil_buy = all(c["passed"] for c in oneil_checks)
 
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
@@ -1919,7 +1920,7 @@ def run_minervini_sepa_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> 
             tech = stk.get("technicals") or {}
             bars = stk.get("ohlcv") or []
             px = float(stk.get("price") or 0)
-            if not saf.get("passed") or px <= 25.0 or px >= 150.0 or len(bars) < 60:
+            if px <= 25.0 or px >= 150.0 or len(bars) < 60:
                 continue
 
             if not (val.get("canslim_c_pass") and val.get("canslim_a_pass")):
