@@ -1196,6 +1196,44 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
             alerts.extend(tk_alerts)
             _send_push(app_id, rest_key, f"Stock Alert: {tk}", " | ".join(tk_alerts[:3]), [{"field": "tag", "key": f"track_{tk}", "relation": "=", "value": "true"}])
 
+    # --- 🏆 HOLY GRAIL (Buffett + Munger + O'Neil ALL YES) Phone Alert ---
+    prev_hg_log = dict(prev_data.get("holy_grail_notified") or {})
+    now_ts = time.time()
+    hg_hits = []
+    for tk, s in (new_data.get("all_stocks") or {}).items():
+        val = (s or {}).get("valuation") or {}
+        if val.get("would_buffett_buy") and val.get("would_munger_buy") and val.get("would_oneil_buy"):
+            hg_hits.append(s)
+            last_sent = float(prev_hg_log.get(tk) or 0)
+            if (now_ts - last_sent) >= (14 * 86400):
+                msg = (
+                    f"🏆 HOLY GRAIL SIGNAL: {tk} ({s.get('name', tk)}) @ {s.get('price')} {s.get('currency')} "
+                    f"— Buffett, Munger & O'Neil ALL YES! (MoS {val.get('margin_of_safety_pct')}% • ROE {val.get('roe_pct')}%)"
+                )
+                alerts.append(msg)
+                _send_push(
+                    app_id,
+                    rest_key,
+                    f"🏆 HOLY GRAIL SIGNAL: {tk}",
+                    msg,
+                    [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}],
+                )
+                prev_hg_log[tk] = now_ts
+
+    new_data["holy_grail_notified"] = prev_hg_log
+    new_data["holy_grail_signals"] = [
+        {
+            "ticker": s["ticker"],
+            "name": s.get("name", s["ticker"]),
+            "price": s.get("price"),
+            "currency": s.get("currency", "USD"),
+            "mos": (s.get("valuation") or {}).get("margin_of_safety_pct"),
+            "roe": (s.get("valuation") or {}).get("roe_pct"),
+        }
+        for s in hg_hits
+    ]
+
+    
     return alerts
 
 SECTOR_NAME_MAP = {
