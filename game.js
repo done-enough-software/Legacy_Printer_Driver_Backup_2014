@@ -749,10 +749,13 @@ function selectStock(s) {
   }
 
   document.getElementById("detMetricsGrid").innerHTML = `
-        <div id="sec1CardWrap" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+            <div id="sec1CardWrap" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
       <div id="sec1Front" class="space-y-1.5">
         <div class="font-bold text-white text-sm">1. Defense & Audit Gate</div>
-        <div>${s.safety.altman_model === "Z''" ? "Altman Z''-Score" : "Altman Z-Score"}: <strong>${s.safety.altman_z !== null && s.safety.altman_z !== undefined ? `${s.safety.altman_z} (${s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 2.60 : 2.99) ? "Safe" : s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 1.10 : 1.81) ? "Grey" : "Distress"})` : (/financ|bank|insur|reit|real estate|utilit|energy/i.test(s.sector || "") ? "N/A (Sector Exempt)" : "N/A (Incomplete Filing)")}</strong></div>
+        <div class="pt-0.5 flex items-center justify-between gap-2">
+          <span><span onclick="window.flipSec1Card('altman')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">${s.safety.altman_model === "Z''" ? "Altman Z''-Score" : "Altman Z-Score"}</span>:</span>
+          <span onclick="window.flipSec1Card('altman')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer"><strong>${s.safety.altman_z !== null && s.safety.altman_z !== undefined ? `${s.safety.altman_z} (${s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 2.60 : 2.99) ? "Safe" : s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 1.10 : 1.81) ? "Grey" : "Distress"})` : (/financ|bank|insur|reit|real estate|utilit|energy/i.test(s.sector || "") ? "N/A (Sector Exempt)" : "N/A (Incomplete Filing)")}</strong> <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
+        </div>
         <div>Interest Coverage (Moody): <strong>${s.safety.interest_coverage != null ? `${s.safety.interest_coverage}x EBIT` : "N/A"}</strong></div>
         <div class="pt-0.5 flex items-center justify-between gap-2">
           <span><span onclick="window.flipSec1Card('piotroski')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Piotroski F-Score</span>:</span>
@@ -764,9 +767,31 @@ function selectStock(s) {
             return '<span class="text-rose-400 font-extrabold">Weak / Safety Flag</span>';
           })()} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
         </div>
-        <div>Beneish Accrual Flag: <strong>${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong></div>
+        <div class="pt-0.5 flex items-center justify-between gap-2">
+          <span><span onclick="window.flipSec1Card('beneish')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Beneish Accrual Flag</span>:</span>
+          <span onclick="window.flipSec1Card('beneish')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer"><strong class="${s.safety.beneish_flag ? "text-rose-400" : "text-emerald-400"}">${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong> <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
+        </div>
         <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
         <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
+      </div>
+
+      <div id="sec1BackAltman" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="text-xs font-extrabold text-white">${s.safety.altman_model === "Z''" ? "Altman Z''-Score" : "Altman Z-Score"} (${s.ticker}) — ${s.safety.altman_z != null ? s.safety.altman_z : "N/A"}</div>
+          <span onclick="window.flipSec1Card('front')" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
+        </div>
+        <div class="text-[10px] text-slate-400">${s.safety.altman_model === "Z''" ? "Non-Mfg Thresholds: Safe ≥ 2.60 • Grey 1.10–2.59 • Distress < 1.10" : "Mfg Thresholds: Safe ≥ 2.99 • Grey 1.81–2.98 • Distress < 1.81"}</div>
+        ${Array.isArray(s.safety?.altman_checks) && s.safety.altman_checks.length
+          ? s.safety.altman_checks.map(c => `
+              <div class="p-1.5 rounded bg-slate-900 border ${c.passed ? "border-emerald-700/50" : "border-slate-800"}">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-white">${c.step}</span>
+                  <span class="${c.passed ? "text-emerald-400" : "text-amber-300"}">${c.passed ? "✓ HEALTHY" : "⚠ WATCH"}</span>
+                </div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${c.detail}</div>
+              </div>
+            `).join("")
+          : `<div class="text-xs text-slate-400">${/financ|bank|insur|reit|real estate|utilit|energy/i.test(s.sector || "") ? "Altman Z-Score is exempt for Financial, REIT, Utility, and Energy balance sheets." : "Run GitHub Actions sync to load the Altman Z component breakdown."}</div>`}
       </div>
 
       <div id="sec1BackPiotroski" class="hidden space-y-1.5">
@@ -791,6 +816,24 @@ function selectStock(s) {
               </div>
             `).join("")
           : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load the 9-point Piotroski breakdown.</div>`}
+      </div>
+
+      <div id="sec1BackBeneish" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="text-xs font-extrabold text-white">Beneish Accruals Audit (${s.ticker}) — <span class="${s.safety.beneish_flag ? "text-rose-400" : "text-emerald-400"}">${s.safety.beneish_flag ? "WARNING" : "Clean"}</span></div>
+          <span onclick="window.flipSec1Card('front')" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
+        </div>
+        ${Array.isArray(s.safety?.beneish_checks) && s.safety.beneish_checks.length
+          ? s.safety.beneish_checks.map(c => `
+              <div class="p-1.5 rounded bg-slate-900 border ${c.passed ? "border-emerald-700/50" : "border-rose-700/50"}">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-white">${c.step}</span>
+                  <span class="${c.passed ? "text-emerald-400" : "text-rose-400"}">${c.passed ? "✓ PASS" : "✗ FLAG"}</span>
+                </div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${c.detail}</div>
+              </div>
+            `).join("")
+          : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load the Beneish accrual breakdown.</div>`}
       </div>
     </div>
 
@@ -876,11 +919,16 @@ function selectStock(s) {
 
 window.flipSec1Card = function(view) {
   const front = document.getElementById("sec1Front");
+  const alt = document.getElementById("sec1BackAltman");
   const pio = document.getElementById("sec1BackPiotroski");
-  if (!front || !pio) return;
+  const ben = document.getElementById("sec1BackBeneish");
+  if (!front || !alt || !pio || !ben) return;
   front.classList.toggle("hidden", view !== "front");
+  alt.classList.toggle("hidden", view !== "altman");
   pio.classList.toggle("hidden", view !== "piotroski");
+  ben.classList.toggle("hidden", view !== "beneish");
 };
+
 
 
 window.flipSec2Card = function(view) {
