@@ -845,6 +845,11 @@ function selectStock(s) {
           <span>Would <span onclick="window.flipSec2Card('buffett')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Buffett</span> Buy?</span>
           <span onclick="window.flipSec2Card('buffett')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_buffett_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
         </div>
+        <div class="pt-0.5 flex items-center justify-between">
+          <span>Would <span onclick="window.flipSec2Card('munger')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Munger</span> Buy?</span>
+          <span onclick="window.flipSec2Card('munger')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer"><strong class="${s.valuation.would_munger_buy ? "text-emerald-400" : "text-rose-400"}">${s.valuation.would_munger_buy ? "YES" : "NO"}</strong> <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
+        </div>
+
         <div>Owner Earnings Yield: <strong>${s.valuation?.owner_earn_yield ?? "N/A"}%</strong> <span class="text-xs text-slate-400">(10Y Treasury: ${s.valuation?.us_10y_yield ?? "N/A"}%)</span></div>
         <div class="pt-0.5 flex items-center justify-between">
           <span>Would <span onclick="window.flipSec2Card('oneil')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">O'Neil</span> Buy?</span>
@@ -871,6 +876,25 @@ function selectStock(s) {
             `).join("")
           : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load Owner Earnings & 4-Step checks.</div>`}
       </div>
+
+            <div id="sec2BackMunger" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="text-xs font-extrabold text-white">Munger Compounder Audit (${s.ticker}) — <span class="${s.valuation.would_munger_buy ? "text-emerald-400" : "text-rose-400"}">${s.valuation.would_munger_buy ? "YES" : "NO"}</span></div>
+          <span onclick="window.flipSec2Card('front')" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
+        </div>
+        ${Array.isArray(s.valuation?.munger_checks) && s.valuation.munger_checks.length
+          ? s.valuation.munger_checks.map(c => `
+              <div class="p-1.5 rounded bg-slate-900 border ${c.passed ? "border-emerald-700/50" : "border-slate-800"}">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-white">${c.step}</span>
+                  <span class="${c.passed ? "text-emerald-400" : "text-rose-400"}">${c.passed ? "✓ PASS" : "✗ FAIL"}</span>
+                </div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${c.detail}</div>
+              </div>
+            `).join("")
+          : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load Munger breakdown.</div>`}
+      </div>
+
 
       <div id="sec2BackOneil" class="hidden space-y-1.5">
         <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
@@ -934,12 +958,15 @@ window.flipSec1Card = function(view) {
 window.flipSec2Card = function(view) {
   const front = document.getElementById("sec2Front");
   const buffett = document.getElementById("sec2BackBuffett");
+  const munger = document.getElementById("sec2BackMunger");
   const oneil = document.getElementById("sec2BackOneil");
-  if (!front || !buffett || !oneil) return;
+  if (!front || !buffett || !munger || !oneil) return;
   front.classList.toggle("hidden", view !== "front");
   buffett.classList.toggle("hidden", view !== "buffett");
+  munger.classList.toggle("hidden", view !== "munger");
   oneil.classList.toggle("hidden", view !== "oneil");
 };
+
 
   
 function renderChart(s) {
