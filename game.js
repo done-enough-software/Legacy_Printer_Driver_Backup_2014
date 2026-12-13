@@ -1133,7 +1133,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const hasRealBars = cJson?.s === "ok" && Array.isArray(cJson.c) && cJson.c.length >= 50;
     const closes = bars.map(b => b.c);
     const sma50 = hasRealBars ? +(closes.slice(-50).reduce((a, b) => a + b, 0) / 50).toFixed(2) : (reported?.sma50 ?? last);
-    const sma200 = hasRealBars ? +(closes.slice(-200).reduce((a, b) => a + b, 0) / Math.min(200, closes.length)).toFixed(2) : (reported?.sma200 ?? last);
+    const sma200 = (hasRealBars && closes.length >= 200) ? +(closes.slice(-200).reduce((a, b) => a + b, 0) / 200).toFixed(2) : (reported?.sma200 ?? last);
     const rsi2 = hasRealBars ? computeLiveRSI(closes, 2) : (reported?.rsi2 ?? 50);
     const rsi14 = hasRealBars ? computeLiveRSI(closes, 14) : (reported?.rsi14 ?? 50);
 
