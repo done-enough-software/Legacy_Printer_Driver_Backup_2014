@@ -2184,7 +2184,17 @@ def main():
         except Exception as wiki_err:
             print("Wikipedia S&P 500 fallback to cik_map:", wiki_err)
             sp_tickers = [k.strip().upper() for k in (cik_map or {}).keys() if k.strip()]
-        universe = sorted(set(sp_tickers) | set(DEFAULT_TRACKED) | set(EXTRA_CACHE_TICKERS))
+        tsx_60 = [
+            "AEM.TO", "AQN.TO", "ATD.TO", "BAM.TO", "BCE.TO", "BIP-UN.TO", "BMO.TO", "BN.TO", "BNS.TO", "CAE.TO",
+            "CAR-UN.TO", "CCL-B.TO", "CCO.TO", "CM.TO", "CNQ.TO", "CNR.TO", "CP.TO", "CSU.TO", "CTC-A.TO", "CVE.TO",
+            "DOL.TO", "EMA.TO", "ENB.TO", "FM.TO", "FSV.TO", "FTS.TO", "GIB-A.TO", "GIL.TO", "H.TO", "IFC.TO",
+            "IMO.TO", "K.TO", "L.TO", "MG.TO", "MRU.TO", "NA.TO", "NTR.TO", "OTEX.TO", "PPL.TO", "POW.TO",
+            "QSR.TO", "RCI-B.TO", "RY.TO", "SAP.TO", "SHOP.TO", "SLF.TO", "SU.TO", "T.TO", "TD.TO", "TECK-B.TO",
+            "TIH.TO", "TOU.TO", "TRI.TO", "TRP.TO", "WCN.TO", "WFG.TO", "WN.TO", "WPM.TO", "WSP.TO",
+            "XIU.TO", "XEQT.TO", "VEQT.TO", "VFV.TO", "XIC.TO", "ZEB.TO", "VDY.TO", "XEI.TO"
+        ]
+        universe = sorted(set(sp_tickers) | set(DEFAULT_TRACKED) | set(EXTRA_CACHE_TICKERS) | set(tsx_60))
+
 
 
 
@@ -2299,8 +2309,10 @@ def main():
                         if adj_r > raw_r * 1.002 and raw_r > 0:
                             div_12m = px * ((adj_r / raw_r) - 1.0)
 
-                    tech_patch = {
+                   tech_patch = {
+                        "price": round(px, 2),
                         "sma50": round(float(c_s.tail(50).mean()), 2),
+
                         "sma200": round(float(c_s.tail(200).mean()), 2),
                         "rsi2": _rsi(c_s, 2),
                         "rsi14": _rsi(c_s, 14),
