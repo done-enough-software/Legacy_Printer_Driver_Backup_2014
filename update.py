@@ -1025,7 +1025,34 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         {"step": "4. Sensible Price (Equity Bond)", "passed": step4_ok, "detail": f"Owner Earn Yield {owner_earn_yield}% vs 10Y Treasury {us_10y}% ({treasury_spread:+.2f}% spread) • MoS {mos_val:+.1f}%"},
     ]
     would_buffett_buy = safety_passed and all(c["passed"] for c in buffett_checks)
+    # --- Charlie Munger Wonderful Business Compounder Audit ---
+    tot_debt_m = get_row(bs, ["Total Debt", "Long Term Debt"], 0) or 0.0
+    cash_m = get_row(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"], 0) or 0.0
+    bv_eq_m = get_row(bs, ["Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"], 0)
+    invested_cap = ((bv_eq_m or 0.0) + max(0.0, tot_debt_m - cash_m))
+    roic_pct = round(((ebit * 0.79) / invested_cap) * 100, 1) if (ebit is not None and invested_cap > 0) else round(roe_num, 1)
+    gross_margin_pct = round((gp / revenue) * 100, 1) if (gp is not None and revenue and revenue > 0) else round(avg_op_margin, 1)
+    fcf_m = (ocf - abs(capex or 0.0)) if ocf is not None else None
+    net_debt_m = max(0.0, tot_debt_m - cash_m)
+    debt_to_fcf_ok = (fcf_m is not None and fcf_m > 0 and (net_debt_m / fcf_m) <= 3.0) or (net_debt_m == 0)
+    cannibal_ok = (shares is not None and shares_prev is not None and shares <= shares_prev) or (shares is None and fcf_m is not None and fcf_m > 0)
 
+    m1_ok = roic_pct >= 15.0
+    m2_ok = gross_margin_pct >= 40.0 or avg_op_margin >= 18.0
+    m3_ok = debt_to_fcf_ok
+    m4_ok = cannibal_ok
+    m5_ok = mos_val >= -10.0
+
+    munger_checks = [
+        {"step": "1. High Return on Capital (ROIC ≥ 15%)", "passed": m1_ok, "detail": f"Est. ROIC {roic_pct:.1f}% (compounding engine without heavy leverage)"},
+        {"step": "2. Pricing Power Moat (Margin)", "passed": m2_ok, "detail": f"Gross Margin {gross_margin_pct:.1f}% (req ≥40%) • Avg Op Margin {avg_op_margin}% (req ≥18%)"},
+        {"step": "3. Fortress Balance Sheet (Net Debt ≤ 3× FCF)", "passed": m3_ok, "detail": f"Net Debt ${round(net_debt_m / 1e9, 2)}B vs Free Cash Flow ${round((fcf_m or 0) / 1e9, 2)}B"},
+        {"step": "4. Cannibal Discipline (No Share Dilution)", "passed": m4_ok, "detail": "Shrinking or flat share count (returns cash via buybacks)"},
+        {"step": "5. Wonderful Business at a Fair Price", "passed": m5_ok, "detail": f"Margin of Safety {mos_val}% (allows up to 10% premium for elite compounders)"},
+    ]
+    would_munger_buy = safety_passed and all(c["passed"] for c in munger_checks)
+
+    
     # --- Authentic William O'Neil CAN SLIM 7-Letter Audit ---
     pct_off_high = round(((high_52w - price) / high_52w) * 100.0, 1) if (high_52w and high_52w > 0) else 100.0
     inst_pct = round(float(info.get("heldPercentInstitutions") or 0) * 100.0, 1)
@@ -1058,7 +1085,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                    "beneish_flag": beneish_flag, "beneish_checks": beneish_checks, "sec_audit": sec_audit},
         "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
                       "would_buffett_buy": would_buffett_buy, "owner_earn_yield": owner_earn_yield, "us_10y_yield": us_10y, "treasury_spread": treasury_spread,
-                      "buffett_checks": buffett_checks, "would_oneil_buy": would_oneil_buy, "oneil_checks": oneil_checks,
+                      "buffett_checks": buffett_checks, "would_munger_buy": would_munger_buy, "munger_checks": munger_checks, "would_oneil_buy": would_oneil_buy, "oneil_checks": oneil_checks,
                       "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass,
                       "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
