@@ -101,7 +101,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v15") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v16") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0 && Array.isArray(v?.valuation?.munger_checks) && v.valuation.munger_checks.length > 0;
@@ -1441,7 +1441,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         const liveChecks = [
     { step: "1. Operating Track Record", passed: opmLive > 0, detail: `Operating Margin ${opmLive}% • Verify Circle of Competence yourself` },
     { step: "2. Durable Moat", passed: roeLive >= 15 && opmLive >= 12, detail: `ROE ${roeLive}% (req ≥15%) • Op Margin ${opmLive}%` },
-    { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${(intCovLive ?? intCov) ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
+    { step: "3. Cash & Debt Discipline", passed: (intCovLive === null || intCovLive >= 5.0) && (typeof debtEq !== "number" || debtEq <= 2.5 || isFinOrUtil) && (roe !== null && roe > 0), detail: `Interest Cov ${intCovLive ?? "N/A"}x (req ≥5x) • Debt/Eq ${typeof debtEq === "number" ? debtEq.toFixed(2) + "x" : "N/A"}` },
     { step: "4. Sensible Price (Equity Bond)", passed: spreadLive >= 2.0 && typeof mosPct === "number" && mosPct >= 15, detail: `Earnings Yield ${oeYieldLive}% vs 10Y Treasury ${us10yLive}% (${spreadLive >= 0 ? "+" : ""}${spreadLive}% spread)` }
   ];
     const grossMarginLive = Number(m["grossMarginTTM"] ?? m["grossMarginAnnual"] ?? opmLive ?? 0);
@@ -1458,13 +1458,12 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       { step: "5. Wonderful Business at a Fair Price", passed: typeof mosPct === "number" && mosPct >= -10, detail: `Margin of Safety ${mosPct}% (allows up to 10% premium for elite compounders)` }
     ];
 
-    const wouldMungerBuyLive = safetyPassed && mungerChecksLive.every(c => c.passed);
-
+  const wouldMungerBuyLive = mungerChecksLive.every(c => c.passed);
   const pctOffHighLive = (h52 && h52 > 0) ? +(((h52 - last) / h52) * 100).toFixed(1) : 100;
   const qEpsLive = +(m.epsGrowthQuarterlyYoy || m.epsGrowthTTMYoy || 0).toFixed(1);
   const annEpsLive = +(m.epsGrowth5Y || m.epsGrowth3Y || m.epsGrowthTTMYoy || 0).toFixed(1);
   const qRevLive = +(m.revenueGrowthQuarterlyYoy || m.revenueGrowthTTMYoy || 0).toFixed(1);
-    const instPctLive = +(prof?.heldPercentInstitutions || m.institutionalOwnership || 0).toFixed(1);
+  const instPctLive = +(prof?.heldPercentInstitutions || m.institutionalOwnership || 0).toFixed(1);
   const mktCapM = Number(prof?.marketCap || 0);
   const avgVol10D = Number(m["10DayAverageTradingVolume"] || 0) * 1e6;
   const dollarVolM = (avgVol10D * last) / 1e6;
@@ -1507,14 +1506,14 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           intrinsic_value: iv ?? "N/A",
           net_cash_per_share: netCashPs,
           margin_of_safety_pct: mosPct,
-          would_buffett_buy: safetyPassed && liveChecks.every(c => c.passed),
+          would_buffett_buy: liveChecks.every(c => c.passed),
           owner_earn_yield: oeYieldLive,
           us_10y_yield: us10yLive,
           treasury_spread: spreadLive,
           buffett_checks: liveChecks,
           would_munger_buy: wouldMungerBuyLive,
           munger_checks: mungerChecksLive,
-          would_oneil_buy: safetyPassed && oneilLiveChecks.every(c => c.passed),
+          would_oneil_buy: oneilLiveChecks.every(c => c.passed),
           oneil_checks: oneilLiveChecks,
 
           roe_pct: roeLive
@@ -1576,9 +1575,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v15") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v16") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v15", JSON.stringify(savedAdhoc));
+    localStorage.setItem("telemetry_adhoc_cache_v16", JSON.stringify(savedAdhoc));
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
