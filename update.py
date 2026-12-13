@@ -2309,7 +2309,7 @@ def main():
                         if adj_r > raw_r * 1.002 and raw_r > 0:
                             div_12m = px * ((adj_r / raw_r) - 1.0)
 
-                   tech_patch = {
+                    tech_patch = {
                         "price": round(px, 2),
                         "sma50": round(float(c_s.tail(50).mean()), 2),
 
