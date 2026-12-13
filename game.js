@@ -1410,6 +1410,18 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     { step: "3. Cash & Debt Discipline", passed: safetyPassed, detail: `Interest Cov ${(intCovLive ?? intCov) ?? "N/A"}x • Safety ${safetyPassed ? "Clean" : "Flagged"}` },
     { step: "4. Sensible Price (Equity Bond)", passed: spreadLive >= 2.0 && typeof mosPct === "number" && mosPct >= 15, detail: `Earnings Yield ${oeYieldLive}% vs 10Y Treasury ${us10yLive}% (${spreadLive >= 0 ? "+" : ""}${spreadLive}% spread)` }
   ];
+    const grossMarginLive = Number(m["grossMarginTTM"] ?? m["grossMarginAnnual"] ?? opmLive ?? 0);
+    const roicLive = Number(m["roicTTM"] ?? m["roicAnnual"] ?? roeLive ?? 0);
+    const fcfPsLive = Number(m["freeCashFlowPerShareTTM"] ?? m["freeCashFlowPerShareAnnual"] ?? 0);
+    const netDebtToEbitdaLive = Number(m["netDebtToEBITDA"] ?? m["totalDebt/totalEquityAnnual"] ?? 0);
+    const mungerChecksLive = [
+      { step: "1. High Return on Capital (ROIC ≥ 15%)", passed: roicLive >= 15, detail: `Est. ROIC ${roicLive.toFixed(1)}% (compounding engine without heavy leverage)` },
+      { step: "2. Pricing Power Moat (Margin)", passed: grossMarginLive >= 40 || opmLive >= 18, detail: `Gross Margin ${grossMarginLive.toFixed(1)}% (req ≥40%) • Op Margin ${opmLive}% (req ≥18%)` },
+      { step: "3. Fortress Balance Sheet (Low Net Debt)", passed: netDebtToEbitdaLive <= 2.5 && fcfPsLive >= 0, detail: `Net Debt/EBITDA ${netDebtToEbitdaLive.toFixed(2)}x • FCF/Share $${fcfPsLive.toFixed(2)}` },
+      { step: "4. Cannibal Discipline (Cash Generation)", passed: fcfPsLive > 0, detail: "Positive Free Cash Flow per share supporting buybacks" },
+      { step: "5. Wonderful Business at a Fair Price", passed: typeof mosPct === "number" && mosPct >= -10, detail: `Margin of Safety ${mosPct}% (allows up to 10% premium for elite compounders)` }
+    ];
+    const wouldMungerBuyLive = safetyPassed && mungerChecksLive.every(c => c.passed);
 
   const pctOffHighLive = (h52 && h52 > 0) ? +(((h52 - last) / h52) * 100).toFixed(1) : 100;
   const qEpsLive = +(m.epsGrowthQuarterlyYoy || m.epsGrowthTTMYoy || 0).toFixed(1);
@@ -1463,6 +1475,8 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           us_10y_yield: us10yLive,
           treasury_spread: spreadLive,
           buffett_checks: liveChecks,
+          would_munger_buy: wouldMungerBuyLive,
+          munger_checks: mungerChecksLive,
           would_oneil_buy: safetyPassed && oneilLiveChecks.every(c => c.passed),
           oneil_checks: oneilLiveChecks,
 
