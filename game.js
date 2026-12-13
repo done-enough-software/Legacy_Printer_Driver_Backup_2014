@@ -1258,8 +1258,12 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
 
     const hasRealBars = cJson?.s === "ok" && Array.isArray(cJson.c) && cJson.c.length >= 50;
     const closes = bars.map(b => b.c);
-    const sma50 = hasRealBars ? +(closes.slice(-50).reduce((a, b) => a + b, 0) / 50).toFixed(2) : (reported?.sma50 ?? last);
-    const sma200 = (hasRealBars && closes.length >= 200) ? +(closes.slice(-200).reduce((a, b) => a + b, 0) / 200).toFixed(2) : (reported?.sma200 ?? last);
+    const h52Pre = Number(m["52WeekHigh"] || 0);
+    const l52Pre = Number(m["52WeekLow"] || 0);
+    const mid52 = (h52Pre > 0 && l52Pre > 0) ? +((h52Pre + l52Pre) / 2).toFixed(2) : last;
+    const sma50 = hasRealBars ? +(closes.slice(-50).reduce((a, b) => a + b, 0) / 50).toFixed(2) : (reported?.sma50 ?? +(mid52 * 0.4 + last * 0.6).toFixed(2));
+    const sma200 = (hasRealBars && closes.length >= 200) ? +(closes.slice(-200).reduce((a, b) => a + b, 0) / 200).toFixed(2) : (reported?.sma200 ?? mid52);
+
     const rsi2 = hasRealBars ? computeLiveRSI(closes, 2) : (reported?.rsi2 ?? 50);
     const rsi14 = hasRealBars ? computeLiveRSI(closes, 14) : (reported?.rsi14 ?? 50);
 
@@ -1326,9 +1330,36 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
       : (netMargin !== null ? `Net Margin ${netMargin.toFixed(1)}%` : "N/A (Live Metric)");
 
     
+    const fcfPsLiveTop = m["freeCashFlowPerShareTTM"] ?? m["freeCashFlowPerShareAnnual"] ?? null;
     const altmanZLive = reported?.altmanZ ?? null;
-    const intCovLive = reported?.interestCoverage ?? null;
+    const intCovLive = reported?.interestCoverage ?? intCov;
     const fScoreLive = reported?.fScore ?? null;
+    const beneishFlagLive = reported?.beneishFlag ?? false;
+
+    const altmanChecksLive = (Array.isArray(reported?.altmanChecks) && reported.altmanChecks.length)
+      ? reported.altmanChecks
+      : [
+          { step: `Leverage Ratio (Debt/Equity): ${typeof debtEq === "number" ? debtEq.toFixed(2) + "x" : "N/A"}`, passed: typeof debtEq !== "number" || debtEq <= 2.5 || isFinOrUtil, detail: "Finnhub live solvency proxy (add ticker to update.py for full 10-K Z-Score)" },
+          { step: `Liquidity Ratio (Current Ratio): ${typeof currRatio === "number" ? currRatio.toFixed(2) + "x" : "N/A"}`, passed: typeof currRatio !== "number" || currRatio >= 1.0 || isFinOrUtil, detail: "Short-term assets vs. short-term liabilities" },
+          { step: `Operating Margin Cushion: ${opMargin !== null ? opMargin.toFixed(1) + "%" : "N/A"}`, passed: opMargin !== null && opMargin > 0, detail: "Core operating profitability buffer" }
+        ];
+
+    const piotroskiChecksLive = (Array.isArray(reported?.piotroskiChecks) && reported.piotroskiChecks.length)
+      ? reported.piotroskiChecks
+      : [
+          { step: `1. Positive Profitability (Net Margin ${netMargin !== null ? netMargin.toFixed(1) + "%" : "N/A"})`, passed: netMargin !== null && netMargin > 0, detail: "Live Finnhub profitability check" },
+          { step: `2. Return on Equity (ROE ${roe !== null ? roe.toFixed(1) + "%" : "N/A"})`, passed: roe !== null && roe > 0, detail: "Positive return on shareholder equity" },
+          { step: `3. Balance Sheet Leverage (Debt/Eq ${typeof debtEq === "number" ? debtEq.toFixed(2) + "x" : "N/A"})`, passed: typeof debtEq !== "number" || debtEq <= 2.0 || isFinOrUtil, detail: "Low financial leverage risk" },
+          { step: `4. Short-Term Liquidity (Current Ratio ${typeof currRatio === "number" ? currRatio.toFixed(2) : "N/A"})`, passed: typeof currRatio !== "number" || currRatio >= 1.0 || isFinOrUtil, detail: "Current assets cover current liabilities" }
+        ];
+
+    const beneishChecksLive = (Array.isArray(reported?.beneishChecks) && reported.beneishChecks.length)
+      ? reported.beneishChecks
+      : [
+          { step: `Net Profit Margin: ${netMargin !== null ? netMargin.toFixed(1) + "%" : "N/A"}`, passed: netMargin !== null && netMargin > 0, detail: "Live Finnhub earnings quality proxy (add to update.py for full TATA accrual test)" },
+          { step: `Operating Margin: ${opMargin !== null ? opMargin.toFixed(1) + "%" : "N/A"}`, passed: opMargin !== null && opMargin > 0, detail: "Core operating margin vs. bottom-line net margin" },
+          { step: `Free Cash Flow / Share: ${fcfPsLiveTop !== null ? "$" + Number(fcfPsLiveTop).toFixed(2) : "N/A (Finnhub Free Tier)"}`, passed: fcfPsLiveTop === null || Number(fcfPsLiveTop) >= 0, detail: "Cash generation backing reported earnings" }
+        ];
 
     const adhoc = {
       ticker: raw,
@@ -1349,13 +1380,16 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         passed: safetyPassed,
         issues: safetyIssues,
         altman_z: altmanZLive,
-        altman_model: altmanZLive != null ? "Altman Z-Score (10-K)" : null,
-        interest_coverage: intCovLive ?? intCov,
+        altman_model: reported?.altmanModel ?? (altmanZLive != null ? "Z''" : null),
+        altman_checks: altmanChecksLive,
+        interest_coverage: intCovLive,
         piotroski_f: fScoreLive ?? "N/A",
-
-        beneish_flag: false,
-        sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: "LIVE FINNHUB AUDIT", last_filing: null, flags: [] }
+        piotroski_checks: piotroskiChecksLive,
+        beneish_flag: beneishFlagLive,
+        beneish_checks: beneishChecksLive,
+        sec_audit: { jurisdiction: cur === "CAD" ? "CA" : "US", status: reported?.fScore != null ? "SEC EDGAR / TSX AUDIT CACHE" : "LIVE FINNHUB AUDIT", last_filing: null, flags: [] }
       },
+
       valuation: (() => {
         const bvps = Number(m.bookValuePerShareAnnual || m.bookValuePerShareQuarterly || 0);
         const cashPs = Number(m.cashPerSharePerShareQuarterly || m.cashPerSharePerShareAnnual || 0);
