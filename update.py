@@ -1031,7 +1031,9 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     bv_eq_m = get_row(bs, ["Stockholders Equity", "Common Stock Equity", "Total Equity Gross Minority Interest"], 0)
     invested_cap = ((bv_eq_m or 0.0) + max(0.0, tot_debt_m - cash_m))
     roic_pct = round(((ebit * 0.79) / invested_cap) * 100, 1) if (ebit is not None and invested_cap > 0) else round(roe_num, 1)
-    gross_margin_pct = round((gp / revenue) * 100, 1) if (gp is not None and revenue and revenue > 0) else round(avg_op_margin, 1)
+    gp_m = get_row(fin, ["Gross Profit"], 0)
+    gross_margin_pct = round((gp_m / revenue) * 100, 1) if (gp_m is not None and revenue and revenue > 0) else round(avg_op_margin, 1)
+
     fcf_m = (ocf - abs(capex or 0.0)) if ocf is not None else None
     net_debt_m = max(0.0, tot_debt_m - cash_m)
     debt_to_fcf_ok = (fcf_m is not None and fcf_m > 0 and (net_debt_m / fcf_m) <= 3.0) or (net_debt_m == 0)
