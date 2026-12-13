@@ -2158,16 +2158,30 @@ def main():
 
     # Export lightweight 10-K/annual audit cache (Altman Z'', Interest Coverage, Piotroski F-Score) for S&P 500 + TSX
     try:
-        audit_cache = {}
-        # Seed from already-analyzed tickers in data.json
-        for sym, d in (output.get("tracked") or {}).items():
+        prev_audit_cache = {}
+        edgar_ts = 0
+        if os.path.exists("audit_cache.json"):
+            try:
+                with open("audit_cache.json", "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                edgar_ts = float(loaded.get("_edgar_updated_ts") or 0)
+                if (time.time() - edgar_ts) < (7 * 86400):
+                    prev_audit_cache = {k: v for k, v in loaded.items() if not k.startswith("_")}
+            except Exception:
+                prev_audit_cache = {}
 
+        audit_cache = dict(prev_audit_cache)
+
+        # Seed from already-analyzed tickers in analyzed_map
+        for sym, d in analyzed_map.items():
             if isinstance(d, dict):
+                saf = d.get("safety") or {}
                 audit_cache[sym.upper()] = {
-                    "altmanZ": d.get("altman_z"),
-                    "interestCoverage": d.get("interest_coverage"),
-                    "fScore": d.get("f_score"),
+                    "altmanZ": saf.get("altman_z"),
+                    "interestCoverage": saf.get("interest_coverage"),
+                    "fScore": saf.get("piotroski_f"),
                 }
+
         # Fetch S&P 500 & S&P/TSX 60 constituents from Wikipedia to pre-compute SEC EDGAR audits
         import io
         sp_tickers = []
@@ -2329,7 +2343,8 @@ def main():
                 continue
 
 
-        
+            audit_cache["_edgar_updated_ts"] = edgar_ts if prev_audit_cache else time.time()
+
         with open("audit_cache.json", "w", encoding="utf-8") as f:
             json.dump(audit_cache, f)
         print(f"Exported audit_cache.json with {len(audit_cache)} tickers.")
