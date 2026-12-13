@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-13 04:37 UTC",
+  "updated_utc": "2026-12-13 05:26 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -47774,7 +47774,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 23:37 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 00:26 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -47791,7 +47791,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 23:37 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 00:26 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -178462,8 +178462,8 @@
         "yield_pct": 0.54,
         "annual_rate": 1.88,
         "payout_ratio": 20.2,
-        "ex_div_date": "2026-10-05",
-        "days_to_ex_div": -69
+        "ex_div_date": "2026-12-28",
+        "days_to_ex_div": 15
       },
       "catalysts": {
         "earnings_date": "2027-01-21",
@@ -538139,8 +538139,8 @@
         "yield_pct": 0.68,
         "annual_rate": 2.12,
         "payout_ratio": 15.7,
-        "ex_div_date": "2026-11-19",
-        "days_to_ex_div": -24
+        "ex_div_date": "2027-02-25",
+        "days_to_ex_div": 74
       },
       "catalysts": {
         "earnings_date": "2026-11-12",
