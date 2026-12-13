@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-13 18:07 UTC",
+  "updated_utc": "2026-12-13 18:48 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -40158,7 +40158,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 149.11,
+        "intrinsic_value": 149.07,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 42.6,
         "would_buffett_buy": false,
@@ -49182,7 +49182,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sun 13:07 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 13:48 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -49199,7 +49199,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sun 13:07 ET)",
+    "market_status": "Closed \u2022 Weekend (Sun 13:48 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -308085,8 +308085,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 85.82,
-        "net_cash_per_share": 5.404623937606811,
+        "intrinsic_value": 85.81,
+        "net_cash_per_share": 5.403120136260986,
         "margin_of_safety_pct": -169.7,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.6,
@@ -312385,7 +312385,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 6577.91,
+        "intrinsic_value": 6576.9,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 55.2,
         "would_buffett_buy": false,
@@ -316685,13 +316685,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.95,
+        "intrinsic_value": 91.93,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 67.2,
         "would_buffett_buy": false,
-        "owner_earn_yield": 21.7,
+        "owner_earn_yield": 21.69,
         "us_10y_yield": 4.88,
-        "treasury_spread": 16.82,
+        "treasury_spread": 16.81,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -316711,7 +316711,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": true,
-            "detail": "Owner Earn Yield 21.7% vs 10Y Treasury 4.88% (+16.82% spread) \u2022 MoS +67.2%"
+            "detail": "Owner Earn Yield 21.69% vs 10Y Treasury 4.88% (+16.81% spread) \u2022 MoS +67.2%"
           }
         ],
         "would_munger_buy": false,
@@ -320983,8 +320983,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 257.4,
-        "net_cash_per_share": 14.474617832899094,
+        "intrinsic_value": 257.36,
+        "net_cash_per_share": 14.470590364933015,
         "margin_of_safety_pct": 8.7,
         "would_buffett_buy": false,
         "owner_earn_yield": 1.95,
@@ -325283,8 +325283,8 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 632.55,
-        "net_cash_per_share": 33.419549614191055,
+        "intrinsic_value": 632.5,
+        "net_cash_per_share": 33.41025084257126,
         "margin_of_safety_pct": 54.0,
         "would_buffett_buy": false,
         "owner_earn_yield": 3.36,
@@ -372376,9 +372376,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 118.29,
-        "net_cash_per_share": 9.386221891641616,
-        "margin_of_safety_pct": -111.2,
+        "intrinsic_value": 118.26,
+        "net_cash_per_share": 9.383610236644746,
+        "margin_of_safety_pct": -111.3,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.77,
         "us_10y_yield": 4.88,
@@ -372402,7 +372402,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.77% vs 10Y Treasury 4.88% (-0.11% spread) \u2022 MoS -111.2%"
+            "detail": "Owner Earn Yield 4.77% vs 10Y Treasury 4.88% (-0.11% spread) \u2022 MoS -111.3%"
           }
         ],
         "would_munger_buy": false,
@@ -372430,7 +372430,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -111.2% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -111.3% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -376539,7 +376539,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -111.2% \u2022 F-Score 7/9"
+          "reason": "MoS -111.3% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -376679,13 +376679,13 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 49.32,
-        "net_cash_per_share": 0.8049439907073975,
-        "margin_of_safety_pct": -2.7,
+        "intrinsic_value": 49.3,
+        "net_cash_per_share": 0.8047200202941895,
+        "margin_of_safety_pct": -2.8,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.03,
+        "owner_earn_yield": 7.02,
         "us_10y_yield": 4.88,
-        "treasury_spread": 2.15,
+        "treasury_spread": 2.14,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -376705,7 +376705,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 7.03% vs 10Y Treasury 4.88% (+2.15% spread) \u2022 MoS -2.7%"
+            "detail": "Owner Earn Yield 7.02% vs 10Y Treasury 4.88% (+2.14% spread) \u2022 MoS -2.8%"
           }
         ],
         "would_munger_buy": true,
@@ -376733,7 +376733,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety -2.7% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -2.8% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -380842,7 +380842,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS -2.7% \u2022 F-Score 7/9"
+          "reason": "MoS -2.8% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "SELL",
@@ -380982,9 +380982,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 40.31,
+        "intrinsic_value": 40.3,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -129.5,
+        "margin_of_safety_pct": -129.6,
         "would_buffett_buy": false,
         "owner_earn_yield": 10.26,
         "us_10y_yield": 4.88,
@@ -381008,7 +381008,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 10.26% vs 10Y Treasury 4.88% (+5.38% spread) \u2022 MoS -129.5%"
+            "detail": "Owner Earn Yield 10.26% vs 10Y Treasury 4.88% (+5.38% spread) \u2022 MoS -129.6%"
           }
         ],
         "would_munger_buy": false,
@@ -381036,7 +381036,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -129.5% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -129.6% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -385145,7 +385145,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -129.5% \u2022 F-Score 6/9"
+          "reason": "MoS -129.6% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -389588,9 +389588,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 24.27,
+        "intrinsic_value": 24.26,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -691.3,
+        "margin_of_safety_pct": -691.6,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.77,
         "us_10y_yield": 4.88,
@@ -389614,7 +389614,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.77% vs 10Y Treasury 4.88% (-4.11% spread) \u2022 MoS -691.3%"
+            "detail": "Owner Earn Yield 0.77% vs 10Y Treasury 4.88% (-4.11% spread) \u2022 MoS -691.6%"
           }
         ],
         "would_munger_buy": false,
@@ -389642,7 +389642,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -691.3% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -691.6% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -393751,7 +393751,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -691.3% \u2022 F-Score 4/9"
+          "reason": "MoS -691.6% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -406776,7 +406776,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 287.2,
+        "intrinsic_value": 287.16,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 53.2,
         "would_buffett_buy": false,
@@ -419679,7 +419679,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 78.56,
+        "intrinsic_value": 78.54,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": -46.1,
         "would_buffett_buy": false,
@@ -423980,9 +423980,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 146.23,
+        "intrinsic_value": 146.2,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 36.2,
+        "margin_of_safety_pct": 36.1,
         "would_buffett_buy": false,
         "owner_earn_yield": 10.54,
         "us_10y_yield": 4.88,
@@ -424006,7 +424006,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": true,
-            "detail": "Owner Earn Yield 10.54% vs 10Y Treasury 4.88% (+5.66% spread) \u2022 MoS +36.2%"
+            "detail": "Owner Earn Yield 10.54% vs 10Y Treasury 4.88% (+5.66% spread) \u2022 MoS +36.1%"
           }
         ],
         "would_munger_buy": false,
@@ -424034,7 +424034,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety 36.2% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety 36.1% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": true,
@@ -428143,7 +428143,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +36.2% \u2022 F-Score 5/9"
+          "reason": "MoS +36.1% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "BUY",
@@ -432584,9 +432584,9 @@
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 71.7,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.24,
+        "owner_earn_yield": 7.23,
         "us_10y_yield": 4.88,
-        "treasury_spread": 2.36,
+        "treasury_spread": 2.35,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -432606,7 +432606,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": true,
-            "detail": "Owner Earn Yield 7.24% vs 10Y Treasury 4.88% (+2.36% spread) \u2022 MoS +71.7%"
+            "detail": "Owner Earn Yield 7.23% vs 10Y Treasury 4.88% (+2.35% spread) \u2022 MoS +71.7%"
           }
         ],
         "would_munger_buy": false,
@@ -441178,7 +441178,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 149.11,
+        "intrinsic_value": 149.07,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 42.6,
         "would_buffett_buy": false,
@@ -493085,13 +493085,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 144.68,
+        "intrinsic_value": 144.66,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 91.5,
         "would_buffett_buy": false,
-        "owner_earn_yield": 33.04,
+        "owner_earn_yield": 33.03,
         "us_10y_yield": 4.88,
-        "treasury_spread": 28.16,
+        "treasury_spread": 28.15,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -493111,7 +493111,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": true,
-            "detail": "Owner Earn Yield 33.04% vs 10Y Treasury 4.88% (+28.16% spread) \u2022 MoS +91.5%"
+            "detail": "Owner Earn Yield 33.03% vs 10Y Treasury 4.88% (+28.15% spread) \u2022 MoS +91.5%"
           }
         ],
         "would_munger_buy": false,
@@ -493129,7 +493129,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $19.54B vs Free Cash Flow $1.61B"
+            "detail": "Net Debt $19.54B vs Free Cash Flow $1.6B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -600621,7 +600621,7 @@
         "share_chg_pct": 0.39,
         "sbc_fcf_pct": 3.8,
         "insider_own_pct": 7.24,
-        "net_insider_buys": -2,
+        "net_insider_buys": 0,
         "overall_risk": 9,
         "board_risk": 9,
         "audit_risk": 10,
@@ -634606,9 +634606,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 14.47,
+        "intrinsic_value": 14.48,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -77.1,
+        "margin_of_safety_pct": -76.9,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.37,
         "us_10y_yield": 4.88,
@@ -634632,7 +634632,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.37% vs 10Y Treasury 4.88% (-4.51% spread) \u2022 MoS -77.1%"
+            "detail": "Owner Earn Yield 0.37% vs 10Y Treasury 4.88% (-4.51% spread) \u2022 MoS -76.9%"
           }
         ],
         "would_munger_buy": false,
@@ -634660,7 +634660,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -77.1% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -76.9% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -638774,7 +638774,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -77.1% \u2022 F-Score 5/9"
+          "reason": "MoS -76.9% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "SELL",
