@@ -522,36 +522,64 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
 
 
     f_score = 0
-    if net_inc is not None and net_inc > 0:
+    piotroski_checks = []
+
+    p1 = net_inc is not None and net_inc > 0
+    if p1:
         f_score += 1
-    if ocf is not None and ocf > 0:
+    piotroski_checks.append({"step": "1. Positive Net Income (ROA > 0)", "passed": p1, "detail": "Bottom-line net income is positive this fiscal year"})
+
+    p2 = ocf is not None and ocf > 0
+    if p2:
         f_score += 1
-    if ocf is not None and net_inc is not None and ocf > net_inc:
-        f_score += 1
+    piotroski_checks.append({"step": "2. Positive Operating Cash Flow", "passed": p2, "detail": "Core operations generated positive cash flow"})
+
     net_inc_prev = get_row(fin, ["Net Income", "Net Income Common Stockholders"], 1)
     tot_assets_prev = get_row(bs, ["Total Assets"], 1)
-    if all(v is not None for v in [net_inc, tot_assets, net_inc_prev, tot_assets_prev]) and tot_assets > 0 and tot_assets_prev > 0:
-        if (net_inc / tot_assets) > (net_inc_prev / tot_assets_prev):
-            f_score += 1
+    p3 = all(v is not None for v in [net_inc, tot_assets, net_inc_prev, tot_assets_prev]) and tot_assets > 0 and tot_assets_prev > 0 and ((net_inc / tot_assets) > (net_inc_prev / tot_assets_prev))
+    if p3:
+        f_score += 1
+    piotroski_checks.append({"step": "3. Rising Return on Assets (ΔROA > 0)", "passed": p3, "detail": "Net income per dollar of total assets improved YoY"})
+
+    p4 = ocf is not None and net_inc is not None and ocf > net_inc
+    if p4:
+        f_score += 1
+    piotroski_checks.append({"step": "4. Quality of Earnings (OCF > Net Inc)", "passed": p4, "detail": "Operating cash flow exceeds accounting profit (low accruals)"})
+
     ltd = get_row(bs, ["Long Term Debt"], 0)
     ltd_prev = get_row(bs, ["Long Term Debt"], 1)
-    if ltd is not None and ltd_prev is not None and ltd <= ltd_prev:
+    p5 = ltd is not None and ltd_prev is not None and ltd <= ltd_prev
+    if p5:
         f_score += 1
+    piotroski_checks.append({"step": "5. Lower Long-Term Debt (ΔLeverage ≤ 0)", "passed": p5, "detail": "Long-term debt decreased or stayed flat YoY"})
+
     curr_assets_prev = get_row(bs, ["Current Assets", "Total Current Assets"], 1)
     curr_liab_prev = get_row(bs, ["Current Liabilities", "Total Current Liabilities"], 1)
-    if all(v is not None for v in [curr_assets, curr_liab, curr_assets_prev, curr_liab_prev]) and curr_liab > 0 and curr_liab_prev > 0:
-        if (curr_assets / curr_liab) > (curr_assets_prev / curr_liab_prev):
-            f_score += 1
+    p6 = all(v is not None for v in [curr_assets, curr_liab, curr_assets_prev, curr_liab_prev]) and curr_liab > 0 and curr_liab_prev > 0 and ((curr_assets / curr_liab) > (curr_assets_prev / curr_liab_prev))
+    if p6:
+        f_score += 1
+    piotroski_checks.append({"step": "6. Higher Current Ratio (ΔLiquidity > 0)", "passed": p6, "detail": "Short-term liquidity (Current Assets / Liabilities) improved YoY"})
+
     shares = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 0)
     shares_prev = get_row(bs, ["Ordinary Shares Number", "Share Issued"], 1)
-    if shares is not None and shares_prev is not None and shares <= shares_prev:
+    p7 = shares is not None and shares_prev is not None and shares <= shares_prev
+    if p7:
         f_score += 1
+    piotroski_checks.append({"step": "7. No Share Dilution (Shares ≤ Prior)", "passed": p7, "detail": "No net new shares issued to dilute existing holders"})
+
     gp = get_row(fin, ["Gross Profit"], 0)
     gp_prev = get_row(fin, ["Gross Profit"], 1)
     rev_prev = get_row(fin, ["Total Revenue"], 1)
-    if all(v is not None for v in [gp, revenue, gp_prev, rev_prev]) and revenue > 0 and rev_prev > 0:
-        if (gp / revenue) > (gp_prev / rev_prev):
-            f_score += 1
+    p8 = all(v is not None for v in [gp, revenue, gp_prev, rev_prev]) and revenue > 0 and rev_prev > 0 and ((gp / revenue) > (gp_prev / rev_prev))
+    if p8:
+        f_score += 1
+    piotroski_checks.append({"step": "8. Higher Gross Margin (ΔMargin > 0)", "passed": p8, "detail": "Gross profit margin expanded YoY"})
+
+    p9 = all(v is not None for v in [revenue, tot_assets, rev_prev, tot_assets_prev]) and tot_assets > 0 and tot_assets_prev > 0 and ((revenue / tot_assets) > (rev_prev / tot_assets_prev))
+    if p9:
+        f_score += 1
+    piotroski_checks.append({"step": "9. Higher Asset Turnover (ΔTurnover > 0)", "passed": p9, "detail": "Generated more revenue per dollar of assets YoY"})
+
     if all(v is not None for v in [revenue, tot_assets, rev_prev, tot_assets_prev]) and tot_assets > 0 and tot_assets_prev > 0:
         if (revenue / tot_assets) > (rev_prev / tot_assets_prev):
             f_score += 1
@@ -1003,7 +1031,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                      "payout_ratio": payout_ratio, "ex_div_date": ex_div_str, "days_to_ex_div": days_to_ex_div},
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
         "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z, "altman_model": altman_model,
-                   "interest_coverage": interest_coverage, "piotroski_f": f_score, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
+                      "interest_coverage": interest_coverage, "piotroski_f": f_score, "piotroski_checks": piotroski_checks, "beneish_flag": beneish_flag, "sec_audit": sec_audit},
         "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
                       "would_buffett_buy": would_buffett_buy, "owner_earn_yield": owner_earn_yield, "us_10y_yield": us_10y, "treasury_spread": treasury_spread,
                       "buffett_checks": buffett_checks, "would_oneil_buy": would_oneil_buy, "oneil_checks": oneil_checks,
