@@ -14,16 +14,22 @@ const DEFAULT_SIM = {
 let simState = JSON.parse(localStorage.getItem("telemetry_sim_v1")) || structuredClone(DEFAULT_SIM);
 const DEFAULT_TRACKED_TICKERS = ["NVO", "GME", "SPCX", "DIS", "NFLX", "NVDA"];
 let trackedTickers = JSON.parse(localStorage.getItem("telemetry_tracked_v1")) || [...DEFAULT_TRACKED_TICKERS];
+const DEFAULT_COLLAPSE = {
+  tracked: false,
+  watchlist: false,
+  sim_livermore: true,
+  sim_livermore_short: true,
+  sim_minervini: true,
+  sim_chanos: true
+};
+let panelCollapsed = { ...DEFAULT_COLLAPSE, ...JSON.parse(localStorage.getItem("telemetry_collapse_v1") || "{}") };
 
-function pushRollingWatchedTicker(ticker) {
-  const tk = String(ticker || "").trim().toUpperCase();
-  if (!tk) return;
-  trackedTickers = [tk, ...trackedTickers.filter(x => x !== tk)].slice(0, 6);
-  localStorage.setItem("telemetry_tracked_v1", JSON.stringify(trackedTickers));
-  syncOneSignalTrackedTags();
-  if (typeof renderWatchlist === "function") renderWatchlist();
-
+function togglePanelSection(key, rerenderFn) {
+  panelCollapsed[key] = !panelCollapsed[key];
+  localStorage.setItem("telemetry_collapse_v1", JSON.stringify(panelCollapsed));
+  if (typeof rerenderFn === "function") rerenderFn();
 }
+
 
 
 function syncOneSignalTrackedTags() {
@@ -392,18 +398,25 @@ function renderWatchlist() {
     trackedWrap = document.createElement("div");
     trackedWrap.id = "trackedSectionWrap";
     trackedWrap.className = "mb-8";
+    const headerRow = mainGrid.previousElementSibling;
+    mainGrid.parentNode.insertBefore(trackedWrap, headerRow || mainGrid);
+  }
+
+  if (trackedWrap) {
+    const isTrackedHidden = Boolean(panelCollapsed.tracked);
     trackedWrap.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">MY TRACKED HOLDINGS</h2>
           <span id="trackedCountBadge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60">PHONE ALERTS ACTIVE • ${trackedTickers.length}/6</span>
         </div>
-        <button onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="text-[11px] text-slate-400 hover:text-white underline">Reset Default 6</button>
+        <div class="flex items-center gap-2">
+          <button onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="text-[11px] text-slate-400 hover:text-white underline">Reset Default 6</button>
+          <button type="button" onclick="togglePanelSection('tracked', renderWatchlist)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${isTrackedHidden ? "Show" : "Hide"}</button>
+        </div>
       </div>
-      <div id="trackedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="trackedGrid" class="${isTrackedHidden ? "hidden" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"}"></div>
     `;
-    const headerRow = mainGrid.previousElementSibling;
-    mainGrid.parentNode.insertBefore(trackedWrap, headerRow || mainGrid);
   }
 
   const lookupBtn = document.getElementById("btnLookup");
@@ -426,19 +439,37 @@ function renderWatchlist() {
     .filter(s => s && (!divOnly || s.dividend.is_payer));
 
   const trackedGrid = document.getElementById("trackedGrid");
-  if (trackedGrid) {
+  if (trackedGrid && !panelCollapsed.tracked) {
     trackedGrid.innerHTML = trackedItems.length > 0
       ? trackedItems.map(s => buildStockCard(s, true)).join("")
       : `<div class="col-span-full text-xs text-slate-500 bg-slate-900/60 border border-slate-800 rounded-xl p-4">No tracked stocks match current filter (or 0/6 slots used). Search a ticker above and click <strong>+ Track Alert</strong>.</div>`;
   }
 
-  const dailyItems = (telemetry?.watchlist || [])
-  .map(s => ({ ...(liveCache[s.ticker] || {}), ...s }))
-  .filter(s => s && (!divOnly || s.dividend?.is_payer));
+  const headerRow = mainGrid?.previousElementSibling;
+  if (headerRow) {
+    let wlToggleBtn = document.getElementById("btnToggleWatchlistGrid");
+    if (!wlToggleBtn) {
+      wlToggleBtn = document.createElement("button");
+      wlToggleBtn.id = "btnToggleWatchlistGrid";
+      wlToggleBtn.type = "button";
+      wlToggleBtn.className = "ml-auto px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer";
+      wlToggleBtn.addEventListener("click", () => togglePanelSection("watchlist", renderWatchlist));
+      headerRow.appendChild(wlToggleBtn);
+    }
+    wlToggleBtn.textContent = panelCollapsed.watchlist ? "Show" : "Hide";
+  }
 
-
-
-  mainGrid.innerHTML = dailyItems.map(s => buildStockCard(s, false)).join("");
+  if (mainGrid) {
+    if (panelCollapsed.watchlist) {
+      mainGrid.classList.add("hidden");
+    } else {
+      mainGrid.classList.remove("hidden");
+      const dailyItems = (telemetry?.watchlist || [])
+        .map(s => ({ ...(liveCache[s.ticker] || {}), ...s }))
+        .filter(s => s && (!divOnly || s.dividend?.is_payer));
+      mainGrid.innerHTML = dailyItems.map(s => buildStockCard(s, false)).join("");
+    }
+  }
 }
 
 function buildOptionsStrategyCard(s) {
@@ -786,6 +817,25 @@ function selectStock(s) {
 
   document.getElementById("detTitle").textContent = `${s.ticker} — ${s.name}`;
   document.getElementById("detSub").textContent = `${s.sector} • ${s.safety.sec_audit.jurisdiction} • Ex-Div: ${s.dividend.ex_div_date ?? "N/A"} • Earnings: ${s.catalysts.earnings_date ?? "N/A"}`;
+    let detTrackBtn = document.getElementById("detAddTrackedBtn");
+  if (!detTrackBtn) {
+    detTrackBtn = document.createElement("button");
+    detTrackBtn.id = "detAddTrackedBtn";
+    detTrackBtn.type = "button";
+    document.getElementById("detSub").parentNode.appendChild(detTrackBtn);
+  }
+  const alreadyTracked = trackedTickers.includes(s.ticker);
+  detTrackBtn.className = alreadyTracked
+    ? "mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 text-xs font-bold"
+    : "mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer";
+  detTrackBtn.textContent = alreadyTracked
+    ? `✓ In Tracked Holdings (${trackedTickers.length}/6)`
+    : `+ Add ${s.ticker} to Tracked Holdings? (${trackedTickers.length}/6)`;
+  detTrackBtn.onclick = alreadyTracked ? null : () => {
+    addTrackedTicker(s.ticker);
+    selectStock(s);
+  };
+
     document.getElementById("detPrice").textContent = `${Number(s.price).toFixed(2)} ${s.currency}`;
   document.getElementById("detIntrinsic").textContent = `Intrinsic (${s.valuation.model}): ${s.valuation.intrinsic_value} ${s.currency} (MoS: ${s.valuation.margin_of_safety_pct}%)`;
 
@@ -1169,10 +1219,11 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   const raw = document.getElementById("tickerInput").value.trim().toUpperCase();
   const status = document.getElementById("lookupStatus");
   if (!raw) return;
-  if (liveCache[raw]) {
-    pushRollingWatchedTicker(raw);
+   if (liveCache[raw]) {
     selectStock(liveCache[raw]);
-    status.textContent = `Loaded ${raw} from cache.`;
+    status.textContent = trackedTickers.includes(raw)
+      ? `Loaded ${raw} from cache.`
+      : `Loaded ${raw}. Click "+ Add ${raw} to Tracked Holdings?" below or "+ Track Alert" to save it.`;
     return;
   }
   status.textContent = `Fetching live OHLCV & audit metrics for ${raw}...`;
@@ -1664,22 +1715,19 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     liveCache[raw] = adhoc;
     const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v16") || "{}");
     savedAdhoc[raw] = adhoc;
-    localStorage.setItem("telemetry_adhoc_cache_v16", JSON.stringify(savedAdhoc));
-    pushRollingWatchedTicker(raw);
+        localStorage.setItem("telemetry_adhoc_cache_v16", JSON.stringify(savedAdhoc));
 
     renderWatchlist();
     renderMacro();
     selectStock(adhoc);
+    status.textContent = trackedTickers.includes(raw)
+      ? `Loaded live chart & audit checks for ${raw}.`
+      : `Loaded ${raw}. Want to add ${raw} to Tracked Holdings? Click "+ Add ${raw} to Tracked Holdings?" below.`;
 
-    selectStock(adhoc);
-    status.textContent = `Loaded live chart & audit checks for ${raw}.`;
   } catch (e) {
     status.textContent = `Could not fetch ${raw}. Check ticker symbol (use .TO for TSX).`;
   }
 });
-
-
-
 
 let livFilterBuyOnly = false;
 
@@ -1690,7 +1738,6 @@ function renderSimulator() {
   renderMinerviniSim();
   renderChanosSim();
 }
-
 
 function renderLivermoreAndHeader() {
   const liv = (telemetry && telemetry.livermore) || {};
@@ -1820,383 +1867,49 @@ document.getElementById("btnLivBuy")?.addEventListener("click", () => {
   renderLivermoreAndHeader();
 });
 
-function renderLivermoreSim() {
-  const host = document.getElementById("livermoreSimWrap");
-  if (!host) return;
-  const sim = telemetry && telemetry.livermore_sim;
-  if (!sim) {
-    host.innerHTML = `<div class="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-3 mt-4">Livermore + Thorp $40,000 CAD Live Bot initializes on the next GitHub Actions sync.</div>`;
-    return;
-  }
+function buildSimTablesHtml({ openPos, closed, isShort, hoverClass, emptyOpenMsg, emptyClosedMsg }) {
+  const pfx = isShort ? "-" : "";
+  const openHtml = openPos.length > 0 ? `
+    <div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse">
+      <thead><tr class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+        <th class="py-1.5 pr-2">Ticker</th><th class="py-1.5 px-2">Tranches</th><th class="py-1.5 px-2">Shares</th>
+        <th class="py-1.5 px-2">Avg Entry</th><th class="py-1.5 px-2">Current</th><th class="py-1.5 px-2">Stop</th>
+        <th class="py-1.5 pl-2 text-right">Unrealized P&amp;L</th>
+      </tr></thead>
+      <tbody class="divide-y divide-slate-800/80">${openPos.map(p => {
+        const uCad = Number(p.unrealized_pnl_cad || 0), uPct = Number(p.unrealized_pnl_pct || 0);
+        return `<tr class="hover:bg-slate-900/60">
+          <td class="py-2 pr-2 font-bold text-white cursor-pointer ${hoverClass}" onclick="quickAnalyzeLivermore('${p.ticker}')">${pfx}${p.ticker} <span class="text-[10px] text-slate-400 font-normal">(${p.currency})</span></td>
+          <td class="py-2 px-2 text-slate-300">${p.tranches}/3</td><td class="py-2 px-2 text-slate-300">${p.shares}</td>
+          <td class="py-2 px-2 text-slate-300">${Number(p.avg_entry).toFixed(2)}</td><td class="py-2 px-2 text-white font-semibold">${Number(p.current_price).toFixed(2)}</td>
+          <td class="py-2 px-2 ${isShort ? "text-rose-300" : "text-amber-300"}">${Number(p.stop_price).toFixed(2)}</td>
+          <td class="py-2 pl-2 text-right font-bold ${uCad >= 0 ? "text-emerald-400" : "text-rose-400"}">${uCad >= 0 ? "+" : ""}$${uCad.toFixed(0)} CAD (${uPct >= 0 ? "+" : ""}${uPct.toFixed(1)}%)</td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table></div>` : `<div class="text-xs text-slate-400 py-1">${emptyOpenMsg}</div>`;
 
-  const eq = Number(sim.total_equity_cad || 40000);
-  const pnl = Number(sim.net_profit_cad || 0);
-  const pnlPct = Number(sim.net_profit_pct || 0);
-  const cash = Number(sim.cash_cad || 40000);
-  const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
-  const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
-  const wins = closed.filter(t => Number(t.pnl_cad) > 0).length;
-  const winRate = closed.length ? Math.round((wins / closed.length) * 100) : null;
-  const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
+  const closedHtml = closed.length > 0 ? `
+    <div class="overflow-x-auto max-h-64 overflow-y-auto"><table class="w-full text-left text-xs border-collapse">
+      <thead><tr class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+        <th class="py-1.5 pr-2">Ticker</th><th class="py-1.5 px-2">Opened</th><th class="py-1.5 px-2">Size</th>
+        <th class="py-1.5 px-2">Closed</th><th class="py-1.5 px-2 text-right">Realized P&amp;L</th><th class="py-1.5 pl-2 text-right">Bankroll</th>
+      </tr></thead>
+      <tbody class="divide-y divide-slate-800/80">${closed.slice().reverse().map(t => {
+        const tPnl = Number(t.pnl_cad || 0), tPct = Number(t.pnl_pct || 0);
+        return `<tr class="hover:bg-slate-900/60">
+          <td class="py-1.5 pr-2 font-bold text-white">${pfx}${t.ticker}</td>
+          <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price).toFixed(2)}</td>
+          <td class="py-1.5 px-2 text-slate-300">${pfx}${t.shares} sh ($${Number(t.cost_cad).toFixed(0)})</td>
+          <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price).toFixed(2)} <span class="text-[11px] text-slate-400">(${t.reason})</span></td>
+          <td class="py-1.5 px-2 text-right font-bold ${tPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${tPnl >= 0 ? "+" : ""}$${tPnl.toFixed(0)} (${tPct >= 0 ? "+" : ""}${tPct.toFixed(1)}%)</td>
+          <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table></div>` : `<div class="text-xs text-slate-400 py-1">${emptyClosedMsg}</div>`;
 
-  const openHtml = openPos.length
-    ? `<div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
-              <th class="py-1.5 pr-2">Stock</th>
-              <th class="py-1.5 px-2">Buy Date</th>
-              <th class="py-1.5 px-2">Thorp Size</th>
-              <th class="py-1.5 px-2">Entry / Now</th>
-              <th class="py-1.5 px-2">Livermore Stop</th>
-              <th class="py-1.5 pl-2 text-right">Open P&L</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70">
-            ${openPos.map(p => {
-              const uPnl = Number(p.unrealized_pnl_cad || 0);
-              return `
-                <tr class="hover:bg-slate-900/60 cursor-pointer" onclick="quickAnalyzeLivermore('${p.ticker}')">
-                  <td class="py-1.5 pr-2 font-bold text-white">${p.ticker} <span class="text-[10px] font-normal text-indigo-300">${p.tranche === 2 ? "Full Line" : "40% Probe"}</span></td>
-                  <td class="py-1.5 px-2 text-slate-300">${p.buy_date}</td>
-                  <td class="py-1.5 px-2 text-slate-200">${p.shares} sh <span class="text-slate-400">($${Number(p.cost_basis_cad).toFixed(0)} CAD)</span></td>
-                  <td class="py-1.5 px-2 text-slate-200">${Number(p.avg_entry_price).toFixed(2)} → ${Number(p.current_price).toFixed(2)} ${p.currency}</td>
-                  <td class="py-1.5 px-2 text-amber-300 font-semibold">${Number(p.stop_price).toFixed(2)} ${p.currency}</td>
-                  <td class="py-1.5 pl-2 text-right font-bold ${uPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${uPnl >= 0 ? "+" : ""}$${uPnl.toFixed(0)} CAD</td>
-                </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`
-    : `<div class="text-xs text-slate-400 py-1">No open positions right now — waiting for a confirmed Leader + Sister pivotal breakout.</div>`;
-
-    const closedHtml = closed.length
-    ? `<div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
-              <th class="py-1.5 pr-2">Stock</th>
-              <th class="py-1.5 px-2">Bought</th>
-              <th class="py-1.5 px-2">Size</th>
-              <th class="py-1.5 px-2">Sold & Rule Trigger</th>
-              <th class="py-1.5 px-2 text-right">Trade P&L</th>
-              <th class="py-1.5 pl-2 text-right">Tally</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70">
-            ${closed.map(t => {
-              const tPnl = Number(t.pnl_cad || 0);
-              return `
-                <tr class="hover:bg-slate-900/60">
-                  <td class="py-1.5 pr-2 font-bold text-white">${t.ticker}</td>
-                  <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price).toFixed(2)}</td>
-                  <td class="py-1.5 px-2 text-slate-300">${t.shares} sh ($${Number(t.cost_cad).toFixed(0)})</td>
-                  <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price).toFixed(2)} <span class="text-[11px] text-slate-400">• ${t.sell_reason}</span></td>
-                  <td class="py-1.5 px-2 text-right font-bold ${tPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${tPnl >= 0 ? "+" : ""}$${tPnl.toFixed(0)}</td>
-                  <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
-                </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`
-    : `<div class="text-xs text-slate-400 py-1">No completed round-trip trades logged yet. Completed buys & sells will accumulate here automatically.</div>`;
-
-  host.innerHTML = `
-    <div class="mt-5 pt-4 border-t border-slate-800 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Livermore + Thorp Live Automated Simulator</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${sim.market_open ? "bg-emerald-950/80 text-emerald-300 border-emerald-700/60" : "bg-rose-950/80 text-rose-300 border-rose-700/60"}">${sim.market_status || "Checking Market Hours"}</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Regular Hours Only (Mon–Fri 9:30–16:00 ET) • $10/trade fee (Fees Paid: $${Number(sim.total_commissions_cad || 0).toFixed(0)} CAD) • FX ${Number(sim.usdcad_used || 1.38).toFixed(4)}</div>
-
-        </div>
-        <div class="text-[11px] text-slate-400">Cash Available: <strong class="text-white">$${cash.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</strong></div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Starting Bankroll</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">$40,000 CAD</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Live Portfolio Value</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">$${eq.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Net Profit Tally</div>
-          <div class="text-sm font-extrabold ${pnlColor} mt-0.5">${pnl >= 0 ? "+" : ""}$${pnl.toLocaleString("en-CA", { maximumFractionDigits: 0 })} (${pnlPct >= 0 ? "+" : ""}${pnlPct}%)</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Record</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">${openPos.length} Open • ${closed.length} Closed ${winRate !== null ? `(${winRate}% W)` : ""}</div>
-        </div>
-      </div>
-
-      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="text-[11px] font-bold uppercase text-indigo-300">Active Open Positions (${openPos.length}/5 Slots)</div>
-        ${openHtml}
-      </div>
-
-      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="text-[11px] font-bold uppercase text-slate-300">Completed Trade Ledger & Running Profit Tally</div>
-        ${closedHtml}
-      </div>
-    </div>
-  `;
+  return { openHtml, closedHtml };
 }
 
-function renderMinerviniSim() {
-  const host = document.getElementById("minerviniSimWrap");
-  if (!host) return;
-  const sim = telemetry && telemetry.minervini_sim;
-  if (!sim) {
-    host.innerHTML = `<div class="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-3 mt-4">Mark Minervini SEPA $40,000 CAD Live Bot initializes on the next GitHub Actions sync.</div>`;
-    return;
-  }
-
-  const eq = Number(sim.total_equity_cad || 40000);
-  const pnl = Number(sim.net_profit_cad || 0);
-  const pnlPct = Number(sim.net_profit_pct || 0);
-  const cash = Number(sim.cash_cad || 40000);
-  const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
-  const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
-  const wins = closed.filter(t => Number(t.pnl_cad) > 0).length;
-  const winRate = closed.length ? Math.round((wins / closed.length) * 100) : null;
-  const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
-
-  const openHtml = openPos.length
-    ? `<div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
-              <th class="py-1.5 pr-2">Stock</th>
-              <th class="py-1.5 px-2">Buy Date</th>
-              <th class="py-1.5 px-2">SEPA Lot</th>
-              <th class="py-1.5 px-2">Entry / Now</th>
-              <th class="py-1.5 px-2">Minervini Stop</th>
-              <th class="py-1.5 pl-2 text-right">Open P&L</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70">
-            ${openPos.map(p => {
-              const uPnl = Number(p.unrealized_pnl_cad || 0);
-              return `
-                <tr class="hover:bg-slate-900/60 cursor-pointer" onclick="quickAnalyzeLivermore('${p.ticker}')">
-                  <td class="py-1.5 pr-2 font-bold text-white">${p.ticker} <span class="text-[10px] font-normal text-sky-300">Stage 2 VCP</span></td>
-                  <td class="py-1.5 px-2 text-slate-300">${p.buy_date}</td>
-                  <td class="py-1.5 px-2 text-slate-200">${p.shares} sh <span class="text-slate-400">($${Number(p.cost_basis_cad).toFixed(0)} CAD)</span></td>
-                  <td class="py-1.5 px-2 text-slate-200">${Number(p.avg_entry_price).toFixed(2)} → ${Number(p.current_price).toFixed(2)} ${p.currency}</td>
-                  <td class="py-1.5 px-2 text-amber-300 font-semibold">${Number(p.stop_price).toFixed(2)} ${p.currency}</td>
-                  <td class="py-1.5 pl-2 text-right font-bold ${uPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${uPnl >= 0 ? "+" : ""}$${uPnl.toFixed(0)} CAD</td>
-                </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`
-    : `<div class="text-xs text-slate-400 py-1">No open positions — waiting for an 8-Point Stage 2 Trend Template + VCP pivot breakout ($25–$150) with +25% EPS growth.</div>`;
-  const closedHtml = closed.length
-    ? `<div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
-              <th class="py-1.5 pr-2">Stock</th>
-              <th class="py-1.5 px-2">Bought</th>
-              <th class="py-1.5 px-2">Size</th>
-              <th class="py-1.5 px-2">Sold & Rule Trigger</th>
-              <th class="py-1.5 px-2 text-right">Trade P&L</th>
-              <th class="py-1.5 pl-2 text-right">Tally</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70">
-            ${closed.map(t => {
-              const tPnl = Number(t.pnl_cad || 0);
-              return `
-                <tr class="hover:bg-slate-900/60">
-                  <td class="py-1.5 pr-2 font-bold text-white">${t.ticker}</td>
-                  <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price).toFixed(2)}</td>
-                  <td class="py-1.5 px-2 text-slate-300">${t.shares} sh ($${Number(t.cost_cad).toFixed(0)})</td>
-                  <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price).toFixed(2)} <span class="text-[11px] text-slate-400">• ${t.sell_reason}</span></td>
-                  <td class="py-1.5 px-2 text-right font-bold ${tPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${tPnl >= 0 ? "+" : ""}$${tPnl.toFixed(0)}</td>
-                  <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
-                </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`
-    : `<div class="text-xs text-slate-400 py-1">No completed round-trip trades logged yet. Completed SEPA buys & sells will accumulate here automatically.</div>`;
-
-  host.innerHTML = `
-    <div class="mt-6 pt-5 border-t border-slate-800 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Mark Minervini SEPA Live Automated Simulator</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${sim.market_open ? "bg-emerald-950/80 text-emerald-300 border-emerald-700/60" : "bg-rose-950/80 text-rose-300 border-rose-700/60"}">${sim.market_status || "Checking Market Hours"}</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Strict 8-Point Stage 2 Template + VCP Breakout + Code-33 EPS • $25–$150 Filter • 7.5% Hard Stop • $10/trade fee (Fees Paid: $${Number(sim.total_commissions_cad || 0).toFixed(0)} CAD)</div>
-        </div>
-        <div class="text-[11px] text-slate-400">Cash Available: <strong class="text-white">$${cash.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</strong></div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Starting Bankroll</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">$40,000 CAD</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Live Portfolio Value</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">$${eq.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Net Profit Tally</div>
-          <div class="text-sm font-extrabold ${pnlColor} mt-0.5">${pnl >= 0 ? "+" : ""}$${pnl.toLocaleString("en-CA", { maximumFractionDigits: 0 })} (${pnlPct >= 0 ? "+" : ""}${pnlPct}%)</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Record</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">${openPos.length} Open • ${closed.length} Closed ${winRate !== null ? `(${winRate}% W)` : ""}</div>
-        </div>
-      </div>
-
-      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="text-[11px] font-bold uppercase text-sky-300">Active Stage 2 SEPA Positions (${openPos.length}/5 Slots)</div>
-        ${openHtml}
-      </div>
-
-      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="text-[11px] font-bold uppercase text-slate-300">Completed SEPA Trade Ledger & Running Profit Tally</div>
-        ${closedHtml}
-      </div>
-    </div>
-  `;
-}
-
-function renderShortBotCard(opts) {
-  const host = document.getElementById(opts.hostId);
-  if (!host) return;
-  const sim = telemetry && telemetry[opts.simKey];
-  if (!sim) {
-    host.innerHTML = `<div class="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-3 mt-4">${opts.initMsg}</div>`;
-    return;
-  }
-
-  const eq = Number(sim.total_equity_cad || 40000);
-  const pnl = Number(sim.net_profit_cad || 0);
-  const pnlPct = Number(sim.net_profit_pct || 0);
-  const cash = Number(sim.cash_cad || 40000);
-  const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
-  const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
-  const wins = closed.filter(t => Number(t.pnl_cad) > 0).length;
-  const winRate = closed.length ? Math.round((wins / closed.length) * 100) : null;
-  const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
-
-  const openHtml = openPos.length
-    ? `<div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
-              <th class="py-1.5 pr-2">Short Stock</th>
-              <th class="py-1.5 px-2">Short Date</th>
-              <th class="py-1.5 px-2">Position Size</th>
-              <th class="py-1.5 px-2">Shorted / Now</th>
-              <th class="py-1.5 px-2">Cover Stop</th>
-              <th class="py-1.5 pl-2 text-right">Open P&L</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70">
-            ${openPos.map(p => {
-              const uPnl = Number(p.unrealized_pnl_cad || 0);
-              const tag = p.tranche ? (p.tranche === 4 ? "Full Line" : `T${p.tranche}/4 Probe`) : "5% Kynikos Cap";
-              return `
-                <tr class="hover:bg-slate-900/60 cursor-pointer" onclick="quickAnalyzeLivermore('${p.ticker}')">
-                  <td class="py-1.5 pr-2 font-bold text-white">-${p.ticker} <span class="text-[10px] font-normal text-rose-300">${tag}</span></td>
-                  <td class="py-1.5 px-2 text-slate-300">${p.buy_date}</td>
-                  <td class="py-1.5 px-2 text-slate-200">-${p.shares} sh <span class="text-slate-400">($${Number(p.collateral_cad).toFixed(0)} CAD)</span></td>
-                  <td class="py-1.5 px-2 text-slate-200">${Number(p.avg_entry_price).toFixed(2)} → ${Number(p.current_price).toFixed(2)} ${p.currency}</td>
-                  <td class="py-1.5 px-2 text-amber-300 font-semibold">${Number(p.stop_price).toFixed(2)} ${p.currency}</td>
-                  <td class="py-1.5 pl-2 text-right font-bold ${uPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${uPnl >= 0 ? "+" : ""}$${uPnl.toFixed(0)} CAD</td>
-                </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`
-    : `<div class="text-xs text-slate-400 py-1">${opts.emptyOpenMsg}</div>`;
-  const closedHtml = closed.length
-    ? `<div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
-              <th class="py-1.5 pr-2">Stock</th>
-              <th class="py-1.5 px-2">Shorted</th>
-              <th class="py-1.5 px-2">Size</th>
-              <th class="py-1.5 px-2">Covered & Rule Trigger</th>
-              <th class="py-1.5 px-2 text-right">Trade P&L</th>
-              <th class="py-1.5 pl-2 text-right">Tally</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70">
-            ${closed.map(t => {
-              const tPnl = Number(t.pnl_cad || 0);
-              return `
-                <tr class="hover:bg-slate-900/60">
-                  <td class="py-1.5 pr-2 font-bold text-white">-${t.ticker}</td>
-                  <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price).toFixed(2)}</td>
-                  <td class="py-1.5 px-2 text-slate-300">-${t.shares} sh ($${Number(t.cost_cad).toFixed(0)})</td>
-                  <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price).toFixed(2)} <span class="text-[11px] text-slate-400">• ${t.sell_reason}</span></td>
-                  <td class="py-1.5 px-2 text-right font-bold ${tPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${tPnl >= 0 ? "+" : ""}$${tPnl.toFixed(0)}</td>
-                  <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
-                </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`
-    : `<div class="text-xs text-slate-400 py-1">No covered short trades logged yet. Completed shorts & covers will accumulate here automatically.</div>`;
-
-  host.innerHTML = `
-    <div class="mt-6 pt-5 border-t border-slate-800 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-rose-300">${opts.title}</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${sim.market_open ? "bg-emerald-950/80 text-emerald-300 border-emerald-700/60" : "bg-rose-950/80 text-rose-300 border-rose-700/60"}">${sim.market_status || "Checking Market Hours"}</span>
-          </div>
-          <div class="text-[11px] text-slate-400">${opts.subtitle} • $10/trade fee (Fees Paid: $${Number(sim.total_commissions_cad || 0).toFixed(0)} CAD) • FX ${Number(sim.usdcad_used || 1.38).toFixed(4)}</div>
-        </div>
-        <div class="text-[11px] text-slate-400">Unallocated Cash: <strong class="text-white">$${cash.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</strong></div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Starting Bankroll</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">$40,000 CAD</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Live Portfolio Value</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">$${eq.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Net Profit Tally</div>
-          <div class="text-sm font-extrabold ${pnlColor} mt-0.5">${pnl >= 0 ? "+" : ""}$${pnl.toLocaleString("en-CA", { maximumFractionDigits: 0 })} (${pnlPct >= 0 ? "+" : ""}${pnlPct}%)</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase text-slate-400">Record</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">${openPos.length} Open • ${closed.length} Closed ${winRate !== null ? `(${winRate}% W)` : ""}</div>
-        </div>
-      </div>
-
-      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="text-[11px] font-bold uppercase text-rose-300">${opts.openHeader} (${openPos.length}/${opts.maxSlots} Slots)</div>
-        ${openHtml}
-      </div>
-
-      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="text-[11px] font-bold uppercase text-slate-300">${opts.closedHeader}</div>
-        ${closedHtml}
-      </div>
-    </div>
-  `;
-}
 
 function renderLivermoreShortSim() {
   renderShortBotCard({
@@ -2226,6 +1939,66 @@ function renderChanosSim() {
   });
 }
 
+function renderShortBotCard(opts) {
+  const host = document.getElementById(opts.hostId);
+  if (!host) return;
+  const sim = telemetry && telemetry[opts.simKey];
+  if (!sim) { host.innerHTML = `<div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">${opts.initMsg}</div>`; return; }
+  const cash = Number(sim.cash_cad ?? 40000), eq = Number(sim.equity_cad ?? 40000);
+  const pnl = Number(sim.net_pnl_cad ?? (eq - 40000)), pnlPct = Number(sim.net_pnl_pct ?? (((eq / 40000) - 1) * 100).toFixed(2));
+  const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
+  const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
+  const { openHtml, closedHtml } = buildSimTablesHtml({ openPos, closed, isShort: true, hoverClass: "hover:text-rose-300", emptyOpenMsg: opts.emptyOpenMsg, emptyClosedMsg: "No covered short trades logged yet." });
+  const isShortLiv = opts.hostId === "livermoreShortSimWrap";
+  host.innerHTML = buildCollapsibleSimShell({
+    key: isShortLiv ? "sim_livermore_short" : "sim_chanos",
+    title: isShortLiv ? "Jesse Livermore (Bear-Side Short)" : "Jim Chanos (Fundamental Short)",
+    accentClass: "text-rose-300", openCount: openPos.length, maxSlots: opts.maxSlots, subtitle: opts.subtitle,
+    marketOpen: sim.market_open, marketStatus: sim.market_status, cash, eq, pnl, pnlPct, closedCount: closed.length,
+    winRate: sim.win_rate_pct ?? null, openHeader: opts.openHeader, openHtml, closedHeader: opts.closedHeader, closedHtml,
+    rerenderFnName: isShortLiv ? "renderLivermoreShortSim" : "renderChanosSim"
+  });
+}
+
+function renderLivermoreSim() {
+  renderLongBotCard({
+    hostId: "livermoreSimWrap", simKey: "livermore_sim", key: "sim_livermore", title: "Jesse Livermore (Long Breakout)",
+    accentClass: "text-amber-300", hoverClass: "hover:text-emerald-300", rerenderFnName: "renderLivermoreSim",
+    subtitle: "Tandem Sector Leader + Sister • 3-Tranche Pyramiding (+2.5% / +5%) • -7.5% Stop",
+    initMsg: "Jesse Livermore $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active positions — sitting in cash awaiting confirmed tandem sector breakout.",
+    openHeader: "Active Livermore Positions", closedHeader: "Completed Round-Trip Trade Ledger"
+  });
+}
+
+function renderMinerviniSim() {
+  renderLongBotCard({
+    hostId: "minerviniSimWrap", simKey: "minervini_sim", key: "sim_minervini", title: "Mark Minervini (SEPA)",
+    accentClass: "text-cyan-300", hoverClass: "hover:text-cyan-300", rerenderFnName: "renderMinerviniSim",
+    subtitle: "Stage 2 Trend Template + VCP Contraction + CAN SLIM Earnings • -7.5% Hard Stop • Free-Roll Breakeven at +8%",
+    initMsg: "Mark Minervini SEPA $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active SEPA positions — scanning for Stage 2 Trend Template + VCP breakout + CAN SLIM earnings.",
+    openHeader: "Active Minervini SEPA Positions", closedHeader: "Completed SEPA Round-Trip Trade Ledger"
+  });
+}
+
+function renderLongBotCard(opts) {
+  const host = document.getElementById(opts.hostId);
+  if (!host) return;
+  const sim = telemetry && telemetry[opts.simKey];
+  if (!sim) { host.innerHTML = `<div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">${opts.initMsg}</div>`; return; }
+  const cash = Number(sim.cash_cad ?? 40000), eq = Number(sim.equity_cad ?? 40000);
+  const pnl = Number(sim.net_pnl_cad ?? (eq - 40000)), pnlPct = Number(sim.net_pnl_pct ?? (((eq / 40000) - 1) * 100).toFixed(2));
+  const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
+  const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
+  const { openHtml, closedHtml } = buildSimTablesHtml({ openPos, closed, isShort: false, hoverClass: opts.hoverClass, emptyOpenMsg: opts.emptyOpenMsg, emptyClosedMsg: "No closed trades logged yet." });
+  host.innerHTML = buildCollapsibleSimShell({
+    key: opts.key, title: opts.title, accentClass: opts.accentClass, openCount: openPos.length, maxSlots: 5, subtitle: opts.subtitle,
+    marketOpen: sim.market_open, marketStatus: sim.market_status, cash, eq, pnl, pnlPct, closedCount: closed.length,
+    winRate: sim.win_rate_pct ?? null, openHeader: opts.openHeader, openHtml, closedHeader: opts.closedHeader, closedHtml,
+    rerenderFnName: opts.rerenderFnName
+  });
+}
 
 
 
