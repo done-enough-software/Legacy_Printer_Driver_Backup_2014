@@ -1077,6 +1077,55 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         
     would_oneil_buy = all(c["passed"] for c in oneil_checks)
 
+    # --- Authentic Jim Chanos Fundamental Short-Seller Audit ---
+    is_fin_or_reit = any(s in sector for s in ("Financial", "Real Estate"))
+    ebitda_m = get_row(fin, ["EBITDA", "Normalized EBITDA"], 0)
+    if ebitda_m is None and ebit is not None:
+        ebitda_m = ebit + (da / fx_conv if fx_conv != 1.0 and da else (da or 0.0))
+    if fx_conv != 1.0 and ebitda_m is not None:
+        ebitda_m *= fx_conv
+    nd_to_ebitda = round(net_debt_m / ebitda_m, 2) if (ebitda_m is not None and ebitda_m > 0) else None
+    accrual_pct_val = round(((net_inc - ocf) / tot_assets) * 100.0, 2) if (net_inc is not None and ocf is not None and tot_assets and tot_assets > 0) else None
+
+    c1_roic = (not is_fin_or_reit) and (roic_pct < 8.0)
+    c2_cash = (fcf_m is not None and fcf_m <= 0) or (accrual_pct_val is not None and accrual_pct_val > 5.0)
+    c3_debt = (not is_fin_or_reit) and (
+        (nd_to_ebitda is not None and nd_to_ebitda > 3.5)
+        or (altman_z is not None and altman_z < z_distress)
+    )
+    c4_acct = bool(beneish_flag) or (f_score <= 4)
+    c5_val_or_brk = (mos_val <= -15.0) or (price < sma50)
+
+    chanos_checks = [
+        {
+            "step": "1. Sub-Cost Return on Capital (ROIC < 8%)",
+            "passed": c1_roic,
+            "detail": "Financial/REIT exempt from standard ROIC short screen" if is_fin_or_reit else f"Est. ROIC {roic_pct:.1f}% (earning below ~8% cost of capital)",
+        },
+        {
+            "step": "2. Weak Cash Conversion / FCF Burn",
+            "passed": c2_cash,
+            "detail": f"FCF ${round((fcf_m or 0) / 1e9, 2)}B • Accruals {accrual_pct_val if accrual_pct_val is not None else 'N/A'}% of Assets",
+        },
+        {
+            "step": "3. Heavy Leverage / Distress Zone",
+            "passed": c3_debt,
+            "detail": "Financial/REIT exempt" if is_fin_or_reit else f"Net Debt/EBITDA {f'{nd_to_ebitda}x' if nd_to_ebitda is not None else 'N/A'} • Altman {altman_model or 'Z'} {altman_z if altman_z is not None else 'N/A'}",
+        },
+        {
+            "step": "4. Accounting & Fundamental Decay",
+            "passed": c4_acct,
+            "detail": f"Piotroski F-Score {f_score}/9 (≤4 weak) • Beneish Accrual {'FLAG (>8%)' if beneish_flag else 'Clean'}",
+        },
+        {
+            "step": "5. Valuation Stretch or Trend Break",
+            "passed": c5_val_or_brk,
+            "detail": f"MoS {mos_val:+.1f}% (≤-15% overvalued) • Price {price} vs 50-SMA ({round(sma50, 2)})",
+        },
+    ]
+    would_chanos_short = (not is_fin_or_reit) and all(c["passed"] for c in chanos_checks)
+
+
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
         "price": price, "chg_pct": chg_pct,
@@ -1089,6 +1138,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
                       "would_buffett_buy": would_buffett_buy, "owner_earn_yield": owner_earn_yield, "us_10y_yield": us_10y, "treasury_spread": treasury_spread,
                       "buffett_checks": buffett_checks, "would_munger_buy": would_munger_buy, "munger_checks": munger_checks, "would_oneil_buy": would_oneil_buy, "oneil_checks": oneil_checks,
+                      "would_chanos_short": would_chanos_short, "chanos_checks": chanos_checks,
                       "canslim_c_pass": canslim_c_pass, "canslim_a_pass": canslim_a_pass,
                       "q_eps_growth": q_eps_g, "ann_eps_growth": ann_eps_g, "roe_pct": roe_pct},
         "technicals": {"sma50": round(sma50, 2), "sma200": round(sma200, 2), "rsi2": rsi2, "rsi14": rsi14,
@@ -1150,9 +1200,11 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     if alerts:
         _send_push(app_id, rest_key, "Market Telemetry Macro Alert", " | ".join(alerts[:4]), [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}])
 
-        liv_events = new_data.get("livermore_sim", {}).get("last_events", [])
+    liv_events = new_data.get("livermore_sim", {}).get("last_events", [])
     min_events = new_data.get("minervini_sim", {}).get("last_events", [])
-    bot_events = liv_events + min_events
+    liv_short_events = new_data.get("livermore_short_sim", {}).get("last_events", [])
+    chanos_events = new_data.get("chanos_sim", {}).get("last_events", [])
+    bot_events = liv_events + liv_short_events + min_events + chanos_events
     if bot_events:
         alerts.extend(bot_events)
         _send_push(
@@ -1795,6 +1847,289 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
         "last_run_date": today_str,
     }
 
+def run_livermore_short_sim(prev_data: dict, livermore_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    market_open, market_status = is_regular_market_open()
+    today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    usdcad = float(macro.get("canada", {}).get("usdcad") or 1.38)
+    regime = str(macro.get("regime") or "SIDEWAYS")
+    comm_per_trade = 10.0
+
+    sim = prev_data.get("livermore_short_sim")
+    if not isinstance(sim, dict) or "cash_cad" not in sim or not sim.get("mecha_livermore_short_v1"):
+        sim = {
+            "mecha_livermore_short_v1": True,
+            "start_capital_cad": 40000.0,
+            "cash_cad": 40000.0,
+            "total_commissions_cad": 0.0,
+            "open_positions": [],
+            "closed_trades": [],
+            "last_run_date": today_str,
+        }
+
+    cash_cad = float(sim.get("cash_cad", 40000.0))
+    total_comm_cad = float(sim.get("total_commissions_cad", 0.0))
+    open_pos = list(sim.get("open_positions", []))
+    closed_trades = list(sim.get("closed_trades", []))
+    trade_events = []
+
+    pair_by_ticker = {}
+    for p in livermore_data.get("pairs", []):
+        pair_by_ticker[p["leader"]] = p
+        pair_by_ticker[p["sister"]] = p
+
+    def to_cad(amount_native: float, currency: str) -> float:
+        return amount_native * usdcad if str(currency).upper() == "USD" else amount_native
+
+    def from_cad(amount_cad: float, currency: str) -> float:
+        return (amount_cad / usdcad) if str(currency).upper() == "USD" else amount_cad
+
+    def calc_short_equity(c_cad: float, positions: list) -> float:
+        locked_and_pnl = 0.0
+        for p in positions:
+            cur_px = float(p.get("current_price") or p["avg_entry_price"])
+            entry_px = float(p["avg_entry_price"])
+            sh = int(p["shares"])
+            cur_c = p["currency"]
+            collateral = float(p["collateral_cad"])
+            u_pnl = to_cad((entry_px - cur_px) * sh, cur_c)
+            p["unrealized_pnl_cad"] = round(u_pnl, 2)
+            locked_and_pnl += (collateral + u_pnl)
+        return round(c_cad + locked_and_pnl, 2)
+
+    if not market_open:
+        for pos in open_pos:
+            stk = analyzed_map.get(pos["ticker"])
+            if stk and stk.get("price"):
+                pos["current_price"] = round(float(stk["price"]), 2)
+        final_equity_cad = calc_short_equity(cash_cad, open_pos)
+        net_profit_cad = round(final_equity_cad - 40000.0, 2)
+        return {
+            "mecha_livermore_short_v1": True,
+            "market_open": False,
+            "market_status": f"Closed • {market_status}",
+            "start_capital_cad": 40000.0,
+            "cash_cad": round(cash_cad, 2),
+            "total_equity_cad": final_equity_cad,
+            "net_profit_cad": net_profit_cad,
+            "net_profit_pct": round((net_profit_cad / 40000.0) * 100.0, 2),
+            "total_commissions_cad": round(total_comm_cad, 2),
+            "usdcad_used": usdcad,
+            "open_positions": open_pos,
+            "closed_trades": closed_trades[:50],
+            "last_events": [],
+            "last_run_date": today_str,
+        }
+    surviving_positions = []
+    for pos in open_pos:
+        tk = pos["ticker"]
+        stk = analyzed_map.get(tk)
+        if not stk or not stk.get("ohlcv"):
+            surviving_positions.append(pos)
+            continue
+
+        bars = stk["ohlcv"]
+        last_bar = bars[-1]
+        prev_bar = bars[-2] if len(bars) >= 2 else last_bar
+        px = float(stk.get("price") or last_bar["c"])
+        cur = str(pos.get("currency") or stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+        tech = stk.get("technicals") or {}
+        sma50 = float(tech.get("sma50") or px)
+        darvas_high = float(tech.get("darvas_high") or px * 1.10)
+
+        avg_vol20 = sum(float(b.get("v", 0)) for b in bars[-21:-1]) / max(1, len(bars[-21:-1]))
+        last_vol = float(last_bar.get("v", 0))
+        rel_vol = (last_vol / avg_vol20) if avg_vol20 > 0 else 1.0
+        bar_range = float(last_bar["h"] - last_bar["l"])
+        close_pos = ((px - float(last_bar["l"])) / bar_range) if bar_range > 0 else 0.5
+
+        entry_px = float(pos["avg_entry_price"])
+        stop_px = float(pos["stop_price"])
+        short_gain_pct = ((entry_px - px) / entry_px) * 100.0 if entry_px > 0 else 0.0
+
+        pair = pair_by_ticker.get(tk)
+        sister_recovered = False
+        if pair:
+            sis_tk = pair["sister"] if pair["leader"] == tk else pair["leader"]
+            sis_stk = analyzed_map.get(sis_tk)
+            if sis_stk:
+                sis_px = float(sis_stk.get("price") or 0)
+                sis_sma50 = float((sis_stk.get("technicals") or {}).get("sma50") or 0)
+                if sis_px > 0 and sis_sma50 > 0 and sis_px > sis_sma50 * 1.015 and "BUY" in str(pair.get("signal", "")):
+                    sister_recovered = True
+
+        cover_reason = None
+        if px >= stop_px:
+            cover_reason = f"Buy-to-Cover Stop Hit ({short_gain_pct:+.1f}%)"
+        elif (
+            short_gain_pct >= 6.0
+            and rel_vol >= 2.0
+            and (close_pos >= 0.70 or (float(last_bar["l"]) < float(prev_bar["l"]) and px > float(prev_bar["c"])))
+        ):
+            cover_reason = f"Selling Climax / 1-Day Reversal ({short_gain_pct:+.1f}%)"
+        elif px > sma50 and px > darvas_high and rel_vol >= 1.1:
+            cover_reason = f"Pivotal / 50-SMA Reclaim ({short_gain_pct:+.1f}%)"
+        elif sister_recovered and short_gain_pct < 8.0:
+            cover_reason = f"Sister-Stock Bull Reversal ({short_gain_pct:+.1f}%)"
+
+        if cover_reason:
+            shares = int(pos["shares"])
+            cover_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            gross_pnl_cad = to_cad((entry_px - px) * shares, cur)
+            net_pnl_cad = round(gross_pnl_cad - float(pos.get("entry_comm_cad", 0.0)) - cover_comm_cad, 2)
+            collateral_cad = float(pos["collateral_cad"])
+            cash_cad = round(cash_cad + collateral_cad + gross_pnl_cad - cover_comm_cad, 2)
+            total_comm_cad = round(total_comm_cad + cover_comm_cad, 2)
+            pnl_pct = round((net_pnl_cad / collateral_cad) * 100.0, 2) if collateral_cad > 0 else 0.0
+
+            running_eq = calc_short_equity(cash_cad, surviving_positions)
+            closed_trades.insert(0, {
+                "ticker": tk,
+                "sector": pos.get("sector", ""),
+                "currency": cur,
+                "buy_date": pos["buy_date"],
+                "buy_price": round(entry_px, 2),
+                "shares": shares,
+                "cost_cad": round(collateral_cad, 2),
+                "sell_date": today_str,
+                "sell_price": round(px, 2),
+                "sell_reason": cover_reason,
+                "pnl_cad": net_pnl_cad,
+                "pnl_pct": pnl_pct,
+                "running_equity_cad": running_eq,
+            })
+            trade_events.append(f"LIVERMORE COVER {tk} ({shares} sh @ {px:.2f} {cur}): {cover_reason} | Net P&L {net_pnl_cad:+.0f} CAD")
+            continue
+
+        tranche = int(pos.get("tranche", 1))
+        last_fill = float(pos.get("last_fill_price") or entry_px)
+        if tranche < 4 and px <= last_fill * 0.975 and cash_cad >= 1200.0:
+            next_tranche = tranche + 1
+            tranche_weights = {2: 0.20, 3: 0.20, 4: 0.40}
+            add_frac = tranche_weights[next_tranche]
+            add_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            target_line_cad = float(pos.get("target_line_cad", pos["collateral_cad"] * 5.0))
+            add_budget_cad = min(max(0.0, cash_cad - add_comm_cad), round(target_line_cad * add_frac, 2))
+            add_shares = int(math.floor(from_cad(add_budget_cad, cur) / px)) if px > 0 else 0
+            if add_shares >= 1:
+                add_collat_cad = round(to_cad(add_shares * px, cur), 2)
+                total_shares = int(pos["shares"]) + add_shares
+                new_avg_px = round(((int(pos["shares"]) * entry_px) + (add_shares * px)) / total_shares, 2)
+                cash_cad = round(cash_cad - add_collat_cad - add_comm_cad, 2)
+                total_comm_cad = round(total_comm_cad + add_comm_cad, 2)
+                pos["shares"] = total_shares
+                pos["avg_entry_price"] = new_avg_px
+                pos["last_fill_price"] = round(px, 2)
+                pos["collateral_cad"] = round(float(pos["collateral_cad"]) + add_collat_cad, 2)
+                pos["entry_comm_cad"] = round(float(pos.get("entry_comm_cad", 0.0)) + add_comm_cad, 2)
+                pos["tranche"] = next_tranche
+                pos["stop_price"] = round(min(stop_px, new_avg_px * 1.06), 2)
+                trade_events.append(f"LIVERMORE SHORT PYRAMID T{next_tranche}/4 -{add_shares} sh {tk} @ {px:.2f} {cur} (Cover Stop {pos['stop_price']})")
+
+        pos["current_price"] = round(px, 2)
+        surviving_positions.append(pos)
+
+    open_pos = surviving_positions
+    held_tickers = {p["ticker"] for p in open_pos}
+    total_equity_cad = calc_short_equity(cash_cad, open_pos)
+
+    max_slots = 5
+    if regime != "BULL" and len(open_pos) < max_slots and cash_cad >= 1200.0:
+        avoid_pairs = sorted(
+            [p for p in livermore_data.get("pairs", []) if "AVOID" in str(p.get("signal", ""))],
+            key=lambda x: float(x.get("activity_score", 0)),
+        )
+        for p in avoid_pairs:
+            if len(open_pos) >= max_slots or cash_cad < 1200.0:
+                break
+            pick_tk = p["leader"]
+            sis_tk = p.get("sister", "")
+            if pick_tk in held_tickers:
+                continue
+            stk = analyzed_map.get(pick_tk)
+            sis_stk = analyzed_map.get(sis_tk)
+            if not stk or not sis_stk:
+                continue
+
+            px = float(stk.get("price") or 0)
+            bars = stk.get("ohlcv") or []
+            tech = stk.get("technicals") or {}
+            sma50 = float(tech.get("sma50") or 0)
+            sma200 = float(tech.get("sma200") or 0)
+            if px <= 0 or len(bars) < 21 or min(sma50, sma200) <= 0:
+                continue
+
+            if not (px < sma50 and sma50 < sma200):
+                continue
+
+            sis_px = float(sis_stk.get("price") or 0)
+            sis_bars = sis_stk.get("ohlcv") or []
+            sis_sma50 = float((sis_stk.get("technicals") or {}).get("sma50") or 0)
+            sis_prev = float(sis_bars[-2]["c"]) if len(sis_bars) >= 2 else 0
+            sis_day_ret = ((sis_px / sis_prev) - 1.0) if sis_prev > 0 else 0.0
+            if not (sis_px < sis_sma50 and sis_day_ret <= -0.005):
+                continue
+
+            low_20d = min(float(b["l"]) for b in bars[-21:-1])
+            avg_vol20 = sum(float(b.get("v", 0)) for b in bars[-21:-1]) / 20.0
+            last_vol = float(bars[-1].get("v", 0))
+            vol_ratio = (last_vol / avg_vol20) if avg_vol20 > 0 else 1.0
+            if px > low_20d * 1.005 or vol_ratio < 1.30:
+                continue
+
+            cur = str(stk.get("currency") or ("CAD" if pick_tk.endswith(".TO") else "USD"))
+            entry_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            target_line_cad = round(total_equity_cad / max_slots, 2)
+            probe_cad = min(max(0.0, cash_cad - entry_comm_cad), round(target_line_cad * 0.20, 2))
+            shares = int(math.floor(from_cad(probe_cad, cur) / px))
+            if shares < 1:
+                continue
+
+            collat_cad = round(to_cad(shares * px, cur), 2)
+            cash_cad = round(cash_cad - collat_cad - entry_comm_cad, 2)
+            total_comm_cad = round(total_comm_cad + entry_comm_cad, 2)
+            stop_px = round(px * 1.085, 2)
+
+            open_pos.append({
+                "ticker": pick_tk,
+                "sector": f"{p.get('market', '')} • {p.get('sector', '')}",
+                "currency": cur,
+                "buy_date": today_str,
+                "avg_entry_price": round(px, 2),
+                "last_fill_price": round(px, 2),
+                "current_price": round(px, 2),
+                "shares": shares,
+                "tranche": 1,
+                "target_line_cad": target_line_cad,
+                "collateral_cad": collat_cad,
+                "entry_comm_cad": entry_comm_cad,
+                "unrealized_pnl_cad": -entry_comm_cad,
+                "stop_price": stop_px,
+            })
+            held_tickers.add(pick_tk)
+            trade_events.append(f"LIVERMORE SHORT T1/4 {pick_tk} (-{shares} sh @ {px:.2f} {cur} | Sister {sis_tk} {sis_day_ret*100:.1f}% | Stop {stop_px})")
+
+    final_equity_cad = calc_short_equity(cash_cad, open_pos)
+    net_profit_cad = round(final_equity_cad - 40000.0, 2)
+    return {
+        "mecha_livermore_short_v1": True,
+        "market_open": True,
+        "market_status": f"OPEN • {market_status}",
+        "start_capital_cad": 40000.0,
+        "cash_cad": round(cash_cad, 2),
+        "total_equity_cad": final_equity_cad,
+        "net_profit_cad": net_profit_cad,
+        "net_profit_pct": round((net_profit_cad / 40000.0) * 100.0, 2),
+        "total_commissions_cad": round(total_comm_cad, 2),
+        "usdcad_used": usdcad,
+        "open_positions": open_pos,
+        "closed_trades": closed_trades[:50],
+        "last_events": trade_events,
+        "last_run_date": today_str,
+    }
+
+
+
+
 def run_minervini_sepa_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
     market_open, market_status = is_regular_market_open()
     today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
@@ -2063,6 +2398,208 @@ def run_minervini_sepa_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> 
         "last_run_date": today_str,
     }
 
+def run_chanos_short_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    market_open, market_status = is_regular_market_open()
+    today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    usdcad = float(macro.get("canada", {}).get("usdcad") or 1.38)
+    comm_per_trade = 10.0
+
+    sim = prev_data.get("chanos_sim")
+    if not isinstance(sim, dict) or "cash_cad" not in sim or not sim.get("chanos_v1"):
+        sim = {
+            "chanos_v1": True,
+            "start_capital_cad": 40000.0,
+            "cash_cad": 40000.0,
+            "total_commissions_cad": 0.0,
+            "open_positions": [],
+            "closed_trades": [],
+            "last_run_date": today_str,
+        }
+
+    cash_cad = float(sim.get("cash_cad", 40000.0))
+    total_comm_cad = float(sim.get("total_commissions_cad", 0.0))
+    open_pos = list(sim.get("open_positions", []))
+    closed_trades = list(sim.get("closed_trades", []))
+    trade_events = []
+
+    def to_cad(amount_native: float, currency: str) -> float:
+        return amount_native * usdcad if str(currency).upper() == "USD" else amount_native
+
+    def from_cad(amount_cad: float, currency: str) -> float:
+        return (amount_cad / usdcad) if str(currency).upper() == "USD" else amount_cad
+
+    def calc_short_equity(c_cad: float, positions: list) -> float:
+        locked_and_pnl = 0.0
+        for p in positions:
+            cur_px = float(p.get("current_price") or p["avg_entry_price"])
+            entry_px = float(p["avg_entry_price"])
+            sh = int(p["shares"])
+            cur_c = p["currency"]
+            collateral = float(p["collateral_cad"])
+            u_pnl = to_cad((entry_px - cur_px) * sh, cur_c)
+            p["unrealized_pnl_cad"] = round(u_pnl, 2)
+            locked_and_pnl += (collateral + u_pnl)
+        return round(c_cad + locked_and_pnl, 2)
+
+    if not market_open:
+        for pos in open_pos:
+            stk = analyzed_map.get(pos["ticker"])
+            if stk and stk.get("price"):
+                pos["current_price"] = round(float(stk["price"]), 2)
+        final_equity_cad = calc_short_equity(cash_cad, open_pos)
+        net_profit_cad = round(final_equity_cad - 40000.0, 2)
+        return {
+            "chanos_v1": True,
+            "market_open": False,
+            "market_status": f"Closed • {market_status}",
+            "start_capital_cad": 40000.0,
+            "cash_cad": round(cash_cad, 2),
+            "total_equity_cad": final_equity_cad,
+            "net_profit_cad": net_profit_cad,
+            "net_profit_pct": round((net_profit_cad / 40000.0) * 100.0, 2),
+            "total_commissions_cad": round(total_comm_cad, 2),
+            "usdcad_used": usdcad,
+            "open_positions": open_pos,
+            "closed_trades": closed_trades[:50],
+            "last_events": [],
+            "last_run_date": today_str,
+        }
+
+    surviving_positions = []
+    for pos in open_pos:
+        tk = pos["ticker"]
+        stk = analyzed_map.get(tk)
+        if not stk or not stk.get("price"):
+            surviving_positions.append(pos)
+            continue
+
+        px = float(stk["price"])
+        cur = str(pos.get("currency") or stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+        tech = stk.get("technicals") or {}
+        val = stk.get("valuation") or {}
+        sma50 = float(tech.get("sma50") or px)
+        entry_px = float(pos["avg_entry_price"])
+        stop_px = float(pos["stop_price"])
+        short_gain_pct = ((entry_px - px) / entry_px) * 100.0 if entry_px > 0 else 0.0
+
+        cover_reason = None
+        if px >= stop_px:
+            cover_reason = f"Kynikos 10% Squeeze Stop ({short_gain_pct:+.1f}%)"
+        elif short_gain_pct >= 25.0:
+            cover_reason = f"Target Profit Cover ({short_gain_pct:+.1f}%)"
+        elif px > sma50 * 1.02 and short_gain_pct < 5.0:
+            cover_reason = f"50-SMA Uptrend Reclaim ({short_gain_pct:+.1f}%)"
+        elif val and not val.get("would_chanos_short") and short_gain_pct >= 10.0:
+            cover_reason = f"Fundamental Thesis Cover ({short_gain_pct:+.1f}%)"
+
+        if cover_reason:
+            shares = int(pos["shares"])
+            cover_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            gross_pnl_cad = to_cad((entry_px - px) * shares, cur)
+            net_pnl_cad = round(gross_pnl_cad - float(pos.get("entry_comm_cad", 0.0)) - cover_comm_cad, 2)
+            collateral_cad = float(pos["collateral_cad"])
+            cash_cad = round(cash_cad + collateral_cad + gross_pnl_cad - cover_comm_cad, 2)
+            total_comm_cad = round(total_comm_cad + cover_comm_cad, 2)
+            pnl_pct = round((net_pnl_cad / collateral_cad) * 100.0, 2) if collateral_cad > 0 else 0.0
+
+            running_eq = calc_short_equity(cash_cad, surviving_positions)
+            closed_trades.insert(0, {
+                "ticker": tk,
+                "sector": pos.get("sector", ""),
+                "currency": cur,
+                "buy_date": pos["buy_date"],
+                "buy_price": round(entry_px, 2),
+                "shares": shares,
+                "cost_cad": round(collateral_cad, 2),
+                "sell_date": today_str,
+                "sell_price": round(px, 2),
+                "sell_reason": cover_reason,
+                "pnl_cad": net_pnl_cad,
+                "pnl_pct": pnl_pct,
+                "running_equity_cad": running_eq,
+            })
+            trade_events.append(f"CHANOS COVER {tk} ({shares} sh @ {px:.2f} {cur}): {cover_reason} | Net P&L {net_pnl_cad:+.0f} CAD")
+            continue
+
+        pos["current_price"] = round(px, 2)
+        surviving_positions.append(pos)
+
+    open_pos = surviving_positions
+    held_tickers = {p["ticker"] for p in open_pos}
+    total_equity_cad = calc_short_equity(cash_cad, open_pos)
+
+    max_slots = 15
+    max_pos_cad = round(total_equity_cad * 0.05, 2)
+    if len(open_pos) < max_slots and cash_cad >= 1200.0:
+        chanos_candidates = []
+        for tk, stk in analyzed_map.items():
+            if tk in held_tickers or not stk:
+                continue
+            val = stk.get("valuation") or {}
+            tech = stk.get("technicals") or {}
+            px = float(stk.get("price") or 0)
+            sma50 = float(tech.get("sma50") or 0)
+            if px <= 10.0 or not val.get("would_chanos_short"):
+                continue
+            if sma50 > 0 and px >= sma50:
+                continue
+            mos = float(val.get("margin_of_safety_pct") or 0)
+            chanos_candidates.append((mos, stk))
+
+        chanos_candidates.sort(key=lambda x: x[0])
+
+        for mos, stk in chanos_candidates:
+            if len(open_pos) >= max_slots or cash_cad < 1200.0:
+                break
+            tk = stk["ticker"]
+            px = float(stk["price"])
+            cur = str(stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+            entry_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            alloc_cad = min(max(0.0, cash_cad - entry_comm_cad), max_pos_cad)
+            shares = int(math.floor(from_cad(alloc_cad, cur) / px))
+            if shares < 1:
+                continue
+
+            collat_cad = round(to_cad(shares * px, cur), 2)
+            cash_cad = round(cash_cad - collat_cad - entry_comm_cad, 2)
+            total_comm_cad = round(total_comm_cad + entry_comm_cad, 2)
+            stop_px = round(px * 1.10, 2)
+
+            open_pos.append({
+                "ticker": tk,
+                "sector": stk.get("sector", ""),
+                "currency": cur,
+                "buy_date": today_str,
+                "avg_entry_price": round(px, 2),
+                "current_price": round(px, 2),
+                "shares": shares,
+                "collateral_cad": collat_cad,
+                "entry_comm_cad": entry_comm_cad,
+                "unrealized_pnl_cad": -entry_comm_cad,
+                "stop_price": stop_px,
+            })
+            held_tickers.add(tk)
+            trade_events.append(f"CHANOS SHORT {tk} (-{shares} sh @ {px:.2f} {cur} | 5% Kynikos Cap | Stop {stop_px})")
+
+    final_equity_cad = calc_short_equity(cash_cad, open_pos)
+    net_profit_cad = round(final_equity_cad - 40000.0, 2)
+    return {
+        "chanos_v1": True,
+        "market_open": True,
+        "market_status": f"OPEN • {market_status}",
+        "start_capital_cad": 40000.0,
+        "cash_cad": round(cash_cad, 2),
+        "total_equity_cad": final_equity_cad,
+        "net_profit_cad": net_profit_cad,
+        "net_profit_pct": round((net_profit_cad / 40000.0) * 100.0, 2),
+        "total_commissions_cad": round(total_comm_cad, 2),
+        "usdcad_used": usdcad,
+        "open_positions": open_pos,
+        "closed_trades": closed_trades[:50],
+        "last_events": trade_events,
+        "last_run_date": today_str,
+    }
+
 
 def main():
     prev_data = {}
@@ -2246,6 +2783,9 @@ def main():
 
     liv_sim = run_livermore_thorp_sim(prev_data, liv_scan, analyzed_map, macro)
     minervini_sim = run_minervini_sepa_sim(prev_data, analyzed_map, macro)
+    liv_short_sim = run_livermore_short_sim(prev_data, liv_scan, analyzed_map, macro)
+    chanos_sim = run_chanos_short_sim(prev_data, analyzed_map, macro)
+
 
     output = {
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -2255,6 +2795,8 @@ def main():
         "livermore": liv_scan,
         "livermore_sim": liv_sim,
         "minervini_sim": minervini_sim,
+        "livermore_short_sim": liv_short_sim,
+        "chanos_sim": chanos_sim,
         "all_stocks": analyzed_map,
 
     }
