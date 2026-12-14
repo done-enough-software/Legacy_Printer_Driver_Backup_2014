@@ -905,6 +905,13 @@ function selectStock(s) {
           <span>Would <span onclick="window.flipSec2Card('oneil')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">O'Neil</span> Buy?</span>
           <span onclick="window.flipSec2Card('oneil')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer">${s.valuation?.would_oneil_buy ? '<span class="text-emerald-400 font-extrabold">YES</span>' : '<span class="text-rose-400 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
         </div>
+
+        <div class="pt-0.5 flex items-center justify-between">
+          <span>Would <span onclick="window.flipSec2Card('chanos')" class="underline decoration-dotted text-rose-300 hover:text-rose-200 font-semibold cursor-pointer">Chanos</span> Short?</span>
+          <span onclick="window.flipSec2Card('chanos')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-rose-400 text-xs cursor-pointer">${s.valuation?.would_chanos_short ? '<span class="text-rose-400 font-extrabold">SHORT</span>' : '<span class="text-slate-300 font-extrabold">NO</span>'} <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
+        </div>
+
+        
         <div class="mb-1"><span class="inline-block px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-semibold">Model: ${s.valuation.model}</span></div>
         <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong>${s.valuation.net_cash_per_share > 0 ? ` <span class="text-xs text-emerald-400">(incl. ${s.valuation.net_cash_per_share} ${s.currency}/sh Net Cash)</span>` : ""}</div>
       </div>
@@ -963,6 +970,25 @@ function selectStock(s) {
             `).join("")
           : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load CAN SLIM 7-letter checks.</div>`}
       </div>
+
+            <div id="sec2BackChanos" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <div class="text-xs font-extrabold text-white">Would Chanos Short ${s.ticker}? — <span class="${s.valuation?.would_chanos_short ? "text-rose-400" : "text-slate-300"}">${s.valuation?.would_chanos_short ? "SHORT" : "NO"}</span></div>
+          <span onclick="window.flipSec2Card('front')" class="text-[11px] text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">← Back</span>
+        </div>
+        ${Array.isArray(s.valuation?.chanos_checks) && s.valuation.chanos_checks.length
+          ? s.valuation.chanos_checks.map(c => `
+              <div class="p-1.5 rounded bg-slate-900 border ${c.passed ? "border-rose-700/60" : "border-slate-800"}">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-white">${c.step}</span>
+                  <span class="${c.passed ? "text-rose-400" : "text-slate-400"}">${c.passed ? "⚠ SHORT FLAG" : "✓ SAFE"}</span>
+                </div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${c.detail}</div>
+              </div>
+            `).join("")
+          : `<div class="text-xs text-slate-400">Run GitHub Actions sync to load Jim Chanos forensic short checks.</div>`}
+      </div>
+
     </div>
 
               
@@ -1010,11 +1036,13 @@ window.flipSec2Card = function(view) {
   const buffett = document.getElementById("sec2BackBuffett");
   const munger = document.getElementById("sec2BackMunger");
   const oneil = document.getElementById("sec2BackOneil");
+  const chanos = document.getElementById("sec2BackChanos");
   if (!front || !buffett || !munger || !oneil) return;
   front.classList.toggle("hidden", view !== "front");
   buffett.classList.toggle("hidden", view !== "buffett");
   munger.classList.toggle("hidden", view !== "munger");
   oneil.classList.toggle("hidden", view !== "oneil");
+  if (chanos) chanos.classList.toggle("hidden", view !== "chanos");
 };
 
 
@@ -1548,6 +1576,17 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     { step: "M — Market Direction", passed: regimeLive !== "BEAR", detail: `Market Regime: ${regimeLive} (O'Neil avoids buying breakouts in BEAR regimes)` }
   ];
 
+        const isFinOrReitLive = /bank|financ|insur|reit|real estate/i.test(sector);
+        const chanosLiveChecks = [
+          { step: "1. Sub-Cost Return on Capital (ROIC < 8%)", passed: !isFinOrReitLive && roicLive < 8, detail: isFinOrReitLive ? "Financial/REIT exempt" : `Est. ROIC ${roicLive.toFixed(1)}% (below ~8% cost of capital)` },
+          { step: "2. Weak Cash Conversion / FCF Burn", passed: (fcfPsLive !== null && fcfPsLive <= 0) || netMargin < 0, detail: `FCF/Share ${fcfPsLive !== null ? "$" + fcfPsLive.toFixed(2) : "N/A (Finnhub Free Tier)"} • Net Margin ${opmLive}%` },
+          { step: "3. Heavy Leverage / Distress Zone", passed: !isFinOrReitLive && (netDebtToEbitdaLive > 3.5 || (altmanZLive !== null && altmanZLive < 1.81)), detail: isFinOrReitLive ? "Financial/REIT exempt" : `Leverage ${netDebtToEbitdaLive.toFixed(2)}x • Altman Z ${altmanZLive ?? "N/A"}` },
+          { step: "4. Accounting & Fundamental Decay", passed: Boolean(beneishFlagLive) || (typeof fScoreLive === "number" && fScoreLive <= 4), detail: `Piotroski F ${fScoreLive ?? "N/A"}/9 • Beneish ${beneishFlagLive ? "FLAG" : "Clean"}` },
+          { step: "5. Valuation Stretch or Trend Break", passed: (typeof mosPct === "number" && mosPct <= -15) || last < sma50, detail: `MoS ${mosPct}% • Price ${last} vs 50-SMA (${sma50?.toFixed?.(2) ?? "N/A"})` }
+        ];
+        const wouldChanosShortLive = !isFinOrReitLive && chanosLiveChecks.every(c => c.passed);
+
+
         return {
           model: modelName,
           intrinsic_value: iv ?? "N/A",
@@ -1562,7 +1601,8 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           munger_checks: mungerChecksLive,
           would_oneil_buy: oneilLiveChecks.every(c => c.passed),
           oneil_checks: oneilLiveChecks,
-
+          would_chanos_short: wouldChanosShortLive,
+          chanos_checks: chanosLiveChecks,
           roe_pct: roeLive
         };
 
@@ -1646,7 +1686,9 @@ let livFilterBuyOnly = false;
 function renderSimulator() {
   renderLivermoreAndHeader();
   renderLivermoreSim();
+  renderLivermoreShortSim();
   renderMinerviniSim();
+  renderChanosSim();
 }
 
 
@@ -2029,6 +2071,166 @@ function renderMinerviniSim() {
     </div>
   `;
 }
+
+function renderShortBotCard(opts) {
+  const host = document.getElementById(opts.hostId);
+  if (!host) return;
+  const sim = telemetry && telemetry[opts.simKey];
+  if (!sim) {
+    host.innerHTML = `<div class="text-xs text-slate-400 bg-slate-950 border border-slate-800 rounded-xl p-3 mt-4">${opts.initMsg}</div>`;
+    return;
+  }
+
+  const eq = Number(sim.total_equity_cad || 40000);
+  const pnl = Number(sim.net_profit_cad || 0);
+  const pnlPct = Number(sim.net_profit_pct || 0);
+  const cash = Number(sim.cash_cad || 40000);
+  const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
+  const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
+  const wins = closed.filter(t => Number(t.pnl_cad) > 0).length;
+  const winRate = closed.length ? Math.round((wins / closed.length) * 100) : null;
+  const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
+
+  const openHtml = openPos.length
+    ? `<div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+              <th class="py-1.5 pr-2">Short Stock</th>
+              <th class="py-1.5 px-2">Short Date</th>
+              <th class="py-1.5 px-2">Position Size</th>
+              <th class="py-1.5 px-2">Shorted / Now</th>
+              <th class="py-1.5 px-2">Cover Stop</th>
+              <th class="py-1.5 pl-2 text-right">Open P&L</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${openPos.map(p => {
+              const uPnl = Number(p.unrealized_pnl_cad || 0);
+              const tag = p.tranche ? (p.tranche === 4 ? "Full Line" : `T${p.tranche}/4 Probe`) : "5% Kynikos Cap";
+              return `
+                <tr class="hover:bg-slate-900/60 cursor-pointer" onclick="quickAnalyzeLivermore('${p.ticker}')">
+                  <td class="py-1.5 pr-2 font-bold text-white">-${p.ticker} <span class="text-[10px] font-normal text-rose-300">${tag}</span></td>
+                  <td class="py-1.5 px-2 text-slate-300">${p.buy_date}</td>
+                  <td class="py-1.5 px-2 text-slate-200">-${p.shares} sh <span class="text-slate-400">($${Number(p.collateral_cad).toFixed(0)} CAD)</span></td>
+                  <td class="py-1.5 px-2 text-slate-200">${Number(p.avg_entry_price).toFixed(2)} → ${Number(p.current_price).toFixed(2)} ${p.currency}</td>
+                  <td class="py-1.5 px-2 text-amber-300 font-semibold">${Number(p.stop_price).toFixed(2)} ${p.currency}</td>
+                  <td class="py-1.5 pl-2 text-right font-bold ${uPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${uPnl >= 0 ? "+" : ""}$${uPnl.toFixed(0)} CAD</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>`
+    : `<div class="text-xs text-slate-400 py-1">${opts.emptyOpenMsg}</div>`;
+  const closedHtml = closed.length
+    ? `<div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+              <th class="py-1.5 pr-2">Stock</th>
+              <th class="py-1.5 px-2">Shorted</th>
+              <th class="py-1.5 px-2">Size</th>
+              <th class="py-1.5 px-2">Covered & Rule Trigger</th>
+              <th class="py-1.5 px-2 text-right">Trade P&L</th>
+              <th class="py-1.5 pl-2 text-right">Tally</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${closed.map(t => {
+              const tPnl = Number(t.pnl_cad || 0);
+              return `
+                <tr class="hover:bg-slate-900/60">
+                  <td class="py-1.5 pr-2 font-bold text-white">-${t.ticker}</td>
+                  <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price).toFixed(2)}</td>
+                  <td class="py-1.5 px-2 text-slate-300">-${t.shares} sh ($${Number(t.cost_cad).toFixed(0)})</td>
+                  <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price).toFixed(2)} <span class="text-[11px] text-slate-400">• ${t.sell_reason}</span></td>
+                  <td class="py-1.5 px-2 text-right font-bold ${tPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${tPnl >= 0 ? "+" : ""}$${tPnl.toFixed(0)}</td>
+                  <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>`
+    : `<div class="text-xs text-slate-400 py-1">No covered short trades logged yet. Completed shorts & covers will accumulate here automatically.</div>`;
+
+  host.innerHTML = `
+    <div class="mt-6 pt-5 border-t border-slate-800 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-300">${opts.title}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${sim.market_open ? "bg-emerald-950/80 text-emerald-300 border-emerald-700/60" : "bg-rose-950/80 text-rose-300 border-rose-700/60"}">${sim.market_status || "Checking Market Hours"}</span>
+          </div>
+          <div class="text-[11px] text-slate-400">${opts.subtitle} • $10/trade fee (Fees Paid: $${Number(sim.total_commissions_cad || 0).toFixed(0)} CAD) • FX ${Number(sim.usdcad_used || 1.38).toFixed(4)}</div>
+        </div>
+        <div class="text-[11px] text-slate-400">Unallocated Cash: <strong class="text-white">$${cash.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</strong></div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Starting Bankroll</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">$40,000 CAD</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Live Portfolio Value</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">$${eq.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Net Profit Tally</div>
+          <div class="text-sm font-extrabold ${pnlColor} mt-0.5">${pnl >= 0 ? "+" : ""}$${pnl.toLocaleString("en-CA", { maximumFractionDigits: 0 })} (${pnlPct >= 0 ? "+" : ""}${pnlPct}%)</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Record</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">${openPos.length} Open • ${closed.length} Closed ${winRate !== null ? `(${winRate}% W)` : ""}</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="text-[11px] font-bold uppercase text-rose-300">${opts.openHeader} (${openPos.length}/${opts.maxSlots} Slots)</div>
+        ${openHtml}
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="text-[11px] font-bold uppercase text-slate-300">${opts.closedHeader}</div>
+        ${closedHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderLivermoreShortSim() {
+  renderShortBotCard({
+    hostId: "livermoreShortSimWrap",
+    simKey: "livermore_short_sim",
+    title: "Jesse Livermore Bear-Side Short Simulator",
+    subtitle: "Tandem Sector Distribution (Leader + Sister < 50-SMA) • 20D Support Breakdown on ≥1.3x Vol • Downside Pyramiding • +8.5% Cover Stop",
+    initMsg: "Jesse Livermore Bear-Side Short $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active short positions — waiting for a non-BULL market regime + tandem Leader & Sister breakdown below 20-day support.",
+    openHeader: "Active Livermore Short Positions",
+    closedHeader: "Completed Livermore Short & Cover Ledger",
+    maxSlots: 5
+  });
+}
+
+function renderChanosSim() {
+  renderShortBotCard({
+    hostId: "chanosSimWrap",
+    simKey: "chanos_sim",
+    title: "Jim Chanos Fundamental Short-Seller Simulator",
+    subtitle: "ROIC < 8% • FCF Burn / High Accruals • Net Debt/EBITDA > 3.5x or Altman Distress • Price < 50-SMA • 5% Max Kynikos Cap • +10% Stop",
+    initMsg: "Jim Chanos Fundamental Short $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active Chanos shorts — scanning for non-financial stocks failing all 5 forensic short gates while trading below their 50-SMA.",
+    openHeader: "Active Kynikos Short Book",
+    closedHeader: "Completed Chanos Short & Cover Ledger",
+    maxSlots: 15
+  });
+}
+
+
+
+
+
+  
 
 let maTrendChart = null;
 let maActiveRange = "1Y";
