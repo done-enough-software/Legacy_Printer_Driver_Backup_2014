@@ -151,6 +151,52 @@ function renderMacro() {
     : dow.status === "CONFIRMED BEAR" ? "text-rose-400"
     : "text-amber-400";
 
+  // --- Top-of-Page 🏆 HOLY GRAIL Banner ---
+  const macroEl = document.getElementById("macroBar");
+  if (macroEl) {
+    let hgWrap = document.getElementById("holyGrailTopBanner");
+    if (!hgWrap) {
+      hgWrap = document.createElement("div");
+      hgWrap.id = "holyGrailTopBanner";
+      macroEl.parentNode.insertBefore(hgWrap, macroEl);
+    }
+    const mergedMap = { ...(telemetry?.all_stocks || {}), ...(liveCache || {}) };
+    const hgList = Object.values(mergedMap).filter(s => {
+      const v = s?.valuation || {};
+      return v.would_buffett_buy && v.would_munger_buy && v.would_oneil_buy;
+    });
+    if (hgList.length > 0) {
+      const pills = hgList.map(s => `
+        <button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 hover:bg-amber-300 font-extrabold text-xs transition cursor-pointer shadow">
+          🏆 ${s.ticker} (${Number(s.price).toFixed(2)} ${s.currency} • MoS ${s.valuation.margin_of_safety_pct}%)
+        </button>
+      `).join("");
+      hgWrap.className = "mb-4 rounded-xl border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/80 via-yellow-950/60 to-amber-950/80 p-3.5 shadow-lg";
+      hgWrap.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🏆 HOLY GRAIL SIGNAL ACTIVE • BUFFETT + MUNGER + O'NEIL ALL YES</div>
+            <div class="text-[11px] text-amber-100/90 mt-0.5">Rare early-cycle overlap: wide-moat compounder at a value discount breaking out with institutional momentum. Click to inspect:</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">${pills}</div>
+        </div>
+      `;
+    } else {
+      hgWrap.className = "mb-4 rounded-xl border border-amber-500/30 bg-slate-900/90 px-3.5 py-2.5";
+      hgWrap.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 font-bold text-[10px]">🏆 HOLY GRAIL RADAR</span>
+            <span class="text-slate-300 font-medium">0 Active Signals Right Now</span>
+            <span class="text-slate-400 hidden sm:inline">• Armed for rare overlap where <strong>Buffett + Munger + O'Neil</strong> all trigger <strong>YES</strong></span>
+          </div>
+          <span class="text-[11px] text-amber-300/90 font-semibold">Phone Push Alert Armed 🔔</span>
+        </div>
+      `;
+    }
+  }
+
+  
   document.getElementById("macroBar").innerHTML = `
     <div class="bg-slate-900 border ${regimeColor} rounded-xl p-3.5">
       <div class="text-[11px] uppercase text-slate-400">Market Regime</div>
@@ -289,6 +335,10 @@ function buildStockCard(s, isTracked = false) {
   const daysBadge = (!isTracked && typeof s.days_on_list === "number")
     ? `<span title="Consecutive days in Top 6 Best Stocks (since ${s.first_seen_utc || "today"})" class="ml-1 bg-amber-950/90 text-amber-300 border border-amber-700/50 px-2 py-0.5 rounded text-[10px] font-bold">Day ${s.days_on_list}</span>`
     : "";
+  const isHolyGrail = Boolean(s.valuation?.would_buffett_buy && s.valuation?.would_munger_buy && s.valuation?.would_oneil_buy);
+  const hgBadge = isHolyGrail
+    ? `<span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded text-[10px] font-extrabold">🏆 HOLY GRAIL</span>`
+    : "";
 
     const rawModel = String(s.valuation?.model || "");
   const shortModel = /Net-Cash/i.test(rawModel) ? "Net-Cash Floor"
@@ -309,7 +359,7 @@ function buildStockCard(s, isTracked = false) {
     <div onclick="selectStockByTicker('${s.ticker}')" class="cursor-pointer bg-slate-900 hover:bg-slate-800/80 border ${isTracked ? "border-indigo-900/70" : "border-slate-800"} rounded-xl p-4 transition space-y-2">
       <div class="flex justify-between items-start">
         <div>
-          <div class="font-bold text-white text-base flex items-center gap-1">${s.ticker} ${safeBadge}${daysBadge}${removeBtn}</div>
+          <div class="font-bold text-white text-base flex items-center gap-1">${s.ticker} ${safeBadge}${hgBadge}${daysBadge}${removeBtn}</div>
           <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
           ${modelBadge}
 
@@ -1498,9 +1548,6 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     { step: "M — Market Direction", passed: regimeLive !== "BEAR", detail: `Market Regime: ${regimeLive} (O'Neil avoids buying breakouts in BEAR regimes)` }
   ];
 
-
-
-
         return {
           model: modelName,
           intrinsic_value: iv ?? "N/A",
@@ -1581,6 +1628,9 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     pushRollingWatchedTicker(raw);
 
     renderWatchlist();
+    renderMacro();
+    selectStock(adhoc);
+
     selectStock(adhoc);
     status.textContent = `Loaded live chart & audit checks for ${raw}.`;
   } catch (e) {
