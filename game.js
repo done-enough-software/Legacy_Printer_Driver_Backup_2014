@@ -1739,6 +1739,43 @@ function renderSimulator() {
   renderChanosSim();
 }
 
+function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots, subtitle, marketOpen, marketStatus, cash, eq, pnl, pnlPct, closedCount, winRate, openHeader, openHtml, closedHeader, closedHtml, rerenderFnName }) {
+  const isHidden = Boolean(panelCollapsed[key]);
+  const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
+  const countBadgeClass = openCount > 0 ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" : "bg-slate-900 text-slate-300 border-slate-700";
+  return `
+    <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${countBadgeClass}">${openCount}/${maxSlots} Open</span>
+        </div>
+        <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${isHidden ? "Show" : "Hide"}</button>
+      </div>
+      ${isHidden ? "" : `
+        <div class="space-y-3 pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${marketOpen ? "bg-emerald-950/80 text-emerald-300 border-emerald-700/60" : "bg-rose-950/80 text-rose-300 border-rose-700/60"}">${marketStatus || "Checking Market Hours"}</span>
+              <span class="text-[11px] text-slate-400">${subtitle}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">Cash Available: <strong class="text-white">$${cash.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</strong></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5"><div class="text-[10px] uppercase text-slate-400">Starting Bankroll</div><div class="text-sm font-extrabold text-white mt-0.5">$40,000 CAD</div></div>
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5"><div class="text-[10px] uppercase text-slate-400">Live Portfolio Value</div><div class="text-sm font-extrabold text-white mt-0.5">$${eq.toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD</div></div>
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5"><div class="text-[10px] uppercase text-slate-400">Net Profit Tally</div><div class="text-sm font-extrabold ${pnlColor} mt-0.5">${pnl >= 0 ? "+" : ""}$${pnl.toLocaleString("en-CA", { maximumFractionDigits: 0 })} (${pnlPct >= 0 ? "+" : ""}${pnlPct}%)</div></div>
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5"><div class="text-[10px] uppercase text-slate-400">Record</div><div class="text-sm font-extrabold text-white mt-0.5">${openCount} Open • ${closedCount} Closed ${winRate !== null ? `(${winRate}% W)` : ""}</div></div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2"><div class="text-[11px] font-bold uppercase ${accentClass}">${openHeader} (${openCount}/${maxSlots} Slots)</div>${openHtml}</div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2"><div class="text-[11px] font-bold uppercase text-slate-300">${closedHeader}</div>${closedHtml}</div>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+
 function renderLivermoreAndHeader() {
   const liv = (telemetry && telemetry.livermore) || {};
   const banner = document.getElementById("topSectorBanner");
