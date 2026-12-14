@@ -15,13 +15,15 @@ let simState = JSON.parse(localStorage.getItem("telemetry_sim_v1")) || structure
 const DEFAULT_TRACKED_TICKERS = ["NVO", "GME", "SPCX", "DIS", "NFLX", "NVDA"];
 let trackedTickers = JSON.parse(localStorage.getItem("telemetry_tracked_v1")) || [...DEFAULT_TRACKED_TICKERS];
 const DEFAULT_COLLAPSE = {
-  tracked: false,
-  watchlist: false,
+  tracked: true,
+  watchlist: true,
+  livermore_radar: true,
   sim_livermore: true,
   sim_livermore_short: true,
   sim_minervini: true,
   sim_chanos: true
 };
+
 let panelCollapsed = { ...DEFAULT_COLLAPSE, ...JSON.parse(localStorage.getItem("telemetry_collapse_v1") || "{}") };
 
 function togglePanelSection(key, rerenderFn) {
@@ -447,6 +449,7 @@ function renderWatchlist() {
 
   const headerRow = mainGrid?.previousElementSibling;
   if (headerRow) {
+        headerRow.classList.add("flex", "items-center", "justify-between", "w-full");
     let wlToggleBtn = document.getElementById("btnToggleWatchlistGrid");
     if (!wlToggleBtn) {
       wlToggleBtn = document.createElement("button");
@@ -1817,6 +1820,28 @@ function renderLivermoreAndHeader() {
   }
 
   if (!grid) return;
+    const isRadarHidden = Boolean(panelCollapsed.livermore_radar);
+  const headerWrap = grid.previousElementSibling;
+  if (headerWrap) {
+    headerWrap.classList.add("flex", "flex-wrap", "items-center", "justify-between", "gap-2", "w-full");
+    let radarToggleBtn = document.getElementById("btnToggleLivermoreRadar");
+    if (!radarToggleBtn) {
+      radarToggleBtn = document.createElement("button");
+      radarToggleBtn.id = "btnToggleLivermoreRadar";
+      radarToggleBtn.type = "button";
+      radarToggleBtn.className = "ml-auto px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer";
+      radarToggleBtn.addEventListener("click", () => togglePanelSection("livermore_radar", renderLivermoreAndHeader));
+      headerWrap.appendChild(radarToggleBtn);
+    }
+    radarToggleBtn.textContent = isRadarHidden ? "Show" : "Hide";
+    headerWrap.querySelectorAll("button:not(#btnToggleLivermoreRadar)").forEach(btn => btn.classList.toggle("hidden", isRadarHidden));
+  }
+  if (isRadarHidden) {
+    grid.classList.add("hidden");
+    return;
+  }
+  grid.classList.remove("hidden");
+
   const pairs = Array.isArray(liv.pairs) ? liv.pairs : [];
   const filtered = livFilterBuyOnly ? pairs.filter(p => String(p.signal || "").includes("BUY")) : pairs;
 
