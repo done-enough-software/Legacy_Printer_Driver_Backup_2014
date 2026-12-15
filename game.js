@@ -855,32 +855,55 @@ function buildWyckoff10Card(s) {
 function renderUniversalRedFlags(u) {
   if (!u) return "";
   if (u.status === "na") {
-    return `<div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">${u.note || "N/A — check SEDAR+"}</div>`;
+    return `<div class="text-[11px] text-slate-400 pt-1.5 mt-1 border-t border-slate-800/80">Filing Scan: N/A (check SEDAR+)</div>`;
   }
-  const badge = (label, item) => {
-    const st = item?.status || "unknown";
-    const cls = st === "red"
-      ? "bg-rose-950 text-rose-300 border-rose-700/60"
-      : st === "yellow"
-      ? "bg-amber-950 text-amber-300 border-amber-700/60"
-      : st === "green"
-      ? "bg-emerald-950 text-emerald-300 border-emerald-700/60"
-      : "bg-slate-900 text-slate-400 border-slate-700";
-    const tip = [
-      ...(item?.hits || []).map(h => `${h.filed} ${h.form}: ${h.note}`),
-      ...(item?.alerts || []).map(a => `${a.line_item}: +${a.excess_growth_pp.join("pp, +")}pp vs rev`),
-      ...(item?.snippets || [])
-    ].join(" | ").replace(/"/g, "&quot;");
-    return `<span title="${tip}" class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${cls}">${label}: ${st.toUpperCase()}</span>`;
+
+  const rows = [
+    ["Exec Exits (18m)", u.event_filings_18m],
+    ["Cash vs. Sales", u.working_capital_drain],
+    ["Internal Controls", u.icfr_material_weakness],
+    ["12m Survival", u.going_concern],
+    ["Debt & Covenants", u.debt_maturity_and_covenants],
+    ["Investigations", u.subpoenas_and_investigations]
+  ];
+
+  const meta = {
+    green:   { word: "Clear",  cls: "text-emerald-300 border-emerald-700/50 bg-emerald-950/40" },
+    yellow:  { word: "Review", cls: "text-amber-300 border-amber-700/50 bg-amber-950/40" },
+    red:     { word: "Flag",   cls: "text-rose-300 border-rose-700/60 bg-rose-950/50" },
+    unknown: { word: "N/A",    cls: "text-slate-400 border-slate-700/70 bg-slate-900/60" }
   };
+
+  const notes = [];
+  const cells = rows.map(([label, item]) => {
+    const st = item?.status || "unknown";
+    const m = meta[st] || meta.unknown;
+    const details = [
+      ...(item?.hits || []).map(h => `${h.filed} ${h.form}: ${h.note}`),
+      ...(item?.alerts || []).map(a => `${a.line_item} grew +${a.excess_growth_pp.join("pp, +")}pp faster than sales`),
+      ...(item?.snippets || [])
+    ];
+    if (details.length) notes.push(`<div><strong class="text-slate-200">${label}:</strong> ${details[0]}</div>`);
+    return `
+      <div class="flex items-center justify-between gap-1 px-2 py-1 rounded border text-[10px] ${m.cls}">
+        <span class="text-slate-200 truncate">${label}</span>
+        <strong class="shrink-0">${m.word}</strong>
+      </div>
+    `;
+  }).join("");
+
+  const evidence = notes.length
+    ? `<details class="mt-1.5 text-[10px] text-slate-400">
+         <summary class="cursor-pointer text-indigo-300 hover:text-indigo-200 font-semibold">Show flagged filing quotes (${notes.length})</summary>
+         <div class="mt-1 space-y-1 p-2 rounded bg-slate-900/90 border border-slate-800 leading-snug">${notes.join("")}</div>
+       </details>`
+    : "";
+
   return `
-    <div class="pt-1.5 mt-1 border-t border-slate-800/80 flex flex-wrap gap-1">
-      ${badge("18m Events", u.event_filings_18m)}
-      ${badge("WC Drain", u.working_capital_drain)}
-      ${badge("ICFR", u.icfr_material_weakness)}
-      ${badge("Going Concern", u.going_concern)}
-      ${badge("Debt/Cov", u.debt_maturity_and_covenants)}
-      ${badge("Legal/SEC", u.subpoenas_and_investigations)}
+    <div class="pt-2 mt-1.5 border-t border-slate-800/80">
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Filing Deep Scan (10-K / 10-Q / 8-K)</div>
+      <div class="grid grid-cols-2 gap-1.5">${cells}</div>
+      ${evidence}
     </div>
   `;
 }
