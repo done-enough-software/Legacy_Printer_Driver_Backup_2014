@@ -337,7 +337,10 @@ def _finnhub_quote_fallback(ticker: str):
         return 0.0, 0.0
     
     try:
-        fk = os.environ.get("FINNHUB_API_KEY", "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0")
+        fk = os.environ.get("FINNHUB_API_KEY", "").strip()
+        if not fk:
+            return 0.0, 0.0
+
         url = f"https://finnhub.io/api/v1/quote?symbol={requests.utils.quote(ticker)}&token={fk}"
         r = requests.get(url, timeout=8)
         if r.ok:
