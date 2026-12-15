@@ -96,14 +96,21 @@ def check_event_filings(cik_int: int, recent: dict, days: int = 548) -> dict:
     return {"status": status, "hits": hits}
 
 
-def _series_yoy_by_period(facts: dict, tags: list[str], duration: bool) -> dict[str, float]:
-    us_gaap = facts.get("facts", {}).get("us-gaap", {})
+def _series_yoy_by_period(facts: dict, tag_specs: list[tuple[str, str]], duration: bool) -> dict[str, float]:
+    all_facts = facts.get("facts", {})
+    allowed_forms = {"10-K", "10-Q", "20-F", "40-F", "6-K"}
     chosen: dict[str, float] = {}
-    for tag in tags:
-        units = us_gaap.get(tag, {}).get("units", {}).get("USD", [])
+
+    for taxonomy, tag in tag_specs:
+        units_map = all_facts.get(taxonomy, {}).get(tag, {}).get("units", {})
+        if not units_map:
+            continue
+        currency = "USD" if "USD" in units_map else next(iter(units_map.keys()), None)
+        if not currency:
+            continue
         rows = [
-            r for r in units
-            if r.get("form") in {"10-K", "10-Q"}
+            r for r in units_map[currency]
+            if r.get("form") in allowed_forms
             and ("start" in r if duration else "start" not in r)
             and r.get("end")
         ]
@@ -112,10 +119,10 @@ def _series_yoy_by_period(facts: dict, tags: list[str], duration: bool) -> dict[
         for r in rows:
             if duration:
                 span = (date.fromisoformat(r["end"]) - date.fromisoformat(r["start"])).days
-                if not (75 <= span <= 105):
+                if not ((75 <= span <= 105) or (350 <= span <= 380)):
                     continue
             chosen[r["end"]] = float(r["val"])
-        if len(chosen) >= 5:
+        if len(chosen) >= 3:
             break
 
     yoy: dict[str, float] = {}
@@ -131,19 +138,35 @@ def _series_yoy_by_period(facts: dict, tags: list[str], duration: bool) -> dict[
             yoy[end_str] = (val - prior_val) / prior_val
     return yoy
 
-
 def check_working_capital_drain(facts: dict) -> dict:
     rev_yoy = _series_yoy_by_period(
         facts,
-        ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"],
+        [
+            ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+            ("us-gaap", "Revenues"),
+            ("us-gaap", "SalesRevenueNet"),
+            ("ifrs-full", "Revenue"),
+        ],
         duration=True,
     )
     ar_yoy = _series_yoy_by_period(
         facts,
-        ["AccountsReceivableNetCurrent", "ReceivablesNetCurrent"],
+        [
+            ("us-gaap", "AccountsReceivableNetCurrent"),
+            ("us-gaap", "ReceivablesNetCurrent"),
+            ("ifrs-full", "TradeAndOtherCurrentReceivables"),
+            ("ifrs-full", "CurrentTradeReceivables"),
+        ],
         duration=False,
     )
-    inv_yoy = _series_yoy_by_period(facts, ["InventoryNet"], duration=False)
+    inv_yoy = _series_yoy_by_period(
+        facts,
+        [
+            ("us-gaap", "InventoryNet"),
+            ("ifrs-full", "Inventories"),
+        ],
+        duration=False,
+    )
 
     alerts = []
     for label, metric_yoy in [("receivables", ar_yoy), ("inventory", inv_yoy)]:
