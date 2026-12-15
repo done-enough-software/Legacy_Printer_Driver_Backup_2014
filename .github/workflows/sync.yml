@@ -36,8 +36,10 @@ jobs:
         env:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           TARGET_TICKER: ${{ github.event.inputs.ticker }}
         run: python update.py
+
 
 
       - name: Commit updated data.json
