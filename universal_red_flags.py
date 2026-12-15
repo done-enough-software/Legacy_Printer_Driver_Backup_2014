@@ -27,7 +27,8 @@ def _strip_html(raw_html: str) -> str:
 
 def _filing_url(cik_int: int, accession: str, primary_doc: str) -> str:
     acc_nodash = accession.replace("-", "")
-    return f"https://sec.gov{cik_int}/{acc_nodash}/{primary_doc}"
+    return "https://" + f"www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/{primary_doc}"
+
 
 
 def _latest_annual_and_quarterly(recent: dict) -> dict[str, dict | None]:
@@ -201,9 +202,10 @@ def run_universal_checks(cik: str | None) -> dict:
     cik_int = int(str(cik).lstrip("0"))
     cik_pad = str(cik_int).zfill(10)
 
-    subs = _get(f"https://sec.gov{cik_pad}.json", as_json=True)
+    subs = _get("https://" + f"data.sec.gov/submissions/CIK{cik_pad}.json", as_json=True)
     recent = subs["filings"]["recent"]
-    facts = _get(f"https://sec.gov{cik_pad}.json", as_json=True)
+    facts = _get("https://" + f"data.sec.gov/api/xbrl/companyfacts/CIK{cik_pad}.json", as_json=True)
+
 
     targets = _latest_annual_and_quarterly(recent)
     annual_text = (
