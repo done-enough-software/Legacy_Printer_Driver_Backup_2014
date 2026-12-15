@@ -432,17 +432,21 @@ function renderWatchlist() {
     trackedWrap.innerHTML = `
       <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
         <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Live Universe Scans (${mergedUniverse.length} Audited Stocks)</div>
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="text-emerald-400 font-bold min-w-[155px]">💎 Buffett/Munger Value:</span>
-          ${renderPills(valueSetups, s => `(MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "0 passing all moat + MoS gates")}
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="text-sky-400 font-bold min-w-[155px]">📉 RSI(2) ≤ 15 Pullback:</span>
-          ${renderPills(pullbackSetups, s => `(RSI2: ${s.technicals?.rsi2})`, "0 oversold above 200-SMA")}
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="text-amber-300 font-bold min-w-[155px]">🚀 O'Neil CAN SLIM:</span>
-          ${renderPills(breakoutSetups, s => `(${Number(s.price).toFixed(2)})`, "0 passing all 7 CAN SLIM rules")}
+                <div style="display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; row-gap: 0.5rem; align-items: start;" class="text-xs">
+          <span class="text-emerald-400 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Buffett/Munger Value:</span>
+          <div class="flex flex-wrap items-center justify-start gap-1.5">
+            ${renderPills(valueSetups, s => `(MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "0 passing all moat + MoS gates")}
+          </div>
+
+          <span class="text-sky-400 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📉 RSI(2) ≤ 15 Pullback:</span>
+          <div class="flex flex-wrap items-center justify-start gap-1.5">
+            ${renderPills(pullbackSetups, s => `(RSI2: ${s.technicals?.rsi2})`, "0 oversold above 200-SMA")}
+          </div>
+
+          <span class="text-amber-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🚀 O'Neil CAN SLIM:</span>
+          <div class="flex flex-wrap items-center justify-start gap-1.5">
+            ${renderPills(breakoutSetups, s => `(${Number(s.price).toFixed(2)})`, "0 passing all 7 CAN SLIM rules")}
+          </div>
         </div>
       </div>
 
