@@ -2339,4 +2339,41 @@ async function renderMultiTimeframeMAChart(s, rangeOverride) {
   }
 }
 
+document.getElementById("btnTestPush")?.addEventListener("click", async () => {
+  const btn = document.getElementById("btnTestPush");
+  const orig = btn.textContent;
+  btn.textContent = "Checking...";
+  try {
+    if (!("Notification" in window)) {
+      alert("This browser does not support push notifications.");
+      return;
+    }
+    const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+    if (perm !== "granted") {
+      alert("Notifications are blocked. Click 'Enable Push Alerts' and allow notifications in your browser/phone settings.");
+      return;
+    }
+    let subId = null;
+    if (window.OneSignal) {
+      subId = window.OneSignal.User?.PushSubscription?.id || null;
+    }
+    const title = "📈 Telemetry Test Alert";
+    const body = subId
+      ? `Device subscribed (ID: ${subId.slice(0, 8)}...). Simulator trade alerts are active!`
+      : "Browser notifications are active! Click 'Enable Push Alerts' if OneSignal isn't linked yet.";
+    const reg = await navigator.serviceWorker?.getRegistration("/Legacy_Printer_Driver_Backup_2014/");
+    if (reg) {
+      await reg.showNotification(title, { body, tag: "telemetry-test" });
+    } else {
+      new Notification(title, { body });
+    }
+    btn.textContent = "Sent ✓";
+    setTimeout(() => { btn.textContent = orig; }, 2500);
+  } catch (err) {
+    alert("Alert test error: " + (err?.message || err));
+    btn.textContent = orig;
+  }
+});
+
+
 init();
