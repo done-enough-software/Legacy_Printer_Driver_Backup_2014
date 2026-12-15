@@ -331,6 +331,7 @@ def check_sec_audit_flags(ticker: str):
             "flag": len(alerts) > 0,
             "status": "; ".join(alerts) if alerts else "Clean (No NT or Item 4.01/4.02 flags in 60d)",
             "recent_filings": filings_list[:5],
+            "universal_red_flags": run_universal_checks(cik),
         }
     except Exception:
         return {"jurisdiction": "US (SEC EDGAR)", "flag": False, "status": "EDGAR timeout", "recent_filings": []}
