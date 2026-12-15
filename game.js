@@ -1302,7 +1302,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
   }
   status.textContent = `Fetching live OHLCV & audit metrics for ${raw}...`;
   try {
-    const fk = "dc63n4pr01qodsd348kgdc63n4pr01qodsd348l0";
+    const fk = "";
     const base = "https://" + "finnhub" + ".io/api/v1";
     const isCaTicker = /\.(TO|V|CN)$/i.test(raw);
     const finnhubRaw = isCaTicker ? raw.replace(/\.(TO|V|CN)$/i, "").replace(/-/g, ".") : raw;
@@ -1331,10 +1331,11 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     })();
 
     const [qRes, mRes, pRes, cRes, yhJson] = await Promise.all([
-      fetch(`${base}/quote?symbol=${sym}&token=${fk}`).catch(() => null),
-      fetch(`${base}/stock/metric?symbol=${sym}&metric=all&token=${fk}`).catch(() => null),
-      fetch(`${base}/stock/profile2?symbol=${sym}&token=${fk}`).catch(() => null),
-      fetch(`${base}/stock/candle?symbol=${sym}&resolution=D&from=${fromSec}&to=${nowSec}&token=${fk}`).catch(() => null),
+      fk ? fetch(`${base}/quote?symbol=${sym}&token=${fk}`).catch(() => null) : null,
+      fk ? fetch(`${base}/stock/metric?symbol=${sym}&metric=all&token=${fk}`).catch(() => null) : null,
+      fk ? fetch(`${base}/stock/profile2?symbol=${sym}&token=${fk}`).catch(() => null) : null,
+      fk ? fetch(`${base}/stock/candle?symbol=${sym}&resolution=D&from=${fromSec}&to=${nowSec}&token=${fk}`).catch(() => null) : null,
+
       yhPromise
     ]);
     let [q, mJson, prof, cJson] = await Promise.all([
