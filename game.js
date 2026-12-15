@@ -1874,11 +1874,12 @@ function renderLivermoreAndHeader() {
       const winner = (flowUs && (!flowCa || (flowUs.flow_score ?? flowUs.activity_score ?? 0) >= (flowCa.flow_score ?? flowCa.activity_score ?? 0)))
         ? flowUs
         : flowCa;
-      const mktTag = winner.market === "CA" ? "TSX • vs XIU.TO" : "U.S. • vs SPY";
-      const rsTxt = winner.rel_strength_20d != null
-        ? `20D RS ${fmtPct(winner.rel_strength_20d)} • CMF ${fmtCmf(winner.cmf_20d)} (${winner.flow_label || "INFLOW"})`
-        : `${fmtPct(winner.etf_5d_pct)} (5D)`;
-      banner.textContent = `💰 Institutional Money Flow Trend: ${winner.sector} (${mktTag} • ${winner.etf} ${rsTxt})`;
+        const mktTag = winner.market === "CA" ? "TSX vs XIU.TO" : "U.S. vs SPY";
+        const rsTxt = winner.rel_strength_20d != null
+          ? `20D RS ${fmtPct(winner.rel_strength_20d)} • CMF ${fmtCmf(winner.cmf_20d)} — ${winner.flow_label || "INFLOW"}`
+          : `${fmtPct(winner.etf_5d_pct)} (5D)`;
+        banner.textContent = `💰 Institutional Money Flow Trend: ${winner.sector} (${mktTag} • ${winner.etf} ${rsTxt})`;
+
     } else {
       banner.textContent = "💰 Institutional Money Flow Trend: Run update.py to refresh";
     }
