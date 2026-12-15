@@ -160,10 +160,15 @@ def check_working_capital_drain(facts: dict) -> dict:
 def scan_filing_text_flags(annual_text: str, quarterly_text: str) -> dict:
     combined = f"{annual_text} {quarterly_text}"
 
-    icfr_weak = bool(
-        re.search(r"material weakness(?:es)?\b.{0,180}\b(internal control|not effective|ineffective)", combined, re.I)
-        or re.search(r"(not effective|ineffective)\b.{0,180}\bmaterial weakness", combined, re.I)
-    )
+    icfr_hits = []
+    for m in re.finditer(r"material weakness(?:es)?", combined, re.I):
+        ctx = combined[max(0, m.start() - 100) : m.end() + 180]
+        if re.search(r"\b(no|none|not aware of any|did not identify|neither|definition|means a deficiency)\b", ctx, re.I):
+            continue
+        if re.search(r"\b(identified|existed|concluded that.+not effective|ineffective)\b", ctx, re.I):
+            icfr_hits.append(ctx[:220])
+            break
+
     going_concern = bool(
         re.search(r"substantial doubt\b.{0,160}\bgoing concern", combined, re.I)
     )
@@ -188,7 +193,7 @@ def scan_filing_text_flags(annual_text: str, quarterly_text: str) -> dict:
             break
 
     return {
-        "icfr_material_weakness": {"status": "red" if icfr_weak else "green", "flagged": icfr_weak},
+        "icfr_material_weakness": {"status": "red" if icfr_hits else "green", "flagged": bool(icfr_hits), "snippets": icfr_hits},
         "going_concern": {"status": "red" if going_concern else "green", "flagged": going_concern},
         "debt_maturity_and_covenants": {"status": "yellow" if debt_hits else "green", "snippets": debt_hits},
         "subpoenas_and_investigations": {"status": "yellow" if legal_hits else "green", "snippets": legal_hits},
