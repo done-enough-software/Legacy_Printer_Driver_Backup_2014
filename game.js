@@ -2016,32 +2016,65 @@ function buildSimTablesHtml({ openPos, closed, isShort, hoverClass, emptyOpenMsg
         <th class="py-1.5 pl-2 text-right">Unrealized P&amp;L</th>
       </tr></thead>
       <tbody class="divide-y divide-slate-800/80">${openPos.map(p => {
-        const uCad = Number(p.unrealized_pnl_cad || 0), uPct = Number(p.unrealized_pnl_pct || 0);
+        const entryPx = Number(p.avg_entry_price ?? p.avg_entry ?? 0);
+        const curPx = Number(p.current_price ?? entryPx);
+        const basisCad = Number(p.cost_basis_cad ?? p.collateral_cad ?? 0);
+        const uCad = Number(p.unrealized_pnl_cad ?? 0);
+        const uPct = p.unrealized_pnl_pct != null
+          ? Number(p.unrealized_pnl_pct)
+          : (basisCad > 0 ? (uCad / basisCad) * 100 : 0);
+        const trancheTxt = p.tranche != null
+          ? `${p.tranche}/4`
+          : (p.tranches != null ? `${p.tranches}/4` : "1/1");
         return `<tr class="hover:bg-slate-900/60">
           <td class="py-2 pr-2 font-bold text-white cursor-pointer ${hoverClass}" onclick="quickAnalyzeLivermore('${p.ticker}')">${pfx}${p.ticker} <span class="text-[10px] text-slate-400 font-normal">(${p.currency})</span></td>
-          <td class="py-2 px-2 text-slate-300">${p.tranches}/3</td><td class="py-2 px-2 text-slate-300">${p.shares}</td>
-          <td class="py-2 px-2 text-slate-300">${Number(p.avg_entry).toFixed(2)}</td><td class="py-2 px-2 text-white font-semibold">${Number(p.current_price).toFixed(2)}</td>
-          <td class="py-2 px-2 ${isShort ? "text-rose-300" : "text-amber-300"}">${Number(p.stop_price).toFixed(2)}</td>
+          <td class="py-2 px-2 text-slate-300">${trancheTxt}</td><td class="py-2 px-2 text-slate-300">${p.shares}</td>
+          <td class="py-2 px-2 text-slate-300">${entryPx.toFixed(2)}</td><td class="py-2 px-2 text-white font-semibold">${curPx.toFixed(2)}</td>
+          <td class="py-2 px-2 ${isShort ? "text-rose-300" : "text-amber-300"}">${Number(p.stop_price ?? 0).toFixed(2)}</td>
           <td class="py-2 pl-2 text-right font-bold ${uCad >= 0 ? "text-emerald-400" : "text-rose-400"}">${uCad >= 0 ? "+" : ""}$${uCad.toFixed(0)} CAD (${uPct >= 0 ? "+" : ""}${uPct.toFixed(1)}%)</td>
         </tr>`;
       }).join("")}</tbody>
     </table></div>` : `<div class="text-xs text-slate-400 py-1">${emptyOpenMsg}</div>`;
 
-  const closedHtml = closed.length > 0 ? `
+  const wins = closed.filter(t => Number(t.pnl_cad ?? 0) > 0);
+  const losses = closed.filter(t => Number(t.pnl_cad ?? 0) <= 0);
+  const winRate = closed.length > 0 ? (wins.length / closed.length) * 100 : 0;
+  const avgWin = wins.length > 0
+    ? wins.reduce((sum, t) => sum + Number(t.pnl_cad ?? 0), 0) / wins.length
+    : 0;
+  const avgLoss = losses.length > 0
+    ? losses.reduce((sum, t) => sum + Number(t.pnl_cad ?? 0), 0) / losses.length
+    : 0;
+  const expectancy = closed.length > 0
+    ? closed.reduce((sum, t) => sum + Number(t.pnl_cad ?? 0), 0) / closed.length
+    : 0;
+  const sampleNote = closed.length < 30 ? " • small sample (<30)" : "";
+
+  const statsStrip = closed.length > 0 ? `
+    <div class="text-[11px] text-slate-300 mb-2 flex flex-wrap gap-x-4 gap-y-1">
+      <span>Trades: <strong>n=${closed.length}</strong>${sampleNote}</span>
+      <span>Win Rate: <strong>${winRate.toFixed(1)}%</strong></span>
+      <span>Avg Win / Loss: <strong class="text-emerald-400">+$${avgWin.toFixed(0)}</strong> / <strong class="text-rose-400">$${avgLoss.toFixed(0)}</strong></span>
+      <span>Expectancy: <strong class="${expectancy >= 0 ? "text-emerald-400" : "text-rose-400"}">${expectancy >= 0 ? "+" : ""}$${expectancy.toFixed(0)} CAD/trade</strong></span>
+    </div>` : "";
+
+  const closedHtml = closed.length > 0 ? `${statsStrip}
     <div class="overflow-x-auto max-h-64 overflow-y-auto"><table class="w-full text-left text-xs border-collapse">
       <thead><tr class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
         <th class="py-1.5 pr-2">Ticker</th><th class="py-1.5 px-2">Opened</th><th class="py-1.5 px-2">Size</th>
         <th class="py-1.5 px-2">Closed</th><th class="py-1.5 px-2 text-right">Realized P&amp;L</th><th class="py-1.5 pl-2 text-right">Bankroll</th>
       </tr></thead>
       <tbody class="divide-y divide-slate-800/80">${closed.slice().reverse().map(t => {
-        const tPnl = Number(t.pnl_cad || 0), tPct = Number(t.pnl_pct || 0);
+        const tPnl = Number(t.pnl_cad ?? 0);
+        const tPct = Number(t.pnl_pct ?? 0);
+        const reasonTxt = t.sell_reason ?? t.reason ?? "";
         return `<tr class="hover:bg-slate-900/60">
           <td class="py-1.5 pr-2 font-bold text-white">${pfx}${t.ticker}</td>
-          <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price).toFixed(2)}</td>
-          <td class="py-1.5 px-2 text-slate-300">${pfx}${t.shares} sh ($${Number(t.cost_cad).toFixed(0)})</td>
-          <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price).toFixed(2)} <span class="text-[11px] text-slate-400">(${t.reason})</span></td>
+          <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price ?? 0).toFixed(2)}</td>
+          <td class="py-1.5 px-2 text-slate-300">${pfx}${t.shares} sh ($${Number(t.cost_cad ?? 0).toFixed(0)})</td>
+          <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price ?? 0).toFixed(2)} <span class="text-[11px] text-slate-400">(${reasonTxt})</span></td>
           <td class="py-1.5 px-2 text-right font-bold ${tPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${tPnl >= 0 ? "+" : ""}$${tPnl.toFixed(0)} (${tPct >= 0 ? "+" : ""}${tPct.toFixed(1)}%)</td>
-          <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
+          <td class="py-1.5 pl-2 text-right font-semibold text-slate-200">$${Number(t.running_equity_cad ?? 0).toLocaleString("en-CA", { maximumFractionDigits: 0 })}</td>
         </tr>`;
       }).join("")}</tbody>
     </table></div>` : `<div class="text-xs text-slate-400 py-1">${emptyClosedMsg}</div>`;
