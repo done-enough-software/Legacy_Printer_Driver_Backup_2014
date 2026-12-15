@@ -1204,7 +1204,9 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     min_events = new_data.get("minervini_sim", {}).get("last_events", [])
     liv_short_events = new_data.get("livermore_short_sim", {}).get("last_events", [])
     chanos_events = new_data.get("chanos_sim", {}).get("last_events", [])
-    bot_events = liv_events + liv_short_events + min_events + chanos_events
+    connors_events = new_data.get("connors_sim", {}).get("last_events", [])
+    bot_events = liv_events + liv_short_events + min_events + chanos_events + connors_events
+
     if bot_events:
         alerts.extend(bot_events)
         _send_push(
@@ -2600,6 +2602,213 @@ def run_chanos_short_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> di
         "last_run_date": today_str,
     }
 
+def run_connors_rsi2_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    market_open, market_status = is_regular_market_open()
+    today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    usdcad = float(macro.get("canada", {}).get("usdcad") or 1.38)
+    comm_per_trade = 10.0
+
+    sim = prev_data.get("connors_sim")
+    if not isinstance(sim, dict) or "cash_cad" not in sim or not sim.get("connors_v1"):
+        sim = {
+            "connors_v1": True,
+            "start_capital_cad": 40000.0,
+            "cash_cad": 40000.0,
+            "total_commissions_cad": 0.0,
+            "open_positions": [],
+            "closed_trades": [],
+            "last_run_date": today_str,
+        }
+
+    cash_cad = float(sim.get("cash_cad", 40000.0))
+    total_comm_cad = float(sim.get("total_commissions_cad", 0.0))
+    open_pos = list(sim.get("open_positions", []))
+    closed_trades = list(sim.get("closed_trades", []))
+    trade_events = []
+
+    def to_cad(amount_native: float, currency: str) -> float:
+        return amount_native * usdcad if str(currency).upper() == "USD" else amount_native
+
+    def from_cad(amount_cad: float, currency: str) -> float:
+        return (amount_cad / usdcad) if str(currency).upper() == "USD" else amount_cad
+
+    if not market_open:
+        for pos in open_pos:
+            stk = analyzed_map.get(pos["ticker"])
+            if stk and stk.get("price"):
+                px = float(stk["price"])
+                pos["current_price"] = round(px, 2)
+                pos["unrealized_pnl_cad"] = round(to_cad(pos["shares"] * px, pos["currency"]) - float(pos["cost_basis_cad"]), 2)
+        open_market_val = sum(
+            to_cad(p["shares"] * float(p.get("current_price") or p["avg_entry_price"]), p["currency"])
+            for p in open_pos
+        )
+        final_equity_cad = round(cash_cad + open_market_val, 2)
+        net_profit_cad = round(final_equity_cad - 40000.0, 2)
+        return {
+            "connors_v1": True,
+            "market_open": False,
+            "market_status": f"Closed • {market_status}",
+            "start_capital_cad": 40000.0,
+            "cash_cad": round(cash_cad, 2),
+            "open_value_cad": round(open_market_val, 2),
+            "total_equity_cad": final_equity_cad,
+            "net_profit_cad": net_profit_cad,
+            "net_profit_pct": round((net_profit_cad / 40000.0) * 100.0, 2),
+            "total_commissions_cad": round(total_comm_cad, 2),
+            "usdcad_used": usdcad,
+            "open_positions": open_pos,
+            "closed_trades": closed_trades[:50],
+            "last_events": [],
+            "last_run_date": today_str,
+        }
+
+    surviving_positions = []
+    for pos in open_pos:
+        tk = pos["ticker"]
+        stk = analyzed_map.get(tk)
+        if not stk or not stk.get("ohlcv"):
+            surviving_positions.append(pos)
+            continue
+
+        bars = stk["ohlcv"]
+        px = float(stk.get("price") or bars[-1]["c"])
+        cur = str(pos.get("currency") or stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+        closes = [float(b["c"]) for b in bars[-5:]]
+        sma5 = (sum(closes) / len(closes)) if closes else px
+        entry_px = float(pos["avg_entry_price"])
+        stop_px = float(pos["stop_price"])
+        gain_pct = ((px - entry_px) / entry_px) * 100.0 if entry_px > 0 else 0.0
+
+        sell_reason = None
+        if px <= stop_px:
+            sell_reason = f"Hard Stop Hit ({gain_pct:+.1f}%)"
+        elif len(closes) >= 5 and px > sma5:
+            sell_reason = f"5-SMA Mean-Reversion Exit ({gain_pct:+.1f}%)"
+
+        if sell_reason:
+            shares = int(pos["shares"])
+            sell_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            proceeds_cad = round(to_cad(shares * px, cur) - sell_comm_cad, 2)
+            cost_cad = float(pos["cost_basis_cad"])
+            pnl_cad = round(proceeds_cad - cost_cad, 2)
+            pnl_pct = round((pnl_cad / cost_cad) * 100.0, 2) if cost_cad > 0 else 0.0
+            cash_cad = round(cash_cad + proceeds_cad, 2)
+            total_comm_cad = round(total_comm_cad + sell_comm_cad, 2)
+
+            rem_open_val = sum(
+                to_cad(p["shares"] * float((analyzed_map.get(p["ticker"]) or {}).get("price") or p["avg_entry_price"]), p["currency"])
+                for p in surviving_positions
+            )
+            running_eq = round(cash_cad + rem_open_val, 2)
+
+            closed_trades.insert(0, {
+                "ticker": tk,
+                "sector": pos.get("sector", ""),
+                "currency": cur,
+                "buy_date": pos["buy_date"],
+                "buy_price": round(entry_px, 2),
+                "shares": shares,
+                "cost_cad": round(cost_cad, 2),
+                "sell_date": today_str,
+                "sell_price": round(px, 2),
+                "sell_reason": sell_reason,
+                "pnl_cad": pnl_cad,
+                "pnl_pct": pnl_pct,
+                "running_equity_cad": running_eq,
+            })
+            trade_events.append(f"CONNORS SELL {tk} ({shares} sh @ {px:.2f} {cur}): {sell_reason} | Net P&L {pnl_cad:+.0f} CAD")
+            continue
+
+        pos["current_price"] = round(px, 2)
+        pos["unrealized_pnl_cad"] = round(to_cad(pos["shares"] * px, cur) - float(pos["cost_basis_cad"]), 2)
+        surviving_positions.append(pos)
+
+    open_pos = surviving_positions
+    held_tickers = {p["ticker"] for p in open_pos}
+    open_market_val = sum(
+        to_cad(p["shares"] * float(p.get("current_price") or p["avg_entry_price"]), p["currency"])
+        for p in open_pos
+    )
+    total_equity_cad = round(cash_cad + open_market_val, 2)
+
+    max_slots = 5
+    if len(open_pos) < max_slots and cash_cad >= 1500.0:
+        pullback_candidates = []
+        for tk, stk in analyzed_map.items():
+            if tk in held_tickers or not stk:
+                continue
+            saf = stk.get("safety") or {}
+            tech = stk.get("technicals") or {}
+            px = float(stk.get("price") or 0)
+            sma200 = float(tech.get("sma200") or 0)
+            rsi2 = float(tech.get("rsi2") if tech.get("rsi2") is not None else 50.0)
+            if px <= 10.0 or not saf.get("passed") or sma200 <= 0:
+                continue
+            if px > sma200 and rsi2 <= 10.0:
+                pullback_candidates.append((rsi2, stk))
+
+        pullback_candidates.sort(key=lambda x: x[0])
+        slot_budget_cad = round(total_equity_cad / max_slots, 2)
+
+        for rsi2, stk in pullback_candidates:
+            if len(open_pos) >= max_slots or cash_cad < 1500.0:
+                break
+            tk = stk["ticker"]
+            px = float(stk["price"])
+            cur = str(stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+            buy_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            alloc_cad = min(max(0.0, cash_cad - buy_comm_cad), slot_budget_cad)
+            shares = int(math.floor(from_cad(alloc_cad, cur) / px))
+            if shares < 1:
+                continue
+
+            cost_cad = round(to_cad(shares * px, cur) + buy_comm_cad, 2)
+            cash_cad = round(cash_cad - cost_cad, 2)
+            total_comm_cad = round(total_comm_cad + buy_comm_cad, 2)
+            stop_px = round(px * 0.925, 2)
+
+            open_pos.append({
+                "ticker": tk,
+                "sector": stk.get("sector", ""),
+                "currency": cur,
+                "buy_date": today_str,
+                "avg_entry_price": round(px, 2),
+                "current_price": round(px, 2),
+                "shares": shares,
+                "cost_basis_cad": cost_cad,
+                "unrealized_pnl_cad": -buy_comm_cad,
+                "stop_price": stop_px,
+            })
+            held_tickers.add(tk)
+            trade_events.append(f"CONNORS RSI(2) BUY {tk} ({shares} sh @ {px:.2f} {cur} | RSI2={rsi2} | Stop {stop_px})")
+
+    open_market_val = sum(
+        to_cad(p["shares"] * float(p.get("current_price") or p["avg_entry_price"]), p["currency"])
+        for p in open_pos
+    )
+    final_equity_cad = round(cash_cad + open_market_val, 2)
+    net_profit_cad = round(final_equity_cad - 40000.0, 2)
+    net_profit_pct = round((net_profit_cad / 40000.0) * 100.0, 2)
+
+    return {
+        "connors_v1": True,
+        "market_open": True,
+        "market_status": f"OPEN • {market_status}",
+        "start_capital_cad": 40000.0,
+        "cash_cad": round(cash_cad, 2),
+        "open_value_cad": round(open_market_val, 2),
+        "total_equity_cad": final_equity_cad,
+        "net_profit_cad": net_profit_cad,
+        "net_profit_pct": net_profit_pct,
+        "total_commissions_cad": round(total_comm_cad, 2),
+        "usdcad_used": usdcad,
+        "open_positions": open_pos,
+        "closed_trades": closed_trades[:50],
+        "last_events": trade_events,
+        "last_run_date": today_str,
+    }
+
 
 def main():
     prev_data = {}
@@ -2785,6 +2994,8 @@ def main():
     minervini_sim = run_minervini_sepa_sim(prev_data, analyzed_map, macro)
     liv_short_sim = run_livermore_short_sim(prev_data, liv_scan, analyzed_map, macro)
     chanos_sim = run_chanos_short_sim(prev_data, analyzed_map, macro)
+    connors_sim = run_connors_rsi2_sim(prev_data, analyzed_map, macro)
+
 
 
     output = {
@@ -2797,6 +3008,7 @@ def main():
         "minervini_sim": minervini_sim,
         "livermore_short_sim": liv_short_sim,
         "chanos_sim": chanos_sim,
+        "connors_sim": connors_sim,
         "all_stocks": analyzed_map,
 
     }
