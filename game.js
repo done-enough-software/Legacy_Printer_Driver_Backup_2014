@@ -2211,6 +2211,9 @@ function calcEMAArray(values, period) {
 }
 
 function drawMACanvas(s, reqRange, dailyPts, intraPts) {
+    dailyPts = (dailyPts || []).filter(p => p && Number(p.c) > 0);
+  if (Array.isArray(intraPts)) intraPts = intraPts.filter(p => p && Number(p.c) > 0);
+  if (dailyPts.length < 2) return;
   const fullCloses = dailyPts.map(p => p.c);
   const fullSma10 = calcSMAArray(fullCloses, 10);
   const fullEma21 = calcEMAArray(fullCloses, 21);
@@ -2318,7 +2321,10 @@ async function renderMultiTimeframeMAChart(s, rangeOverride) {
 
   const reqTicker = s.ticker;
   const reqRange = maActiveRange;
-  const localPts = Array.isArray(s.ohlcv) ? s.ohlcv.map(b => ({ d: b.d, c: Number(b.c) })) : [];
+    const localPts = Array.isArray(s.ohlcv)
+    ? s.ohlcv.filter(b => b && b.c !== null && b.c !== undefined && Number(b.c) > 0).map(b => ({ d: b.d, c: Number(b.c) }))
+    : [];
+
 
   if (localPts.length >= 2) {
     drawMACanvas(s, reqRange, localPts, maHistoryCache[`${reqTicker}_1d_5m`] || null);
