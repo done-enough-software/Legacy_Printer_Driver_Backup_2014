@@ -21,8 +21,10 @@ const DEFAULT_COLLAPSE = {
   sim_livermore: true,
   sim_livermore_short: true,
   sim_minervini: true,
-  sim_chanos: true
+  sim_chanos: true,
+  sim_connors: true
 };
+
 
 let panelCollapsed = { ...DEFAULT_COLLAPSE, ...JSON.parse(localStorage.getItem("telemetry_collapse_v1") || "{}") };
 
@@ -122,7 +124,9 @@ async function init() {
     renderMacro();
     renderWatchlist();
     syncOneSignalTrackedTags();
-    const firstStock = (telemetry.tracked_watchlist && telemetry.tracked_watchlist.at(0)) || (telemetry.watchlist && telemetry.watchlist.at(0));
+    const hashTk = window.location.hash.replace("#", "").trim().toUpperCase();
+    const firstStock = (hashTk && liveCache[hashTk]) || (telemetry.tracked_watchlist && telemetry.tracked_watchlist.at(0)) || (telemetry.watchlist && telemetry.watchlist.at(0));
+
     if (firstStock) selectStock(firstStock);
 
     for (const tk of trackedTickers) {
@@ -327,8 +331,6 @@ function renderDualTrafficLights(s) {
   `;
 }
 
-
-
 function buildStockCard(s, isTracked = false) {
   const safeBadge = s.safety.passed
     ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">SAFE</span>`
@@ -404,16 +406,53 @@ function renderWatchlist() {
     mainGrid.parentNode.insertBefore(trackedWrap, headerRow || mainGrid);
   }
 
+  const mergedUniverse = Object.values({ ...(telemetry?.all_stocks || {}), ...(liveCache || {}) })
+    .filter(s => s && s.ticker && (!divOnly || s.dividend?.is_payer));
+
+  const valueSetups = mergedUniverse
+    .filter(s => (s.valuation?.would_buffett_buy || s.valuation?.would_munger_buy) && s.safety?.passed)
+    .sort((a, b) => (Number(b.valuation?.margin_of_safety_pct) || -999) - (Number(a.valuation?.margin_of_safety_pct) || -999))
+    .slice(0, 6);
+
+  const pullbackSetups = mergedUniverse
+    .filter(s => s.safety?.passed && Number(s.price) >= Number(s.technicals?.sma200 || 0) * 0.98 && Number(s.technicals?.rsi2 ?? 50) <= 15)
+    .sort((a, b) => Number(a.technicals?.rsi2 ?? 50) - Number(b.technicals?.rsi2 ?? 50))
+    .slice(0, 6);
+
+  const breakoutSetups = mergedUniverse
+    .filter(s => s.valuation?.would_oneil_buy)
+    .slice(0, 6);
+
+  const renderPills = (list, fmtFn, emptyTxt) => list.length
+    ? list.map(s => `<button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${s.ticker} <span class="text-slate-400 font-normal">${fmtFn(s)}</span></button>`).join("")
+    : `<span class="text-[11px] text-slate-500">${emptyTxt}</span>`;
+
   if (trackedWrap) {
     const isTrackedHidden = Boolean(panelCollapsed.tracked);
     trackedWrap.innerHTML = `
+      <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Live Universe Scans (${mergedUniverse.length} Audited Stocks)</div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-emerald-400 font-bold min-w-[155px]">💎 Buffett/Munger Value:</span>
+          ${renderPills(valueSetups, s => `(MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "0 passing all moat + MoS gates")}
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-sky-400 font-bold min-w-[155px]">📉 RSI(2) ≤ 15 Pullback:</span>
+          ${renderPills(pullbackSetups, s => `(RSI2: ${s.technicals?.rsi2})`, "0 oversold above 200-SMA")}
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-amber-300 font-bold min-w-[155px]">🚀 O'Neil CAN SLIM:</span>
+          ${renderPills(breakoutSetups, s => `(${Number(s.price).toFixed(2)})`, "0 passing all 7 CAN SLIM rules")}
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">MY TRACKED HOLDINGS</h2>
           <span id="trackedCountBadge" class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60">PHONE ALERTS ACTIVE • ${trackedTickers.length}/6</span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="text-[11px] text-slate-400 hover:text-white underline">Reset Default 6</button>
+          <button type="button" onclick="trackedTickers=[...DEFAULT_TRACKED_TICKERS];saveTracked();" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">Reset Default 6</button>
           <button type="button" onclick="togglePanelSection('tracked', renderWatchlist)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${isTrackedHidden ? "Show" : "Hide"}</button>
         </div>
       </div>
@@ -449,7 +488,7 @@ function renderWatchlist() {
 
   const headerRow = mainGrid?.previousElementSibling;
   if (headerRow) {
-        headerRow.classList.add("flex", "items-center", "justify-between", "w-full");
+    headerRow.classList.add("flex", "items-center", "justify-between", "w-full");
     let wlToggleBtn = document.getElementById("btnToggleWatchlistGrid");
     if (!wlToggleBtn) {
       wlToggleBtn = document.createElement("button");
@@ -820,6 +859,10 @@ function selectStock(s) {
 
   document.getElementById("detTitle").textContent = `${s.ticker} — ${s.name}`;
   document.getElementById("detSub").textContent = `${s.sector} • ${s.safety.sec_audit.jurisdiction} • Ex-Div: ${s.dividend.ex_div_date ?? "N/A"} • Earnings: ${s.catalysts.earnings_date ?? "N/A"}`;
+    if (window.location.hash !== `#${s.ticker}`) {
+    history.replaceState(null, "", `#${s.ticker}`);
+  }
+
     let detTrackBtn = document.getElementById("detAddTrackedBtn");
   if (!detTrackBtn) {
     detTrackBtn = document.createElement("button");
@@ -874,7 +917,7 @@ function selectStock(s) {
           <span><span onclick="window.flipSec1Card('beneish')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">Beneish Accrual Flag</span>:</span>
           <span onclick="window.flipSec1Card('beneish')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer"><strong class="${s.safety.beneish_flag ? "text-rose-400" : "text-emerald-400"}">${s.safety.beneish_flag ? "WARNING" : "Clean"}</strong> <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
         </div>
-        <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong></div>
+        <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong>${s.currency === "USD" && s.dividend.yield_pct > 0 ? ` <span class="text-[11px] text-amber-300">(TFSA: ${(s.dividend.yield_pct * 0.85).toFixed(2)}% net after 15% IRS tax)</span>` : ""}</div>
         <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
       </div>
 
@@ -1133,44 +1176,56 @@ document.getElementById("btnRunBacktest").addEventListener("click", () => {
   if (!selectedStock) return;
   const strat = document.getElementById("btStrategy").value;
   const bars = (selectedStock.ohlcv || []).filter(b => b && typeof b.c === "number" && !Number.isNaN(b.c));
-  if (bars.length < 6) {
-    document.getElementById("btResults").innerHTML = `<div class="text-slate-400">Not enough valid OHLCV bars to backtest.</div>`;
+  const warmup = strat === "trackA" ? 6 : 20;
+  if (bars.length <= warmup) {
+    document.getElementById("btResults").innerHTML = `<div class="text-slate-400">Need at least ${warmup + 1} OHLCV bars to backtest.</div>`;
     return;
   }
+
   let cash = 10000, shares = 0, trades = 0, wins = 0, entryPrice = 0, peak = 10000, maxDD = 0;
 
-  for (let i = 5; i < bars.length; i++) {
+  for (let i = warmup; i < bars.length; i++) {
     const c = bars[i].c;
-    const prevHigh = Math.max(...bars.slice(i - 5, i).map(b => Number(b.h ?? b.c)));
-    const prevLow = Math.min(...bars.slice(i - 5, i).map(b => Number(b.l ?? b.c)));
+    const closesSoFar = bars.slice(0, i + 1).map(b => b.c);
+    const sma5 = closesSoFar.slice(-5).reduce((a, b) => a + b, 0) / 5;
+    const rsi2Val = computeLiveRSI(closesSoFar.slice(-15), 2);
+    const high20 = Math.max(...bars.slice(i - 20, i).map(b => Number(b.h ?? b.c)));
+    const low10 = Math.min(...bars.slice(i - 10, i).map(b => Number(b.l ?? b.c)));
 
     if (shares === 0) {
-      const enter = strat === "trackA" ? (c <= prevLow * 1.005) : (c >= prevHigh);
+      const enter = strat === "trackA" ? (rsi2Val <= 15) : (c > high20);
       if (enter) {
         shares = Math.floor(cash / c);
-        entryPrice = c;
-        cash -= shares * c;
-        trades++;
+        if (shares > 0) {
+          entryPrice = c;
+          cash -= shares * c;
+          trades++;
+        }
       }
     } else {
-      const exit = strat === "trackA" ? (c >= entryPrice * 1.03 || c <= entryPrice * 0.96) : (c <= prevLow);
+      const exit = strat === "trackA" ? (c > sma5 || c <= entryPrice * 0.93) : (c < low10);
       if (exit) {
         cash += shares * c;
         if (c > entryPrice) wins++;
         shares = 0;
       }
     }
+
     const equity = cash + shares * c;
     if (equity > peak) peak = equity;
     const dd = ((peak - equity) / peak) * 100;
     if (dd > maxDD) maxDD = dd;
   }
+
   const finalEq = cash + shares * bars[bars.length - 1].c;
   const retPct = (((finalEq - 10000) / 10000) * 100).toFixed(2);
+  const startPx = bars[warmup].c;
+  const endPx = bars[bars.length - 1].c;
+  const bhPct = (((endPx - startPx) / startPx) * 100).toFixed(2);
   const winRate = trades > 0 ? Math.round((wins / trades) * 100) : 0;
 
   document.getElementById("btResults").innerHTML = `
-    <div>Return (90D): <strong class="${Number(retPct) >= 0 ? "text-emerald-400" : "text-rose-400"}">${retPct}%</strong></div>
+    <div>Strategy Return (${bars.length - warmup}D): <strong class="${Number(retPct) >= 0 ? "text-emerald-400" : "text-rose-400"}">${retPct}%</strong> <span class="text-slate-400">(Buy &amp; Hold: <strong class="${Number(bhPct) >= 0 ? "text-slate-200" : "text-rose-400"}">${bhPct}%</strong>)</span></div>
     <div>Closed Trades: <strong>${trades}</strong> (Win Rate: <strong>${winRate}%</strong>)</div>
     <div>Max Drawdown: <strong class="text-amber-400">${maxDD.toFixed(2)}%</strong></div>
   `;
@@ -1740,6 +1795,7 @@ function renderSimulator() {
   renderLivermoreShortSim();
   renderMinerviniSim();
   renderChanosSim();
+  renderConnorsSim();
 }
 
 function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots, subtitle, marketOpen, marketStatus, cash, eq, pnl, pnlPct, closedCount, winRate, openHeader, openHtml, closedHeader, closedHtml, rerenderFnName }) {
@@ -1747,14 +1803,16 @@ function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots
   const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
   const countBadgeClass = openCount > 0 ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" : "bg-slate-900 text-slate-300 border-slate-700";
   return `
-    <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
+        <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</span>
         <div class="flex items-center gap-2 ml-auto">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border border-slate-800 bg-slate-950 ${pnlColor}">${pnlPct >= 0 ? "+" : ""}${pnlPct}%</span>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${countBadgeClass}">${openCount}/${maxSlots} Open</span>
           <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${isHidden ? "Show" : "Hide"}</button>
         </div>
       </div>
+
 
       ${isHidden ? "" : `
         <div class="space-y-3 pt-1">
@@ -2045,13 +2103,31 @@ function renderMinerviniSim() {
   });
 }
 
+function renderConnorsSim() {
+  renderLongBotCard({
+    hostId: "connorsSimWrap",
+    simKey: "connors_sim",
+    key: "sim_connors",
+    title: "Larry Connors (RSI-2 Mean Reversion)",
+    accentClass: "text-emerald-300",
+    hoverClass: "hover:text-emerald-300",
+    rerenderFnName: "renderConnorsSim",
+    subtitle: "Safety Passed + Price > 200-SMA + 2-Day RSI ≤ 10 Panic Pullback • Exit on Close > 5-SMA or -7.5% Stop",
+    initMsg: "Larry Connors RSI(2) Mean-Reversion $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active pullback trades — waiting for a safe stock above its 200-SMA to hit 2-day RSI ≤ 10.",
+    openHeader: "Active Connors RSI(2) Pullbacks",
+    closedHeader: "Completed RSI(2) Bounce Ledger"
+  });
+}
+
+
 function renderLongBotCard(opts) {
   const host = document.getElementById(opts.hostId);
   if (!host) return;
   const sim = telemetry && telemetry[opts.simKey];
   if (!sim) { host.innerHTML = `<div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">${opts.initMsg}</div>`; return; }
-  const cash = Number(sim.cash_cad ?? 40000), eq = Number(sim.equity_cad ?? 40000);
-  const pnl = Number(sim.net_pnl_cad ?? (eq - 40000)), pnlPct = Number(sim.net_pnl_pct ?? (((eq / 40000) - 1) * 100).toFixed(2));
+  const cash = Number(sim.cash_cad ?? 40000), eq = Number(sim.total_equity_cad ?? sim.equity_cad ?? 40000);
+  const pnl = Number(sim.net_profit_cad ?? sim.net_pnl_cad ?? (eq - 40000)), pnlPct = Number(sim.net_profit_pct ?? sim.net_pnl_pct ?? (((eq / 40000) - 1) * 100).toFixed(2));
   const openPos = Array.isArray(sim.open_positions) ? sim.open_positions : [];
   const closed = Array.isArray(sim.closed_trades) ? sim.closed_trades : [];
   const { openHtml, closedHtml } = buildSimTablesHtml({ openPos, closed, isShort: false, hoverClass: opts.hoverClass, emptyOpenMsg: opts.emptyOpenMsg, emptyClosedMsg: "No closed trades logged yet." });
