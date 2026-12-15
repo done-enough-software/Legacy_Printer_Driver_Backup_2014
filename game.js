@@ -894,10 +894,22 @@ function selectStock(s) {
     badge.textContent = `WARNING: ${s.safety.issues.join(" | ")}`;
   }
 
+  const isCa = String(s.ticker).endsWith(".TO") || String(s.currency).toUpperCase() === "CAD";
+  const cleanTk = encodeURIComponent(String(s.ticker).replace(".TO", ""));
+  const filingUrl = isCa
+    ? ("https://www.sedarplus" + ".ca/csa-party/records/searchRecords.html")
+    : ("https://www.sec" + `.gov/edgar/searchedgar/companysearch?query=${cleanTk}`);
+  const filingLabel = isCa ? "SEDAR+ Filings ↗" : "SEC 10-K Footnotes ↗";
+
+  
   document.getElementById("detMetricsGrid").innerHTML = `
             <div id="sec1CardWrap" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
       <div id="sec1Front" class="space-y-1.5">
-        <div class="font-bold text-white text-sm">1. Defense & Audit Gate</div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-white text-sm">1. Defense &amp; Audit Gate</span>
+          <a href="${filingUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-indigo-400 text-[11px] font-semibold text-indigo-300 hover:text-indigo-200 transition">${filingLabel}</a>
+        </div>
+
         <div class="pt-0.5 flex items-center justify-between gap-2">
           <span><span onclick="window.flipSec1Card('altman')" class="underline decoration-dotted text-indigo-300 hover:text-indigo-200 font-semibold cursor-pointer">${s.safety.altman_model === "Z''" ? "Altman Z''-Score" : "Altman Z-Score"}</span>:</span>
           <span onclick="window.flipSec1Card('altman')" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 hover:border-indigo-400 text-xs cursor-pointer"><strong>${s.safety.altman_z !== null && s.safety.altman_z !== undefined ? `${s.safety.altman_z} (${s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 2.60 : 2.99) ? "Safe" : s.safety.altman_z >= (s.safety.altman_model === "Z''" ? 1.10 : 1.81) ? "Grey" : "Distress"})` : (/financ|bank|insur|reit|real estate|utilit|energy/i.test(s.sector || "") ? "N/A (Sector Exempt)" : "N/A (Incomplete Filing)")}</strong> <span class="text-[10px] text-slate-400 ml-1">↻</span></span>
