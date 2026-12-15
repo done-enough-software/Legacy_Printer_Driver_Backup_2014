@@ -225,10 +225,12 @@ serviceWorkerPath: "/Legacy_Printer_Driver_Backup_2014/OneSignalSDKWorker.js"
           <div>
             <h3 class="text-sm font-bold text-white">Strategy Backtester (90D OHLCV)</h3>
             <p class="text-xs text-slate-400 mt-1">Simulate Track A (Pullback/POC) vs Track B (Breakout) on this ticker's historical bars.</p>
+            
             <select id="btStrategy" class="mt-3 w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-              <option value="trackA">Track A: RSI-2 / POC Pullback</option>
-              <option value="trackB">Track B: 20D Darvas Breakout</option>
-            </select>
+            <option value="trackA">Track A: Connors RSI(2) ≤ 15 Pullback (Exit &gt; 5-SMA)</option>
+            <option value="trackB">Track B: 20D Darvas Breakout (Trail 10D Low)</option>
+          </select>
+            
           </div>
           <button id="btnRunBacktest" class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold py-2 rounded-lg">
             Run Historical Backtest
@@ -261,6 +263,8 @@ serviceWorkerPath: "/Legacy_Printer_Driver_Backup_2014/OneSignalSDKWorker.js"
 <div id="minerviniSimWrap"></div>
 <!-- NEW: Jim Chanos Short Simulator right underneath -->
 <div id="chanosSimWrap"></div>
+<!-- NEW: Larry Connors RSI(2) Mean-Reversion Simulator -->
+<div id="connorsSimWrap"></div>
 
 
 
@@ -268,7 +272,7 @@ serviceWorkerPath: "/Legacy_Printer_Driver_Backup_2014/OneSignalSDKWorker.js"
       
       </div>
 
-  <script src="game.js?v=123"></script>
+  <script src="game.js?v=124"></script>
   
   
 </body>
