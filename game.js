@@ -1749,12 +1749,13 @@ function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots
   return `
     <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</span>
+        <span class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</span>
+        <div class="flex items-center gap-2 ml-auto">
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${countBadgeClass}">${openCount}/${maxSlots} Open</span>
+          <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${isHidden ? "Show" : "Hide"}</button>
         </div>
-        <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${isHidden ? "Show" : "Hide"}</button>
       </div>
+
       ${isHidden ? "" : `
         <div class="space-y-3 pt-1">
           <div class="flex flex-wrap items-center justify-between gap-2">
