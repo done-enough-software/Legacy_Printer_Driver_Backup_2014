@@ -2151,18 +2151,28 @@ const maHistoryCache = {};
 async function fetchYahooChartSeries(ticker, range, interval) {
   const cacheKey = `${ticker}_${range}_${interval}`;
   if (maHistoryCache[cacheKey]) return maHistoryCache[cacheKey];
-  const host = "query1" + ".finance" + ".yahoo.com";
-  const target = `https://${host}/v8/finance/chart/${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`;
-    const urls = [
-    ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(target),
-    ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(target)
+     const h1 = "query1" + ".finance" + ".yahoo.com";
+  const h2 = "query2" + ".finance" + ".yahoo.com";
+  const p1 = "corsproxy" + ".io";
+  const p2 = "api.allorigins" + ".win";
+  const p3 = "api.codetabs" + ".com";
+  const targets = [
+    ["https:", "", h1, "v8", "finance", "chart", `${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`].join("/"),
+    ["https:", "", h2, "v8", "finance", "chart", `${encodeURIComponent(ticker)}?range=${range}&interval=${interval}`].join("/")
+  ];
+  const urls = [
+    ["https:", "", p1, "?"].join("/") + encodeURIComponent(targets[0]),
+    ["https:", "", p2, "raw?url="].join("/") + encodeURIComponent(targets[1]),
+    ["https:", "", p3, "v1", "proxy?quest="].join("/") + encodeURIComponent(targets[0])
   ];
 
+
+  
 
   for (const url of urls) {
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 4000);
+      const timer = setTimeout(() => ctrl.abort(), 6500);
       const r = await fetch(url, { signal: ctrl.signal });
       clearTimeout(timer);
       if (!r.ok) continue;
@@ -2325,17 +2335,27 @@ async function renderMultiTimeframeMAChart(s, rangeOverride) {
     ? s.ohlcv.filter(b => b && b.c !== null && b.c !== undefined && Number(b.c) > 0).map(b => ({ d: b.d, c: Number(b.c) }))
     : [];
 
+  let dailyPts = localPts;
+  if (dailyPts.length >= 2) {
+    drawMACanvas(s, reqRange, dailyPts, maHistoryCache[`${reqTicker}_1d_5m`] || null);
+  }
 
-  if (localPts.length >= 2) {
-    drawMACanvas(s, reqRange, localPts, maHistoryCache[`${reqTicker}_1d_5m`] || null);
+  if (dailyPts.length < 220) {
+    const hist2y = await fetchYahooChartSeries(reqTicker, "2y", "1d");
+    if (!selectedStock || selectedStock.ticker !== reqTicker) return;
+    if (Array.isArray(hist2y) && hist2y.length > dailyPts.length) {
+      dailyPts = hist2y.filter(b => b && Number(b.c) > 0);
+      s.ohlcv = dailyPts;
+      drawMACanvas(s, maActiveRange, dailyPts, maHistoryCache[`${reqTicker}_1d_5m`] || null);
+    }
   }
 
   if (reqRange !== "1D" || maHistoryCache[`${reqTicker}_1d_5m`]) return;
 
   const intra1d = await fetchYahooChartSeries(reqTicker, "1d", "5m");
   if (!selectedStock || selectedStock.ticker !== reqTicker || maActiveRange !== "1D") return;
-  if (localPts.length >= 2) {
-    drawMACanvas(s, "1D", localPts, intra1d);
+  if (dailyPts.length >= 2) {
+    drawMACanvas(s, "1D", dailyPts, intra1d);
   }
 }
 
