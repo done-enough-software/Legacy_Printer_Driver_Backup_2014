@@ -9,6 +9,8 @@ import requests
 import numpy as np
 import pandas as pd
 import yfinance as yf
+from universal_red_flags import run_universal_checks
+
 
 
 WATCHLIST = [
