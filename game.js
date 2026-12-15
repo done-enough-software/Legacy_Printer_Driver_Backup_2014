@@ -852,6 +852,40 @@ function buildWyckoff10Card(s) {
   `;
 }
    
+function renderUniversalRedFlags(u) {
+  if (!u) return "";
+  if (u.status === "na") {
+    return `<div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">${u.note || "N/A — check SEDAR+"}</div>`;
+  }
+  const badge = (label, item) => {
+    const st = item?.status || "unknown";
+    const cls = st === "red"
+      ? "bg-rose-950 text-rose-300 border-rose-700/60"
+      : st === "yellow"
+      ? "bg-amber-950 text-amber-300 border-amber-700/60"
+      : st === "green"
+      ? "bg-emerald-950 text-emerald-300 border-emerald-700/60"
+      : "bg-slate-900 text-slate-400 border-slate-700";
+    const tip = [
+      ...(item?.hits || []).map(h => `${h.filed} ${h.form}: ${h.note}`),
+      ...(item?.alerts || []).map(a => `${a.line_item}: +${a.excess_growth_pp.join("pp, +")}pp vs rev`),
+      ...(item?.snippets || [])
+    ].join(" | ").replace(/"/g, "&quot;");
+    return `<span title="${tip}" class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${cls}">${label}: ${st.toUpperCase()}</span>`;
+  };
+  return `
+    <div class="pt-1.5 mt-1 border-t border-slate-800/80 flex flex-wrap gap-1">
+      ${badge("18m Events", u.event_filings_18m)}
+      ${badge("WC Drain", u.working_capital_drain)}
+      ${badge("ICFR", u.icfr_material_weakness)}
+      ${badge("Going Concern", u.going_concern)}
+      ${badge("Debt/Cov", u.debt_maturity_and_covenants)}
+      ${badge("Legal/SEC", u.subpoenas_and_investigations)}
+    </div>
+  `;
+}
+
+
 
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
@@ -935,6 +969,7 @@ function selectStock(s) {
         </div>
         <div>Dividend Yield / Payout: <strong>${s.dividend.yield_pct}% / ${s.dividend.payout_ratio}%</strong>${s.currency === "USD" && s.dividend.yield_pct > 0 ? ` <span class="text-[11px] text-amber-300">(TFSA: ${(s.dividend.yield_pct * 0.85).toFixed(2)}% net after 15% IRS tax)</span>` : ""}</div>
         <div class="text-slate-400 pt-1">${s.safety.sec_audit.status}</div>
+        ${renderUniversalRedFlags(s.safety?.sec_audit?.universal_red_flags)}
       </div>
 
       <div id="sec1BackAltman" class="hidden space-y-1.5">
