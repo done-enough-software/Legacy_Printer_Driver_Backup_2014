@@ -199,10 +199,13 @@ def scan_filing_text_flags(annual_text: str, quarterly_text: str) -> dict:
     debt_hits = []
     for m in re.finditer(r"(maturit\w*|due\s+in\s+202[78]|revolving credit|covenant\w*).{0,240}", annual_text, re.I):
         snippet = m.group(0)
+        if re.search(r"\b(in compliance|complied|significant margin|no event of default|no default|exclude.+default)\b", snippet, re.I):
+            continue
         if re.search(r"\b(default|waiver|breach|non-compliance|substantial|2027|2028)\b", snippet, re.I):
             debt_hits.append(snippet[:220])
         if len(debt_hits) >= 3:
             break
+
 
     legal_hits = []
     for m in re.finditer(
