@@ -49,6 +49,6 @@ jobs:
           [ -f audit_cache.json ] || echo "{}" > audit_cache.json
           git add data.json cik_map.json audit_cache.json
           git diff --staged --quiet || git commit -m "Sync telemetry $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git pull --rebase --autostash origin main
+          git pull --rebase --autostash -X ours origin main
           git push origin main
 
