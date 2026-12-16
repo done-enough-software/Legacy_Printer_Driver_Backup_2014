@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16 07:40 UTC",
+  "updated_utc": "2026-12-16 09:09 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -13,13 +13,13 @@
     "spx": 6984.58,
     "spx_200sma": 7374.58,
     "tsx": 34394.0,
-    "vix": 24.61,
+    "vix": 24.4,
     "fear_greed": {
-      "score": 18.0,
+      "score": 18.2,
       "label": "Extreme Fear",
       "components": {
         "momentum": 4.6,
-        "volatility": 47.7,
+        "volatility": 48.5,
         "junk_credit": 3.7,
         "safe_haven": 0.2,
         "rsi_breadth": 34.0
@@ -35,7 +35,7 @@
     "canada": {
       "boc_overnight_rate": 2.75,
       "boc_date": "2026-12-14",
-      "usdcad": 1.4441
+      "usdcad": 1.4467
     }
   },
   "tracked_watchlist": [
@@ -198,13 +198,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.24,
+        "intrinsic_value": 50.13,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 20.6,
+        "margin_of_safety_pct": 20.4,
         "would_buffett_buy": false,
-        "owner_earn_yield": 4.05,
+        "owner_earn_yield": 4.04,
         "us_10y_yield": 4.86,
-        "treasury_spread": -0.81,
+        "treasury_spread": -0.82,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -224,7 +224,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.05% vs 10Y Treasury 4.86% (-0.81% spread) \u2022 MoS +20.6%"
+            "detail": "Owner Earn Yield 4.04% vs 10Y Treasury 4.86% (-0.82% spread) \u2022 MoS +20.4%"
           }
         ],
         "would_munger_buy": false,
@@ -242,7 +242,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $104.49B vs Free Cash Flow $-72.99B"
+            "detail": "Net Debt $104.49B vs Free Cash Flow $-73.03B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -252,7 +252,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety 20.6% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety 20.4% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -303,12 +303,12 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": true,
-            "detail": "FCF $-72.99B \u2022 Accruals 15.71% of Assets"
+            "detail": "FCF $-73.03B \u2022 Accruals 15.72% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": true,
-            "detail": "Net Debt/EBITDA 5.07x \u2022 Altman Z'' 2.9"
+            "detail": "Net Debt/EBITDA 5.08x \u2022 Altman Z'' 2.9"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -318,7 +318,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": false,
-            "detail": "MoS +20.6% (\u2264-15% overvalued) \u2022 Price 39.89 vs 50-SMA (nan)"
+            "detail": "MoS +20.4% (\u2264-15% overvalued) \u2022 Price 39.89 vs 50-SMA (nan)"
           }
         ],
         "canslim_c_pass": false,
@@ -4373,7 +4373,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +20.6% \u2022 F-Score 4/9"
+          "reason": "MoS +20.4% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -36757,13 +36757,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 92.21,
+        "intrinsic_value": 92.32,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 22.45,
+        "owner_earn_yield": 22.49,
         "us_10y_yield": 4.86,
-        "treasury_spread": 17.59,
+        "treasury_spread": 17.63,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -36783,7 +36783,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 22.45% vs 10Y Treasury 4.86% (+17.59% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 22.49% vs 10Y Treasury 4.86% (+17.63% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -36801,7 +36801,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $5.02B vs Free Cash Flow $1.25B"
+            "detail": "Net Debt $5.02B vs Free Cash Flow $1.26B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -36862,7 +36862,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.25B \u2022 Accruals -6.19% of Assets"
+            "detail": "FCF $1.26B \u2022 Accruals -6.21% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -50106,20 +50106,20 @@
         "flow_label": "ROTATING",
         "etf_vol_ratio": 0.94,
         "leader": "CAR-UN.TO",
-        "leader_5d_pct": 2.12,
+        "leader_5d_pct": 2.81,
         "leader_ok": true,
         "sister": "CHP-UN.TO",
         "sister_5d_pct": 0.37,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 2.01
+        "activity_score": 2.7
       }
     ]
   },
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (02:40 ET)",
+    "market_status": "Closed \u2022 After-Hours (04:09 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -50127,7 +50127,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4441,
+    "usdcad_used": 1.4467,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -50136,7 +50136,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (02:40 ET)",
+    "market_status": "Closed \u2022 After-Hours (04:09 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -50144,7 +50144,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4441,
+    "usdcad_used": 1.4467,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -50153,14 +50153,14 @@
   "livermore_short_sim": {
     "mecha_livermore_short_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (02:40 ET)",
+    "market_status": "Closed \u2022 After-Hours (04:09 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "total_equity_cad": 40000.0,
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4441,
+    "usdcad_used": 1.4467,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -50169,14 +50169,14 @@
   "chanos_sim": {
     "chanos_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (02:40 ET)",
+    "market_status": "Closed \u2022 After-Hours (04:09 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 30332.56,
-    "total_equity_cad": 39911.52,
-    "net_profit_cad": -88.48,
+    "total_equity_cad": 39911.49,
+    "net_profit_cad": -88.51,
     "net_profit_pct": -0.22,
     "total_commissions_cad": 72.06,
-    "usdcad_used": 1.4441,
+    "usdcad_used": 1.4467,
     "open_positions": [
       {
         "ticker": "CRWV",
@@ -50188,7 +50188,7 @@
         "shares": 33,
         "collateral_cad": 1946.93,
         "entry_comm_cad": 14.43,
-        "unrealized_pnl_cad": -17.16,
+        "unrealized_pnl_cad": -17.19,
         "stop_price": 44.97
       },
       {
@@ -50201,7 +50201,7 @@
         "shares": 12,
         "collateral_cad": 1856.52,
         "entry_comm_cad": 14.4,
-        "unrealized_pnl_cad": -27.21,
+        "unrealized_pnl_cad": -27.26,
         "stop_price": 118.14
       },
       {
@@ -50214,7 +50214,7 @@
         "shares": 110,
         "collateral_cad": 1989.71,
         "entry_comm_cad": 14.41,
-        "unrealized_pnl_cad": 11.12,
+        "unrealized_pnl_cad": 11.14,
         "stop_price": 13.81
       },
       {
@@ -50227,7 +50227,7 @@
         "shares": 15,
         "collateral_cad": 1987.48,
         "entry_comm_cad": 14.41,
-        "unrealized_pnl_cad": 9.31,
+        "unrealized_pnl_cad": 9.33,
         "stop_price": 101.12
       },
       {
@@ -50240,7 +50240,7 @@
         "shares": 10,
         "collateral_cad": 1814.74,
         "entry_comm_cad": 14.41,
-        "unrealized_pnl_cad": 7.51,
+        "unrealized_pnl_cad": 7.52,
         "stop_price": 138.5
       }
     ],
@@ -50251,15 +50251,15 @@
   "connors_sim": {
     "connors_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (02:40 ET)",
+    "market_status": "Closed \u2022 After-Hours (04:09 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 1220.22,
-    "open_value_cad": 38423.28,
-    "total_equity_cad": 39643.5,
-    "net_profit_cad": -356.5,
-    "net_profit_pct": -0.89,
+    "open_value_cad": 38492.46,
+    "total_equity_cad": 39712.68,
+    "net_profit_cad": -287.32,
+    "net_profit_pct": -0.72,
     "total_commissions_cad": 72.1,
-    "usdcad_used": 1.4441,
+    "usdcad_used": 1.4467,
     "open_positions": [
       {
         "ticker": "COST",
@@ -50270,7 +50270,7 @@
         "current_price": 1011.81,
         "shares": 5,
         "cost_basis_cad": 7449.63,
-        "unrealized_pnl_cad": -143.86,
+        "unrealized_pnl_cad": -130.7,
         "stop_price": 954.09
       },
       {
@@ -50282,7 +50282,7 @@
         "current_price": 327.68,
         "shares": 16,
         "cost_basis_cad": 7645.05,
-        "unrealized_pnl_cad": -73.81,
+        "unrealized_pnl_cad": -60.18,
         "stop_price": 305.99
       },
       {
@@ -50294,7 +50294,7 @@
         "current_price": 171.84,
         "shares": 32,
         "cost_basis_cad": 7968.45,
-        "unrealized_pnl_cad": -27.52,
+        "unrealized_pnl_cad": -13.22,
         "stop_price": 159.48
       },
       {
@@ -50306,7 +50306,7 @@
         "current_price": 240.9,
         "shares": 22,
         "cost_basis_cad": 7755.05,
-        "unrealized_pnl_cad": -101.61,
+        "unrealized_pnl_cad": -87.83,
         "stop_price": 225.75
       },
       {
@@ -50318,7 +50318,7 @@
         "current_price": 93.33,
         "shares": 59,
         "cost_basis_cad": 7961.6,
-        "unrealized_pnl_cad": -9.71,
+        "unrealized_pnl_cad": 4.61,
         "stop_price": 86.42
       }
     ],
@@ -50486,13 +50486,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 50.24,
+        "intrinsic_value": 50.13,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 20.6,
+        "margin_of_safety_pct": 20.4,
         "would_buffett_buy": false,
-        "owner_earn_yield": 4.05,
+        "owner_earn_yield": 4.04,
         "us_10y_yield": 4.86,
-        "treasury_spread": -0.81,
+        "treasury_spread": -0.82,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -50512,7 +50512,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.05% vs 10Y Treasury 4.86% (-0.81% spread) \u2022 MoS +20.6%"
+            "detail": "Owner Earn Yield 4.04% vs 10Y Treasury 4.86% (-0.82% spread) \u2022 MoS +20.4%"
           }
         ],
         "would_munger_buy": false,
@@ -50530,7 +50530,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $104.49B vs Free Cash Flow $-72.99B"
+            "detail": "Net Debt $104.49B vs Free Cash Flow $-73.03B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -50540,7 +50540,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety 20.6% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety 20.4% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -50591,12 +50591,12 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": true,
-            "detail": "FCF $-72.99B \u2022 Accruals 15.71% of Assets"
+            "detail": "FCF $-73.03B \u2022 Accruals 15.72% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": true,
-            "detail": "Net Debt/EBITDA 5.07x \u2022 Altman Z'' 2.9"
+            "detail": "Net Debt/EBITDA 5.08x \u2022 Altman Z'' 2.9"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -50606,7 +50606,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": false,
-            "detail": "MoS +20.6% (\u2264-15% overvalued) \u2022 Price 39.89 vs 50-SMA (nan)"
+            "detail": "MoS +20.4% (\u2264-15% overvalued) \u2022 Price 39.89 vs 50-SMA (nan)"
           }
         ],
         "canslim_c_pass": false,
@@ -54661,7 +54661,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +20.6% \u2022 F-Score 4/9"
+          "reason": "MoS +20.4% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -100430,7 +100430,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 66.5% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 66.6% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -183608,7 +183608,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 636.56,
+        "intrinsic_value": 637.1,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 17.0,
         "would_buffett_buy": false,
@@ -192490,7 +192490,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": false,
-            "detail": "Institutional Ownership 92.3% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 92.4% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -293590,7 +293590,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": false,
-            "detail": "Institutional Ownership 99.4% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 99.5% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -315441,13 +315441,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 85.97,
-        "net_cash_per_share": 5.429364719390869,
+        "intrinsic_value": 86.04,
+        "net_cash_per_share": 5.439892673492431,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 0.57,
+        "owner_earn_yield": 0.58,
         "us_10y_yield": 4.86,
-        "treasury_spread": -4.29,
+        "treasury_spread": -4.28,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -315467,7 +315467,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.57% vs 10Y Treasury 4.86% (-4.29% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 0.58% vs 10Y Treasury 4.86% (-4.28% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -315485,7 +315485,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $0.0B vs Free Cash Flow $2.91B"
+            "detail": "Net Debt $0.0B vs Free Cash Flow $2.92B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -315546,7 +315546,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $2.91B \u2022 Accruals -11.22% of Assets"
+            "detail": "FCF $2.92B \u2022 Accruals -11.26% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -319761,13 +319761,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 6594.6,
+        "intrinsic_value": 6601.7,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 4.33,
+        "owner_earn_yield": 4.34,
         "us_10y_yield": 4.86,
-        "treasury_spread": -0.53,
+        "treasury_spread": -0.52,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -319787,7 +319787,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.33% vs 10Y Treasury 4.86% (-0.53% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 4.34% vs 10Y Treasury 4.86% (-0.52% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -319866,12 +319866,12 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.88B \u2022 Accruals -21.23% of Assets"
+            "detail": "FCF $3.88B \u2022 Accruals -21.28% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": false,
-            "detail": "Net Debt/EBITDA 0.7x \u2022 Altman Z'' 1.38"
+            "detail": "Net Debt/EBITDA 0.69x \u2022 Altman Z'' 1.38"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -324081,13 +324081,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 92.21,
+        "intrinsic_value": 92.32,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 22.45,
+        "owner_earn_yield": 22.49,
         "us_10y_yield": 4.86,
-        "treasury_spread": 17.59,
+        "treasury_spread": 17.63,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -324107,7 +324107,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 22.45% vs 10Y Treasury 4.86% (+17.59% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 22.49% vs 10Y Treasury 4.86% (+17.63% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -324125,7 +324125,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $5.02B vs Free Cash Flow $1.25B"
+            "detail": "Net Debt $5.02B vs Free Cash Flow $1.26B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -324186,7 +324186,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.25B \u2022 Accruals -6.19% of Assets"
+            "detail": "FCF $1.26B \u2022 Accruals -6.21% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -328399,13 +328399,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 258.04,
-        "net_cash_per_share": 14.540878384113313,
+        "intrinsic_value": 258.32,
+        "net_cash_per_share": 14.569074261188508,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 1.92,
+        "owner_earn_yield": 1.93,
         "us_10y_yield": 4.86,
-        "treasury_spread": -2.94,
+        "treasury_spread": -2.93,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -328425,7 +328425,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 1.92% vs 10Y Treasury 4.86% (-2.94% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 1.93% vs 10Y Treasury 4.86% (-2.93% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -328504,7 +328504,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $0.16B \u2022 Accruals -13.72% of Assets"
+            "detail": "FCF $0.16B \u2022 Accruals -13.76% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -332719,13 +332719,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 633.26,
-        "net_cash_per_share": 33.57253450155258,
+        "intrinsic_value": 633.56,
+        "net_cash_per_share": 33.637634217739105,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 3.34,
+        "owner_earn_yield": 3.35,
         "us_10y_yield": 4.86,
-        "treasury_spread": -1.52,
+        "treasury_spread": -1.51,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -332745,7 +332745,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 3.34% vs 10Y Treasury 4.86% (-1.52% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 3.35% vs 10Y Treasury 4.86% (-1.51% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -332806,7 +332806,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 76.4% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 76.5% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -332824,7 +332824,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $0.75B \u2022 Accruals -1.66% of Assets"
+            "detail": "FCF $0.75B \u2022 Accruals -1.69% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -358388,7 +358388,7 @@
         "roe_pct": 14.6,
         "share_chg_pct": 14.77,
         "sbc_fcf_pct": 0.6,
-        "insider_own_pct": 0.11,
+        "insider_own_pct": 0.12,
         "net_insider_buys": 0,
         "overall_risk": 1,
         "board_risk": 2,
@@ -367197,7 +367197,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 28.0% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 28.1% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -380032,13 +380032,13 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 118.83,
-        "net_cash_per_share": 9.429189260005952,
+        "intrinsic_value": 119.06,
+        "net_cash_per_share": 9.447473180294038,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 4.97,
+        "owner_earn_yield": 4.98,
         "us_10y_yield": 4.86,
-        "treasury_spread": 0.11,
+        "treasury_spread": 0.12,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -380058,7 +380058,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.97% vs 10Y Treasury 4.86% (+0.11% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 4.98% vs 10Y Treasury 4.86% (+0.12% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -380076,7 +380076,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $0.0B vs Free Cash Flow $7.29B"
+            "detail": "Net Debt $0.0B vs Free Cash Flow $7.31B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -380137,7 +380137,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $7.29B \u2022 Accruals -15.61% of Assets"
+            "detail": "FCF $7.31B \u2022 Accruals -15.67% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -384355,13 +384355,13 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 49.54,
-        "net_cash_per_share": 0.8086287879943849,
+        "intrinsic_value": 49.64,
+        "net_cash_per_share": 0.8101967811584473,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.32,
+        "owner_earn_yield": 7.33,
         "us_10y_yield": 4.86,
-        "treasury_spread": 2.46,
+        "treasury_spread": 2.47,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -384381,7 +384381,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 7.32% vs 10Y Treasury 4.86% (+2.46% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 7.33% vs 10Y Treasury 4.86% (+2.47% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -384399,7 +384399,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $0.0B vs Free Cash Flow $7.28B"
+            "detail": "Net Debt $0.0B vs Free Cash Flow $7.3B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -384460,7 +384460,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $7.28B \u2022 Accruals -11.85% of Assets"
+            "detail": "FCF $7.3B \u2022 Accruals -11.89% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -388678,13 +388678,13 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 40.49,
+        "intrinsic_value": 40.57,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 10.22,
+        "owner_earn_yield": 10.24,
         "us_10y_yield": 4.86,
-        "treasury_spread": 5.36,
+        "treasury_spread": 5.38,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -388704,7 +388704,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 10.22% vs 10Y Treasury 4.86% (+5.36% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 10.24% vs 10Y Treasury 4.86% (+5.38% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -388722,7 +388722,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $11.32B vs Free Cash Flow $3.78B"
+            "detail": "Net Debt $11.32B vs Free Cash Flow $3.79B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -388765,7 +388765,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 75.1% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 75.2% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -388783,7 +388783,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.78B \u2022 Accruals -6.73% of Assets"
+            "detail": "FCF $3.79B \u2022 Accruals -6.75% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -392874,8 +392874,8 @@
       "name": "TECK RESOURCES LIMITED CL B",
       "currency": "CAD",
       "sector": "Basic Materials",
-      "price": null,
-      "chg_pct": null,
+      "price": 73.06,
+      "chg_pct": -0.56,
       "dividend": {
         "is_payer": true,
         "yield_pct": 0.68,
@@ -393003,7 +393003,7 @@
         "model": "Mid-Cycle Normalized EV/EBIT",
         "intrinsic_value": 9.2,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": -694.1,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.49,
         "us_10y_yield": 4.86,
@@ -393027,7 +393027,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.49% vs 10Y Treasury 4.86% (-0.37% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 4.49% vs 10Y Treasury 4.86% (-0.37% spread) \u2022 MoS -694.1%"
           }
         ],
         "would_munger_buy": false,
@@ -393055,7 +393055,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety nan% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -694.1% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -393073,17 +393073,17 @@
           {
             "step": "N \u2014 New Highs / Breakout Zone",
             "passed": false,
-            "detail": "nan% below 52W High (99.91) \u2022 Must be within 15% of high"
+            "detail": "26.9% below 52W High (99.91) \u2022 Must be within 15% of high"
           },
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.34x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 1.43x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
             "passed": false,
-            "detail": "Price nan vs 50-SMA (nan) & 200-SMA (nan)"
+            "detail": "Price 73.06 vs 50-SMA (83.82) & 200-SMA (84.52)"
           },
           {
             "step": "I \u2014 Institutional Sponsorship",
@@ -393120,8 +393120,8 @@
           },
           {
             "step": "5. Valuation Stretch or Trend Break",
-            "passed": false,
-            "detail": "MoS +nan% (\u2264-15% overvalued) \u2022 Price nan vs 50-SMA (nan)"
+            "passed": true,
+            "detail": "MoS -694.1% (\u2264-15% overvalued) \u2022 Price 73.06 vs 50-SMA (83.82)"
           }
         ],
         "canslim_c_pass": true,
@@ -393131,10 +393131,10 @@
         "roe_pct": 13.6
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 8.2,
-        "rsi14": 38.4,
+        "sma50": 83.82,
+        "sma200": 84.52,
+        "rsi2": 7.2,
+        "rsi14": 37.9,
         "atr14": 2.38,
         "high_52w": 99.91,
         "low_52w": 40.23,
@@ -393142,7 +393142,7 @@
         "darvas_low": 68.72,
         "volume_poc": 58.88,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.34,
+        "wyckoff_vol_ratio": 1.43,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -397160,8 +397160,8 @@
           "o": 73.04,
           "h": 74.75,
           "l": 72.5,
-          "c": null,
-          "v": 899501
+          "c": 73.06,
+          "v": 906413
         }
       ],
       "governance": {
@@ -397183,8 +397183,8 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 6/9"
+          "signal": "SELL",
+          "reason": "MoS -694.1% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -397324,7 +397324,7 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 24.38,
+        "intrinsic_value": 24.43,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
@@ -397411,7 +397411,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 72.9% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 73.0% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -397429,7 +397429,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.41B \u2022 Accruals -14.02% of Assets"
+            "detail": "FCF $1.41B \u2022 Accruals -14.07% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -414592,13 +414592,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 287.89,
+        "intrinsic_value": 288.19,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 9.59,
+        "owner_earn_yield": 9.61,
         "us_10y_yield": 4.86,
-        "treasury_spread": 4.73,
+        "treasury_spread": 4.75,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -414618,7 +414618,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 9.59% vs 10Y Treasury 4.86% (+4.73% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 9.61% vs 10Y Treasury 4.86% (+4.75% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -414697,7 +414697,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.13B \u2022 Accruals -14.67% of Assets"
+            "detail": "FCF $1.13B \u2022 Accruals -14.7% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -427555,13 +427555,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 78.75,
+        "intrinsic_value": 78.83,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 2.45,
+        "owner_earn_yield": 2.46,
         "us_10y_yield": 4.86,
-        "treasury_spread": -2.41,
+        "treasury_spread": -2.4,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -427581,7 +427581,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 2.45% vs 10Y Treasury 4.86% (-2.41% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 2.46% vs 10Y Treasury 4.86% (-2.40% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -427660,7 +427660,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $2.21B \u2022 Accruals -6.63% of Assets"
+            "detail": "FCF $2.21B \u2022 Accruals -6.65% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -431876,13 +431876,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 146.59,
+        "intrinsic_value": 146.75,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 11.66,
+        "owner_earn_yield": 11.68,
         "us_10y_yield": 4.86,
-        "treasury_spread": 6.8,
+        "treasury_spread": 6.82,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -431902,7 +431902,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 11.66% vs 10Y Treasury 4.86% (+6.80% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 11.68% vs 10Y Treasury 4.86% (+6.82% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -431920,7 +431920,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $5.08B vs Free Cash Flow $3.88B"
+            "detail": "Net Debt $5.08B vs Free Cash Flow $3.89B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -431981,7 +431981,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.88B \u2022 Accruals -13.9% of Assets"
+            "detail": "FCF $3.89B \u2022 Accruals -13.93% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -440520,9 +440520,9 @@
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.67,
+        "owner_earn_yield": 7.69,
         "us_10y_yield": 4.86,
-        "treasury_spread": 2.81,
+        "treasury_spread": 2.83,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -440542,7 +440542,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 7.67% vs 10Y Treasury 4.86% (+2.81% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 7.69% vs 10Y Treasury 4.86% (+2.83% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -440603,7 +440603,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": false,
-            "detail": "Institutional Ownership 109.1% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 109.2% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -440621,7 +440621,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $0.76B \u2022 Accruals -4.55% of Assets"
+            "detail": "FCF $0.76B \u2022 Accruals -4.57% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -449154,13 +449154,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 149.8,
+        "intrinsic_value": 150.09,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.34,
+        "owner_earn_yield": 7.36,
         "us_10y_yield": 4.86,
-        "treasury_spread": 2.48,
+        "treasury_spread": 2.5,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -449180,7 +449180,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 7.34% vs 10Y Treasury 4.86% (+2.48% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 7.36% vs 10Y Treasury 4.86% (+2.50% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -449198,7 +449198,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $13.33B vs Free Cash Flow $5.75B"
+            "detail": "Net Debt $13.33B vs Free Cash Flow $5.77B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -449259,7 +449259,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $5.75B \u2022 Accruals -10.57% of Assets"
+            "detail": "FCF $5.77B \u2022 Accruals -10.61% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -453561,7 +453561,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 48.8% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 48.7% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -475165,7 +475165,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 67.9% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 68.0% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -483785,7 +483785,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 59.5% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 59.6% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -488039,7 +488039,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $67.06B vs Free Cash Flow $2.6B"
+            "detail": "Net Debt $67.06B vs Free Cash Flow $2.61B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -488082,7 +488082,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 38.1% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 38.2% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -488100,7 +488100,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $2.6B \u2022 Accruals -6.13% of Assets"
+            "detail": "FCF $2.61B \u2022 Accruals -6.14% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -501345,13 +501345,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 145.03,
+        "intrinsic_value": 145.18,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": null,
         "would_buffett_buy": false,
-        "owner_earn_yield": 32.87,
+        "owner_earn_yield": 32.93,
         "us_10y_yield": 4.86,
-        "treasury_spread": 28.01,
+        "treasury_spread": 28.07,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -501371,7 +501371,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 32.87% vs 10Y Treasury 4.86% (+28.01% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 32.93% vs 10Y Treasury 4.86% (+28.07% spread) \u2022 MoS +nan%"
           }
         ],
         "would_munger_buy": false,
@@ -501389,7 +501389,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $19.54B vs Free Cash Flow $1.61B"
+            "detail": "Net Debt $19.54B vs Free Cash Flow $1.62B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -501450,7 +501450,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.61B \u2022 Accruals -7.07% of Assets"
+            "detail": "FCF $1.62B \u2022 Accruals -7.09% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -514186,11 +514186,11 @@
       "name": "CHARTWELL RETIREMENT RESIDENCES",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 21.12,
+      "chg_pct": 0.28,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 2.95,
+        "yield_pct": 2.94,
         "annual_rate": 0.62,
         "payout_ratio": 61.8,
         "ex_div_date": "2026-11-30",
@@ -514289,7 +514289,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 13.75,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": -53.6,
         "would_buffett_buy": false,
         "owner_earn_yield": 2.35,
         "us_10y_yield": 4.86,
@@ -514313,7 +514313,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 2.35% vs 10Y Treasury 4.86% (-2.51% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 2.35% vs 10Y Treasury 4.86% (-2.51% spread) \u2022 MoS -53.6%"
           }
         ],
         "would_munger_buy": false,
@@ -514341,7 +514341,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety nan% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -53.6% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -514358,18 +514358,18 @@
           },
           {
             "step": "N \u2014 New Highs / Breakout Zone",
-            "passed": false,
-            "detail": "nan% below 52W High (23.38) \u2022 Must be within 15% of high"
+            "passed": true,
+            "detail": "9.7% below 52W High (23.38) \u2022 Must be within 15% of high"
           },
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.39x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 1.23x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
             "passed": false,
-            "detail": "Price nan vs 50-SMA (nan) & 200-SMA (nan)"
+            "detail": "Price 21.12 vs 50-SMA (21.05) & 200-SMA (21.18)"
           },
           {
             "step": "I \u2014 Institutional Sponsorship",
@@ -514406,8 +514406,8 @@
           },
           {
             "step": "5. Valuation Stretch or Trend Break",
-            "passed": false,
-            "detail": "MoS +nan% (\u2264-15% overvalued) \u2022 Price nan vs 50-SMA (nan)"
+            "passed": true,
+            "detail": "MoS -53.6% (\u2264-15% overvalued) \u2022 Price 21.12 vs 50-SMA (21.05)"
           }
         ],
         "canslim_c_pass": false,
@@ -514417,10 +514417,10 @@
         "roe_pct": 7.6
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 22.2,
-        "rsi14": 44.9,
+        "sma50": 21.05,
+        "sma200": 21.18,
+        "rsi2": 34.5,
+        "rsi14": 45.7,
         "atr14": 0.59,
         "high_52w": 23.38,
         "low_52w": 14.71,
@@ -514428,8 +514428,8 @@
         "darvas_low": 20.25,
         "volume_poc": 21.03,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.39,
-        "track_a": "WAIT",
+        "wyckoff_vol_ratio": 1.23,
+        "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
       "ohlcv": [
@@ -518446,8 +518446,8 @@
           "o": 21.14,
           "h": 21.37,
           "l": 20.99,
-          "c": null,
-          "v": 678841
+          "c": 21.12,
+          "v": 680565
         }
       ],
       "governance": {
@@ -518458,7 +518458,7 @@
         "roe_pct": 7.6,
         "share_chg_pct": 15.43,
         "sbc_fcf_pct": 8.8,
-        "insider_own_pct": 0.41,
+        "insider_own_pct": 0.42,
         "net_insider_buys": 5,
         "overall_risk": 1,
         "board_risk": 1,
@@ -518471,11 +518471,11 @@
       "options_chain": null,
       "signals": {
         "value": {
-          "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 4/9"
+          "signal": "SELL",
+          "reason": "MoS -53.6% \u2022 F-Score 4/9"
         },
         "technical": {
-          "signal": "HOLD",
+          "signal": "BUY",
           "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
         }
       }
@@ -518485,8 +518485,8 @@
       "name": "CDN APARTMENT UN",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 32.53,
+      "chg_pct": 0.9,
       "dividend": {
         "is_payer": true,
         "yield_pct": 4.76,
@@ -518588,7 +518588,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 51.28,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": 36.6,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.45,
         "us_10y_yield": 4.86,
@@ -518612,7 +518612,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.45% vs 10Y Treasury 4.86% (-4.41% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 0.45% vs 10Y Treasury 4.86% (-4.41% spread) \u2022 MoS +36.6%"
           }
         ],
         "would_munger_buy": false,
@@ -518639,8 +518639,8 @@
           },
           {
             "step": "5. Wonderful Business at a Fair Price",
-            "passed": false,
-            "detail": "Margin of Safety nan% (allows up to 10% premium for elite compounders)"
+            "passed": true,
+            "detail": "Margin of Safety 36.6% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -518658,22 +518658,22 @@
           {
             "step": "N \u2014 New Highs / Breakout Zone",
             "passed": false,
-            "detail": "nan% below 52W High (46.29) \u2022 Must be within 15% of high"
+            "detail": "29.7% below 52W High (46.29) \u2022 Must be within 15% of high"
           },
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 2.09x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 2.28x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
             "passed": false,
-            "detail": "Price nan vs 50-SMA (nan) & 200-SMA (nan)"
+            "detail": "Price 32.53 vs 50-SMA (31.22) & 200-SMA (33.89)"
           },
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 39.4% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 39.1% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -518706,7 +518706,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": false,
-            "detail": "MoS +nan% (\u2264-15% overvalued) \u2022 Price nan vs 50-SMA (nan)"
+            "detail": "MoS +36.6% (\u2264-15% overvalued) \u2022 Price 32.53 vs 50-SMA (31.22)"
           }
         ],
         "canslim_c_pass": false,
@@ -518716,18 +518716,18 @@
         "roe_pct": -3.8
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 88.9,
-        "rsi14": 61.2,
+        "sma50": 31.22,
+        "sma200": 33.89,
+        "rsi2": 92.4,
+        "rsi14": 63.5,
         "atr14": 0.58,
         "high_52w": 46.29,
         "low_52w": 29.56,
         "darvas_high": 32.7,
         "darvas_low": 29.56,
         "volume_poc": 31.3,
-        "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 2.09,
+        "wyckoff_signal": "ACCUMULATION",
+        "wyckoff_vol_ratio": 2.28,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -522745,8 +522745,8 @@
           "o": 32.31,
           "h": 32.7,
           "l": 32.28,
-          "c": null,
-          "v": 934717
+          "c": 32.53,
+          "v": 939366
         }
       ],
       "governance": {
@@ -522771,11 +522771,11 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 5/9"
+          "reason": "MoS +36.6% \u2022 F-Score 5/9"
         },
         "technical": {
-          "signal": "HOLD",
-          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
+          "signal": "BUY",
+          "reason": "ACCUMULATION \u2022 Below 200-SMA"
         }
       }
     },
@@ -522784,11 +522784,11 @@
       "name": "RIOCAN REAL EST UN",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 22.03,
+      "chg_pct": -0.5,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.26,
+        "yield_pct": 5.27,
         "annual_rate": 1.16,
         "payout_ratio": 77.7,
         "ex_div_date": "2026-11-30",
@@ -522887,7 +522887,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 20.48,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": -7.6,
         "would_buffett_buy": false,
         "owner_earn_yield": -1.85,
         "us_10y_yield": 4.86,
@@ -522911,7 +522911,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield -1.85% vs 10Y Treasury 4.86% (-6.71% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield -1.85% vs 10Y Treasury 4.86% (-6.71% spread) \u2022 MoS -7.6%"
           }
         ],
         "would_munger_buy": false,
@@ -522938,8 +522938,8 @@
           },
           {
             "step": "5. Wonderful Business at a Fair Price",
-            "passed": false,
-            "detail": "Margin of Safety nan% (allows up to 10% premium for elite compounders)"
+            "passed": true,
+            "detail": "Margin of Safety -7.6% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -522956,18 +522956,18 @@
           },
           {
             "step": "N \u2014 New Highs / Breakout Zone",
-            "passed": false,
-            "detail": "nan% below 52W High (23.25) \u2022 Must be within 15% of high"
+            "passed": true,
+            "detail": "5.2% below 52W High (23.25) \u2022 Must be within 15% of high"
           },
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.5x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 1.35x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
-            "passed": false,
-            "detail": "Price nan vs 50-SMA (nan) & 200-SMA (nan)"
+            "passed": true,
+            "detail": "Price 22.03 vs 50-SMA (21.47) & 200-SMA (21.33)"
           },
           {
             "step": "I \u2014 Institutional Sponsorship",
@@ -523005,7 +523005,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": false,
-            "detail": "MoS +nan% (\u2264-15% overvalued) \u2022 Price nan vs 50-SMA (nan)"
+            "detail": "MoS -7.6% (\u2264-15% overvalued) \u2022 Price 22.03 vs 50-SMA (21.47)"
           }
         ],
         "canslim_c_pass": false,
@@ -523015,18 +523015,18 @@
         "roe_pct": 6.9
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
-        "rsi2": 61.5,
-        "rsi14": 55.8,
+        "sma50": 21.47,
+        "sma200": 21.33,
+        "rsi2": 44.9,
+        "rsi14": 53.4,
         "atr14": 0.3,
         "high_52w": 23.25,
         "low_52w": 15.46,
         "darvas_high": 22.64,
         "darvas_low": 21.19,
         "volume_poc": 18.87,
-        "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.5,
+        "wyckoff_signal": "ACCUMULATION",
+        "wyckoff_vol_ratio": 1.35,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -527044,8 +527044,8 @@
           "o": 22.14,
           "h": 22.22,
           "l": 21.98,
-          "c": null,
-          "v": 958935
+          "c": 22.03,
+          "v": 958937
         }
       ],
       "governance": {
@@ -527068,11 +527068,11 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 6/9"
+          "reason": "MoS -7.6% \u2022 F-Score 6/9"
         },
         "technical": {
-          "signal": "HOLD",
-          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
+          "signal": "BUY",
+          "reason": "ACCUMULATION \u2022 Above 200-SMA"
         }
       }
     },
@@ -531378,11 +531378,11 @@
       "name": "DREAM INDUSTRIAL REIT",
       "currency": "CAD",
       "sector": "Real Estate",
-      "price": null,
-      "chg_pct": null,
+      "price": 12.71,
+      "chg_pct": 0.0,
       "dividend": {
         "is_payer": true,
-        "yield_pct": 5.65,
+        "yield_pct": 5.66,
         "annual_rate": 0.72,
         "payout_ratio": 66.8,
         "ex_div_date": "2026-11-30",
@@ -531481,7 +531481,7 @@
         "model": "REIT P/AFFO & Cap Rate Model",
         "intrinsic_value": 14.77,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": null,
+        "margin_of_safety_pct": 13.9,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.65,
         "us_10y_yield": 4.86,
@@ -531505,7 +531505,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.65% vs 10Y Treasury 4.86% (-0.21% spread) \u2022 MoS +nan%"
+            "detail": "Owner Earn Yield 4.65% vs 10Y Treasury 4.86% (-0.21% spread) \u2022 MoS +13.9%"
           }
         ],
         "would_munger_buy": false,
@@ -531532,8 +531532,8 @@
           },
           {
             "step": "5. Wonderful Business at a Fair Price",
-            "passed": false,
-            "detail": "Margin of Safety nan% (allows up to 10% premium for elite compounders)"
+            "passed": true,
+            "detail": "Margin of Safety 13.9% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -531550,18 +531550,18 @@
           },
           {
             "step": "N \u2014 New Highs / Breakout Zone",
-            "passed": false,
-            "detail": "nan% below 52W High (14.85) \u2022 Must be within 15% of high"
+            "passed": true,
+            "detail": "14.4% below 52W High (14.85) \u2022 Must be within 15% of high"
           },
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": false,
-            "detail": "20D Up/Down Vol Ratio 0.83x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 0.78x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
             "passed": false,
-            "detail": "Price nan vs 50-SMA (nan) & 200-SMA (nan)"
+            "detail": "Price 12.71 vs 50-SMA (12.82) & 200-SMA (13.42)"
           },
           {
             "step": "I \u2014 Institutional Sponsorship",
@@ -531598,8 +531598,8 @@
           },
           {
             "step": "5. Valuation Stretch or Trend Break",
-            "passed": false,
-            "detail": "MoS +nan% (\u2264-15% overvalued) \u2022 Price nan vs 50-SMA (nan)"
+            "passed": true,
+            "detail": "MoS +13.9% (\u2264-15% overvalued) \u2022 Price 12.71 vs 50-SMA (12.82)"
           }
         ],
         "canslim_c_pass": true,
@@ -531609,8 +531609,8 @@
         "roe_pct": 3.9
       },
       "technicals": {
-        "sma50": null,
-        "sma200": null,
+        "sma50": 12.82,
+        "sma200": 13.42,
         "rsi2": 69.1,
         "rsi14": 47.0,
         "atr14": 0.22,
@@ -531619,8 +531619,8 @@
         "darvas_high": 13.23,
         "darvas_low": 12.42,
         "volume_poc": 12.72,
-        "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.83,
+        "wyckoff_signal": "DISTRIBUTION",
+        "wyckoff_vol_ratio": 0.78,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -535638,8 +535638,8 @@
           "o": 12.77,
           "h": 12.88,
           "l": 12.71,
-          "c": null,
-          "v": 480807
+          "c": 12.71,
+          "v": 487363
         }
       ],
       "governance": {
@@ -535665,11 +535665,11 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +nan% \u2022 F-Score 4/9"
+          "reason": "MoS +13.9% \u2022 F-Score 4/9"
         },
         "technical": {
-          "signal": "HOLD",
-          "reason": "NEUTRAL TAPE \u2022 Below 200-SMA"
+          "signal": "SELL",
+          "reason": "DISTRIBUTION \u2022 Below 200-SMA"
         }
       }
     },
@@ -535868,7 +535868,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 42.1% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 42.2% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -544551,12 +544551,12 @@
       "valuation": {
         "model": "Tangible Book Liquidation Floor",
         "intrinsic_value": 4.38,
-        "net_cash_per_share": 7.187365608215332,
+        "net_cash_per_share": 7.174262516498566,
         "margin_of_safety_pct": -1665.1,
         "would_buffett_buy": false,
-        "owner_earn_yield": -5.32,
+        "owner_earn_yield": -5.31,
         "us_10y_yield": 4.86,
-        "treasury_spread": -10.18,
+        "treasury_spread": -10.17,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -544576,7 +544576,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield -5.32% vs 10Y Treasury 4.86% (-10.18% spread) \u2022 MoS -1665.1%"
+            "detail": "Owner Earn Yield -5.31% vs 10Y Treasury 4.86% (-10.17% spread) \u2022 MoS -1665.1%"
           }
         ],
         "would_munger_buy": false,
@@ -544655,7 +544655,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": true,
-            "detail": "FCF $-0.17B \u2022 Accruals -27.89% of Assets"
+            "detail": "FCF $-0.17B \u2022 Accruals -27.95% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -548882,9 +548882,9 @@
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 4.8,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.12,
+        "owner_earn_yield": 7.11,
         "us_10y_yield": 4.86,
-        "treasury_spread": 2.26,
+        "treasury_spread": 2.25,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -548904,7 +548904,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 7.12% vs 10Y Treasury 4.86% (+2.26% spread) \u2022 MoS +4.8%"
+            "detail": "Owner Earn Yield 7.11% vs 10Y Treasury 4.86% (+2.25% spread) \u2022 MoS +4.8%"
           }
         ],
         "would_munger_buy": false,
@@ -553342,7 +553342,7 @@
           {
             "step": "I \u2014 Institutional Sponsorship",
             "passed": true,
-            "detail": "Institutional Ownership 54.0% (sweet spot: 20%\u201385%)"
+            "detail": "Institutional Ownership 54.1% (sweet spot: 20%\u201385%)"
           },
           {
             "step": "M \u2014 Market Direction",
@@ -566098,7 +566098,7 @@
         "roe_pct": 43.4,
         "share_chg_pct": -3.06,
         "sbc_fcf_pct": 11.7,
-        "insider_own_pct": 0.38,
+        "insider_own_pct": 0.39,
         "net_insider_buys": -9,
         "overall_risk": 1,
         "board_risk": 3,
@@ -580080,7 +580080,7 @@
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": true,
-            "detail": "Net Debt/EBITDA 46.39x \u2022 Altman Z'' 2.01"
+            "detail": "Net Debt/EBITDA 46.4x \u2022 Altman Z'' 2.01"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -616445,9 +616445,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 27.53,
+        "intrinsic_value": 27.48,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -54.2,
+        "margin_of_safety_pct": -54.5,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.9,
         "us_10y_yield": 4.86,
@@ -616471,7 +616471,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.9% vs 10Y Treasury 4.86% (+0.04% spread) \u2022 MoS -54.2%"
+            "detail": "Owner Earn Yield 4.9% vs 10Y Treasury 4.86% (+0.04% spread) \u2022 MoS -54.5%"
           }
         ],
         "would_munger_buy": false,
@@ -616489,7 +616489,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $15.94B vs Free Cash Flow $3.67B"
+            "detail": "Net Debt $15.94B vs Free Cash Flow $3.65B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -616499,7 +616499,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -54.2% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -54.5% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -616550,7 +616550,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.67B \u2022 Accruals 0.39% of Assets"
+            "detail": "FCF $3.65B \u2022 Accruals 0.41% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -616565,7 +616565,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -54.2% (\u2264-15% overvalued) \u2022 Price 42.46 vs 50-SMA (nan)"
+            "detail": "MoS -54.5% (\u2264-15% overvalued) \u2022 Price 42.46 vs 50-SMA (nan)"
           }
         ],
         "canslim_c_pass": true,
@@ -620620,7 +620620,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -54.2% \u2022 F-Score 7/9"
+          "reason": "MoS -54.5% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -642250,9 +642250,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 14.41,
+        "intrinsic_value": 14.38,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -71.3,
+        "margin_of_safety_pct": -71.7,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.38,
         "us_10y_yield": 4.86,
@@ -642276,7 +642276,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.38% vs 10Y Treasury 4.86% (-4.48% spread) \u2022 MoS -71.3%"
+            "detail": "Owner Earn Yield 0.38% vs 10Y Treasury 4.86% (-4.48% spread) \u2022 MoS -71.7%"
           }
         ],
         "would_munger_buy": false,
@@ -642294,7 +642294,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $11.47B vs Free Cash Flow $0.79B"
+            "detail": "Net Debt $11.47B vs Free Cash Flow $0.78B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -642304,7 +642304,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -71.3% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -71.7% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -642355,12 +642355,12 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $0.79B \u2022 Accruals -2.79% of Assets"
+            "detail": "FCF $0.78B \u2022 Accruals -2.77% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": false,
-            "detail": "Net Debt/EBITDA 1.64x \u2022 Altman Z N/A"
+            "detail": "Net Debt/EBITDA 1.65x \u2022 Altman Z N/A"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -642370,7 +642370,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -71.3% (\u2264-15% overvalued) \u2022 Price 24.69 vs 50-SMA (nan)"
+            "detail": "MoS -71.7% (\u2264-15% overvalued) \u2022 Price 24.69 vs 50-SMA (nan)"
           }
         ],
         "canslim_c_pass": true,
@@ -646446,7 +646446,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -71.3% \u2022 F-Score 5/9"
+          "reason": "MoS -71.7% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
