@@ -851,6 +851,70 @@ function buildWyckoff10Card(s) {
     </div>
   `;
 }
+
+function buildHypeCard(s) {
+  const h = s.hype;
+  if (!h) {
+    return `
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs uppercase tracking-wider text-slate-400">6. Crowd Sentiment & Hype Radar</div>
+        <div class="text-xs text-slate-400 pt-2">Sync pending — run workflow to populate.</div>
+      </div>
+    `;
+  }
+
+  const badgeMap = {
+    red:    "bg-rose-950 text-rose-300 border-rose-700/60",
+    yellow: "bg-amber-950 text-amber-300 border-amber-700/60",
+    blue:   "bg-sky-950 text-sky-300 border-sky-700/60",
+    green:  "bg-emerald-950 text-emerald-300 border-emerald-700/60",
+    slate:  "bg-slate-900 text-slate-300 border-slate-700",
+    indigo: "bg-indigo-950 text-indigo-300 border-indigo-700/60",
+    orange: "bg-orange-950 text-orange-300 border-orange-700/60",
+    purple: "bg-purple-950 text-purple-300 border-purple-700/60"
+  };
+
+  const badgeCls = badgeMap[h.status] || badgeMap.slate;
+  const scoreStr = h.score > 0 ? `+${h.score}` : `${h.score}`;
+  const barLeft = h.score < 0 ? `${50 + h.score / 2}%` : "50%";
+  const barWidth = `${Math.abs(h.score) / 2}%`;
+  const barColor = h.score >= 45 ? "bg-rose-500" : h.score >= 11 ? "bg-sky-400" : h.score <= -45 ? "bg-purple-500" : h.score <= -11 ? "bg-indigo-400" : "bg-slate-500";
+
+  const socialText = h.social
+    ? `#${h.social.rank} (${h.social.mentions} mentions, ${h.social.mention_change_pct >= 0 ? "+" : ""}${h.social.mention_change_pct}% 24h)`
+    : "Not in Top 100 Retail";
+
+  const reasonsHtml = (h.reasons && h.reasons.length)
+    ? `<div class="pt-1.5 mt-1.5 border-t border-slate-800/80 flex flex-wrap gap-1">
+         ${h.reasons.map(r => `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-[10px] text-slate-300">${r}</span>`).join("")}
+       </div>`
+    : `<div class="text-[11px] text-slate-400 pt-1">No abnormal volume, price velocity, or retail spikes detected.</div>`;
+
+  return `
+    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2 text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <div class="uppercase tracking-wider text-slate-400 font-semibold">6. Crowd Sentiment & Hype Radar</div>
+        <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${badgeCls}">${h.level} (${scoreStr})</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-slate-900 border border-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 bottom-0 left-1/2 w-px bg-slate-600 z-10"></div>
+        <div class="absolute top-0 bottom-0 ${barColor}" style="left:${barLeft}; width:${barWidth};"></div>
+      </div>
+      <div class="flex justify-between text-[10px] text-slate-500">
+        <span>-100 DOOM</span>
+        <span>0 DEAD QUIET</span>
+        <span>+100 FRENZY</span>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px] text-slate-300">
+        <div>Volume vs 20d: <strong>${h.vol_ratio}x</strong></div>
+        <div>5-Day Move: <strong class="${h.ret_5d_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">${h.ret_5d_pct >= 0 ? "+" : ""}${h.ret_5d_pct}%</strong></div>
+        <div class="col-span-2">Retail Buzz: <strong>${socialText}</strong></div>
+      </div>
+      ${reasonsHtml}
+    </div>
+  `;
+}
+
    
 function renderUniversalRedFlags(u) {
   if (!u) return "";
@@ -1179,6 +1243,8 @@ function selectStock(s) {
     ${buildOptionsStrategyCard(s)}
     ${buildGovernanceCard(s)}
     ${buildWyckoff10Card(s)}
+    ${buildHypeCard(s)}
+
 
   `;
 
