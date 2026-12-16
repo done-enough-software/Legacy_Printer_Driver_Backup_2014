@@ -787,18 +787,19 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
 
     else:
         model_used = "Normalized FCF & Earnings Graham DCF"
-        eff_eps = max(ops_eps, fwd_eps * 0.9) if ops_eps > 0 else 0.0
-        g_rate = min(0.15, max(0.03, rev_growth))
-        mult = (8.5 + 2.0 * (g_rate * 100.0)) * (4.4 / 5.0)
+        eff_eps = ((ops_eps + fwd_eps * 0.9) / 2.0) if (ops_eps > 0 and fwd_eps > 0) else (ops_eps if ops_eps > 0 else 0.0)
+        g_rate = min(0.12, max(0.0, rev_growth))
+        mult = (8.5 + 1.5 * (g_rate * 100.0)) * (4.4 / 5.5)
 
-        iv_fcf = (fcf / sh) * mult if (fcf and sh and sh > 0 and fcf > 0) else None
+        net_debt_adj = min(0.0, net_cash_ps)
+        iv_fcf = max(0.0, (fcf / sh) * mult + net_debt_adj) if (fcf and sh and sh > 0 and fcf > 0) else None
         iv_eps = eff_eps * mult if eff_eps > 0 else None
 
-        if iv_fcf and iv_eps:
+        if iv_fcf is not None and iv_eps is not None:
             ops_iv = round((iv_fcf * 0.5) + (iv_eps * 0.5), 2)
-        elif iv_fcf:
+        elif iv_fcf is not None:
             ops_iv = round(iv_fcf, 2)
-        elif iv_eps:
+        elif iv_eps is not None:
             ops_iv = round(iv_eps, 2)
         else:
             ops_iv = 0.0
