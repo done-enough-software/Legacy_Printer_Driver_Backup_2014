@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 from universal_red_flags import run_universal_checks
+from hype_detector import check_hype_signals
 
 
 
@@ -1156,6 +1157,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         "ohlcv": ohlcv_90d,
         "governance": governance,
         "options_chain": fetch_option_chain(ticker, price),
+        "hype": check_hype_signals(ticker, hist, sec_audit.get("recent_filings")),
+
 
         "signals": compute_dual_signals(safety_passed, f_score, margin_of_safety, wyckoff_signal, price, round(sma50, 2), round(sma200, 2), track_a_signal, track_b_signal, regime),
 
