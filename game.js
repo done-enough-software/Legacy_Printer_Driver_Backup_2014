@@ -893,6 +893,9 @@ function buildHypeCard(s) {
   const socialText = h.social
     ? `#${h.social.rank} (${h.social.mentions} mentions, ${h.social.mention_change_pct >= 0 ? "+" : ""}${h.social.mention_change_pct}% 24h)`
     : "Not in Top 100 Retail";
+  const stText = h.stocktwits?.bull_pct != null ? `${h.stocktwits.bull_pct}% Bull (${h.stocktwits.msgs_24h}/24h)` : "N/A";
+  const newsText = h.news_sentiment ? `${h.news_sentiment.recent_48h}/48h (${h.news_sentiment.bull_hits}B/${h.news_sentiment.bear_hits}b)` : "N/A";
+
 
   const reasonsHtml = (h.reasons && h.reasons.length)
     ? `<div class="pt-2 mt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5">
@@ -929,6 +932,9 @@ function buildHypeCard(s) {
         <div>Volume vs 20d: <strong class="text-white">${h.vol_ratio}x</strong></div>
         <div>5-Day Move: <strong class="${h.ret_5d_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">${h.ret_5d_pct >= 0 ? "+" : ""}${h.ret_5d_pct}%</strong></div>
         <div>Retail Buzz: <strong class="text-white">${socialText}</strong></div>
+        <div>StockTwits: <strong class="text-white">${stText}</strong></div>
+        <div>News Flow: <strong class="text-white">${newsText}</strong></div>
+
       </div>
       ${reasonsHtml}
     </div>
