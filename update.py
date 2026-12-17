@@ -1132,6 +1132,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
         },
     ]
     would_chanos_short = (not is_fin_or_reit) and all(c["passed"] for c in chanos_checks)
+    opt_chain = fetch_option_chain(ticker, price)
+
 
 
     return {
@@ -1156,8 +1158,9 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                        "track_a": track_a_signal, "track_b": track_b_signal},
         "ohlcv": ohlcv_90d,
         "governance": governance,
-        "options_chain": fetch_option_chain(ticker, price),
-        "hype": check_hype_signals(ticker, hist, sec_audit.get("recent_filings")),
+        "options_chain": opt_chain,
+        "hype": check_hype_signals(ticker, hist, sec_audit.get("recent_filings"), company_name=name, options_chain=opt_chain, wyckoff_signal=wyckoff_signal, safety_passed=safety_passed),
+
 
 
         "signals": compute_dual_signals(safety_passed, f_score, margin_of_safety, wyckoff_signal, price, round(sma50, 2), round(sma200, 2), track_a_signal, track_b_signal, regime),
