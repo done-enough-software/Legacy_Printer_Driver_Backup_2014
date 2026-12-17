@@ -1,8 +1,16 @@
 from datetime import date, timedelta
+import re
 import requests
+import yfinance as yf
 
 APEWISDOM_URL = "https://" + "apewisdom.io/api/v1.0/filter/all-stocks/page/1"
 _SOCIAL_CACHE: dict[str, dict] | None = None
+
+PROMO_RE = re.compile(
+    r"\b(market awareness|investor relations (agreement|services|contract|retainer)|"
+    r"sponsored (content|article|profile)|paid promotion|compensated by|equity research coverage)\b",
+    re.I,
+)
 
 def _load_social_map() -> dict[str, dict]:
     global _SOCIAL_CACHE
@@ -30,9 +38,28 @@ def _load_social_map() -> dict[str, dict]:
     _SOCIAL_CACHE = out
     return out
 
+def _check_promo_headlines(ticker: str) -> list[str]:
+    hits = []
+    try:
+        news = yf.Ticker(ticker).news or []
+        for item in news[:12]:
+            content = item.get("content") if isinstance(item.get("content"), dict) else item
+            title = str(content.get("title") or "")
+            summary = str(content.get("summary") or "")
+            blob = f"{title} {summary}"
+            m = PROMO_RE.search(blob)
+            if m:
+                hits.append(f"Promo/IR keyword ({m.group(0)}): {title[:90]}")
+                if len(hits) >= 2:
+                    break
+    except Exception:
+        pass
+    return hits
+
 def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None = None) -> dict:
     clean_tk = ticker.upper().split(".")[0]
     social = _load_social_map().get(clean_tk)
+    promo_hits = _check_promo_headlines(ticker)
 
     vol_ratio = 1.0
     ret_5d = 0.0
@@ -47,14 +74,18 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     cutoff_5d = (date.today() - timedelta(days=5)).isoformat()
     recent_5d = [
         f for f in (recent_filings or [])
-        if isinstance(f, dict) and str(f.get("date") or f.get("filed") or "") >= cutoff_5d
+        if str(f.get("date") or f.get("filed") or "") >= cutoff_5d
     ]
     empty_catalyst = (vol_ratio >= 2.0 or abs(ret_5d) >= 12.0) and len(recent_5d) == 0
 
-    direction = -1 if ret_5d < 0 else 1
+    direction = -1 if (ret_5d < 0 and not promo_hits) else 1
     abs_ret = abs(ret_5d)
     magnitude = 0
     reasons = []
+
+    if promo_hits:
+        magnitude += 30
+        reasons.extend(promo_hits)
 
     if vol_ratio >= 3.0:
         magnitude += 35
@@ -124,5 +155,6 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
         "ret_5d_pct": ret_5d,
         "social": social,
         "empty_catalyst": empty_catalyst,
+        "promo_detected": bool(promo_hits),
         "reasons": reasons,
     }
