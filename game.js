@@ -876,9 +876,11 @@ function buildHypeCard(s) {
 
   const badgeCls = badgeMap[h.status] || badgeMap.slate;
   const scoreStr = h.score > 0 ? `+${h.score}` : `${h.score}`;
+  const thumbPct = Math.max(2, Math.min(98, 50 + h.score / 2));
   const barLeft = h.score < 0 ? `${50 + h.score / 2}%` : "50%";
   const barWidth = `${Math.abs(h.score) / 2}%`;
-  const barColor = h.score >= 45 ? "bg-rose-500" : h.score >= 11 ? "bg-sky-400" : h.score <= -45 ? "bg-purple-500" : h.score <= -11 ? "bg-indigo-400" : "bg-slate-500";
+  const barColor = h.score >= 45 ? "bg-rose-500" : h.score >= 11 ? "bg-sky-400" : h.score <= -45 ? "bg-purple-500" : h.score <= -11 ? "bg-indigo-400" : "bg-slate-400";
+  const thumbRing = h.score >= 45 ? "border-rose-300 bg-rose-500" : h.score >= 11 ? "border-sky-200 bg-sky-400" : h.score <= -45 ? "border-purple-300 bg-purple-500" : h.score <= -11 ? "border-indigo-200 bg-indigo-400" : "border-slate-300 bg-white";
 
   const socialText = h.social
     ? `#${h.social.rank} (${h.social.mentions} mentions, ${h.social.mention_change_pct >= 0 ? "+" : ""}${h.social.mention_change_pct}% 24h)`
@@ -896,9 +898,12 @@ function buildHypeCard(s) {
         <div class="uppercase tracking-wider text-slate-400 font-semibold">6. Crowd Sentiment & Hype Radar</div>
         <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${badgeCls}">${h.level} (${scoreStr})</span>
       </div>
-      <div class="w-full h-2 rounded-full bg-slate-900 border border-slate-800 relative overflow-hidden">
-        <div class="absolute top-0 bottom-0 left-1/2 w-px bg-slate-600 z-10"></div>
-        <div class="absolute top-0 bottom-0 ${barColor}" style="left:${barLeft}; width:${barWidth};"></div>
+      <div class="pt-1">
+        <div class="w-full h-2.5 rounded-full bg-gradient-to-r from-purple-950/80 via-slate-900 to-rose-950/80 border border-slate-700/80 relative">
+          <div class="absolute top-0 bottom-0 left-1/2 w-px bg-slate-500 z-10"></div>
+          <div class="absolute top-0 bottom-0 ${barColor} opacity-80" style="left:${barLeft}; width:${barWidth};"></div>
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 shadow ${thumbRing} z-20" style="left:${thumbPct}%;"></div>
+        </div>
       </div>
       <div class="flex justify-between text-[10px] text-slate-500">
         <span>-100 DOOM</span>
