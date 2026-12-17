@@ -74,7 +74,7 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     cutoff_5d = (date.today() - timedelta(days=5)).isoformat()
     recent_5d = [
         f for f in (recent_filings or [])
-        if str(f.get("date") or f.get("filed") or "") >= cutoff_5d
+        if str((f.get("date") or f.get("filed")) if isinstance(f, dict) else f)[:10] >= cutoff_5d
     ]
     empty_catalyst = (vol_ratio >= 2.0 or abs(ret_5d) >= 12.0) and len(recent_5d) == 0
 
