@@ -856,9 +856,9 @@ function buildHypeCard(s) {
   const h = s.hype;
   if (!h) {
     return `
-      <div class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4">
+      <div style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4">
         <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">7. Crowd Sentiment & Hype Radar</div>
-        <div class="text-xs text-slate-400 pt-2">Sync pending — run workflow to populate.</div>
+        <div class="text-xs text-slate-400 pt-2">Sync pending — run workflow or live lookup to populate.</div>
       </div>
     `;
   }
@@ -877,8 +877,6 @@ function buildHypeCard(s) {
   const badgeCls = badgeMap[h.status] || badgeMap.slate;
   const score = Number(h.score || 0);
   const scoreStr = score > 0 ? `+${score}` : `${score}`;
-
-  // Maps -100..+100 to 0%..100% along the track
   const thumbPct = Math.max(1, Math.min(99, 50 + score / 2));
   const fillLeft = score < 0 ? `${50 + score / 2}%` : "50%";
   const fillWidth = `${Math.abs(score) / 2}%`;
@@ -888,36 +886,41 @@ function buildHypeCard(s) {
     score >= 11 ? "#38bdf8" :
     score <= -45 ? "#a855f7" :
     score <= -11 ? "#818cf8" :
-    "#cbd5e1"; // Neutral slate/white at 0
+    "#cbd5e1";
+
+  const divBanner = h.divergence
+    ? `<div class="px-3 py-1.5 rounded-lg border text-[11px] font-bold tracking-wide ${
+        h.divergence.type === "trap"
+          ? "bg-rose-950/70 border-rose-600/70 text-rose-200"
+          : "bg-emerald-950/70 border-emerald-600/70 text-emerald-200"
+      }">${h.divergence.label}</div>`
+    : "";
 
   const socialText = h.social
-    ? `#${h.social.rank} (${h.social.mentions} mentions, ${h.social.mention_change_pct >= 0 ? "+" : ""}${h.social.mention_change_pct}% 24h)`
-    : "Not in Top 100 Retail";
+    ? `Top #${h.social.rank} (${h.social.mentions} mentions, ${h.social.mention_change_pct >= 0 ? "+" : ""}${h.social.mention_change_pct}% 24h)`
+    : (h.reddit_sub ? `${h.reddit_sub.posts_7d} sub posts (${h.reddit_sub.upvotes} upvotes)` : "Low / Quiet");
+
   const stText = h.stocktwits?.bull_pct != null ? `${h.stocktwits.bull_pct}% Bull (${h.stocktwits.msgs_24h}/24h)` : "N/A";
   const newsText = h.news_sentiment ? `${h.news_sentiment.recent_48h}/48h (${h.news_sentiment.bull_hits}B/${h.news_sentiment.bear_hits}b)` : "N/A";
-
+  const optText = h.options_skew || "N/A";
 
   const reasonsHtml = (h.reasons && h.reasons.length)
     ? `<div class="pt-2 mt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5">
          ${h.reasons.map(r => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300">${r}</span>`).join("")}
        </div>`
-    : `<div class="text-[11px] text-slate-400 pt-1">No abnormal volume, price velocity, or retail spikes detected.</div>`;
+    : `<div class="text-[11px] text-slate-400 pt-1">No abnormal volume, price velocity, options skew, news catalysts, or social spikes detected.</div>`;
 
   return `
-    <div class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs">
+    <div style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs">
       <div class="flex items-center justify-between gap-2">
         <div class="uppercase tracking-wider text-slate-300 font-bold">7. Crowd Sentiment & Hype Radar</div>
         <span class="px-2.5 py-0.5 rounded border text-[11px] font-bold ${badgeCls}">${h.level} (${scoreStr})</span>
       </div>
-
-      <!-- Slider Track + Sliding Indicator -->
+      ${divBanner}
       <div style="padding: 8px 0 2px 0;">
         <div style="position: relative; width: 100%; height: 8px; border-radius: 9999px; background: linear-gradient(90deg, #581c87 0%, #1e293b 50%, #881337 100%); border: 1px solid #334155;">
-          <!-- Center 0 Tick -->
           <div style="position: absolute; top: -2px; bottom: -2px; left: 50%; width: 1px; background: #64748b; z-index: 10;"></div>
-          <!-- Active Fill From 0 to Score -->
           <div style="position: absolute; top: 0; bottom: 0; left: ${fillLeft}; width: ${fillWidth}; background: ${accentColor}; opacity: 0.85; border-radius: 9999px;"></div>
-          <!-- Sliding Thumb -->
           <div title="Hype Score: ${scoreStr}" style="position: absolute; top: 50%; left: ${thumbPct}%; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 9999px; background: #ffffff; border: 3px solid ${accentColor}; box-shadow: 0 0 8px ${accentColor}; z-index: 20; transition: left 0.3s ease;"></div>
         </div>
       </div>
@@ -928,13 +931,13 @@ function buildHypeCard(s) {
         <span>+100 FRENZY</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-xs text-slate-300">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1 text-xs text-slate-300">
         <div>Volume vs 20d: <strong class="text-white">${h.vol_ratio}x</strong></div>
         <div>5-Day Move: <strong class="${h.ret_5d_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">${h.ret_5d_pct >= 0 ? "+" : ""}${h.ret_5d_pct}%</strong></div>
-        <div>Retail Buzz: <strong class="text-white">${socialText}</strong></div>
         <div>StockTwits: <strong class="text-white">${stText}</strong></div>
+        <div>Reddit Buzz: <strong class="text-white">${socialText}</strong></div>
         <div>News Flow: <strong class="text-white">${newsText}</strong></div>
-
+        <div>Options Skew: <strong class="text-white">${optText}</strong></div>
       </div>
       ${reasonsHtml}
     </div>
@@ -1715,6 +1718,35 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
           { step: `Free Cash Flow / Share: ${fcfPsLiveTop !== null ? "$" + Number(fcfPsLiveTop).toFixed(2) : "N/A (Finnhub Free Tier)"}`, passed: fcfPsLiveTop === null || Number(fcfPsLiveTop) >= 0, detail: "Cash generation backing reported earnings" }
         ];
 
+const hVolRatio = (bars.length >= 21 && avgVol20 > 0) ? Number((bars[bars.length - 1].v / avgVol20).toFixed(2)) : 1.0;
+const hRet5d = (closes.length >= 6 && closes[closes.length - 6] > 0)
+  ? Number((((closes[closes.length - 1] / closes[closes.length - 6]) - 1) * 100).toFixed(1))
+  : 0.0;
+const hDir = hRet5d < 0 ? -1 : 1;
+let hPts = 0;
+const hReasons = [];
+if (hVolRatio >= 3.0) { hPts += 26; hReasons.push(`Volume ${hVolRatio}x 20d avg`); }
+else if (hVolRatio >= 2.0) { hPts += 17; hReasons.push(`Volume ${hVolRatio}x 20d avg`); }
+else if (hVolRatio >= 1.4) { hPts += 9; hReasons.push(`Volume ${hVolRatio}x 20d avg`); }
+const hAbsRet = Math.abs(hRet5d);
+if (hAbsRet >= 18) { hPts += 24; hReasons.push(`${hRet5d >= 0 ? "+" : ""}${hRet5d}% in 5d`); }
+else if (hAbsRet >= 10) { hPts += 15; hReasons.push(`${hRet5d >= 0 ? "+" : ""}${hRet5d}% in 5d`); }
+else if (hAbsRet >= 5) { hPts += 8; hReasons.push(`${hRet5d >= 0 ? "+" : ""}${hRet5d}% in 5d`); }
+const hScore = Math.max(-100, Math.min(100, hDir * hPts));
+const [hLevel, hStatus] =
+  hScore >= 45 ? ["HEAVY BUZZ", "yellow"] :
+  hScore >= 20 ? ["MILD OPTIMISM", "blue"] :
+  hScore > 10 ? ["NORMAL (UP)", "green"] :
+  hScore >= -10 ? ["DEAD QUIET", "slate"] :
+  hScore > -20 ? ["NORMAL (DOWN)", "green"] :
+  hScore > -45 ? ["MILD GLOOM", "indigo"] : ["HEAVY FEAR", "orange"];
+const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
+  ? { type: "trap", label: "⚠️ RETAIL TRAP • SMART MONEY DISTRIBUTING" }
+  : (hScore <= -45 && wyckoffSignal.startsWith("ACCUMULATION"))
+    ? { type: "contrarian", label: "💎 CONTRARIAN BUY • SMART MONEY ACCUMULATING" }
+    : null;
+
+    
     const adhoc = {
       ticker: raw,
       name: (prof && prof.name) ? prof.name : raw,
@@ -1902,6 +1934,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
         track_b: trackB
       },
       ohlcv: bars.slice(-90),
+      hype: { score: hScore, level: hLevel, status: hStatus, vol_ratio: hVolRatio, ret_5d_pct: hRet5d, divergence: hDiv, reasons: hReasons },
       governance: (() => {
         const gFlags = [];
         let gPts = 0;
