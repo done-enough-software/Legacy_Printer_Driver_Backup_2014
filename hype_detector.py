@@ -98,11 +98,19 @@ def _score_headline(title: str) -> int:
 
 def _fetch_news_sentiment(ticker: str, company_name: str = "") -> dict:
     promo_hits, headlines = [], []
+    recent_48h = 0
     try:
         for item in (yf.Ticker(ticker).news or [])[:12]:
             c = item.get("content") if isinstance(item.get("content"), dict) else item
             title, summary = str(c.get("title") or ""), str(c.get("summary") or "")
             if title: headlines.append(title)
+            pub = str(c.get("pubDate") or "")
+            if pub:
+                try:
+                    if datetime.fromisoformat(pub.replace("Z", "+00:00")) >= datetime.now(timezone.utc) - timedelta(hours=48):
+                        recent_48h += 1
+            except Exception: pass
+
             m = PROMO_RE.search(f"{title} {summary}")
             if m and len(promo_hits) < 2:
                 promo_hits.append(f"Promo/IR ({m.group(0)}): {title[:70]}")
@@ -111,9 +119,7 @@ def _fetch_news_sentiment(ticker: str, company_name: str = "") -> dict:
 
     gl, ceid = ("CA", "CA:en") if ticker.upper().endswith((".TO", ".V")) else ("US", "US:en")
     term, is_ambig = _clean_search_term(ticker, company_name)
-    q = f'"{term}" stock' if is_ambig else f"{ticker} stock"
-    rss_url = "https://" + f"https://google.com{urllib.parse.quote(q)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
-    recent_48h = 0
+    rss_url = "https://" + "news." + "google." + f"com/rss/search?q={urllib.parse.quote(q)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
     cutoff_48h = datetime.now(timezone.utc) - timedelta(hours=48)
     try:
         resp = requests.get(rss_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=7)
@@ -197,9 +203,9 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     if options_chain and options_chain.get("call") and options_chain.get("put"):
         c_iv = float(options_chain["call"].get("iv_pct") or 0)
         c_oi, p_oi = int(options_chain["call"].get("oi") or 0), int(options_chain["put"].get("oi") or 0)
-        if hv20 and c_iv > 0:
-            iv_spread = round(c_iv - hv20, 1)
-            iv_skew_str = f"IV {c_iv:.0f}% vs HV {hv20:.0f}%"
+        if c_iv > 0:
+            iv_skew_str = f"IV {c_iv:.0f}% vs HV {hv20:.0f}%" if hv20 else f"Call IV {c_iv:.0f}%"
+            iv_spread = round(c_iv - hv20, 1) if hv20 else 0
             if iv_spread >= 15:
                 signed_score += price_dir * 10; reasons.append(f"Options IV Spike ({iv_skew_str})")
         if c_oi + p_oi >= 500:
