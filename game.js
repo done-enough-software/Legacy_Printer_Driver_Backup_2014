@@ -856,7 +856,7 @@ function buildHypeCard(s) {
   const h = s.hype;
   if (!h) {
     return `
-      <div style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4">
+      <div id="hypeCardWrap" style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4">
         <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">7. Crowd Sentiment & Hype Radar</div>
         <div class="text-xs text-slate-400 pt-2">Sync pending — run workflow or live lookup to populate.</div>
       </div>
@@ -1280,7 +1280,125 @@ function selectStock(s) {
 
   renderChart(s);
   renderMultiTimeframeMAChart(s);
+  enrichHypeLive(s);
+
 }
+
+const liveHypeCache = {};
+async function enrichHypeLive(s) {
+  if (!s || !s.ticker) return;
+  const tk = s.ticker.toUpperCase();
+  const now = Date.now();
+  if (liveHypeCache[tk] && now - liveHypeCache[tk].ts < 900000) {
+    s.hype = liveHypeCache[tk].hype;
+    const card = document.getElementById("hypeCardWrap");
+    if (card && selectedStock?.ticker === s.ticker) card.outerHTML = buildHypeCard(s);
+    return;
+  }
+
+  const isCa = /\.(TO|V)$/i.test(tk);
+  const stSym = isCa ? tk.replace(/\.(TO|V)$/i, "").replace(/-/g, ".") + ".CA" : tk;
+  const cleanCo = String(s.name || "").replace(/\b(Inc|Corp|Corporation|Ltd|Limited|Holdings|Group|Company|Co|PLC|LP|N\.V\.|S\.A\.)\b\.?/gi, "").trim();
+  const newsQuery = cleanCo.length >= 3 ? `"${cleanCo}" OR ${tk}` : `${tk} stock`;
+  const gl = isCa ? "CA" : "US";
+  const rssUrl = ["https:", "", "news." + "google.com", "rss", "search?q="].join("/") + `${encodeURIComponent(newsQuery)}&hl=en-${gl}&gl=${gl}&ceid=${gl}:en`;
+  const stUrl = ["https:", "", "api." + "stocktwits.com", "api", "2", "streams", "symbol", `${encodeURIComponent(stSym)}.json`].join("/");
+
+  const fetchProxied = async (target, asJson) => {
+    const proxies = [
+      ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(target),
+      ["https:", "", "api.allorigins.win", "raw?url="].join("/") + encodeURIComponent(target),
+      ["https:", "", "api." + "codetabs.com", "v1", "proxy?quest="].join("/") + encodeURIComponent(target)
+    ];
+    
+    for (const u of proxies) {
+      try {
+        const r = await fetch(u);
+        if (r.ok) return asJson ? await r.json() : await r.text();
+      } catch {}
+    }
+    return null;
+  };
+
+  const [stData, rssXml] = await Promise.all([
+    fetchProxied(stUrl, true),
+    fetchProxied(rssUrl, false)
+  ]);
+
+  const base = structuredClone(s.hype || { score: 0, level: "DEAD QUIET", status: "slate", vol_ratio: 1, ret_5d_pct: 0, reasons: [] });
+  const reasons = [...(base.reasons || [])];
+  let delta = 0;
+
+  if (stData?.messages?.length) {
+    let bull = 0, bear = 0, msgs24h = 0;
+    const cut24 = now - 86400000;
+    stData.messages.forEach(m => {
+      const sent = m?.entities?.sentiment?.basic;
+      if (sent === "Bullish") bull++;
+      else if (sent === "Bearish") bear++;
+      if (m.created_at && Date.parse(m.created_at) >= cut24) msgs24h++;
+    });
+    const tagged = bull + bear;
+    const bullPct = tagged > 0 ? Math.round((bull / tagged) * 100) : null;
+    base.stocktwits = { bull, bear, tagged, bull_pct: bullPct, msgs_24h: msgs24h };
+    if (tagged >= 3 && bullPct !== null) {
+      if (bullPct >= 75) { delta += 16; reasons.push(`StockTwits ${bullPct}% Bullish`); }
+      else if (bullPct >= 60) { delta += 8; reasons.push(`StockTwits ${bullPct}% Bullish`); }
+      else if (bullPct <= 25) { delta -= 16; reasons.push(`StockTwits ${100 - bullPct}% Bearish`); }
+      else if (bullPct <= 40) { delta -= 8; reasons.push(`StockTwits ${100 - bullPct}% Bearish`); }
+    }
+    if (msgs24h >= 12) {
+      delta += ((bullPct ?? 50) >= 50 ? 1 : -1) * 8;
+      reasons.push(`StockTwits Active (${msgs24h} msgs/24h)`);
+    }
+  }
+
+  if (rssXml) {
+    const doc = new DOMParser().parseFromString(rssXml, "text/xml");
+    const items = Array.from(doc.querySelectorAll("item")).slice(0, 15);
+    const bullRe = /\b(beats?|upgrades?|surges?|soars?|record high|raises guidance|outperform|buy rating|breakout|approval|positive|phase 3|contract win|dividend hike|buyback|bullish|rall(y|ies)|dismissed|cleared)\b/i;
+    const bearRe = /\b(miss(es|ed)?|downgrades?|plunges?|slumps?|cuts guidance|lowers guidance|underperform|sell rating|lawsuit|investigation|subpoena|recall|default|dilution|offering|bearish|crash|warning|fraud)\b/i;
+    let recent48h = 0, bullHits = 0, bearHits = 0;
+    const cut48 = now - 172800000;
+    items.forEach(it => {
+      const title = it.querySelector("title")?.textContent || "";
+      const pub = it.querySelector("pubDate")?.textContent || "";
+      if (pub && Date.parse(pub) >= cut48) recent48h++;
+      if (bullRe.test(title)) bullHits++;
+      if (bearRe.test(title)) bearHits++;
+    });
+    base.news_sentiment = { recent_48h: recent48h, bull_hits: bullHits, bear_hits: bearHits };
+    const netTone = bullHits - bearHits;
+    if (netTone >= 2) { delta += Math.min(16, netTone * 5); reasons.push(`Bullish News (+${bullHits} headlines)`); }
+    else if (netTone <= -2) { delta -= Math.min(16, Math.abs(netTone) * 5); reasons.push(`Bearish News (-${bearHits} headlines)`); }
+    if (recent48h >= 5) {
+      delta += (netTone >= 0 ? 1 : -1) * 6;
+      reasons.push(`Media Flow (${recent48h} articles/48h)`);
+    }
+  }
+
+  const newScore = Math.max(-100, Math.min(100, Math.round((base.score || 0) + delta)));
+  const [lvl, st] =
+    newScore >= 70 ? ["CROWD FRENZY", "red"] :
+    newScore >= 45 ? ["HEAVY BUZZ", "yellow"] :
+    newScore >= 20 ? ["MILD OPTIMISM", "blue"] :
+    newScore > 10 ? ["NORMAL (UP)", "green"] :
+    newScore >= -10 ? ["DEAD QUIET", "slate"] :
+    newScore > -20 ? ["NORMAL (DOWN)", "green"] :
+    newScore > -45 ? ["MILD GLOOM", "indigo"] :
+    newScore > -70 ? ["HEAVY FEAR", "orange"] : ["DOOM", "purple"];
+
+  base.score = newScore;
+  base.level = lvl;
+  base.status = st;
+  base.reasons = [...new Set(reasons)];
+  s.hype = base;
+  liveHypeCache[tk] = { ts: now, hype: base };
+
+  const card = document.getElementById("hypeCardWrap");
+  if (card && selectedStock?.ticker === s.ticker) card.outerHTML = buildHypeCard(s);
+}
+
 
 window.flipSec1Card = function(view) {
   const front = document.getElementById("sec1Front");
