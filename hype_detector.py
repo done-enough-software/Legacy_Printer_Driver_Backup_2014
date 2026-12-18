@@ -71,7 +71,7 @@ def _fetch_reddit_sub_buzz(ticker: str, company_name: str = "") -> dict | None:
     term, is_ambig = _clean_search_term(ticker, company_name)
     subs = "CanadianInvestor+BayStreetBets+stocks" if is_ca else "stocks+wallstreetbets+investing"
     q = f'"${base}" OR "{term}"' if is_ambig else base
-    url = "https://" + f"https://reddit.com{subs}/search.json?q={urllib.parse.quote(q)}&restrict_sr=1&t=week&sort=new&limit=25"
+    url = "https://" + "www." + "reddit." + f"com/r/{subs}/search.json?q={urllib.parse.quote(q)}&restrict_sr=1&t=week&sort=new&limit=25"
     try:
         time.sleep(0.2)
         resp = requests.get(url, headers=_HEADERS, timeout=7)
@@ -109,7 +109,7 @@ def _fetch_news_sentiment(ticker: str, company_name: str = "") -> dict:
                 try:
                     if datetime.fromisoformat(pub.replace("Z", "+00:00")) >= datetime.now(timezone.utc) - timedelta(hours=48):
                         recent_48h += 1
-            except Exception: pass
+                except Exception: pass
 
             m = PROMO_RE.search(f"{title} {summary}")
             if m and len(promo_hits) < 2:
