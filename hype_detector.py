@@ -119,6 +119,7 @@ def _fetch_news_sentiment(ticker: str, company_name: str = "") -> dict:
 
     gl, ceid = ("CA", "CA:en") if ticker.upper().endswith((".TO", ".V")) else ("US", "US:en")
     term, is_ambig = _clean_search_term(ticker, company_name)
+    q = f'"{term}" stock' if is_ambig else f"{ticker} stock"
     rss_url = "https://" + "news." + "google." + f"com/rss/search?q={urllib.parse.quote(q)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
     cutoff_48h = datetime.now(timezone.utc) - timedelta(hours=48)
     try:
