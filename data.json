@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19 14:10 UTC",
+  "updated_utc": "2026-12-19 20:51 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -4401,17 +4401,24 @@
           "Volume 1.91x 20d avg",
           "-5.4% in 5d",
           "Bullish Headlines (+4)",
-          "Media Spike (21 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 1.91,
         "ret_5d": -5.4,
         "iv_skew": "IV 32% vs HV 32%",
-        "news_48h": 21,
+        "news_48h": 20,
         "bull_hits": 4,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 86,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -8812,7 +8819,7 @@
         "status": "blue",
         "reasons": [
           "Volume 2.33x 20d avg",
-          "Reddit Top #44 (8 mentions)"
+          "Reddit Top #66 (3 mentions)"
         ],
         "vol_ratio": 2.33,
         "ret_5d": 3.0,
@@ -8820,9 +8827,16 @@
         "news_48h": 3,
         "bull_hits": 1,
         "bear_hits": 2,
-        "reddit_rank": 44,
-        "reddit_mentions": 8,
-        "divergence": null
+        "reddit_rank": 66,
+        "reddit_mentions": 3,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": 29
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -10270,28 +10284,35 @@
         }
       },
       "hype": {
-        "score": 44,
-        "media_score": -44,
+        "score": 60,
+        "media_score": 30,
         "crowd_score": 52,
-        "media_level": "HEAVY FEAR",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "Volume 3.7x 20d avg",
           "+6.4% in 5d",
-          "Reddit Top #8 (49 mentions)",
-          "Media Spike (22 articles/48h)"
+          "Reddit Top #6 (29 mentions)",
+          "Media Spike (21 articles/48h)"
         ],
         "vol_ratio": 3.7,
         "ret_5d": 6.4,
         "iv_skew": "IV 47% vs HV 58%",
-        "news_48h": 22,
-        "bull_hits": 0,
+        "news_48h": 21,
+        "bull_hits": 1,
         "bear_hits": 1,
-        "reddit_rank": 8,
-        "reddit_mentions": 49,
-        "divergence": null
+        "reddit_rank": 6,
+        "reddit_mentions": 29,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 52
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -14756,25 +14777,32 @@
       },
       "hype": {
         "score": -17,
-        "media_score": 30,
+        "media_score": 20,
         "crowd_score": -9,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "NORMAL (DOWN)",
         "status": "green",
         "reasons": [
           "Volume 1.82x 20d avg",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 1.82,
         "ret_5d": -2.0,
         "iv_skew": "IV 27% vs HV 24%",
-        "news_48h": 18,
-        "bull_hits": 1,
-        "bear_hits": 1,
+        "news_48h": 10,
+        "bull_hits": 0,
+        "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 20,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -19183,9 +19211,9 @@
       },
       "hype": {
         "score": -35,
-        "media_score": -42,
+        "media_score": 28,
         "crowd_score": -27,
-        "media_level": "HEAVY FEAR",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
         "level": "MILD GLOOM",
         "status": "indigo",
@@ -19198,11 +19226,18 @@
         "ret_5d": -0.6,
         "iv_skew": "IV 52% vs HV 32%",
         "news_48h": 14,
-        "bull_hits": 0,
+        "bull_hits": 1,
         "bear_hits": 1,
-        "reddit_rank": 98,
-        "reddit_mentions": 2,
-        "divergence": null
+        "reddit_rank": null,
+        "reddit_mentions": 0,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -27
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -23655,23 +23690,30 @@
         "status": "yellow",
         "reasons": [
           "+10.7% in 5d",
-          "Reddit Top #3 (310 mentions)",
+          "Reddit Top #1 (126 mentions)",
           "Call Gamma Skew (2,263C vs 518P)",
-          "Bullish Headlines (+2)",
-          "Media Spike (24 articles/48h)"
+          "Bullish Headlines (+3)",
+          "Media Spike (23 articles/48h)"
         ],
         "vol_ratio": 1.14,
         "ret_5d": 10.7,
         "iv_skew": "IV 52% vs HV 134%",
-        "news_48h": 24,
-        "bull_hits": 2,
-        "bear_hits": 0,
-        "reddit_rank": 3,
-        "reddit_mentions": 310,
+        "news_48h": 23,
+        "bull_hits": 3,
+        "bear_hits": 1,
+        "reddit_rank": 1,
+        "reddit_mentions": 126,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 58,
+            "crowd": 41
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -28088,26 +28130,34 @@
         }
       },
       "hype": {
-        "score": -25,
-        "media_score": -34,
-        "crowd_score": -17,
-        "media_level": "HEAVY FEAR",
+        "score": -37,
+        "media_score": -28,
+        "crowd_score": -29,
+        "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (DOWN)",
         "level": "MILD GLOOM",
         "status": "indigo",
         "reasons": [
           "Volume 2.2x 20d avg",
-          "Media Spike (10 articles/48h)"
+          "Reddit Top #73 (2 mentions)",
+          "Media Spike (7 articles/48h)"
         ],
         "vol_ratio": 2.2,
         "ret_5d": -0.2,
         "iv_skew": "IV 33% vs HV 37%",
-        "news_48h": 10,
+        "news_48h": 7,
         "bull_hits": 0,
         "bear_hits": 1,
-        "reddit_rank": 99,
+        "reddit_rank": 73,
         "reddit_mentions": 2,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -28,
+            "crowd": -29
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -32516,17 +32566,24 @@
         "status": "green",
         "reasons": [
           "Volume 3.13x 20d avg",
-          "Media Spike (19 articles/48h)"
+          "Media Spike (17 articles/48h)"
         ],
         "vol_ratio": 3.13,
         "ret_5d": 4.0,
         "iv_skew": "IV 31% vs HV 21%",
-        "news_48h": 19,
+        "news_48h": 17,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -44,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -36941,7 +36998,7 @@
       },
       "hype": {
         "score": 25,
-        "media_score": 30,
+        "media_score": 40,
         "crowd_score": 17,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
@@ -36949,17 +37006,24 @@
         "status": "blue",
         "reasons": [
           "Volume 2.51x 20d avg",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (13 articles/48h)"
         ],
         "vol_ratio": 2.51,
         "ret_5d": 0.9,
         "iv_skew": "IV 45% vs HV 41%",
-        "news_48h": 17,
-        "bull_hits": 1,
+        "news_48h": 13,
+        "bull_hits": 2,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 40,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -41282,7 +41346,7 @@
         "share_chg_pct": -3.14,
         "sbc_fcf_pct": null,
         "insider_own_pct": 19.17,
-        "net_insider_buys": 3,
+        "net_insider_buys": 0,
         "overall_risk": 8,
         "board_risk": 9,
         "audit_risk": 3,
@@ -41311,7 +41375,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -45645,25 +45716,33 @@
       },
       "options_chain": null,
       "hype": {
-        "score": -17,
-        "media_score": 14,
+        "score": -7,
+        "media_score": 28,
         "crowd_score": -17,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
-          "Volume 2.96x 20d avg"
+          "Volume 2.96x 20d avg",
+          "Bullish Headlines (+3)"
         ],
         "vol_ratio": 2.96,
         "ret_5d": -1.1,
         "iv_skew": null,
         "news_48h": 1,
-        "bull_hits": 2,
+        "bull_hits": 3,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -50013,7 +50092,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -50597,7 +50683,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 09:10 ET)",
+    "market_status": "Closed \u2022 Weekend (Sat 15:51 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -50614,7 +50700,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 09:10 ET)",
+    "market_status": "Closed \u2022 Weekend (Sat 15:51 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -50631,7 +50717,7 @@
   "livermore_short_sim": {
     "mecha_livermore_short_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 09:10 ET)",
+    "market_status": "Closed \u2022 Weekend (Sat 15:51 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "total_equity_cad": 40000.0,
@@ -50647,7 +50733,7 @@
   "chanos_sim": {
     "chanos_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 09:10 ET)",
+    "market_status": "Closed \u2022 Weekend (Sat 15:51 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 31162.37,
     "total_equity_cad": 38886.27,
@@ -50777,7 +50863,7 @@
   "connors_sim": {
     "connors_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 Weekend (Sat 09:10 ET)",
+    "market_status": "Closed \u2022 Weekend (Sat 15:51 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 24749.62,
     "open_value_cad": 15617.6,
@@ -55270,17 +55356,24 @@
           "Volume 1.91x 20d avg",
           "-5.4% in 5d",
           "Bullish Headlines (+4)",
-          "Media Spike (21 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 1.91,
         "ret_5d": -5.4,
         "iv_skew": "IV 32% vs HV 32%",
-        "news_48h": 21,
+        "news_48h": 20,
         "bull_hits": 4,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 86,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -59681,7 +59774,7 @@
         "status": "blue",
         "reasons": [
           "Volume 2.33x 20d avg",
-          "Reddit Top #44 (8 mentions)"
+          "Reddit Top #66 (3 mentions)"
         ],
         "vol_ratio": 2.33,
         "ret_5d": 3.0,
@@ -59689,9 +59782,16 @@
         "news_48h": 3,
         "bull_hits": 1,
         "bear_hits": 2,
-        "reddit_rank": 44,
-        "reddit_mentions": 8,
-        "divergence": null
+        "reddit_rank": 66,
+        "reddit_mentions": 3,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": 29
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -61139,28 +61239,35 @@
         }
       },
       "hype": {
-        "score": 44,
-        "media_score": -44,
+        "score": 60,
+        "media_score": 30,
         "crowd_score": 52,
-        "media_level": "HEAVY FEAR",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "Volume 3.7x 20d avg",
           "+6.4% in 5d",
-          "Reddit Top #8 (49 mentions)",
-          "Media Spike (22 articles/48h)"
+          "Reddit Top #6 (29 mentions)",
+          "Media Spike (21 articles/48h)"
         ],
         "vol_ratio": 3.7,
         "ret_5d": 6.4,
         "iv_skew": "IV 47% vs HV 58%",
-        "news_48h": 22,
-        "bull_hits": 0,
+        "news_48h": 21,
+        "bull_hits": 1,
         "bear_hits": 1,
-        "reddit_rank": 8,
-        "reddit_mentions": 49,
-        "divergence": null
+        "reddit_rank": 6,
+        "reddit_mentions": 29,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 52
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -65625,25 +65732,32 @@
       },
       "hype": {
         "score": -17,
-        "media_score": 30,
+        "media_score": 20,
         "crowd_score": -9,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "NORMAL (DOWN)",
         "status": "green",
         "reasons": [
           "Volume 1.82x 20d avg",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 1.82,
         "ret_5d": -2.0,
         "iv_skew": "IV 27% vs HV 24%",
-        "news_48h": 18,
-        "bull_hits": 1,
-        "bear_hits": 1,
+        "news_48h": 10,
+        "bull_hits": 0,
+        "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 20,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -70052,9 +70166,9 @@
       },
       "hype": {
         "score": -35,
-        "media_score": -42,
+        "media_score": 28,
         "crowd_score": -27,
-        "media_level": "HEAVY FEAR",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
         "level": "MILD GLOOM",
         "status": "indigo",
@@ -70067,11 +70181,18 @@
         "ret_5d": -0.6,
         "iv_skew": "IV 52% vs HV 32%",
         "news_48h": 14,
-        "bull_hits": 0,
+        "bull_hits": 1,
         "bear_hits": 1,
-        "reddit_rank": 98,
-        "reddit_mentions": 2,
-        "divergence": null
+        "reddit_rank": null,
+        "reddit_mentions": 0,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -27
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -74524,23 +74645,30 @@
         "status": "yellow",
         "reasons": [
           "+10.7% in 5d",
-          "Reddit Top #3 (310 mentions)",
+          "Reddit Top #1 (126 mentions)",
           "Call Gamma Skew (2,263C vs 518P)",
-          "Bullish Headlines (+2)",
-          "Media Spike (24 articles/48h)"
+          "Bullish Headlines (+3)",
+          "Media Spike (23 articles/48h)"
         ],
         "vol_ratio": 1.14,
         "ret_5d": 10.7,
         "iv_skew": "IV 52% vs HV 134%",
-        "news_48h": 24,
-        "bull_hits": 2,
-        "bear_hits": 0,
-        "reddit_rank": 3,
-        "reddit_mentions": 310,
+        "news_48h": 23,
+        "bull_hits": 3,
+        "bear_hits": 1,
+        "reddit_rank": 1,
+        "reddit_mentions": 126,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 58,
+            "crowd": 41
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -78936,30 +79064,35 @@
         }
       },
       "hype": {
-        "score": 34,
-        "media_score": -58,
-        "crowd_score": 52,
-        "media_level": "HEAVY FEAR",
+        "score": 50,
+        "media_score": 30,
+        "crowd_score": 42,
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "Volume 1.59x 20d avg",
           "+12.6% in 5d",
-          "Reddit Top #5 (80 mentions)",
-          "Mentions +370.6% in 24h",
-          "Bearish Headlines (-3)",
-          "Media Spike (21 articles/48h)"
+          "Reddit Top #5 (37 mentions)",
+          "Media Spike (17 articles/48h)"
         ],
         "vol_ratio": 1.59,
         "ret_5d": 12.6,
         "iv_skew": "IV 46% vs HV 75%",
-        "news_48h": 21,
+        "news_48h": 17,
         "bull_hits": 1,
-        "bear_hits": 3,
+        "bear_hits": 1,
         "reddit_rank": 5,
-        "reddit_mentions": 80,
-        "divergence": null
+        "reddit_mentions": 37,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 42
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -83368,24 +83501,31 @@
       },
       "hype": {
         "score": -8,
-        "media_score": -44,
+        "media_score": -40,
         "crowd_score": 0,
         "media_level": "HEAVY FEAR",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
         "reasons": [
-          "Media Spike (15 articles/48h)"
+          "Media Spike (13 articles/48h)"
         ],
         "vol_ratio": 1.27,
         "ret_5d": 1.6,
         "iv_skew": "IV 34% vs HV 44%",
-        "news_48h": 15,
+        "news_48h": 13,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -40,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -87820,17 +87960,24 @@
         "status": "blue",
         "reasons": [
           "Volume 2.0x 20d avg",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (16 articles/48h)"
         ],
         "vol_ratio": 2.0,
         "ret_5d": 4.8,
         "iv_skew": "IV 27% vs HV 22%",
-        "news_48h": 17,
+        "news_48h": 16,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -92223,7 +92370,7 @@
       },
       "hype": {
         "score": -9,
-        "media_score": -34,
+        "media_score": -32,
         "crowd_score": -1,
         "media_level": "HEAVY FEAR",
         "crowd_level": "DEAD QUIET",
@@ -92232,17 +92379,24 @@
         "reasons": [
           "Volume 1.58x 20d avg",
           "Call Gamma Skew (2,831C vs 54P)",
-          "Media Spike (10 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
         "vol_ratio": 1.58,
         "ret_5d": -0.3,
         "iv_skew": "IV 85% vs HV 85%",
-        "news_48h": 10,
+        "news_48h": 9,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -32,
+            "crowd": -1
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -96651,8 +96805,8 @@
         }
       },
       "hype": {
-        "score": 1,
-        "media_score": 58,
+        "score": -9,
+        "media_score": 42,
         "crowd_score": -17,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (DOWN)",
@@ -96660,18 +96814,24 @@
         "status": "slate",
         "reasons": [
           "Volume 2.12x 20d avg",
-          "Bullish Headlines (+4)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 2.12,
         "ret_5d": -0.7,
         "iv_skew": "IV 23% vs HV 18%",
-        "news_48h": 17,
-        "bull_hits": 4,
-        "bear_hits": 2,
+        "news_48h": 14,
+        "bull_hits": 2,
+        "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 42,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -101085,25 +101245,32 @@
       },
       "hype": {
         "score": 20,
-        "media_score": 44,
+        "media_score": 30,
         "crowd_score": 12,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
-          "Reddit Top #28 (14 mentions)",
+          "Reddit Top #39 (5 mentions)",
           "Media Spike (16 articles/48h)"
         ],
         "vol_ratio": 1.25,
         "ret_5d": 3.7,
         "iv_skew": "IV 44% vs HV 51%",
         "news_48h": 16,
-        "bull_hits": 1,
+        "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 28,
-        "reddit_mentions": 14,
-        "divergence": null
+        "reddit_rank": 39,
+        "reddit_mentions": 5,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 12
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -105543,28 +105710,36 @@
         }
       },
       "hype": {
-        "score": -22,
-        "media_score": 44,
-        "crowd_score": -30,
+        "score": -18,
+        "media_score": 58,
+        "crowd_score": -36,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "HEAVY FEAR",
-        "level": "MILD GLOOM",
-        "status": "indigo",
+        "level": "NORMAL (DOWN)",
+        "status": "green",
         "reasons": [
           "Volume 3.31x 20d avg",
-          "Reddit Top #29 (12 mentions)",
+          "Reddit Top #20 (10 mentions)",
           "Call Gamma Skew (2,685C vs 497P)",
-          "Media Spike (21 articles/48h)"
+          "Bullish Headlines (+3)",
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 3.31,
         "ret_5d": -0.3,
         "iv_skew": "IV 25% vs HV 23%",
-        "news_48h": 21,
-        "bull_hits": 2,
+        "news_48h": 19,
+        "bull_hits": 3,
         "bear_hits": 1,
-        "reddit_rank": 29,
-        "reddit_mentions": 12,
-        "divergence": null
+        "reddit_rank": 20,
+        "reddit_mentions": 10,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 58,
+            "crowd": -36
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -109990,27 +110165,38 @@
         }
       },
       "hype": {
-        "score": 43,
-        "media_score": 44,
-        "crowd_score": 35,
+        "score": 47,
+        "media_score": 58,
+        "crowd_score": 29,
         "media_level": "ELEVATED HYPE",
-        "crowd_level": "ELEVATED HYPE",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "crowd_level": "NORMAL (UP)",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "Volume 2.2x 20d avg",
-          "Reddit Top #21 (16 mentions)",
-          "Media Spike (18 articles/48h)"
+          "Reddit Top #41 (4 mentions)",
+          "Bullish Headlines (+2)",
+          "Media Spike (17 articles/48h)"
         ],
         "vol_ratio": 2.2,
         "ret_5d": 2.8,
         "iv_skew": "IV 41% vs HV 39%",
-        "news_48h": 18,
-        "bull_hits": 1,
+        "news_48h": 17,
+        "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 21,
-        "reddit_mentions": 16,
-        "divergence": null
+        "reddit_rank": 41,
+        "reddit_mentions": 4,
+        "divergence": {
+          "type": "trap",
+          "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 58,
+            "crowd": 29
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -114392,29 +114578,36 @@
         }
       },
       "hype": {
-        "score": 67,
-        "media_score": 72,
+        "score": 62,
+        "media_score": 58,
         "crowd_score": 44,
-        "media_level": "EXTREME FRENZY",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
           "Volume 2.93x 20d avg",
           "+11.5% in 5d",
-          "Reddit Top #47 (7 mentions)",
-          "Bullish Headlines (+3)",
-          "Media Spike (18 articles/48h)"
+          "Reddit Top #74 (2 mentions)",
+          "Bullish Headlines (+2)",
+          "Media Spike (17 articles/48h)"
         ],
         "vol_ratio": 2.93,
         "ret_5d": 11.5,
         "iv_skew": "IV 43% vs HV 78%",
-        "news_48h": 18,
-        "bull_hits": 3,
+        "news_48h": 17,
+        "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 47,
-        "reddit_mentions": 7,
-        "divergence": null
+        "reddit_rank": 74,
+        "reddit_mentions": 2,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 58,
+            "crowd": 44
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -118845,31 +119038,38 @@
         }
       },
       "hype": {
-        "score": 60,
-        "media_score": 90,
-        "crowd_score": 36,
+        "score": 65,
+        "media_score": 72,
+        "crowd_score": 42,
         "media_level": "EXTREME FRENZY",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
           "+24.0% in 5d",
-          "Reddit Top #27 (14 mentions)",
-          "Bullish Headlines (+5)",
-          "Media Spike (17 articles/48h)"
+          "Reddit Top #23 (9 mentions)",
+          "Bullish Headlines (+3)",
+          "Media Spike (18 articles/48h)"
         ],
         "vol_ratio": 1.12,
         "ret_5d": 24.0,
         "iv_skew": "IV 52% vs HV 85%",
-        "news_48h": 17,
-        "bull_hits": 5,
+        "news_48h": 18,
+        "bull_hits": 3,
         "bear_hits": 0,
-        "reddit_rank": 27,
-        "reddit_mentions": 14,
+        "reddit_rank": 23,
+        "reddit_mentions": 9,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 72,
+            "crowd": 42
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -123260,27 +123460,34 @@
       },
       "hype": {
         "score": 37,
-        "media_score": 30,
+        "media_score": 28,
         "crowd_score": 29,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "Volume 1.71x 20d avg",
-          "Reddit Top #57 (6 mentions)",
+          "Reddit Top #37 (5 mentions)",
           "Call Gamma Skew (473C vs 41P)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 1.71,
         "ret_5d": 0.4,
         "iv_skew": "IV 27% vs HV 26%",
-        "news_48h": 17,
+        "news_48h": 14,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 57,
-        "reddit_mentions": 6,
-        "divergence": null
+        "reddit_rank": 37,
+        "reddit_mentions": 5,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 29
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -127648,17 +127855,24 @@
         "status": "green",
         "reasons": [
           "Volume 1.9x 20d avg",
-          "Media Spike (22 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 1.9,
         "ret_5d": 2.7,
         "iv_skew": "IV 30% vs HV 25%",
-        "news_48h": 22,
+        "news_48h": 20,
         "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
-        "divergence": null
+        "reddit_rank": 100,
+        "reddit_mentions": 1,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 44,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -132031,26 +132245,34 @@
         }
       },
       "hype": {
-        "score": 17,
-        "media_score": 40,
+        "score": 27,
+        "media_score": 54,
         "crowd_score": 9,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
           "Volume 1.57x 20d avg",
+          "Bullish Headlines (+3)",
           "Media Spike (13 articles/48h)"
         ],
         "vol_ratio": 1.57,
         "ret_5d": 3.8,
         "iv_skew": "IV 36% vs HV 40%",
         "news_48h": 13,
-        "bull_hits": 2,
+        "bull_hits": 3,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 54,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -136403,27 +136625,35 @@
         }
       },
       "hype": {
-        "score": -9,
-        "media_score": -58,
-        "crowd_score": 9,
-        "media_level": "HEAVY FEAR",
-        "crowd_level": "DEAD QUIET",
+        "score": -2,
+        "media_score": -72,
+        "crowd_score": 21,
+        "media_level": "EXTREME DOOM",
+        "crowd_level": "NORMAL (UP)",
         "level": "DEAD QUIET",
         "status": "slate",
         "reasons": [
           "Volume 1.84x 20d avg",
-          "Bearish Headlines (-2)",
-          "Media Spike (21 articles/48h)"
+          "Reddit Top #59 (3 mentions)",
+          "Bearish Headlines (-3)",
+          "Media Spike (18 articles/48h)"
         ],
         "vol_ratio": 1.84,
         "ret_5d": 3.7,
         "iv_skew": "IV 34% vs HV 37%",
-        "news_48h": 21,
+        "news_48h": 18,
         "bull_hits": 0,
-        "bear_hits": 2,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
-        "divergence": null
+        "bear_hits": 3,
+        "reddit_rank": 59,
+        "reddit_mentions": 3,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -72,
+            "crowd": 21
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -140788,31 +141018,34 @@
         }
       },
       "hype": {
-        "score": 48,
-        "media_score": 72,
+        "score": 33,
+        "media_score": 28,
         "crowd_score": 25,
-        "media_level": "EXTREME FRENZY",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
-        "level": "HEAVY BUZZ",
-        "status": "yellow",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
           "Volume 2.12x 20d avg",
           "Call Gamma Skew (948C vs 376P)",
-          "Bullish Headlines (+3)",
-          "Media Spike (19 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 2.12,
         "ret_5d": 3.7,
         "iv_skew": "IV 32% vs HV 27%",
-        "news_48h": 19,
-        "bull_hits": 3,
+        "news_48h": 14,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": {
-          "type": "trap",
-          "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 25
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -145170,8 +145403,8 @@
         }
       },
       "hype": {
-        "score": 35,
-        "media_score": 56,
+        "score": 25,
+        "media_score": 36,
         "crowd_score": 17,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
@@ -145179,18 +145412,24 @@
         "status": "blue",
         "reasons": [
           "Volume 2.61x 20d avg",
-          "Bullish Headlines (+2)",
-          "Media Spike (14 articles/48h)"
+          "Media Spike (11 articles/48h)"
         ],
         "vol_ratio": 2.61,
         "ret_5d": 1.2,
         "iv_skew": "IV 28% vs HV 29%",
-        "news_48h": 14,
-        "bull_hits": 2,
+        "news_48h": 11,
+        "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 36,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -149606,8 +149845,8 @@
         }
       },
       "hype": {
-        "score": 41,
-        "media_score": 84,
+        "score": 40,
+        "media_score": 70,
         "crowd_score": 17,
         "media_level": "EXTREME FRENZY",
         "crowd_level": "NORMAL (UP)",
@@ -149615,18 +149854,25 @@
         "status": "blue",
         "reasons": [
           "Volume 2.57x 20d avg",
-          "Bullish Headlines (+4)",
+          "Bullish Headlines (+3)",
           "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 2.57,
         "ret_5d": 1.1,
         "iv_skew": "IV 29% vs HV 28%",
         "news_48h": 14,
-        "bull_hits": 4,
+        "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 70,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -154008,26 +154254,32 @@
         }
       },
       "hype": {
-        "score": 25,
-        "media_score": 12,
+        "score": 17,
+        "media_score": 10,
         "crowd_score": 17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
-          "Volume 2.66x 20d avg",
-          "Media Spike (6 articles/48h)"
+          "Volume 2.66x 20d avg"
         ],
         "vol_ratio": 2.66,
         "ret_5d": 1.1,
         "iv_skew": "IV 29% vs HV 31%",
-        "news_48h": 6,
+        "news_48h": 5,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 10,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -158416,26 +158668,32 @@
         }
       },
       "hype": {
-        "score": 25,
-        "media_score": 16,
+        "score": 17,
+        "media_score": 0,
         "crowd_score": 17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
-          "Volume 2.1x 20d avg",
-          "Media Spike (8 articles/48h)"
+          "Volume 2.1x 20d avg"
         ],
         "vol_ratio": 2.1,
         "ret_5d": 1.6,
         "iv_skew": "IV 44% vs HV 42%",
-        "news_48h": 8,
+        "news_48h": 4,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -162814,7 +163072,7 @@
       },
       "hype": {
         "score": 25,
-        "media_score": 28,
+        "media_score": 14,
         "crowd_score": 17,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
@@ -162828,11 +163086,18 @@
         "ret_5d": 1.0,
         "iv_skew": "IV 29% vs HV 30%",
         "news_48h": 7,
-        "bull_hits": 1,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -167227,25 +167492,33 @@
         }
       },
       "hype": {
-        "score": -17,
-        "media_score": 24,
+        "score": -7,
+        "media_score": 28,
         "crowd_score": -17,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
-          "Volume 2.68x 20d avg"
+          "Volume 2.68x 20d avg",
+          "Bullish Headlines (+2)"
         ],
         "vol_ratio": 2.68,
         "ret_5d": -2.1,
         "iv_skew": "IV 25% vs HV 21%",
-        "news_48h": 5,
-        "bull_hits": 1,
+        "news_48h": 3,
+        "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -171690,7 +171963,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -176100,7 +176380,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -180537,7 +180824,14 @@
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -40,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -184983,26 +185277,33 @@
       },
       "hype": {
         "score": 33,
-        "media_score": 30,
+        "media_score": 28,
         "crowd_score": 25,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "Volume 2.42x 20d avg",
           "+6.1% in 5d",
-          "Media Spike (8 articles/48h)"
+          "Media Spike (7 articles/48h)"
         ],
         "vol_ratio": 2.42,
         "ret_5d": 6.1,
         "iv_skew": "IV 42% vs HV 47%",
-        "news_48h": 8,
+        "news_48h": 7,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 25
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -189421,26 +189722,33 @@
       },
       "hype": {
         "score": 25,
-        "media_score": 32,
+        "media_score": 20,
         "crowd_score": 17,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "Volume 1.75x 20d avg",
           "+7.8% in 5d",
-          "Media Spike (9 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 1.75,
         "ret_5d": 7.8,
         "iv_skew": "IV 48% vs HV 54%",
-        "news_48h": 9,
-        "bull_hits": 3,
+        "news_48h": 10,
+        "bull_hits": 2,
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 20,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -193865,26 +194173,33 @@
         }
       },
       "hype": {
-        "score": -17,
-        "media_score": 28,
+        "score": -1,
+        "media_score": 38,
         "crowd_score": -9,
-        "media_level": "NORMAL (UP)",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
           "Volume 1.84x 20d avg",
-          "Media Spike (14 articles/48h)"
+          "Media Spike (12 articles/48h)"
         ],
         "vol_ratio": 1.84,
         "ret_5d": -1.9,
         "iv_skew": "IV 35% vs HV 38%",
-        "news_48h": 14,
-        "bull_hits": 0,
+        "news_48h": 12,
+        "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 38,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -198279,13 +198594,13 @@
         }
       },
       "hype": {
-        "score": -1,
-        "media_score": 30,
+        "score": -17,
+        "media_score": 16,
         "crowd_score": -9,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
-        "level": "DEAD QUIET",
-        "status": "slate",
+        "level": "NORMAL (DOWN)",
+        "status": "green",
         "reasons": [
           "Volume 1.77x 20d avg",
           "Media Spike (8 articles/48h)"
@@ -198294,11 +198609,18 @@
         "ret_5d": -1.6,
         "iv_skew": "IV 32% vs HV 20%",
         "news_48h": 8,
-        "bull_hits": 1,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 16,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -202768,17 +203090,24 @@
         "status": "indigo",
         "reasons": [
           "Volume 2.68x 20d avg",
-          "Media Spike (21 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 2.68,
         "ret_5d": -0.1,
         "iv_skew": "IV 38% vs HV 33%",
-        "news_48h": 21,
+        "news_48h": 20,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -207217,26 +207546,34 @@
         }
       },
       "hype": {
-        "score": 19,
-        "media_score": 38,
+        "score": 33,
+        "media_score": 82,
         "crowd_score": 9,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "EXTREME FRENZY",
         "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
           "Volume 1.61x 20d avg",
-          "Bullish Headlines (+2)"
+          "Bullish Headlines (+4)",
+          "Media Spike (13 articles/48h)"
         ],
         "vol_ratio": 1.61,
         "ret_5d": 4.7,
         "iv_skew": "IV 43% vs HV 61%",
-        "news_48h": 5,
-        "bull_hits": 2,
+        "news_48h": 13,
+        "bull_hits": 4,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 82,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -211639,18 +211976,25 @@
         "status": "blue",
         "reasons": [
           "Volume 2.06x 20d avg",
-          "Reddit Top #22 (16 mentions)",
+          "Reddit Top #13 (15 mentions)",
           "Media Spike (22 articles/48h)"
         ],
         "vol_ratio": 2.06,
         "ret_5d": 4.8,
         "iv_skew": "IV 32% vs HV 36%",
         "news_48h": 22,
-        "bull_hits": 2,
-        "bear_hits": 2,
-        "reddit_rank": 22,
-        "reddit_mentions": 16,
-        "divergence": null
+        "bull_hits": 1,
+        "bear_hits": 1,
+        "reddit_rank": 13,
+        "reddit_mentions": 15,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 35
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -216051,7 +216395,7 @@
       },
       "hype": {
         "score": -17,
-        "media_score": 22,
+        "media_score": 20,
         "crowd_score": -9,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
@@ -216059,17 +216403,24 @@
         "status": "green",
         "reasons": [
           "Volume 1.83x 20d avg",
-          "Media Spike (11 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 1.83,
         "ret_5d": -4.0,
         "iv_skew": "IV 30% vs HV 22%",
-        "news_48h": 11,
+        "news_48h": 10,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 20,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -220488,7 +220839,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -224903,7 +225261,7 @@
       },
       "hype": {
         "score": -17,
-        "media_score": 22,
+        "media_score": 14,
         "crowd_score": -9,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
@@ -224911,17 +225269,24 @@
         "status": "green",
         "reasons": [
           "Volume 1.68x 20d avg",
-          "Media Spike (11 articles/48h)"
+          "Media Spike (7 articles/48h)"
         ],
         "vol_ratio": 1.68,
         "ret_5d": -4.6,
         "iv_skew": "IV 31% vs HV 27%",
-        "news_48h": 11,
+        "news_48h": 7,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -229359,26 +229724,33 @@
         }
       },
       "hype": {
-        "score": -25,
-        "media_score": 28,
+        "score": -9,
+        "media_score": 38,
         "crowd_score": -17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "MILD GLOOM",
-        "status": "indigo",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
           "Volume 2.8x 20d avg",
-          "Media Spike (14 articles/48h)"
+          "Media Spike (12 articles/48h)"
         ],
         "vol_ratio": 2.8,
         "ret_5d": -1.9,
         "iv_skew": "IV 25% vs HV 20%",
-        "news_48h": 14,
-        "bull_hits": 0,
+        "news_48h": 12,
+        "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
-        "divergence": null
+        "reddit_rank": 99,
+        "reddit_mentions": 1,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 38,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -233793,26 +234165,34 @@
         }
       },
       "hype": {
-        "score": 25,
+        "score": 37,
         "media_score": 44,
-        "crowd_score": 17,
+        "crowd_score": 29,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "Volume 2.92x 20d avg",
-          "Media Spike (19 articles/48h)"
+          "Reddit Top #72 (2 mentions)",
+          "Media Spike (17 articles/48h)"
         ],
         "vol_ratio": 2.92,
         "ret_5d": 0.7,
         "iv_skew": "IV 22% vs HV 12%",
-        "news_48h": 19,
+        "news_48h": 17,
         "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
-        "divergence": null
+        "reddit_rank": 72,
+        "reddit_mentions": 2,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 44,
+            "crowd": 29
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -238248,26 +238628,34 @@
         }
       },
       "hype": {
-        "score": -17,
-        "media_score": 24,
-        "crowd_score": -9,
-        "media_level": "NORMAL (UP)",
-        "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "score": -29,
+        "media_score": -40,
+        "crowd_score": -21,
+        "media_level": "HEAVY FEAR",
+        "crowd_level": "NORMAL (DOWN)",
+        "level": "MILD GLOOM",
+        "status": "indigo",
         "reasons": [
           "Volume 1.99x 20d avg",
-          "Media Spike (12 articles/48h)"
+          "Reddit Top #56 (3 mentions)",
+          "Media Spike (13 articles/48h)"
         ],
         "vol_ratio": 1.99,
         "ret_5d": -0.8,
         "iv_skew": "IV 19% vs HV 16%",
-        "news_48h": 12,
+        "news_48h": 13,
         "bull_hits": 0,
-        "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
-        "divergence": null
+        "bear_hits": 1,
+        "reddit_rank": 56,
+        "reddit_mentions": 3,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -40,
+            "crowd": -21
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -242673,17 +243061,24 @@
         "status": "green",
         "reasons": [
           "Volume 3.13x 20d avg",
-          "Media Spike (19 articles/48h)"
+          "Media Spike (17 articles/48h)"
         ],
         "vol_ratio": 3.13,
         "ret_5d": 4.0,
         "iv_skew": "IV 31% vs HV 21%",
-        "news_48h": 19,
+        "news_48h": 17,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -44,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -247083,20 +247478,27 @@
         "reasons": [
           "Volume 1.56x 20d avg",
           "+5.1% in 5d",
-          "Reddit Top #7 (50 mentions)",
+          "Reddit Top #9 (22 mentions)",
           "Call Gamma Skew (681C vs 114P)",
           "Bullish Headlines (+2)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (15 articles/48h)"
         ],
         "vol_ratio": 1.56,
         "ret_5d": 5.1,
         "iv_skew": "IV 37% vs HV 47%",
-        "news_48h": 17,
+        "news_48h": 15,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 7,
-        "reddit_mentions": 50,
-        "divergence": null
+        "reddit_rank": 9,
+        "reddit_mentions": 22,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 58,
+            "crowd": 43
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -251565,25 +251967,32 @@
       },
       "hype": {
         "score": 25,
-        "media_score": 30,
+        "media_score": 28,
         "crowd_score": 17,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "Volume 2.97x 20d avg",
-          "Media Spike (16 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 2.97,
         "ret_5d": 4.2,
         "iv_skew": "IV 44% vs HV 30%",
-        "news_48h": 16,
+        "news_48h": 14,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -255955,7 +256364,7 @@
       },
       "hype": {
         "score": 17,
-        "media_score": 24,
+        "media_score": 18,
         "crowd_score": 9,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
@@ -255963,17 +256372,24 @@
         "status": "green",
         "reasons": [
           "Volume 1.59x 20d avg",
-          "Media Spike (12 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
         "vol_ratio": 1.59,
         "ret_5d": 2.7,
         "iv_skew": "IV 28% vs HV 22%",
-        "news_48h": 12,
+        "news_48h": 9,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 18,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -260363,27 +260779,34 @@
         }
       },
       "hype": {
-        "score": -27,
-        "media_score": 12,
-        "crowd_score": -19,
-        "media_level": "NORMAL (UP)",
-        "crowd_level": "NORMAL (DOWN)",
+        "score": -31,
+        "media_score": 10,
+        "crowd_score": -31,
+        "media_level": "DEAD QUIET",
+        "crowd_level": "HEAVY FEAR",
         "level": "MILD GLOOM",
         "status": "indigo",
         "reasons": [
           "Volume 1.76x 20d avg",
-          "Options IV Spike (IV 34% vs HV 13%)",
-          "Media Spike (6 articles/48h)"
+          "Reddit Top #75 (2 mentions)",
+          "Options IV Spike (IV 34% vs HV 13%)"
         ],
         "vol_ratio": 1.76,
         "ret_5d": -0.7,
         "iv_skew": "IV 34% vs HV 13%",
-        "news_48h": 6,
+        "news_48h": 5,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 79,
-        "reddit_mentions": 3,
-        "divergence": null
+        "reddit_rank": 75,
+        "reddit_mentions": 2,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 10,
+            "crowd": -31
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -264779,25 +265202,34 @@
         }
       },
       "hype": {
-        "score": -17,
-        "media_score": -14,
+        "score": -35,
+        "media_score": -40,
         "crowd_score": -17,
-        "media_level": "NORMAL (DOWN)",
+        "media_level": "HEAVY FEAR",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "level": "MILD GLOOM",
+        "status": "indigo",
         "reasons": [
-          "Volume 2.2x 20d avg"
+          "Volume 2.2x 20d avg",
+          "Bearish Headlines (-2)",
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 2.2,
         "ret_5d": -1.1,
         "iv_skew": "IV 20% vs HV 13%",
-        "news_48h": 4,
-        "bull_hits": 1,
+        "news_48h": 6,
+        "bull_hits": 0,
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -40,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -269246,7 +269678,7 @@
       },
       "hype": {
         "score": 59,
-        "media_score": 58,
+        "media_score": 52,
         "crowd_score": 41,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
@@ -269256,17 +269688,24 @@
           "Volume 2.32x 20d avg",
           "+21.1% in 5d",
           "Bullish Headlines (+2)",
-          "Media Spike (15 articles/48h)"
+          "Media Spike (12 articles/48h)"
         ],
         "vol_ratio": 2.32,
         "ret_5d": 21.1,
         "iv_skew": "IV 48% vs HV 61%",
-        "news_48h": 15,
+        "news_48h": 12,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 52,
+            "crowd": 41
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -273689,12 +274128,19 @@
         "vol_ratio": 2.38,
         "ret_5d": 2.3,
         "iv_skew": "IV 22% vs HV 21%",
-        "news_48h": 3,
+        "news_48h": 4,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 25
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -278098,7 +278544,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 86,
+            "crowd": -19
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -282484,25 +282937,32 @@
       },
       "hype": {
         "score": -17,
-        "media_score": 26,
+        "media_score": -44,
         "crowd_score": -9,
-        "media_level": "NORMAL (UP)",
+        "media_level": "HEAVY FEAR",
         "crowd_level": "DEAD QUIET",
         "level": "NORMAL (DOWN)",
         "status": "green",
         "reasons": [
           "Volume 1.95x 20d avg",
-          "Media Spike (13 articles/48h)"
+          "Media Spike (15 articles/48h)"
         ],
         "vol_ratio": 1.95,
         "ret_5d": -1.7,
         "iv_skew": "IV 28% vs HV 21%",
-        "news_48h": 13,
+        "news_48h": 15,
         "bull_hits": 0,
-        "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
-        "divergence": null
+        "bear_hits": 1,
+        "reddit_rank": 98,
+        "reddit_mentions": 1,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -44,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -286924,26 +287384,34 @@
         }
       },
       "hype": {
-        "score": 18,
-        "media_score": 38,
-        "crowd_score": 10,
-        "media_level": "ELEVATED HYPE",
-        "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "score": 30,
+        "media_score": 16,
+        "crowd_score": 22,
+        "media_level": "NORMAL (UP)",
+        "crowd_level": "NORMAL (UP)",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
+          "Reddit Top #58 (3 mentions)",
           "Options IV Spike (IV 43% vs HV 26%)",
-          "Media Spike (12 articles/48h)"
+          "Media Spike (8 articles/48h)"
         ],
         "vol_ratio": 1.11,
         "ret_5d": 1.6,
         "iv_skew": "IV 43% vs HV 26%",
-        "news_48h": 12,
-        "bull_hits": 1,
+        "news_48h": 8,
+        "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
-        "divergence": null
+        "reddit_rank": 58,
+        "reddit_mentions": 3,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 16,
+            "crowd": 22
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -291340,7 +291808,7 @@
       },
       "hype": {
         "score": -17,
-        "media_score": -36,
+        "media_score": -34,
         "crowd_score": -9,
         "media_level": "HEAVY FEAR",
         "crowd_level": "DEAD QUIET",
@@ -291348,17 +291816,24 @@
         "status": "green",
         "reasons": [
           "Volume 1.82x 20d avg",
-          "Media Spike (11 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 1.82,
         "ret_5d": -1.9,
         "iv_skew": "IV 30% vs HV 23%",
-        "news_48h": 11,
+        "news_48h": 10,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -34,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -295775,17 +296250,24 @@
         "reasons": [
           "Volume 1.68x 20d avg",
           "Bullish Headlines (+4)",
-          "Media Spike (20 articles/48h)"
+          "Media Spike (16 articles/48h)"
         ],
         "vol_ratio": 1.68,
         "ret_5d": -2.3,
         "iv_skew": "IV 34% vs HV 25%",
-        "news_48h": 20,
+        "news_48h": 16,
         "bull_hits": 4,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 86,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -300190,13 +300672,13 @@
         }
       },
       "hype": {
-        "score": 25,
-        "media_score": 14,
+        "score": 9,
+        "media_score": -28,
         "crowd_score": 17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
           "Volume 2.56x 20d avg",
           "Media Spike (7 articles/48h)"
@@ -300206,10 +300688,17 @@
         "iv_skew": "IV 28% vs HV 18%",
         "news_48h": 7,
         "bull_hits": 0,
-        "bear_hits": 0,
+        "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -28,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -304642,9 +305131,9 @@
       },
       "hype": {
         "score": 17,
-        "media_score": 14,
+        "media_score": 0,
         "crowd_score": 17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "NORMAL (UP)",
         "status": "green",
@@ -304654,12 +305143,19 @@
         "vol_ratio": 2.15,
         "ret_5d": 4.8,
         "iv_skew": "IV 29% vs HV 23%",
-        "news_48h": 3,
-        "bull_hits": 1,
+        "news_48h": 2,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -309091,7 +309587,7 @@
       },
       "hype": {
         "score": 35,
-        "media_score": 52,
+        "media_score": 58,
         "crowd_score": 17,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
@@ -309101,17 +309597,24 @@
           "Volume 1.69x 20d avg",
           "+6.9% in 5d",
           "Bullish Headlines (+3)",
-          "Media Spike (12 articles/48h)"
+          "Media Spike (16 articles/48h)"
         ],
         "vol_ratio": 1.69,
         "ret_5d": 6.9,
         "iv_skew": "IV 35% vs HV 34%",
-        "news_48h": 12,
+        "news_48h": 16,
         "bull_hits": 3,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 58,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -313493,12 +313996,19 @@
         "vol_ratio": 3.17,
         "ret_5d": 0.9,
         "iv_skew": "IV 29% vs HV 18%",
-        "news_48h": 2,
+        "news_48h": 1,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -317889,25 +318399,32 @@
       },
       "hype": {
         "score": -17,
-        "media_score": 26,
+        "media_score": 30,
         "crowd_score": -9,
-        "media_level": "NORMAL (UP)",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "DEAD QUIET",
         "level": "NORMAL (DOWN)",
         "status": "green",
         "reasons": [
           "Volume 1.86x 20d avg",
-          "Media Spike (13 articles/48h)"
+          "Media Spike (17 articles/48h)"
         ],
         "vol_ratio": 1.86,
         "ret_5d": -1.1,
         "iv_skew": "IV 16% vs HV 16%",
-        "news_48h": 13,
+        "news_48h": 17,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -322227,7 +322744,7 @@
         "share_chg_pct": 0.72,
         "sbc_fcf_pct": 22.4,
         "insider_own_pct": 0.23,
-        "net_insider_buys": 2,
+        "net_insider_buys": 4,
         "overall_risk": 10,
         "board_risk": 7,
         "audit_risk": 2,
@@ -322251,12 +322768,19 @@
         "vol_ratio": 2.43,
         "ret_5d": 3.3,
         "iv_skew": null,
-        "news_48h": 3,
+        "news_48h": 2,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -326576,7 +327100,7 @@
         "share_chg_pct": 0.0,
         "sbc_fcf_pct": null,
         "insider_own_pct": 4.41,
-        "net_insider_buys": 9,
+        "net_insider_buys": 6,
         "overall_risk": 10,
         "board_risk": 10,
         "audit_risk": 10,
@@ -326588,9 +327112,9 @@
       "options_chain": null,
       "hype": {
         "score": 0,
-        "media_score": 0,
+        "media_score": 14,
         "crowd_score": 0,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
@@ -326599,11 +327123,18 @@
         "ret_5d": -2.7,
         "iv_skew": null,
         "news_48h": 0,
-        "bull_hits": 0,
+        "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -330945,12 +331476,19 @@
         "vol_ratio": 2.93,
         "ret_5d": 1.8,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 2,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -335270,7 +335808,7 @@
         "share_chg_pct": -0.57,
         "sbc_fcf_pct": 34.8,
         "insider_own_pct": 0.31,
-        "net_insider_buys": 14,
+        "net_insider_buys": 15,
         "overall_risk": 5,
         "board_risk": 6,
         "audit_risk": 1,
@@ -335299,7 +335837,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -339631,9 +340176,9 @@
       "options_chain": null,
       "hype": {
         "score": 49,
-        "media_score": 66,
+        "media_score": 56,
         "crowd_score": 33,
-        "media_level": "EXTREME FRENZY",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
@@ -339645,12 +340190,19 @@
         "vol_ratio": 1.56,
         "ret_5d": 21.0,
         "iv_skew": null,
-        "news_48h": 5,
+        "news_48h": 2,
         "bull_hits": 4,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 56,
+            "crowd": 33
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -343958,7 +344510,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -26,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -348248,26 +348807,32 @@
       },
       "options_chain": null,
       "hype": {
-        "score": -25,
-        "media_score": 12,
+        "score": -17,
+        "media_score": 0,
         "crowd_score": -17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "MILD GLOOM",
-        "status": "indigo",
+        "level": "NORMAL (DOWN)",
+        "status": "green",
         "reasons": [
-          "Volume 2.75x 20d avg",
-          "Media Spike (6 articles/48h)"
+          "Volume 2.75x 20d avg"
         ],
         "vol_ratio": 2.75,
         "ret_5d": -0.7,
         "iv_skew": null,
-        "news_48h": 6,
+        "news_48h": 3,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -352556,25 +353121,33 @@
       },
       "options_chain": null,
       "hype": {
-        "score": -17,
-        "media_score": 14,
+        "score": -9,
+        "media_score": 26,
         "crowd_score": -17,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
-          "Volume 2.11x 20d avg"
+          "Volume 2.11x 20d avg",
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 2.11,
         "ret_5d": -2.3,
         "iv_skew": null,
-        "news_48h": 4,
+        "news_48h": 6,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 26,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -356864,9 +357437,9 @@
       "options_chain": null,
       "hype": {
         "score": -17,
-        "media_score": 14,
+        "media_score": 0,
         "crowd_score": -17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (DOWN)",
         "level": "NORMAL (DOWN)",
         "status": "green",
@@ -356876,12 +357449,19 @@
         "vol_ratio": 2.77,
         "ret_5d": -0.8,
         "iv_skew": null,
-        "news_48h": 2,
-        "bull_hits": 1,
+        "news_48h": 1,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -361172,27 +361752,33 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 9,
-        "media_score": 40,
+        "score": 1,
+        "media_score": 28,
         "crowd_score": -9,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
         "reasons": [
           "Volume 1.64x 20d avg",
-          "Bullish Headlines (+3)",
-          "Media Spike (6 articles/48h)"
+          "Bullish Headlines (+3)"
         ],
         "vol_ratio": 1.64,
         "ret_5d": -0.3,
         "iv_skew": null,
-        "news_48h": 6,
+        "news_48h": 4,
         "bull_hits": 3,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -365518,7 +366104,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -369826,26 +370419,32 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 24,
-        "media_score": 70,
+        "score": 10,
+        "media_score": 28,
         "crowd_score": 0,
-        "media_level": "EXTREME FRENZY",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
-          "Bullish Headlines (+4)",
-          "Media Spike (7 articles/48h)"
+          "Bullish Headlines (+2)"
         ],
         "vol_ratio": 0.91,
         "ret_5d": 3.1,
         "iv_skew": null,
-        "news_48h": 7,
-        "bull_hits": 4,
+        "news_48h": 0,
+        "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -374166,12 +374765,19 @@
         "vol_ratio": 1.63,
         "ret_5d": 1.3,
         "iv_skew": null,
-        "news_48h": 2,
+        "news_48h": 1,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -378481,25 +379087,33 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 17,
-        "media_score": 0,
+        "score": 27,
+        "media_score": 28,
         "crowd_score": 17,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
-          "Volume 2.29x 20d avg"
+          "Volume 2.29x 20d avg",
+          "Bullish Headlines (+2)"
         ],
         "vol_ratio": 2.29,
         "ret_5d": 1.2,
         "iv_skew": null,
-        "news_48h": 1,
-        "bull_hits": 0,
+        "news_48h": 0,
+        "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -382828,7 +383442,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -387163,9 +387784,9 @@
       "options_chain": null,
       "hype": {
         "score": -17,
-        "media_score": 0,
+        "media_score": -14,
         "crowd_score": -17,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (DOWN)",
         "level": "NORMAL (DOWN)",
         "status": "green",
@@ -387176,11 +387797,18 @@
         "ret_5d": -3.5,
         "iv_skew": null,
         "news_48h": 3,
-        "bull_hits": 1,
+        "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -391514,26 +392142,32 @@
       },
       "options_chain": null,
       "hype": {
-        "score": -19,
-        "media_score": -28,
+        "score": -9,
+        "media_score": -14,
         "crowd_score": -9,
         "media_level": "NORMAL (DOWN)",
         "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
-          "Volume 1.99x 20d avg",
-          "Bearish Headlines (-2)"
+          "Volume 1.99x 20d avg"
         ],
         "vol_ratio": 1.99,
         "ret_5d": -1.2,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 4,
         "bull_hits": 0,
-        "bear_hits": 2,
+        "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -395885,7 +396519,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -400220,7 +400861,7 @@
       "options_chain": null,
       "hype": {
         "score": -1,
-        "media_score": 60,
+        "media_score": 56,
         "crowd_score": -17,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (DOWN)",
@@ -400228,17 +400869,24 @@
         "status": "slate",
         "reasons": [
           "Volume 2.43x 20d avg",
-          "Bullish Headlines (+5)"
+          "Bullish Headlines (+4)"
         ],
         "vol_ratio": 2.43,
         "ret_5d": -1.9,
         "iv_skew": null,
         "news_48h": 0,
-        "bull_hits": 5,
+        "bull_hits": 4,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 56,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -404586,12 +405234,19 @@
         "vol_ratio": 2.02,
         "ret_5d": 0.2,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 42,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -408926,9 +409581,9 @@
       "options_chain": null,
       "hype": {
         "score": -9,
-        "media_score": 0,
+        "media_score": 14,
         "crowd_score": -9,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
@@ -408939,11 +409594,18 @@
         "ret_5d": -2.3,
         "iv_skew": null,
         "news_48h": 0,
-        "bull_hits": 0,
+        "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -413295,7 +413957,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": -26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -417647,7 +418316,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -421957,26 +422633,33 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 6,
-        "media_score": 42,
+        "score": 1,
+        "media_score": 28,
         "crowd_score": -9,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
         "reasons": [
           "Volume 1.55x 20d avg",
-          "Bullish Headlines (+4)"
+          "Bullish Headlines (+3)"
         ],
         "vol_ratio": 1.55,
         "ret_5d": -1.7,
         "iv_skew": null,
         "news_48h": 0,
-        "bull_hits": 4,
+        "bull_hits": 3,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -426326,7 +427009,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -430673,7 +431363,14 @@
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -435025,7 +435722,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -439355,7 +440059,7 @@
       "options_chain": null,
       "hype": {
         "score": -25,
-        "media_score": 0,
+        "media_score": 10,
         "crowd_score": -25,
         "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (DOWN)",
@@ -439368,12 +440072,19 @@
         "vol_ratio": 2.03,
         "ret_5d": -8.2,
         "iv_skew": null,
-        "news_48h": 3,
+        "news_48h": 5,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 10,
+            "crowd": -25
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -443705,9 +444416,9 @@
       "options_chain": null,
       "hype": {
         "score": 0,
-        "media_score": 14,
+        "media_score": 0,
         "crowd_score": 0,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
@@ -443716,11 +444427,18 @@
         "ret_5d": 2.8,
         "iv_skew": null,
         "news_48h": 0,
-        "bull_hits": 1,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -448070,7 +448788,14 @@
         "bear_hits": 4,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -56,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -452390,7 +453115,7 @@
         "share_chg_pct": -2.58,
         "sbc_fcf_pct": null,
         "insider_own_pct": 53.7,
-        "net_insider_buys": 12,
+        "net_insider_buys": 14,
         "overall_risk": 6,
         "board_risk": 8,
         "audit_risk": 6,
@@ -452399,26 +453124,32 @@
       },
       "options_chain": null,
       "hype": {
-        "score": -25,
-        "media_score": 14,
+        "score": -17,
+        "media_score": 0,
         "crowd_score": -17,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "MILD GLOOM",
-        "status": "indigo",
+        "level": "NORMAL (DOWN)",
+        "status": "green",
         "reasons": [
-          "Volume 2.63x 20d avg",
-          "Media Spike (7 articles/48h)"
+          "Volume 2.63x 20d avg"
         ],
         "vol_ratio": 2.63,
         "ret_5d": -2.4,
         "iv_skew": null,
-        "news_48h": 7,
+        "news_48h": 1,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -456738,7 +457469,7 @@
         "share_chg_pct": -3.14,
         "sbc_fcf_pct": null,
         "insider_own_pct": 19.17,
-        "net_insider_buys": 3,
+        "net_insider_buys": 0,
         "overall_risk": 8,
         "board_risk": 9,
         "audit_risk": 3,
@@ -456767,7 +457498,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -461114,7 +461852,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -465434,7 +466179,7 @@
         "share_chg_pct": -2.72,
         "sbc_fcf_pct": null,
         "insider_own_pct": 60.29,
-        "net_insider_buys": 14,
+        "net_insider_buys": 15,
         "overall_risk": 7,
         "board_risk": 8,
         "audit_risk": 8,
@@ -465461,7 +466206,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -469810,7 +470562,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -14,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -474142,9 +474901,9 @@
       "options_chain": null,
       "hype": {
         "score": -9,
-        "media_score": 14,
+        "media_score": 0,
         "crowd_score": -9,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
@@ -474154,12 +474913,19 @@
         "vol_ratio": 1.62,
         "ret_5d": -1.9,
         "iv_skew": null,
-        "news_48h": 2,
-        "bull_hits": 1,
+        "news_48h": 4,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -478495,7 +479261,7 @@
       "options_chain": null,
       "hype": {
         "score": 9,
-        "media_score": 44,
+        "media_score": 40,
         "crowd_score": -9,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "DEAD QUIET",
@@ -478504,17 +479270,24 @@
         "reasons": [
           "Volume 1.73x 20d avg",
           "Bullish Headlines (+2)",
-          "Media Spike (8 articles/48h)"
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 1.73,
         "ret_5d": -0.1,
         "iv_skew": null,
-        "news_48h": 8,
+        "news_48h": 6,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 40,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -482867,7 +483640,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -487211,12 +487991,19 @@
         "vol_ratio": 1.55,
         "ret_5d": 4.7,
         "iv_skew": null,
-        "news_48h": 3,
+        "news_48h": 2,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -491542,7 +492329,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -492015,12 +492809,19 @@
         "vol_ratio": 1.94,
         "ret_5d": -0.1,
         "iv_skew": null,
-        "news_48h": 2,
+        "news_48h": 3,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -496341,12 +497142,19 @@
         "vol_ratio": 1.38,
         "ret_5d": -2.7,
         "iv_skew": null,
-        "news_48h": 3,
+        "news_48h": 2,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -500667,12 +501475,19 @@
         "vol_ratio": 2.25,
         "ret_5d": -1.8,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -504971,7 +505786,7 @@
         "share_chg_pct": 0.14,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.7,
-        "net_insider_buys": 6,
+        "net_insider_buys": 15,
         "overall_risk": 9,
         "board_risk": 7,
         "audit_risk": 6,
@@ -504997,12 +505812,19 @@
         "vol_ratio": 2.81,
         "ret_5d": -0.1,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -509336,9 +510158,9 @@
       "options_chain": null,
       "hype": {
         "score": 26,
-        "media_score": 0,
+        "media_score": 14,
         "crowd_score": 26,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
@@ -509349,11 +510171,18 @@
         "ret_5d": 0.3,
         "iv_skew": null,
         "news_48h": 2,
-        "bull_hits": 0,
+        "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 14,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -513705,7 +514534,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -518036,23 +518872,32 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 0,
-        "media_score": 14,
+        "score": 10,
+        "media_score": 28,
         "crowd_score": 0,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
-        "reasons": [],
+        "reasons": [
+          "Bullish Headlines (+2)"
+        ],
         "vol_ratio": 0.87,
         "ret_5d": 1.1,
         "iv_skew": null,
         "news_48h": 1,
-        "bull_hits": 1,
+        "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -522375,12 +523220,19 @@
         "vol_ratio": 4.57,
         "ret_5d": 3.6,
         "iv_skew": null,
-        "news_48h": 3,
+        "news_48h": 4,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -526706,7 +527558,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -531025,12 +531884,19 @@
         "vol_ratio": 1.31,
         "ret_5d": 1.6,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -535351,12 +536217,19 @@
         "vol_ratio": 2.64,
         "ret_5d": 2.1,
         "iv_skew": null,
-        "news_48h": 2,
+        "news_48h": 3,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -539667,26 +540540,32 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 18,
-        "media_score": -32,
+        "score": 26,
+        "media_score": -24,
         "crowd_score": 26,
-        "media_level": "HEAVY FEAR",
+        "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
-          "Volume 5.1x 20d avg",
-          "Media Spike (9 articles/48h)"
+          "Volume 5.1x 20d avg"
         ],
         "vol_ratio": 5.1,
         "ret_5d": 3.4,
         "iv_skew": null,
-        "news_48h": 9,
+        "news_48h": 5,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -24,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -544017,7 +544896,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -548378,28 +549264,35 @@
         }
       },
       "hype": {
-        "score": 41,
-        "media_score": 74,
+        "score": 40,
+        "media_score": 54,
         "crowd_score": 17,
-        "media_level": "EXTREME FRENZY",
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "Volume 1.97x 20d avg",
           "+8.4% in 5d",
-          "Bullish Headlines (+4)",
-          "Media Spike (9 articles/48h)"
+          "Bullish Headlines (+3)",
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 1.97,
         "ret_5d": 8.4,
         "iv_skew": "IV 46% vs HV 103%",
-        "news_48h": 9,
-        "bull_hits": 4,
+        "news_48h": 6,
+        "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 54,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -552807,7 +553700,7 @@
       },
       "hype": {
         "score": -25,
-        "media_score": 14,
+        "media_score": 12,
         "crowd_score": -17,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
@@ -552815,17 +553708,24 @@
         "status": "indigo",
         "reasons": [
           "Volume 2.76x 20d avg",
-          "Media Spike (7 articles/48h)"
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 2.76,
         "ret_5d": -0.6,
         "iv_skew": "IV 30% vs HV 24%",
-        "news_48h": 7,
+        "news_48h": 6,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 12,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -557220,12 +558120,19 @@
         "vol_ratio": 1.72,
         "ret_5d": -6.6,
         "iv_skew": "IV 54% vs HV 74%",
-        "news_48h": 3,
+        "news_48h": 1,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 28,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -561553,7 +562460,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -565960,7 +566874,7 @@
       "options_chain": null,
       "hype": {
         "score": 34,
-        "media_score": 18,
+        "media_score": 16,
         "crowd_score": 26,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
@@ -565968,17 +566882,24 @@
         "status": "blue",
         "reasons": [
           "Volume 6.44x 20d avg",
-          "Media Spike (9 articles/48h)"
+          "Media Spike (8 articles/48h)"
         ],
         "vol_ratio": 6.44,
         "ret_5d": 0.8,
         "iv_skew": null,
-        "news_48h": 9,
+        "news_48h": 8,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 16,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -570360,7 +571281,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 56,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -574737,7 +575665,7 @@
       },
       "hype": {
         "score": 41,
-        "media_score": 44,
+        "media_score": 30,
         "crowd_score": 33,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
@@ -574746,17 +575674,24 @@
         "reasons": [
           "Volume 1.94x 20d avg",
           "+19.3% in 5d",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (21 articles/48h)"
         ],
         "vol_ratio": 1.94,
         "ret_5d": 19.3,
         "iv_skew": "IV 53% vs HV 79%",
-        "news_48h": 18,
-        "bull_hits": 3,
+        "news_48h": 21,
+        "bull_hits": 2,
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 33
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -575281,32 +576216,39 @@
         }
       },
       "hype": {
-        "score": 67,
-        "media_score": 58,
+        "score": 72,
+        "media_score": 72,
         "crowd_score": 49,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "EXTREME FRENZY",
         "crowd_level": "ELEVATED HYPE",
-        "level": "HEAVY BUZZ",
-        "status": "yellow",
+        "level": "CROWD FRENZY",
+        "status": "red",
         "reasons": [
           "Volume 2.54x 20d avg",
           "+27.5% in 5d",
           "Call Gamma Skew (805C vs 9P)",
-          "Bullish Headlines (+3)",
-          "Media Spike (22 articles/48h)"
+          "Bullish Headlines (+4)",
+          "Media Spike (21 articles/48h)"
         ],
         "vol_ratio": 2.54,
         "ret_5d": 27.5,
         "iv_skew": "IV 81% vs HV 99%",
-        "news_48h": 22,
-        "bull_hits": 3,
+        "news_48h": 21,
+        "bull_hits": 4,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 72,
+            "crowd": 49
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -579684,26 +580626,32 @@
         }
       },
       "hype": {
-        "score": 25,
-        "media_score": 30,
+        "score": 17,
+        "media_score": 24,
         "crowd_score": 17,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
-          "Volume 2.09x 20d avg",
-          "Media Spike (8 articles/48h)"
+          "Volume 2.09x 20d avg"
         ],
         "vol_ratio": 2.09,
         "ret_5d": 0.8,
         "iv_skew": "IV 38% vs HV 48%",
-        "news_48h": 8,
+        "news_48h": 5,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 24,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -584104,27 +585052,33 @@
         }
       },
       "hype": {
-        "score": 25,
-        "media_score": 32,
+        "score": 17,
+        "media_score": 24,
         "crowd_score": 17,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
           "Volume 1.81x 20d avg",
-          "+5.5% in 5d",
-          "Media Spike (9 articles/48h)"
+          "+5.5% in 5d"
         ],
         "vol_ratio": 1.81,
         "ret_5d": 5.5,
         "iv_skew": "IV 51% vs HV 73%",
-        "news_48h": 9,
+        "news_48h": 5,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 24,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -588520,17 +589474,24 @@
         "reasons": [
           "Volume 2.57x 20d avg",
           "+9.6% in 5d",
-          "Media Spike (23 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 2.57,
         "ret_5d": 9.6,
         "iv_skew": "IV 56% vs HV 74%",
-        "news_48h": 23,
+        "news_48h": 19,
         "bull_hits": 2,
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 30,
+            "crowd": 25
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -592952,7 +593913,7 @@
       },
       "hype": {
         "score": 23,
-        "media_score": 44,
+        "media_score": 36,
         "crowd_score": 15,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
@@ -592960,17 +593921,24 @@
         "status": "blue",
         "reasons": [
           "+17.6% in 5d",
-          "Media Spike (20 articles/48h)"
+          "Media Spike (11 articles/48h)"
         ],
         "vol_ratio": 1.19,
         "ret_5d": 17.6,
         "iv_skew": "IV 90% vs HV 102%",
-        "news_48h": 20,
+        "news_48h": 11,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": 91,
-        "reddit_mentions": 3,
-        "divergence": null
+        "reddit_mentions": 2,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 36,
+            "crowd": 15
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -597373,33 +598341,38 @@
         }
       },
       "hype": {
-        "score": 100,
+        "score": 74,
         "media_score": 90,
-        "crowd_score": 78,
+        "crowd_score": 50,
         "media_level": "EXTREME FRENZY",
-        "crowd_level": "EXTREME FRENZY",
+        "crowd_level": "ELEVATED HYPE",
         "level": "CROWD FRENZY",
         "status": "red",
         "reasons": [
           "Volume 5.01x 20d avg",
           "+20.6% in 5d",
-          "Reddit Top #12 (35 mentions)",
-          "Mentions +400.0% in 24h",
           "Bullish Headlines (+5)",
-          "Media Spike (23 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 5.01,
         "ret_5d": 20.6,
         "iv_skew": "IV 72% vs HV 68%",
-        "news_48h": 23,
+        "news_48h": 20,
         "bull_hits": 5,
         "bear_hits": 0,
-        "reddit_rank": 12,
-        "reddit_mentions": 35,
+        "reddit_rank": 83,
+        "reddit_mentions": 2,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 90,
+            "crowd": 50
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -601772,26 +602745,32 @@
         }
       },
       "hype": {
-        "score": 25,
-        "media_score": 26,
+        "score": 17,
+        "media_score": 24,
         "crowd_score": 17,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
-          "Volume 2.56x 20d avg",
-          "Media Spike (6 articles/48h)"
+          "Volume 2.56x 20d avg"
         ],
         "vol_ratio": 2.56,
         "ret_5d": 1.7,
         "iv_skew": "IV 40% vs HV 39%",
-        "news_48h": 6,
+        "news_48h": 5,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 24,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -606188,8 +607167,8 @@
         }
       },
       "hype": {
-        "score": -25,
-        "media_score": -36,
+        "score": -35,
+        "media_score": -42,
         "crowd_score": -17,
         "media_level": "HEAVY FEAR",
         "crowd_level": "NORMAL (DOWN)",
@@ -606198,17 +607177,25 @@
         "reasons": [
           "Volume 1.77x 20d avg",
           "-8.2% in 5d",
-          "Media Spike (11 articles/48h)"
+          "Bearish Headlines (-3)",
+          "Media Spike (7 articles/48h)"
         ],
         "vol_ratio": 1.77,
         "ret_5d": -8.2,
         "iv_skew": "IV 33% vs HV 44%",
-        "news_48h": 11,
-        "bull_hits": 2,
+        "news_48h": 7,
+        "bull_hits": 1,
         "bear_hits": 3,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -42,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -610602,17 +611589,24 @@
         "status": "green",
         "reasons": [
           "Volume 5.33x 20d avg",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 5.33,
         "ret_5d": 2.8,
         "iv_skew": "IV 18% vs HV 14%",
-        "news_48h": 18,
+        "news_48h": 19,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": -44,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -611947,7 +612941,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 20,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -616354,21 +617355,28 @@
         "reasons": [
           "Volume 4.66x 20d avg",
           "+6.1% in 5d",
-          "Bullish Headlines (+5)",
-          "Media Spike (22 articles/48h)"
+          "Bullish Headlines (+6)",
+          "Media Spike (23 articles/48h)"
         ],
         "vol_ratio": 4.66,
         "ret_5d": 6.1,
         "iv_skew": "IV 39% vs HV 44%",
-        "news_48h": 22,
-        "bull_hits": 5,
+        "news_48h": 23,
+        "bull_hits": 6,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 90,
+            "crowd": 34
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -620793,7 +621801,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 10,
+            "crowd": -9
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -625121,7 +626136,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 0,
+            "crowd": 26
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -629541,7 +630563,7 @@
       },
       "hype": {
         "score": 42,
-        "media_score": 52,
+        "media_score": 46,
         "crowd_score": 24,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
@@ -629551,17 +630573,24 @@
           "Volume 1.62x 20d avg",
           "+14.3% in 5d",
           "Bullish Headlines (+2)",
-          "Media Spike (12 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
         "vol_ratio": 1.62,
         "ret_5d": 14.3,
         "iv_skew": "IV 51% vs HV 73%",
-        "news_48h": 12,
+        "news_48h": 9,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 46,
+            "crowd": 24
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -633991,7 +635020,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 40,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -638414,17 +639450,24 @@
         "reasons": [
           "+14.7% in 5d",
           "Bullish Headlines (+3)",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (15 articles/48h)"
         ],
         "vol_ratio": 0.98,
         "ret_5d": 14.7,
         "iv_skew": "IV 78% vs HV 120%",
-        "news_48h": 18,
+        "news_48h": 15,
         "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 72,
+            "crowd": 15
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -642824,7 +643867,7 @@
       },
       "hype": {
         "score": 45,
-        "media_score": 58,
+        "media_score": 54,
         "crowd_score": 27,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
@@ -642832,22 +643875,29 @@
         "status": "yellow",
         "reasons": [
           "+15.9% in 5d",
-          "Reddit Top #66 (5 mentions)",
+          "Reddit Top #69 (3 mentions)",
           "Bullish Headlines (+3)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (13 articles/48h)"
         ],
         "vol_ratio": 0.89,
         "ret_5d": 15.9,
         "iv_skew": "IV 74% vs HV 145%",
-        "news_48h": 17,
+        "news_48h": 13,
         "bull_hits": 3,
         "bear_hits": 1,
-        "reddit_rank": 66,
-        "reddit_mentions": 5,
+        "reddit_rank": 69,
+        "reddit_mentions": 3,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 54,
+            "crowd": 27
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -647289,7 +648339,14 @@
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 12,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -651139,33 +652196,39 @@
         }
       },
       "hype": {
-        "score": 79,
-        "media_score": 58,
-        "crowd_score": 61,
+        "score": 63,
+        "media_score": 56,
+        "crowd_score": 45,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
-        "level": "CROWD FRENZY",
-        "status": "red",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "Volume 1.61x 20d avg",
           "+36.2% in 5d",
-          "Reddit Top #25 (16 mentions)",
-          "Mentions +166.7% in 24h",
+          "Reddit Top #54 (4 mentions)",
           "Bullish Headlines (+2)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 1.61,
         "ret_5d": 36.2,
         "iv_skew": "IV 79% vs HV 142%",
-        "news_48h": 17,
+        "news_48h": 14,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 25,
-        "reddit_mentions": 16,
+        "reddit_rank": 54,
+        "reddit_mentions": 4,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
-        }
+        },
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 56,
+            "crowd": 45
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -655570,27 +656633,33 @@
         }
       },
       "hype": {
-        "score": -37,
-        "media_score": 12,
-        "crowd_score": -29,
+        "score": -25,
+        "media_score": 18,
+        "crowd_score": -17,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
         "level": "MILD GLOOM",
         "status": "indigo",
         "reasons": [
           "Volume 2.21x 20d avg",
-          "Reddit Top #56 (6 mentions)",
-          "Media Spike (6 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
         "vol_ratio": 2.21,
         "ret_5d": -1.4,
         "iv_skew": "IV 33% vs HV 28%",
-        "news_48h": 6,
+        "news_48h": 9,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 56,
-        "reddit_mentions": 6,
-        "divergence": null
+        "reddit_rank": null,
+        "reddit_mentions": 0,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 18,
+            "crowd": -17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -659980,7 +661049,7 @@
       },
       "hype": {
         "score": 17,
-        "media_score": 0,
+        "media_score": 10,
         "crowd_score": 17,
         "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
@@ -659992,12 +661061,19 @@
         "vol_ratio": 2.0,
         "ret_5d": 2.6,
         "iv_skew": "IV 24% vs HV 21%",
-        "news_48h": 4,
+        "news_48h": 5,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 10,
+            "crowd": 17
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -664405,7 +665481,14 @@
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 26,
+            "crowd": 0
+          }
+        ]
       },
       "signals": {
         "value": {
@@ -668856,27 +669939,34 @@
         }
       },
       "hype": {
-        "score": 33,
-        "media_score": 58,
+        "score": 38,
+        "media_score": 72,
         "crowd_score": 15,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "EXTREME FRENZY",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "+17.8% in 5d",
-          "Bullish Headlines (+4)",
+          "Bullish Headlines (+5)",
           "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 1.06,
         "ret_5d": 17.8,
         "iv_skew": "IV 65% vs HV 122%",
         "news_48h": 19,
-        "bull_hits": 4,
+        "bull_hits": 5,
         "bear_hits": 2,
-        "reddit_rank": 82,
-        "reddit_mentions": 3,
-        "divergence": null
+        "reddit_rank": null,
+        "reddit_mentions": 0,
+        "divergence": null,
+        "history": [
+          {
+            "date": "2026-12-19",
+            "media": 72,
+            "crowd": 15
+          }
+        ]
       },
       "signals": {
         "value": {
