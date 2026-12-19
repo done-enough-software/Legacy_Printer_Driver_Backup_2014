@@ -1,3 +1,12 @@
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 let telemetry = null;
 let selectedStock = null;
 let priceChart = null;
@@ -903,21 +912,23 @@ function buildHypeCard(s) {
   };
 
   const volTxt = h.vol_ratio != null ? `${Number(h.vol_ratio).toFixed(2)}x` : "N/A";
-  const raw5d = h.ret_5d_pct ?? h.pct_5d;
+  const raw5d = h.ret_5d ?? h.ret_5d_pct ?? h.pct_5d;
   const p5 = raw5d != null ? `${raw5d >= 0 ? "+" : ""}${Number(raw5d).toFixed(1)}%` : "N/A";
   const p5Color = raw5d > 0 ? "text-emerald-400" : raw5d < 0 ? "text-rose-400" : "text-slate-300";
 
   const rd = h.social ?? h.reddit;
   const redditTxt = rd
     ? `Top #${rd.rank} (${rd.mentions} mentions${rd.growth_24h ? `, ${rd.growth_24h >= 0 ? "+" : ""}${rd.growth_24h}% 24h` : ""})`
-    : "Low / Quiet";
+    : (h.reddit_rank != null ? `Top #${h.reddit_rank} (${h.reddit_mentions || 0} mentions)` : "Low / Quiet");
 
-  const nw = h.news;
-  const newsTxt = nw
-    ? `${nw.recent_48h ?? 0}/48h (${nw.bull_hits ?? 0}B/${nw.bear_hits ?? 0}b)`
-    : "0/48h";
+  const nw = h.news ?? h.news_sentiment;
+  const newsCount = nw ? (nw.recent_48h ?? 0) : (h.news_48h ?? 0);
+  const bullCount = nw ? (nw.bull_hits ?? 0) : (h.bull_hits ?? 0);
+  const bearCount = nw ? (nw.bear_hits ?? 0) : (h.bear_hits ?? 0);
+  const newsTxt = `${newsCount}/48h (${bullCount}B/${bearCount}b)`;
 
-  const skewTxt = h.options_skew ? esc(h.options_skew) : "N/A";
+  const rawSkew = h.iv_skew ?? h.options_skew;
+  const skewTxt = rawSkew ? esc(rawSkew) : "N/A";
 
   const divText = typeof h.divergence === "object" && h.divergence !== null ? h.divergence.label : h.divergence;
   const divBanner = divText
@@ -970,7 +981,6 @@ function buildHypeCard(s) {
       ${chipsHtml}
     </div>`;
 }
-
    
 function renderUniversalRedFlags(u) {
   if (!u) return "";
@@ -1414,6 +1424,16 @@ async function enrichHypeLive(s) {
     newScore > -20 ? ["NORMAL (DOWN)", "green"] :
     newScore > -45 ? ["MILD GLOOM", "indigo"] :
     newScore > -70 ? ["HEAVY FEAR", "orange"] : ["DOOM", "purple"];
+  const subBand = (sc) => sc >= 65 ? "EXTREME FRENZY" : sc >= 30 ? "ELEVATED HYPE" : sc <= -65 ? "EXTREME DOOM" : sc <= -30 ? "HEAVY FEAR" : sc >= 12 ? "NORMAL (UP)" : sc <= -12 ? "NORMAL (DOWN)" : "DEAD QUIET";
+  if (base.news_sentiment) {
+    const nt = base.news_sentiment.bull_hits - base.news_sentiment.bear_hits;
+    let mRaw = Math.max(-60, Math.min(60, nt * 14));
+    if (base.news_sentiment.recent_48h >= 5) mRaw += (nt >= 0 ? 1 : -1) * Math.min(30, base.news_sentiment.recent_48h * 2);
+    base.media_score = Math.max(-100, Math.min(100, Math.round(mRaw)));
+    base.media_level = subBand(base.media_score);
+  }
+  base.crowd_score = Math.max(-100, Math.min(100, Math.round((base.crowd_score ?? base.score ?? 0) + (stData?.messages?.length ? delta : 0))));
+  base.crowd_level = subBand(base.crowd_score);
 
   base.score = newScore;
   base.level = lvl;
