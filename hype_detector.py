@@ -224,30 +224,45 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     recent_5d = [f for f in (recent_filings or []) if str((f.get("date") or f.get("filed")) if isinstance(f, dict) else f)[:10] >= cutoff_5d]
     empty_catalyst = (not is_ca) and (vol_ratio >= 2.0 or abs_ret >= 12.0) and not recent_5d and news_info["recent_48h"] < 2
     if empty_catalyst:
-        signed_score += price_dir * 10; reasons.append("No SEC filing or major news in 5d")
+        signed_score += price_dir * 10
+        reasons.append("No SEC filing or major news in 5d")
 
-     media_raw = max(-60, min(60, net_tone * 14))
- if news_info["recent_48h"] >= 5:
-     surge = min(30, news_info["recent_48h"] * 2)
-     media_raw += surge if net_tone >= 0 else -surge
- if promo_hits > 0:
-     media_raw += min(25, promo_hits * 12)
- media_score = max(-100, min(100, int(round(media_raw))))
+    media_raw = max(-60, min(60, net_tone * 14))
+    if news_info["recent_48h"] >= 5:
+        surge = min(30, news_info["recent_48h"] * 2)
+        media_raw += surge if net_tone >= 0 else -surge
+    if len(promo_hits) > 0:
+        media_raw += min(25, len(promo_hits) * 12)
+    media_score = max(-100, min(100, int(round(media_raw))))
 
- crowd_raw = signed_score - (min(16, abs(net_tone) * 5) * (1 if net_tone >= 2 else (-1 if net_tone <= -2 else 0)))
- if news_info["recent_48h"] >= 6:
-     crowd_raw -= (1 if net_tone > 0 else (-1 if net_tone < 0 else price_dir)) * 8
- crowd_score = max(-100, min(100, int(round(crowd_raw))))
+    crowd_raw = signed_score - (min(16, abs(net_tone) * 5) * (1 if net_tone >= 2 else (-1 if net_tone <= -2 else 0)))
+    if news_info["recent_48h"] >= 6:
+        crowd_raw -= (1 if net_tone > 0 else (-1 if net_tone < 0 else price_dir)) * 8
+    crowd_score = max(-100, min(100, int(round(crowd_raw))))
 
- def _sub_band(s):
-     if s >= 65: return "EXTREME FRENZY"
-     if s >= 30: return "ELEVATED HYPE"
-     if s <= -65: return "EXTREME DOOM"
-     if s <= -30: return "HEAVY FEAR"
-     return "NORMAL (UP)" if s >= 12 else ("NORMAL (DOWN)" if s <= -12 else "DEAD QUIET")
+    def _sub_band(s):
+        if s >= 65:
+            return "EXTREME FRENZY"
+        if s >= 30:
+            return "ELEVATED HYPE"
+        if s <= -65:
+            return "EXTREME DOOM"
+        if s <= -30:
+            return "HEAVY FEAR"
+        return "NORMAL (UP)" if s >= 12 else ("NORMAL (DOWN)" if s <= -12 else "DEAD QUIET")
 
     score = max(-100, min(100, int(round(signed_score))))
-    level, status = ("CROWD FRENZY", "red") if score >= 70 else ("HEAVY BUZZ", "yellow") if score >= 45 else ("MILD OPTIMISM", "blue") if score >= 20 else ("NORMAL (UP)", "green") if score > 10 else ("DEAD QUIET", "slate") if score >= -10 else ("NORMAL (DOWN)", "green") if score > -20 else ("MILD GLOOM", "indigo") if score > -45 else ("HEAVY FEAR", "orange") if score > -70 else ("DOOM", "purple")
+    level, status = (
+        ("CROWD FRENZY", "red") if score >= 70
+        else ("HEAVY BUZZ", "yellow") if score >= 45
+        else ("MILD OPTIMISM", "blue") if score >= 20
+        else ("NORMAL (UP)", "green") if score > 10
+        else ("DEAD QUIET", "slate") if score >= -10
+        else ("NORMAL (DOWN)", "green") if score > -20
+        else ("MILD GLOOM", "indigo") if score > -45
+        else ("HEAVY FEAR", "orange") if score > -70
+        else ("DOOM", "purple")
+    )
 
     divergence = None
     wyck = str(wyckoff_signal or "").upper()
@@ -256,5 +271,22 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     elif score <= -45 and safety_passed and wyck.startswith("ACCUMULATION"):
         divergence = {"type": "contrarian", "label": "💎 CONTRARIAN BUY • SMART MONEY ACCUMULATING"}
 
-        return {"score": score, "media_score": media_score, "crowd_score": crowd_score, "media_level": _sub_band(media_score), "crowd_level": _sub_band(crowd_score), "level": level, "status": status, ...
-
+    return {
+        "score": score,
+        "media_score": media_score,
+        "crowd_score": crowd_score,
+        "media_level": _sub_band(media_score),
+        "crowd_level": _sub_band(crowd_score),
+        "level": level,
+        "status": status,
+        "reasons": reasons[:6],
+        "vol_ratio": vol_ratio,
+        "ret_5d": ret_5d,
+        "iv_skew": iv_skew_str,
+        "news_48h": news_info["recent_48h"],
+        "bull_hits": news_info["bull_hits"],
+        "bear_hits": news_info["bear_hits"],
+        "reddit_rank": social["rank"] if social else None,
+        "reddit_mentions": social["mentions"] if social else 0,
+        "divergence": divergence,
+    }
