@@ -884,26 +884,25 @@ function buildHypeCard(s) {
     return { bg: "rgba(148,163,184,0.10)", border: "rgba(148,163,184,0.25)", text: "#94a3b8", dot: "#94a3b8" };
   };
 
-  const renderBar = (title, sc, lbl, leftTag, rightTag) => {
+    const renderBar = (title, sc, lbl, leftTag, rightTag) => {
     const st = badgeStyle(sc);
     const pct = ((sc + 100) / 200) * 100;
     const sign = sc > 0 ? `+${sc}` : `${sc}`;
     return `
-      <div class="space-y-1">
-        <div class="flex items-center justify-between">
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <span class="text-[11px] font-semibold text-slate-300">${title}</span>
           <span style="background:${st.bg}; border:1px solid ${st.border}; color:${st.text};"
                 class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">
             ${esc(lbl)} (${sign})
           </span>
         </div>
-        <div class="relative h-2 w-full rounded-full overflow-hidden"
-             style="background: linear-gradient(90deg, rgba(168,85,247,0.4) 0%, rgba(59,130,246,0.35) 28%, rgba(71,85,105,0.28) 50%, rgba(245,158,11,0.35) 72%, rgba(239,68,68,0.45) 100%);">
-          <div style="left:50%;" class="absolute top-0 bottom-0 w-px bg-slate-400/50"></div>
-          <div style="left:calc(${pct}% - 5px); background:${st.dot}; box-shadow: 0 0 8px ${st.dot};"
-               class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full border border-white"></div>
+        <div style="position:relative; height:14px; display:flex; align-items:center;">
+          <div style="width:100%; height:8px; border-radius:9999px; background: linear-gradient(90deg, rgba(168,85,247,0.45) 0%, rgba(59,130,246,0.4) 28%, rgba(71,85,105,0.35) 50%, rgba(245,158,11,0.4) 72%, rgba(239,68,68,0.5) 100%);"></div>
+          <div style="position:absolute; left:50%; top:3px; bottom:3px; width:1px; background:rgba(148,163,184,0.6);"></div>
+          <div style="position:absolute; left:calc(${pct}% - 6px); top:1px; width:12px; height:12px; border-radius:9999px; background:${st.dot}; border:2px solid #ffffff; box-shadow: 0 0 8px ${st.dot};"></div>
         </div>
-        <div class="flex justify-between text-[9px] text-slate-500">
+        <div style="display:flex; justify-content:space-between; font-size:9px; color:#64748b;">
           <span>${leftTag}</span>
           <span>0 NEUTRAL</span>
           <span>${rightTag}</span>
