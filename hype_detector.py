@@ -226,7 +226,7 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     if empty_catalyst:
         signed_score += price_dir * 10; reasons.append("No SEC filing or major news in 5d")
 
- media_raw = max(-60, min(60, net_tone * 14))
+    media_raw = max(-60, min(60, net_tone * 14))
  if news_info["recent_48h"] >= 5:
      surge = min(30, news_info["recent_48h"] * 2)
      media_raw += surge if net_tone >= 0 else -surge
