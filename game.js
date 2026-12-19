@@ -929,7 +929,16 @@ function buildHypeCard(s) {
   const rawSkew = h.iv_skew ?? h.options_skew;
   const skewTxt = rawSkew ? esc(rawSkew) : "N/A";
 
-  const divText = typeof h.divergence === "object" && h.divergence !== null ? h.divergence.label : h.divergence;
+    let autoDiv = null;
+  if (!h.divergence) {
+    if (mScore >= 45 && cScore <= -15) {
+      autoDiv = "⚠️ DIVERGENCE • BULLISH PRESS VS. SELLING TAPE (SELLING THE NEWS)";
+    } else if (mScore <= -45 && cScore >= 15) {
+      autoDiv = "💎 DIVERGENCE • BEARISH PRESS VS. BUYING TAPE (ABSORBING BAD NEWS)";
+    }
+  }
+  const divText = (typeof h.divergence === "object" && h.divergence !== null ? h.divergence.label : h.divergence) || autoDiv;
+
   const divBanner = divText
     ? `<div class="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300">${esc(divText)}</div>`
     : "";
