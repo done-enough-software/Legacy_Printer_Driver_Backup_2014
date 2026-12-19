@@ -861,6 +861,70 @@ function buildWyckoff10Card(s) {
   `;
 }
 
+function buildSentimentChart(ticker, mScore, cScore, backendHistory) {
+  const key = `sent_hist_${String(ticker || "UNK").toUpperCase()}`;
+  const today = new Date().toISOString().slice(0, 10);
+  let hist = Array.isArray(backendHistory) ? [...backendHistory] : [];
+
+  try {
+    const local = JSON.parse(localStorage.getItem(key) || "[]");
+    local.forEach((pt) => {
+      if (pt && pt.date && !hist.some((h) => h.date === pt.date)) hist.push(pt);
+    });
+    const idx = hist.findIndex((h) => h.date === today);
+    const snap = { date: today, media: mScore, crowd: cScore };
+    if (idx >= 0) hist[idx] = snap;
+    else hist.push(snap);
+    hist.sort((a, b) => a.date.localeCompare(b.date));
+    hist = hist.slice(-30);
+    localStorage.setItem(key, JSON.stringify(hist));
+  } catch (_) {}
+
+  const W = 560, H = 115, padL = 28, padR = 10, padT = 10, padB = 20;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const toY = (v) => padT + ((100 - Math.max(-100, Math.min(100, v))) / 200) * plotH;
+  const zeroY = toY(0);
+
+  const pts = hist.length === 1 ? [hist[0], hist[0]] : hist;
+  const stepX = pts.length > 1 ? plotW / (pts.length - 1) : plotW;
+  const mediaPts = pts.map((d, i) => `${(padL + i * stepX).toFixed(1)},${toY(d.media).toFixed(1)}`).join(" ");
+  const crowdPts = pts.map((d, i) => `${(padL + i * stepX).toFixed(1)},${toY(d.crowd).toFixed(1)}`).join(" ");
+
+  const firstLbl = hist[0]?.date?.slice(5) || "";
+  const lastLbl = hist[hist.length - 1]?.date?.slice(5) || "";
+  const note = hist.length < 2 ? " • Day 1 recorded (line builds daily)" : ` • ${hist.length}d history`;
+
+  return `
+    <div style="border-top:1px solid #0f172a; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span style="font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#94a3b8;">
+          Sentiment Over Time (-100 to +100)<span style="font-weight:400; text-transform:none; color:#64748b;">${note}</span>
+        </span>
+        <div style="display:flex; gap:12px; font-size:10px; font-weight:600;">
+          <span style="color:#fbbf24;">● Media Tone</span>
+          <span style="color:#38bdf8;">● Retail Crowd</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:115px; background:rgba(2,6,23,0.65); border:1px solid #1e293b; border-radius:8px; display:block;">
+        <line x1="${padL}" y1="${toY(50)}" x2="${W - padR}" y2="${toY(50)}" stroke="#1e293b" stroke-dasharray="2,3" />
+        <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#475569" stroke-dasharray="3,3" />
+        <line x1="${padL}" y1="${toY(-50)}" x2="${W - padR}" y2="${toY(-50)}" stroke="#1e293b" stroke-dasharray="2,3" />
+        <text x="4" y="${padT + 6}" fill="#64748b" font-size="8">+100</text>
+        <text x="14" y="${zeroY + 3}" fill="#94a3b8" font-size="8">0</text>
+        <text x="4" y="${H - padB}" fill="#64748b" font-size="8">-100</text>
+        <polyline fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" points="${mediaPts}" />
+        <polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" points="${crowdPts}" />
+        ${pts.map((d, i) => `
+          <circle cx="${(padL + i * stepX).toFixed(1)}" cy="${toY(d.media).toFixed(1)}" r="2.5" fill="#fbbf24" />
+          <circle cx="${(padL + i * stepX).toFixed(1)}" cy="${toY(d.crowd).toFixed(1)}" r="2.5" fill="#38bdf8" />
+        `).join("")}
+        <text x="${padL}" y="${H - 5}" fill="#64748b" font-size="8">${firstLbl}</text>
+        <text x="${W - padR}" y="${H - 5}" fill="#64748b" font-size="8" text-anchor="end">${lastLbl}</text>
+      </svg>
+    </div>`;
+}
+
+
 function buildHypeCard(s) {
   const h = s.hype;
   if (!h) {
@@ -986,6 +1050,7 @@ function buildHypeCard(s) {
         </div>
       </div>
 
+      ${buildSentimentChart(s.ticker || s.symbol, mScore, cScore, h.history)}
       ${chipsHtml}
     </div>`;
 }
