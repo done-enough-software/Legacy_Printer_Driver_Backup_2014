@@ -857,91 +857,118 @@ function buildHypeCard(s) {
   if (!h) {
     return `
       <div id="hypeCardWrap" style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">7. Crowd Sentiment & Hype Radar</div>
-        <div class="text-xs text-slate-400 pt-2">Sync pending — run workflow or live lookup to populate.</div>
-      </div>
-    `;
+        <div class="text-[11px] font-bold tracking-wider uppercase text-slate-400 mb-1">7. Crowd &amp; Media Sentiment Radar</div>
+        <div class="text-xs text-slate-500">Run sync to populate sentiment radar.</div>
+      </div>`;
   }
 
-  const badgeMap = {
-    red:    "bg-rose-950 text-rose-300 border-rose-700/60",
-    yellow: "bg-amber-950 text-amber-300 border-amber-700/60",
-    blue:   "bg-sky-950 text-sky-300 border-sky-700/60",
-    green:  "bg-emerald-950 text-emerald-300 border-emerald-700/60",
-    slate:  "bg-slate-900 text-slate-300 border-slate-700",
-    indigo: "bg-indigo-950 text-indigo-300 border-indigo-700/60",
-    orange: "bg-orange-950 text-orange-300 border-orange-700/60",
-    purple: "bg-purple-950 text-purple-300 border-purple-700/60"
+  const mScore = Math.max(-100, Math.min(100, Number(h.media_score ?? h.score ?? 0)));
+  const cScore = Math.max(-100, Math.min(100, Number(h.crowd_score ?? h.score ?? 0)));
+
+  const badgeStyle = (sc) => {
+    if (sc >= 65) return { bg: "rgba(239,68,68,0.16)", border: "rgba(239,68,68,0.45)", text: "#f87171", dot: "#ef4444" };
+    if (sc >= 30) return { bg: "rgba(245,158,11,0.16)", border: "rgba(245,158,11,0.45)", text: "#fbbf24", dot: "#f59e0b" };
+    if (sc <= -65) return { bg: "rgba(168,85,247,0.16)", border: "rgba(168,85,247,0.45)", text: "#c084fc", dot: "#a855f7" };
+    if (sc <= -30) return { bg: "rgba(59,130,246,0.16)", border: "rgba(59,130,246,0.45)", text: "#60a5fa", dot: "#3b82f6" };
+    if (sc >= 12) return { bg: "rgba(16,185,129,0.12)", border: "rgba(16,185,129,0.35)", text: "#34d399", dot: "#10b981" };
+    if (sc <= -12) return { bg: "rgba(56,189,248,0.12)", border: "rgba(56,189,248,0.35)", text: "#38bdf8", dot: "#38bdf8" };
+    return { bg: "rgba(148,163,184,0.10)", border: "rgba(148,163,184,0.25)", text: "#94a3b8", dot: "#94a3b8" };
   };
 
-  const badgeCls = badgeMap[h.status] || badgeMap.slate;
-  const score = Number(h.score || 0);
-  const scoreStr = score > 0 ? `+${score}` : `${score}`;
-  const thumbPct = Math.max(1, Math.min(99, 50 + score / 2));
-  const fillLeft = score < 0 ? `${50 + score / 2}%` : "50%";
-  const fillWidth = `${Math.abs(score) / 2}%`;
+  const renderBar = (title, sc, lbl, leftTag, rightTag) => {
+    const st = badgeStyle(sc);
+    const pct = ((sc + 100) / 200) * 100;
+    const sign = sc > 0 ? `+${sc}` : `${sc}`;
+    return `
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold text-slate-300">${title}</span>
+          <span style="background:${st.bg}; border:1px solid ${st.border}; color:${st.text};"
+                class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">
+            ${esc(lbl)} (${sign})
+          </span>
+        </div>
+        <div class="relative h-2 w-full rounded-full overflow-hidden"
+             style="background: linear-gradient(90deg, rgba(168,85,247,0.4) 0%, rgba(59,130,246,0.35) 28%, rgba(71,85,105,0.28) 50%, rgba(245,158,11,0.35) 72%, rgba(239,68,68,0.45) 100%);">
+          <div style="left:50%;" class="absolute top-0 bottom-0 w-px bg-slate-400/50"></div>
+          <div style="left:calc(${pct}% - 5px); background:${st.dot}; box-shadow: 0 0 8px ${st.dot};"
+               class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full border border-white"></div>
+        </div>
+        <div class="flex justify-between text-[9px] text-slate-500">
+          <span>${leftTag}</span>
+          <span>0 NEUTRAL</span>
+          <span>${rightTag}</span>
+        </div>
+      </div>`;
+  };
 
-  const accentColor =
-    score >= 45 ? "#f43f5e" :
-    score >= 11 ? "#38bdf8" :
-    score <= -45 ? "#a855f7" :
-    score <= -11 ? "#818cf8" :
-    "#cbd5e1";
+  const volTxt = h.vol_ratio != null ? `${Number(h.vol_ratio).toFixed(2)}x` : "N/A";
+  const raw5d = h.ret_5d_pct ?? h.pct_5d;
+  const p5 = raw5d != null ? `${raw5d >= 0 ? "+" : ""}${Number(raw5d).toFixed(1)}%` : "N/A";
+  const p5Color = raw5d > 0 ? "text-emerald-400" : raw5d < 0 ? "text-rose-400" : "text-slate-300";
 
-  const divBanner = h.divergence
-    ? `<div class="px-3 py-1.5 rounded-lg border text-[11px] font-bold tracking-wide ${
-        h.divergence.type === "trap"
-          ? "bg-rose-950/70 border-rose-600/70 text-rose-200"
-          : "bg-emerald-950/70 border-emerald-600/70 text-emerald-200"
-      }">${h.divergence.label}</div>`
+  const rd = h.social ?? h.reddit;
+  const redditTxt = rd
+    ? `Top #${rd.rank} (${rd.mentions} mentions${rd.growth_24h ? `, ${rd.growth_24h >= 0 ? "+" : ""}${rd.growth_24h}% 24h` : ""})`
+    : "Low / Quiet";
+
+  const nw = h.news;
+  const newsTxt = nw
+    ? `${nw.recent_48h ?? 0}/48h (${nw.bull_hits ?? 0}B/${nw.bear_hits ?? 0}b)`
+    : "0/48h";
+
+  const skewTxt = h.options_skew ? esc(h.options_skew) : "N/A";
+
+  const divText = typeof h.divergence === "object" && h.divergence !== null ? h.divergence.label : h.divergence;
+  const divBanner = divText
+    ? `<div class="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300">${esc(divText)}</div>`
     : "";
 
-  const socialText = h.social
-    ? `Top #${h.social.rank} (${h.social.mentions} mentions, ${h.social.mention_change_pct >= 0 ? "+" : ""}${h.social.mention_change_pct}% 24h)`
-    : (h.reddit_sub ? `${h.reddit_sub.posts_7d} sub posts (${h.reddit_sub.upvotes} upvotes)` : "Low / Quiet");
-
-  const stText = h.stocktwits?.bull_pct != null ? `${h.stocktwits.bull_pct}% Bull (${h.stocktwits.msgs_24h}/24h)` : "N/A";
-  const newsText = h.news_sentiment ? `${h.news_sentiment.recent_48h}/48h (${h.news_sentiment.bull_hits}B/${h.news_sentiment.bear_hits}b)` : "N/A";
-  const optText = h.options_skew || "N/A";
-
-  const reasonsHtml = (h.reasons && h.reasons.length)
-    ? `<div class="pt-2 mt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-         ${h.reasons.map(r => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300">${r}</span>`).join("")}
-       </div>`
-    : `<div class="text-[11px] text-slate-400 pt-1">No abnormal volume, price velocity, options skew, news catalysts, or social spikes detected.</div>`;
+  const reasons = Array.isArray(h.reasons) ? h.reasons : [];
+  const chipsHtml = reasons.length
+    ? `<div class="flex flex-wrap gap-1.5 pt-1">
+        ${reasons.map(r => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] text-slate-300">${esc(r)}</span>`).join("")}
+      </div>`
+    : "";
 
   return `
-    <div style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs">
-      <div class="flex items-center justify-between gap-2">
-        <div class="uppercase tracking-wider text-slate-300 font-bold">7. Crowd Sentiment & Hype Radar</div>
-        <span class="px-2.5 py-0.5 rounded border text-[11px] font-bold ${badgeCls}">${h.level} (${scoreStr})</span>
+    <div id="hypeCardWrap" style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <div class="text-[11px] font-bold tracking-wider uppercase text-slate-400">7. Crowd &amp; Media Sentiment Radar</div>
       </div>
+
       ${divBanner}
-      <div style="padding: 8px 0 2px 0;">
-        <div style="position: relative; width: 100%; height: 8px; border-radius: 9999px; background: linear-gradient(90deg, #581c87 0%, #1e293b 50%, #881337 100%); border: 1px solid #334155;">
-          <div style="position: absolute; top: -2px; bottom: -2px; left: 50%; width: 1px; background: #64748b; z-index: 10;"></div>
-          <div style="position: absolute; top: 0; bottom: 0; left: ${fillLeft}; width: ${fillWidth}; background: ${accentColor}; opacity: 0.85; border-radius: 9999px;"></div>
-          <div title="Hype Score: ${scoreStr}" style="position: absolute; top: 50%; left: ${thumbPct}%; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 9999px; background: #ffffff; border: 3px solid ${accentColor}; box-shadow: 0 0 8px ${accentColor}; z-index: 20; transition: left 0.3s ease;"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${renderBar("1. Media & Headline Tone", mScore, h.media_level || "NEUTRAL", "-100 BEARISH PRESS", "+100 BULLISH PRESS")}
+        ${renderBar("2. Retail Crowd & Tape", cScore, h.crowd_level || "NEUTRAL", "-100 PANIC / SELLING", "+100 FRENZY / CHASING")}
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-1 border-t border-slate-900 text-[11px]">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Volume vs 20d:</span>
+          <span class="font-semibold text-slate-200">${volTxt}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">5-Day Move:</span>
+          <span class="font-semibold ${p5Color}">${p5}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Reddit Buzz:</span>
+          <span class="font-semibold text-slate-200 truncate">${esc(redditTxt)}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">News Flow:</span>
+          <span class="font-semibold text-slate-200">${esc(newsTxt)}</span>
+        </div>
+        <div class="flex justify-between gap-2 col-span-2 md:col-span-4">
+          <span class="text-slate-400">Options Skew:</span>
+          <span class="font-semibold text-slate-200">${skewTxt}</span>
         </div>
       </div>
 
-      <div class="flex justify-between text-[10px] text-slate-400 font-semibold">
-        <span>-100 DOOM</span>
-        <span>0 DEAD QUIET</span>
-        <span>+100 FRENZY</span>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1 text-xs text-slate-300">
-        <div>Volume vs 20d: <strong class="text-white">${h.vol_ratio}x</strong></div>
-        <div>5-Day Move: <strong class="${h.ret_5d_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">${h.ret_5d_pct >= 0 ? "+" : ""}${h.ret_5d_pct}%</strong></div>
-        <div>StockTwits: <strong class="text-white">${stText}</strong></div>
-        <div>Reddit Buzz: <strong class="text-white">${socialText}</strong></div>
-        <div>News Flow: <strong class="text-white">${newsText}</strong></div>
-        <div>Options Skew: <strong class="text-white">${optText}</strong></div>
-      </div>
-      ${reasonsHtml}
-    </div>
-  `;
+      ${chipsHtml}
+    </div>`;
 }
 
    
