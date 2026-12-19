@@ -226,6 +226,26 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     if empty_catalyst:
         signed_score += price_dir * 10; reasons.append("No SEC filing or major news in 5d")
 
+     media_raw = max(-60, min(60, net_tone * 14))
+ if news_info["recent_48h"] >= 5:
+     surge = min(30, news_info["recent_48h"] * 2)
+     media_raw += surge if net_tone >= 0 else -surge
+ if promo_hits > 0:
+     media_raw += min(25, promo_hits * 12)
+ media_score = max(-100, min(100, int(round(media_raw))))
+
+ crowd_raw = signed_score - (min(16, abs(net_tone) * 5) * (1 if net_tone >= 2 else (-1 if net_tone <= -2 else 0)))
+ if news_info["recent_48h"] >= 6:
+     crowd_raw -= (1 if net_tone > 0 else (-1 if net_tone < 0 else price_dir)) * 8
+ crowd_score = max(-100, min(100, int(round(crowd_raw))))
+
+ def _sub_band(s):
+     if s >= 65: return "EXTREME FRENZY"
+     if s >= 30: return "ELEVATED HYPE"
+     if s <= -65: return "EXTREME DOOM"
+     if s <= -30: return "HEAVY FEAR"
+     return "NORMAL (UP)" if s >= 12 else ("NORMAL (DOWN)" if s <= -12 else "DEAD QUIET")
+
     score = max(-100, min(100, int(round(signed_score))))
     level, status = ("CROWD FRENZY", "red") if score >= 70 else ("HEAVY BUZZ", "yellow") if score >= 45 else ("MILD OPTIMISM", "blue") if score >= 20 else ("NORMAL (UP)", "green") if score > 10 else ("DEAD QUIET", "slate") if score >= -10 else ("NORMAL (DOWN)", "green") if score > -20 else ("MILD GLOOM", "indigo") if score > -45 else ("HEAVY FEAR", "orange") if score > -70 else ("DOOM", "purple")
 
@@ -236,4 +256,5 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
     elif score <= -45 and safety_passed and wyck.startswith("ACCUMULATION"):
         divergence = {"type": "contrarian", "label": "💎 CONTRARIAN BUY • SMART MONEY ACCUMULATING"}
 
-    return {"score": score, "level": level, "status": status, "vol_ratio": vol_ratio, "ret_5d_pct": ret_5d, "social": social, "stocktwits": st_data, "reddit_sub": reddit_sub, "options_skew": iv_skew_str, "divergence": divergence, "news_sentiment": {"recent_48h": news_info["recent_48h"], "bull_hits": news_info["bull_hits"], "bear_hits": news_info["bear_hits"]}, "empty_catalyst": empty_catalyst, "promo_detected": bool(promo_hits), "reasons": reasons}
+        return {"score": score, "media_score": media_score, "crowd_score": crowd_score, "media_level": _sub_band(media_score), "crowd_level": _sub_band(crowd_score), "level": level, "status": status, ...
+
