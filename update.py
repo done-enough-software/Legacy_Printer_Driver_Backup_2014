@@ -3009,6 +3009,22 @@ def main():
     chanos_sim = run_chanos_short_sim(prev_data, analyzed_map, macro)
     connors_sim = run_connors_rsi2_sim(prev_data, analyzed_map, macro)
 
+    today_hist_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    prev_all_stocks = prev_data.get("all_stocks") or {}
+    for stk in list(analyzed_map.values()) + tracked_data + watchlist_data:
+        if not isinstance(stk, dict):
+            continue
+        h_obj = stk.get("hype")
+        sym = stk.get("ticker")
+        if isinstance(h_obj, dict) and sym:
+            old_h = (prev_all_stocks.get(sym) or {}).get("hype") or {}
+            hist = [pt for pt in (old_h.get("history") or []) if isinstance(pt, dict) and pt.get("date") != today_hist_str]
+            hist.append({
+                "date": today_hist_str,
+                "media": int(h_obj.get("media_score") if h_obj.get("media_score") is not None else h_obj.get("score", 0)),
+                "crowd": int(h_obj.get("crowd_score") if h_obj.get("crowd_score") is not None else h_obj.get("score", 0)),
+            })
+            h_obj["history"] = hist[-30:]
 
 
     output = {
