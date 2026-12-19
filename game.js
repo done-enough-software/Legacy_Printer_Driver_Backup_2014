@@ -931,17 +931,17 @@ function buildHypeCard(s) {
 
     let autoDiv = null;
   if (!h.divergence) {
-    if (mScore >= 45 && cScore <= -15) {
-      autoDiv = "⚠️ DIVERGENCE • BULLISH PRESS VS. SELLING TAPE (SELLING THE NEWS)";
-    } else if (mScore <= -45 && cScore >= 15) {
-      autoDiv = "💎 DIVERGENCE • BEARISH PRESS VS. BUYING TAPE (ABSORBING BAD NEWS)";
+    if (mScore >= 45 && cScore <= 5) {
+      autoDiv = "⚠️ DIVERGENCE • BULLISH PRESS VS. MUTED / SELLING TAPE (SELLING THE NEWS)";
+    } else if (mScore <= -45 && cScore >= -5) {
+      autoDiv = "💎 DIVERGENCE • BEARISH PRESS VS. STEADY / BUYING TAPE (ABSORBING BAD NEWS)";
     }
   }
   const divText = (typeof h.divergence === "object" && h.divergence !== null ? h.divergence.label : h.divergence) || autoDiv;
-
   const divBanner = divText
-    ? `<div class="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300">${esc(divText)}</div>`
+    ? `<div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.38); color:#fcd34d; padding:6px 10px; border-radius:6px; font-size:10px; font-weight:700; letter-spacing:0.03em;">${esc(divText)}</div>`
     : "";
+
 
   const reasons = Array.isArray(h.reasons) ? h.reasons : [];
   const chipsHtml = reasons.length
