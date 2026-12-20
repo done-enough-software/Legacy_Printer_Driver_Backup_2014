@@ -227,9 +227,9 @@ def check_hype_signals(ticker: str, hist_df, recent_filings: list[dict] | None =
         signed_score += price_dir * 10
         reasons.append("No SEC filing or major news in 5d")
 
-total_recent = max(news_info.get("recent_48h", 0), news_info.get("bull_hits", 0) + news_info.get("bear_hits", 0))
-norm_polarity = net_tone / (total_recent + 5)
-media_raw = max(-65, min(65, norm_polarity * 100))
+    total_recent = max(news_info.get("recent_48h", 0), news_info.get("bull_hits", 0) + news_info.get("bear_hits", 0))
+    norm_polarity = net_tone / (total_recent + 5)
+    media_raw = max(-65, min(65, norm_polarity * 100))
 
     if news_info["recent_48h"] >= 5 and net_tone != 0:
         hit_ratio = min(1.0, abs(net_tone) / news_info["recent_48h"])
@@ -238,6 +238,7 @@ media_raw = max(-65, min(65, norm_polarity * 100))
     if len(promo_hits) > 0:
         media_raw += min(25, len(promo_hits) * 12)
     media_score = max(-100, min(100, int(round(media_raw))))
+
 
     vol_conv = min(1.5, max(0.85, float(vol_ratio or 1.0) / 1.25))
     crowd_raw = (signed_score * vol_conv) - (min(16, abs(net_tone) * 5) * (1 if net_tone >= 2 else (-1 if net_tone <= -2 else 0)))
