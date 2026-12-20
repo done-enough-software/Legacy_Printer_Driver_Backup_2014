@@ -885,14 +885,16 @@ function buildSentimentChart(ticker, mScore, cScore, backendHistory) {
   const toY = (v) => padT + ((100 - Math.max(-100, Math.min(100, v))) / 200) * plotH;
   const zeroY = toY(0);
 
-  const pts = hist.length === 1 ? [hist[0], hist[0]] : hist;
-  const stepX = pts.length > 1 ? plotW / (pts.length - 1) : plotW;
-  const mediaPts = pts.map((d, i) => `${(padL + i * stepX).toFixed(1)},${toY(d.media).toFixed(1)}`).join(" ");
-  const crowdPts = pts.map((d, i) => `${(padL + i * stepX).toFixed(1)},${toY(d.crowd).toFixed(1)}`).join(" ");
+  const isDay1 = hist.length === 1;
+  const pts = hist;
+  const stepX = pts.length > 1 ? plotW / (pts.length - 1) : 0;
+  const getX = (i) => isDay1 ? (padL + plotW * 0.5) : (padL + i * stepX);
+  const mediaPts = pts.map((d, i) => `${getX(i).toFixed(1)},${toY(d.media).toFixed(1)}`).join(" ");
+  const crowdPts = pts.map((d, i) => `${getX(i).toFixed(1)},${toY(d.crowd).toFixed(1)}`).join(" ");
 
   const firstLbl = hist[0]?.date?.slice(5) || "";
   const lastLbl = hist[hist.length - 1]?.date?.slice(5) || "";
-  const note = hist.length < 2 ? " • Day 1 recorded (line builds daily)" : ` • ${hist.length}d history`;
+  const note = isDay1 ? " • Day 1 recorded (tracking started)" : ` • ${hist.length}d history`;
 
   return `
     <div style="border-top:1px solid #0f172a; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
@@ -912,18 +914,24 @@ function buildSentimentChart(ticker, mScore, cScore, backendHistory) {
         <text x="4" y="${padT + 6}" fill="#64748b" font-size="8">+100</text>
         <text x="14" y="${zeroY + 3}" fill="#94a3b8" font-size="8">0</text>
         <text x="4" y="${H - padB}" fill="#64748b" font-size="8">-100</text>
-        <polyline fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" points="${mediaPts}" />
-        <polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" points="${crowdPts}" />
+                ${isDay1
+          ? `<line x1="${getX(0).toFixed(1)}" y1="${padT}" x2="${getX(0).toFixed(1)}" y2="${H - padB}" stroke="#334155" stroke-dasharray="2,2" />`
+          : `<polyline fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" points="${mediaPts}" />
+             <polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" points="${crowdPts}" />`
+        }
         ${pts.map((d, i) => `
-          <circle cx="${(padL + i * stepX).toFixed(1)}" cy="${toY(d.media).toFixed(1)}" r="2.5" fill="#fbbf24" />
-          <circle cx="${(padL + i * stepX).toFixed(1)}" cy="${toY(d.crowd).toFixed(1)}" r="2.5" fill="#38bdf8" />
+          <circle cx="${getX(i).toFixed(1)}" cy="${toY(d.media).toFixed(1)}" r="${isDay1 ? 4 : 2.5}" fill="#fbbf24" />
+          <circle cx="${getX(i).toFixed(1)}" cy="${toY(d.crowd).toFixed(1)}" r="${isDay1 ? 4 : 2.5}" fill="#38bdf8" />
         `).join("")}
-        <text x="${padL}" y="${H - 5}" fill="#64748b" font-size="8">${firstLbl}</text>
-        <text x="${W - padR}" y="${H - 5}" fill="#64748b" font-size="8" text-anchor="end">${lastLbl}</text>
+        ${isDay1
+          ? `<text x="${getX(0).toFixed(1)}" y="${H - 5}" fill="#94a3b8" font-size="8" text-anchor="middle">${firstLbl} (Day 1)</text>`
+          : `<text x="${padL}" y="${H - 5}" fill="#64748b" font-size="8">${firstLbl}</text>
+             <text x="${W - padR}" y="${H - 5}" fill="#64748b" font-size="8" text-anchor="end">${lastLbl}</text>`
+        }
+
       </svg>
     </div>`;
 }
-
 
 function buildHypeCard(s) {
   const h = s.hype;
@@ -990,21 +998,46 @@ function buildHypeCard(s) {
   const bearCount = nw ? (nw.bear_hits ?? 0) : (h.bear_hits ?? 0);
   const newsTxt = `${newsCount}/48h (${bullCount}B/${bearCount}b)`;
 
-  const rawSkew = h.iv_skew ?? h.options_skew;
+    const rawSkew = h.iv_skew ?? h.options_skew;
   const skewTxt = rawSkew ? esc(rawSkew) : "N/A";
+  const spread = mScore - cScore;
+  const spreadAbs = Math.abs(spread);
+  const spreadSign = spread > 0 ? `+${spread}` : `${spread}`;
 
-    let autoDiv = null;
-  if (!h.divergence) {
-    if (mScore >= 45 && cScore <= 5) {
-      autoDiv = "⚠️ DIVERGENCE • BULLISH PRESS VS. MUTED / SELLING TAPE (SELLING THE NEWS)";
-    } else if (mScore <= -45 && cScore >= -5) {
-      autoDiv = "💎 DIVERGENCE • BEARISH PRESS VS. STEADY / BUYING TAPE (ABSORBING BAD NEWS)";
-    }
+  let divState = null;
+  if (mScore >= 35 && cScore <= -15) {
+    divState = {
+      label: "⚠️ DISTRIBUTION • BULLISH PRESS VS. SELLING TAPE (SELLING THE NEWS)",
+      bg: "rgba(245,158,11,0.12)",
+      border: "rgba(245,158,11,0.38)",
+      color: "#fcd34d"
+    };
+  } else if (mScore <= -30 && cScore >= 15) {
+    divState = {
+      label: "💎 STEALTH ACCUMULATION • BEARISH PRESS VS. BUYING TAPE (WALL OF WORRY)",
+      bg: "rgba(16,185,129,0.12)",
+      border: "rgba(16,185,129,0.38)",
+      color: "#6ee7b7"
+    };
+  } else if (mScore >= 55 && cScore >= 55) {
+    divState = {
+      label: "🔥 CROWD EUPHORIA • EXTREME CONSENSUS (BLOW-OFF RISK)",
+      bg: "rgba(239,68,68,0.12)",
+      border: "rgba(239,68,68,0.38)",
+      color: "#fca5a5"
+    };
   }
-  const divText = (typeof h.divergence === "object" && h.divergence !== null ? h.divergence.label : h.divergence) || autoDiv;
-  const divBanner = divText
-    ? `<div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.38); color:#fcd34d; padding:6px 10px; border-radius:6px; font-size:10px; font-weight:700; letter-spacing:0.03em;">${esc(divText)}</div>`
+
+  const rawDivLabel = (typeof h.divergence === "object" && h.divergence !== null ? h.divergence.label : h.divergence);
+  const finalDiv = divState || (rawDivLabel ? { label: rawDivLabel, bg: "rgba(245,158,11,0.12)", border: "rgba(245,158,11,0.38)", color: "#fcd34d" } : null);
+  const divBanner = finalDiv
+    ? `<div style="background:${finalDiv.bg}; border:1px solid ${finalDiv.border}; color:${finalDiv.color}; padding:6px 10px; border-radius:6px; font-size:11px; font-weight:600; letter-spacing:0.03em;">${esc(finalDiv.label)}</div>`
     : "";
+
+  const isTrackedPush = Array.isArray(window.STATE?.tracked_watchlist) && window.STATE.tracked_watchlist.some(x => (x.ticker || "").toUpperCase() === (s.ticker || "").toUpperCase());
+  const pushBadge = isTrackedPush
+    ? `<span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-700/50 text-emerald-300 text-[10px] font-semibold">🔔 Push Armed (Tracked)</span>`
+    : `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 text-[10px]">🔕 Watchlist-Only Push</span>`;
 
 
   const reasons = Array.isArray(h.reasons) ? h.reasons : [];
@@ -1016,9 +1049,14 @@ function buildHypeCard(s) {
 
   return `
     <div id="hypeCardWrap" style="grid-column: 1 / -1;" class="md:col-span-3 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
-      <div class="flex items-center justify-between">
-        <div class="text-[11px] font-bold tracking-wider uppercase text-slate-400">7. Crowd &amp; Media Sentiment Radar</div>
-      </div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-[11px] font-bold tracking-wider uppercase text-slate-400">7. Crowd &amp; Media Sentiment Radar</div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-semibold ${spreadAbs >= 40 ? 'text-amber-300' : 'text-slate-300'}">Spread: ${spreadSign} pts</span>
+            ${pushBadge}
+          </div>
+        </div>
+
 
       ${divBanner}
 
@@ -1044,10 +1082,11 @@ function buildHypeCard(s) {
           <span class="text-slate-400">News Flow:</span>
           <span class="font-semibold text-slate-200">${esc(newsTxt)}</span>
         </div>
-        <div class="flex justify-between gap-2 col-span-2 md:col-span-4">
-          <span class="text-slate-400">Options Skew:</span>
+          <div class="flex justify-between gap-2 col-span-2 md:col-span-4">
+          <span class="text-slate-400">Vol Spread (IV vs HV):</span>
           <span class="font-semibold text-slate-200">${skewTxt}</span>
         </div>
+
       </div>
 
       ${buildSentimentChart(s.ticker || s.symbol, mScore, cScore, h.history)}
