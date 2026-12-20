@@ -1231,11 +1231,12 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
         )
 
     
-    prev_map = {s["ticker"]: s for s in (prev_data.get("watchlist", []) + prev_data.get("tracked_watchlist", []))}
+    tracked_set = {s["ticker"].upper() for s in new_data.get("tracked_watchlist", []) if s.get("ticker")}
+    prev_map = {s["ticker"]: s for s in prev_data.get("tracked_watchlist", [])}
     seen = set()
-    for s in (new_data.get("tracked_watchlist", []) + new_data.get("watchlist", [])):
+    for s in new_data.get("tracked_watchlist", []):
         tk = s["ticker"]
-        if tk in seen:
+        if tk in seen or tk.upper() not in tracked_set:
             continue
         seen.add(tk)
         old = prev_map.get(tk, {})
@@ -1251,6 +1252,17 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
         prev_wyck = old.get("technicals", {}).get("wyckoff_signal", "")
         if curr_wyck == "ACCUMULATION (SPRING)" and prev_wyck != "ACCUMULATION (SPRING)":
             tk_alerts.append(f"{tk} WYCKOFF SPRING @ {s['price']} {s['currency']} (Support shakeout + snapback; POC {s['technicals'].get('volume_poc')})")
+
+        hype_obj = s.get("hype") or {}
+        old_hype = old.get("hype") or {}
+        m_sc = int(hype_obj.get("media_score") or 0)
+        c_sc = int(hype_obj.get("crowd_score") or 0)
+        old_m = int(old_hype.get("media_score") or 0)
+        old_c = int(old_hype.get("crowd_score") or 0)
+        if m_sc >= 35 and c_sc <= -15 and not (old_m >= 35 and old_c <= -15):
+            tk_alerts.append(f"🚨 {tk} SELL-THE-NEWS DIVERGENCE: Media +{m_sc} vs Tape {c_sc}")
+        elif m_sc <= -30 and c_sc >= 15 and not (old_m <= -30 and old_c >= 15):
+            tk_alerts.append(f"🟢 {tk} STEALTH ACCUMULATION: Media {m_sc} vs Tape +{c_sc}")
 
         d_ex = s["dividend"].get("days_to_ex_div")
         if d_ex is not None and 0 <= d_ex <= 2:
