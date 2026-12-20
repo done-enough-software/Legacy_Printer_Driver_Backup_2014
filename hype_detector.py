@@ -239,10 +239,12 @@ media_raw = max(-65, min(65, norm_polarity * 100))
         media_raw += min(25, len(promo_hits) * 12)
     media_score = max(-100, min(100, int(round(media_raw))))
 
-    crowd_raw = signed_score - (min(16, abs(net_tone) * 5) * (1 if net_tone >= 2 else (-1 if net_tone <= -2 else 0)))
+    vol_conv = min(1.5, max(0.85, float(vol_ratio or 1.0) / 1.25))
+    crowd_raw = (signed_score * vol_conv) - (min(16, abs(net_tone) * 5) * (1 if net_tone >= 2 else (-1 if net_tone <= -2 else 0)))
     if news_info["recent_48h"] >= 6:
         crowd_raw -= (1 if net_tone > 0 else (-1 if net_tone < 0 else price_dir)) * 8
     crowd_score = max(-100, min(100, int(round(crowd_raw))))
+
 
     def _sub_band(s):
         if s >= 65:
