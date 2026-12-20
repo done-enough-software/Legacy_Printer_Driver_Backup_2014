@@ -1082,10 +1082,11 @@ function buildHypeCard(s) {
           <span class="text-slate-400">News Flow:</span>
           <span class="font-semibold text-slate-200">${esc(newsTxt)}</span>
         </div>
-          <div class="flex justify-between gap-2 col-span-2 md:col-span-4">
+          <div class="flex justify-between gap-2 col-span-1">
           <span class="text-slate-400">Vol Spread (IV vs HV):</span>
           <span class="font-semibold text-slate-200">${skewTxt}</span>
         </div>
+
 
       </div>
 
