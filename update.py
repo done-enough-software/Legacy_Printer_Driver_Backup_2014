@@ -129,8 +129,10 @@ def build_macro_radar():
         "^GSPC", "^GSPTSE", "^VIX", "^VIX3M",
         "HYG", "IEF", "TLT", "^TNX", "^IRX",
         "CAD=X", "^DJI", "^DJT", "IYT",
-        "RSP", "SPY", "HG=F", "GC=F"
+        "RSP", "SPY", "HG=F", "GC=F",
+        "XIU.TO", "XIC.TO", "XBB.TO", "ZEB.TO", "XEG.TO", "XMA.TO"
     ]
+
     hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker", threads=False)
 
     def close_series(sym):
@@ -275,6 +277,48 @@ def build_macro_radar():
     else:
         moody_cycle = "RECOVERY / BASE BUILDING"
 
+    xiu, xic, xbb = close_series("XIU.TO"), close_series("XIC.TO"), close_series("XBB.TO")
+    zeb, xeg, xma = close_series("ZEB.TO"), close_series("XEG.TO"), close_series("XMA.TO")
+
+    tsx_50 = safe_float(tsx.rolling(50).mean().iloc[-1], tsx_last) if len(tsx) >= 50 else tsx_last
+    tsx_200_prev = safe_float(tsx.rolling(200).mean().iloc[-20], tsx_200) if len(tsx) >= 220 else tsx_200
+
+    zeb_last = safe_float(zeb.iloc[-1], 0.0) if len(zeb) else 0.0
+    zeb_50 = safe_float(zeb.rolling(50).mean().iloc[-1], zeb_last) if len(zeb) >= 50 else zeb_last
+    res_series = xeg if len(xeg) >= 50 else xma
+    res_last = safe_float(res_series.iloc[-1], 0.0) if len(res_series) else 0.0
+    res_50 = safe_float(res_series.rolling(50).mean().iloc[-1], res_last) if len(res_series) >= 50 else res_last
+
+    banks_bull, res_bull = zeb_last > zeb_50, res_last > res_50
+    ca_core_status = "CONFIRMED BULL" if (banks_bull and res_bull) else ("CONFIRMED BEAR" if (not banks_bull and not res_bull) else "DIVERGENCE")
+
+    ca_br_df = pd.DataFrame({"xic": xic, "xiu": xiu}).dropna()
+    ca_br_ratio = (ca_br_df["xic"] / ca_br_df["xiu"]) if len(ca_br_df) else pd.Series(dtype=float)
+    ca_breadth_20d_pct = round(float(((ca_br_ratio.iloc[-1] / ca_br_ratio.iloc[-20]) - 1.0) * 100.0), 2) if len(ca_br_ratio) >= 20 else 0.0
+    ca_breadth_status = "BROADENING" if ca_breadth_20d_pct >= 0.4 else ("NARROWING" if ca_breadth_20d_pct <= -0.4 else "NEUTRAL")
+
+    if tsx_last > tsx_200 * 1.01 and tsx_50 > tsx_200 and tsx_200 >= tsx_200_prev:
+        ca_regime = "BULL" if ca_core_status == "CONFIRMED BULL" else "SIDEWAYS"
+        ca_regime_note = "TSX above +1% 200-SMA buffer with Banks & Resources confirming." if ca_regime == "BULL" else f"TSX above 200-SMA, but Banks/Resources in {ca_core_status}."
+    elif tsx_last < tsx_200 * 0.99 and (tsx_50 < tsx_200 or ca_core_status == "CONFIRMED BEAR"):
+        ca_regime = "BEAR"
+        ca_regime_note = f"TSX below -1% 200-SMA buffer ({ca_core_status}). Defensive posture favored."
+    else:
+        ca_regime = "SIDEWAYS"
+        ca_regime_note = "TSX consolidating near 200-SMA trendline; favor selective dividend & pullback setups."
+
+    tsx_125 = safe_float(tsx.rolling(125).mean().iloc[-1], tsx_last) if len(tsx) >= 125 else tsx_last
+    ca_mom = np.clip(50 + (((tsx_last / tsx_125) - 1) * 100 if tsx_125 else 0) * 6, 0, 100)
+    tsx_hv20 = float(np.log(tsx / tsx.shift(1)).dropna().tail(20).std() * math.sqrt(252) * 100) if len(tsx) >= 25 else 14.0
+    ca_vol_score = np.clip(100 - ((tsx_hv20 - 9.0) * (100 / 22.0)), 0, 100)
+    tsx_20d = ((tsx.iloc[-1] / tsx.iloc[-20]) - 1) * 100 if len(tsx) >= 20 else 0
+    xbb_20d = ((xbb.iloc[-1] / xbb.iloc[-20]) - 1) * 100 if len(xbb) >= 20 else 0
+    ca_haven = np.clip(50 + (tsx_20d - xbb_20d) * 5, 0, 100)
+    tsx_rsi = safe_float(calc_rsi(tsx, 14).iloc[-1], 50.0) if len(tsx) >= 20 else 50.0
+    ca_fg_score = round(float(np.mean([ca_mom, ca_vol_score, ca_haven, tsx_rsi])), 1)
+    ca_fg_label = "Extreme Fear" if ca_fg_score <= 25 else "Fear" if ca_fg_score <= 45 else "Neutral" if ca_fg_score <= 55 else "Greed" if ca_fg_score <= 75 else "Extreme Greed"
+
+
     return {
         "regime": regime,
         "regime_note": regime_note,
@@ -324,7 +368,18 @@ def build_macro_radar():
             "boc_date": boc["date"],
             "usdcad": fx_rate,
             "usdcad_chg_pct": fx_chg_pct,
+            "regime": ca_regime,
+            "regime_note": ca_regime_note,
+            "core_status": ca_core_status,
+            "zeb_price": round(zeb_last, 2),
+            "xeg_price": round(res_last, 2),
+            "breadth_20d_pct": ca_breadth_20d_pct,
+            "breadth_status": ca_breadth_status,
+            "tsx_hv20": round(tsx_hv20, 1),
+            "xbb_20d_pct": round(float(xbb_20d), 2),
+            "fear_greed": {"score": ca_fg_score, "label": ca_fg_label},
         },
+
     }
 
 
