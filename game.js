@@ -250,7 +250,9 @@ function renderMacro() {
     let oddsWrap = document.getElementById("macroOddsBanner");
     if (!oddsWrap) { oddsWrap = document.createElement("div"); oddsWrap.id = "macroOddsBanner"; macroEl.parentNode.insertBefore(oddsWrap, macroEl); }
     oddsWrap.className = "mb-3 rounded-xl border border-slate-800 bg-slate-900/95 px-3.5 py-2.5";
-    oddsWrap.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded border font-bold text-[10px] uppercase tracking-wider ${topBadge}">🎯 MOST LIKELY OUTLOOK: ${topOutcome}</span><span class="text-slate-300">${topSummary}</span></div><div class="flex items-center gap-3 text-[11px] font-bold shrink-0"><span class="text-emerald-400">Rally: ${bullOdds}%</span><span class="text-amber-300">Chop/Grind: ${chopOdds}%</span><span class="text-rose-400">Downside: ${bearOdds}%</span></div></div><div class="mt-2 h-1.5 w-full rounded-full overflow-hidden flex bg-slate-800"><div style="width:${bullOdds}%" class="bg-emerald-500"></div><div style="width:${chopOdds}%" class="bg-amber-400"></div><div style="width:${bearOdds}%" class="bg-rose-500"></div></div>`;
+    const cashTarget = activeRegime === "BEAR" ? "80–100% Cash / T-Bills" : activeRegime === "BULL" ? "0–20% Cash (80–100% Invested)" : "40–60% Cash Reserve";
+    oddsWrap.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded border font-bold text-[10px] uppercase tracking-wider ${topBadge}">🎯 MOST LIKELY OUTLOOK: ${topOutcome}</span><span class="px-2 py-0.5 rounded border border-slate-700 bg-slate-950 font-bold text-[10px] text-cyan-300">🛡️ Retail Cash Edge: ${cashTarget}</span><span class="text-slate-300">${topSummary}</span></div><div class="flex items-center gap-3 text-[11px] font-bold shrink-0"><span class="text-emerald-400">Rally: ${bullOdds}%</span><span class="text-amber-300">Chop/Grind: ${chopOdds}%</span><span class="text-rose-400">Downside: ${bearOdds}%</span></div></div><div class="mt-2 h-1.5 w-full rounded-full overflow-hidden flex bg-slate-800"><div style="width:${bullOdds}%" class="bg-emerald-500"></div><div style="width:${chopOdds}%" class="bg-amber-400"></div><div style="width:${bearOdds}%" class="bg-rose-500"></div></div>`;
+
   
       let toggleWrap = document.getElementById("macroMarketToggleWrap");
     if (!toggleWrap) {
@@ -485,6 +487,26 @@ function buildStockCard(s, isTracked = false) {
   const hgBadge = isHolyGrail
     ? `<span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded text-[10px] font-extrabold">🏆 HOLY GRAIL</span>`
     : "";
+  const mCap = Number(s.market_cap || 0);
+  const instPct = typeof s.inst_own_pct === "number" ? s.inst_own_pct : null;
+  const shortPct = typeof s.short_float_pct === "number" ? s.short_float_pct : null;
+  const insBuys = Number(s.catalysts?.net_insider_buys ?? s.net_insider_buys ?? 0);
+  const t = s.technicals || {};
+  const nearLow = Number(s.price) > 0 && Number(t.low_52w) > 0 && Number(s.price) <= Number(t.low_52w) * 1.12;
+  const nearHigh = Number(s.price) > 0 && Number(t.high_52w) > 0 && Number(s.price) >= Number(t.high_52w) * 0.95;
+
+  const isBlindSpot = mCap >= 300_000_000 && mCap <= 5_000_000_000 && instPct !== null && instPct < 35;
+  const isForcedSell = Boolean(s.safety?.passed) && Number(s.valuation?.roe_pct || 0) >= 15 && nearLow && (Number(t.rsi14 || 50) <= 35 || String(t.wyckoff_signal || "").includes("SPRING"));
+  const isForcedBuy = Boolean(s.safety?.passed) && nearHigh && Number(s.price) > Number(t.sma50 || 0) && ((shortPct !== null && shortPct >= 12) || Number(t.wyckoff_vol_ratio || 0) >= 1.35);
+  const isInsiderCluster = insBuys >= 2;
+
+  const edgeBadges = [
+    isBlindSpot ? `<span title="Small/Mid-Cap ($${(mCap / 1e9).toFixed(2)}B) with low ${instPct}% institutional ownership" class="bg-cyan-950/90 text-cyan-300 border border-cyan-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">💎 BLIND SPOT</span>` : "",
+    isForcedSell ? `<span title="Profitable safe stock washed out near 52W low (RSI ${Number(t.rsi14 || 0).toFixed(0)})" class="bg-purple-950/90 text-purple-300 border border-purple-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">📉 FORCED SELL DIP</span>` : "",
+    isForcedBuy ? `<span title="Breakout near 52W high with squeeze/volume pressure${shortPct !== null ? ` (${shortPct}% short float)` : ""}" class="bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🚀 FORCED BUY FLOW</span>` : "",
+    isInsiderCluster ? `<span title="${insBuys} real insider purchases in filings" class="bg-amber-950/90 text-amber-300 border border-amber-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🔥 INSIDER BUY (${insBuys})</span>` : ""
+  ].filter(Boolean).join("");
+
 
     const rawModel = String(s.valuation?.model || "");
   const shortModel = /Net-Cash/i.test(rawModel) ? "Net-Cash Floor"
@@ -508,6 +530,8 @@ function buildStockCard(s, isTracked = false) {
           <div class="font-bold text-white text-base flex items-center gap-1">${s.ticker} ${safeBadge}${hgBadge}${daysBadge}${removeBtn}</div>
           <div class="text-xs text-slate-400 truncate max-w-[200px]">${s.name}</div>
           ${modelBadge}
+          ${edgeBadges ? `<div class="flex flex-wrap items-center gap-1 mt-1">${edgeBadges}</div>` : ""}
+
 
         </div>
         <div class="text-right">
@@ -545,6 +569,27 @@ function renderWatchlist() {
   const mergedUniverse = Object.values({ ...(telemetry?.all_stocks || {}), ...(liveCache || {}) })
     .filter(s => s && s.ticker && (!divOnly || s.dividend?.is_payer));
 
+    const blindSpotSetups = mergedUniverse
+    .filter(s => Number(s.market_cap || 0) >= 300_000_000 && Number(s.market_cap || 0) <= 5_000_000_000 && typeof s.inst_own_pct === "number" && s.inst_own_pct < 35)
+    .sort((a, b) => Number(a.inst_own_pct) - Number(b.inst_own_pct))
+    .slice(0, 6);
+
+  const forcedSellSetups = mergedUniverse
+    .filter(s => s.safety?.passed && Number(s.valuation?.roe_pct || 0) >= 15 && Number(s.price) > 0 && Number(s.technicals?.low_52w) > 0 && Number(s.price) <= Number(s.technicals.low_52w) * 1.12 && (Number(s.technicals?.rsi14 || 50) <= 35 || String(s.technicals?.wyckoff_signal || "").includes("SPRING")))
+    .sort((a, b) => Number(a.technicals?.rsi14 || 50) - Number(b.technicals?.rsi14 || 50))
+    .slice(0, 6);
+
+  const forcedBuySetups = mergedUniverse
+    .filter(s => s.safety?.passed && Number(s.price) > 0 && Number(s.technicals?.high_52w) > 0 && Number(s.price) >= Number(s.technicals.high_52w) * 0.95 && Number(s.price) > Number(s.technicals?.sma50 || 0) && ((typeof s.short_float_pct === "number" && s.short_float_pct >= 12) || Number(s.technicals?.wyckoff_vol_ratio || 0) >= 1.35))
+    .sort((a, b) => Number(b.short_float_pct || 0) - Number(a.short_float_pct || 0))
+    .slice(0, 6);
+
+  const insiderBuySetups = mergedUniverse
+    .filter(s => Number(s.catalysts?.net_insider_buys ?? s.net_insider_buys ?? 0) >= 2)
+    .sort((a, b) => Number(b.catalysts?.net_insider_buys ?? b.net_insider_buys ?? 0) - Number(a.catalysts?.net_insider_buys ?? a.net_insider_buys ?? 0))
+    .slice(0, 6);
+
+  
   const valueSetups = mergedUniverse
     .filter(s => (s.valuation?.would_buffett_buy || s.valuation?.would_munger_buy) && s.safety?.passed)
     .sort((a, b) => (Number(b.valuation?.margin_of_safety_pct) || -999) - (Number(a.valuation?.margin_of_safety_pct) || -999))
@@ -583,6 +628,26 @@ function renderWatchlist() {
           <div class="flex flex-wrap items-center justify-start gap-1.5">
             ${renderPills(breakoutSetups, s => `(${Number(s.price).toFixed(2)})`, "0 passing all 7 CAN SLIM rules")}
           </div>
+                <span class="text-cyan-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Institutional Blind Spot:</span>
+                <div class="flex flex-wrap items-center justify-start gap-1.5">
+                  ${renderPills(blindSpotSetups, s => `($${(Number(s.market_cap)/1e9).toFixed(1)}B • Inst ${s.inst_own_pct}%)`, "0 small/mid-caps with <35% inst. ownership")}
+                </div>
+
+                <span class="text-purple-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📉 Forced Selling Dip:</span>
+                <div class="flex flex-wrap items-center justify-start gap-1.5">
+                  ${renderPills(forcedSellSetups, s => `(RSI ${Number(s.technicals?.rsi14 || 0).toFixed(0)})`, "0 profitable stocks washed out near 52W low")}
+                </div>
+
+                <span class="text-emerald-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🚀 Forced Buying Flow:</span>
+                <div class="flex flex-wrap items-center justify-start gap-1.5">
+                  ${renderPills(forcedBuySetups, s => typeof s.short_float_pct === "number" ? `(Short ${s.short_float_pct}%)` : `(Vol ${Number(s.technicals?.wyckoff_vol_ratio || 0).toFixed(1)}x)`, "0 safe breakouts with squeeze/volume pressure")}
+                </div>
+
+                <span class="text-amber-200 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🔥 Insider Cluster Buy:</span>
+                <div class="flex flex-wrap items-center justify-start gap-1.5">
+                  ${renderPills(insiderBuySetups, s => `(${s.catalysts?.net_insider_buys ?? s.net_insider_buys} buys)`, "0 stocks with ≥2 real insider purchases")}
+                </div>
+
         </div>
       </div>
 
@@ -667,7 +732,7 @@ function buildOptionsStrategyCard(s) {
   const safe = s.safety && s.safety.passed;
 
   const snapStrike = (val) => {
-    const step = px >= 100 ? 5 : (px >= 25 ? 2.5 : 1);
+  const step = px >= 100 ? 5 : (px >= 25 ? 2.5 : 1);
     return (Math.round(val / step) * step).toFixed(step % 1 === 0 ? 0 : 1);
   };
 
