@@ -265,30 +265,6 @@ function renderMacro() {
   const plainFx = Number(ca.usdcad) >= 1.40 ? "Weak Loonie boosts Canadian exporters" : "Steady Loonie vs. US Dollar";
   const plainTsx = tsxDiff !== null && Number(tsxDiff) >= 0 ? "Canadian stocks above long-term trend" : "Canadian stocks just shy of trend";
 
-  
-    const br = m.breadth || {};
-  const brPct = br.rsp_spy_20d_pct;
-  const brColor = br.status === "BROADENING" ? "text-emerald-400" : br.status === "NARROWING" ? "text-rose-400" : "text-slate-300";
-  const brHtml = brPct != null ? `<div class="text-[11px] mt-0.5"><span class="${brColor} font-semibold">RSP/SPY 20d: ${brPct >= 0 ? "+" : ""}${Number(brPct).toFixed(2)}% (${br.status})</span></div>` : "";
-
-  const fgScore = Math.max(0, Math.min(100, Number(fg.score ?? 50)));
-  const fgColor = fgScore >= 75 ? "text-rose-400" : fgScore >= 56 ? "text-amber-300" : fgScore <= 25 ? "text-emerald-400" : fgScore <= 45 ? "text-sky-300" : "text-slate-300";
-  const spxDiff = (Number(m.spx) > 0 && Number(m.spx_200sma) > 0) ? (((Number(m.spx) / Number(m.spx_200sma)) - 1) * 100).toFixed(2) : null;
-  const spxDiffHtml = spxDiff !== null ? `<span class="${Number(spxDiff) >= 0 ? "text-emerald-400" : "text-rose-400"} font-semibold">(${Number(spxDiff) >= 0 ? "+" : ""}${spxDiff}% vs 200SMA)</span>` : `(200SMA: ${m.spx_200sma})`;
-  const vt = m.vix_term || {};
-  const vtHtml = vt.ratio != null ? `• Term: <strong class="${vt.state === "BACKWARDATION" ? "text-rose-400" : "text-emerald-400"}">${vt.ratio} (${vt.state === "BACKWARDATION" ? "Backwardation" : "Contango"})</strong>` : "";
-
-  const crPct = Number(b.hyg_ief_20d_pct);
-  const crBadge = Number.isFinite(crPct) ? `<span class="${crPct >= 0 ? "text-emerald-400" : "text-rose-400"} font-semibold">${crPct >= 0 ? "▲ +" : "▼ "}${crPct.toFixed(2)}% • ${crPct >= 0 ? "Risk-On" : "Defensive"}</span>` : `<span class="text-slate-400">N/A</span>`;
-  const curveVal = Number(b.curve_10y_3m);
-  const curveTag = Number.isFinite(curveVal) ? `${curveVal >= 0 ? "+" : ""}${curveVal.toFixed(2)} (${curveVal >= 0 ? "Normal" : "Inverted"})` : "N/A";
-  const cgHtml = b.copper_gold_20d_pct != null ? `Cu/Au 20d: <strong class="${Number(b.copper_gold_20d_pct) >= 0 ? "text-emerald-400" : "text-rose-400"}">${Number(b.copper_gold_20d_pct) >= 0 ? "+" : ""}${Number(b.copper_gold_20d_pct).toFixed(2)}%</strong> • ` : "";
-
-  const fxChgHtml = ca.usdcad_chg_pct != null ? ` <span class="${Number(ca.usdcad_chg_pct) >= 0 ? "text-amber-300" : "text-emerald-400"}">(${Number(ca.usdcad_chg_pct) >= 0 ? "+" : ""}${Number(ca.usdcad_chg_pct).toFixed(2)}%)</span>` : "";
-  const tsxChgHtml = m.tsx_chg_pct != null ? ` <span class="${Number(m.tsx_chg_pct) >= 0 ? "text-emerald-400" : "text-rose-400"}">(${Number(m.tsx_chg_pct) >= 0 ? "+" : ""}${Number(m.tsx_chg_pct).toFixed(2)}%)</span>` : "";
-  const tsxDiff = (Number(m.tsx) > 0 && Number(m.tsx_200sma) > 0) ? (((Number(m.tsx) / Number(m.tsx_200sma)) - 1) * 100).toFixed(2) : null;
-  const tsxFooter = tsxDiff !== null ? `TSX vs 200-SMA (${m.tsx_200sma}): <strong class="${Number(tsxDiff) >= 0 ? "text-emerald-400" : "text-rose-400"}">${Number(tsxDiff) >= 0 ? "+" : ""}${tsxDiff}%</strong>` : `BoC Policy &amp; TSX Benchmark`;
-
     const cards = [
     {
       border: regimeColor,
