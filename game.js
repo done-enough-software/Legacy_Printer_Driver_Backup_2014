@@ -288,10 +288,8 @@ function renderMacro() {
     }
   ];
 
-    macroEl.classList.add("items-stretch");
-  macroEl.innerHTML = cards.map((c, idx) => `<div onclick="toggleMacroFlip(${idx})" title="Click card to flip between Plain English and Technical View" style="perspective:1000px;" class="cursor-pointer select-none h-full flex"><div id="macroCardInner-${idx}" data-flipped="0" style="transform-style:preserve-3d;transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);" class="relative w-full h-full grid"><div style="backface-visibility:hidden;" class="col-start-1 row-start-1 w-full h-full bg-slate-900 border ${c.border} hover:border-slate-600 rounded-xl p-3.5 flex flex-col justify-between">${c.front}</div><div style="backface-visibility:hidden;transform:rotateY(180deg);" class="col-start-1 row-start-1 w-full h-full bg-slate-950 border ${c.border} rounded-xl p-3.5 flex flex-col justify-between">${c.back}</div></div></div>`).join("");
-
-
+  macroEl.style.alignItems = "stretch";
+  macroEl.innerHTML = cards.map((c, idx) => `<div onclick="toggleMacroFlip(${idx})" title="Click card to flip between Plain English and Technical View" style="perspective:1000px; display:flex;" class="cursor-pointer select-none"><div id="macroCardInner-${idx}" data-flipped="0" style="display:grid; grid-template-columns:1fr; width:100%; transform-style:preserve-3d; transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);"><div style="grid-area:1/1; backface-visibility:hidden;" class="bg-slate-900 border ${c.border} hover:border-slate-600 rounded-xl p-3.5 flex flex-col justify-between">${c.front}</div><div style="grid-area:1/1; backface-visibility:hidden; transform:rotateY(180deg);" class="bg-slate-950 border ${c.border} rounded-xl p-3.5 flex flex-col justify-between">${c.back}</div></div></div>`).join("");
 
   if (ca.boc_overnight_rate == null) {
     const bocUrl = "https://" + "www.bankofcanada.ca/valet/observations/V39079/json?recent=1";
