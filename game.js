@@ -259,19 +259,18 @@ function renderMacro() {
       macroEl.parentNode.insertBefore(toggleWrap, macroEl);
     }
     toggleWrap.className = "mb-2.5 flex flex-wrap items-center justify-between gap-2";
-    const usFlagSvg = `<svg viewBox="0 0 60 34" class="w-full h-full object-cover" preserveAspectRatio="none"><rect width="60" height="34" fill="#b22234"/><path d="M0,4 H60 M0,9.2 H60 M0,14.4 H60 M0,19.6 H60 M0,24.8 H60 M0,30 H60" stroke="#fff" stroke-width="2.6"/><rect width="26" height="18.3" fill="#3c3b6e"/></svg>`;
-    const caFlagSvg = `<svg viewBox="0 0 60 34" class="w-full h-full object-cover" preserveAspectRatio="none"><rect width="60" height="34" fill="#fff"/><rect width="15" height="34" fill="#d80621"/><rect x="45" width="15" height="34" fill="#d80621"/><polygon points="30,6 32,12 37,11 34,16 38,18 31,19 31,26 29,26 29,19 22,18 26,16 23,11 28,12" fill="#d80621"/></svg>`;
+    const usFlagSvg = `<svg viewBox="0 0 60 34" style="width:100%;height:100%;display:block;" preserveAspectRatio="none"><rect width="60" height="34" fill="#b22234"/><path d="M0,4 H60 M0,9.2 H60 M0,14.4 H60 M0,19.6 H60 M0,24.8 H60 M0,30 H60" stroke="#fff" stroke-width="2.6"/><rect width="26" height="18.3" fill="#3c3b6e"/></svg>`;
+    const caFlagSvg = `<svg viewBox="0 0 60 34" style="width:100%;height:100%;display:block;" preserveAspectRatio="none"><rect width="60" height="34" fill="#fff"/><rect width="15" height="34" fill="#d80621"/><rect x="45" width="15" height="34" fill="#d80621"/><polygon points="30,6 32,12 37,11 34,16 38,18 31,19 31,26 29,26 29,19 22,18 26,16 23,11 28,12" fill="#d80621"/></svg>`;
     toggleWrap.innerHTML = `
       <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
         Macro Telemetry View: <span class="text-white">${isCA ? "Canadian Market (S&amp;P/TSX &amp; BoC)" : "U.S. Market (S&amp;P 500 &amp; Fed)"}</span>
       </div>
-      <label class="relative inline-block w-[60px] h-[34px] cursor-pointer select-none shadow-md" title="Switch between U.S. and Canadian Market Data">
-        <input type="checkbox" ${isCA ? "checked" : ""} onchange="setMacroMarket(this.checked ? 'CA' : 'US')" class="sr-only">
-        <span class="block w-full h-full overflow-hidden border border-slate-700">${isCA ? caFlagSvg : usFlagSvg}</span>
+      <label style="position:relative; display:inline-block; width:60px; height:34px; cursor:pointer; user-select:none;" title="Switch between U.S. and Canadian Market Data">
+        <input type="checkbox" ${isCA ? "checked" : ""} onchange="setMacroMarket(this.checked ? 'CA' : 'US')" style="opacity:0; width:0; height:0; position:absolute;">
+        <span style="position:absolute; inset:0; overflow:hidden; border:1px solid #334155;">${isCA ? caFlagSvg : usFlagSvg}</span>
         <span style="position:absolute; left:4px; bottom:4px; width:26px; height:26px; background:#fff; transition:transform 0.3s ease; transform:${isCA ? "translateX(26px)" : "translateX(0)"}; box-shadow:0 1px 3px rgba(0,0,0,0.45);"></span>
       </label>
     `;
-
 
   }
   const br = m.breadth || {};
@@ -360,9 +359,10 @@ function renderMacro() {
     },
     {
       border: "border-slate-800",
-      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">4. Canada &amp; Loonie</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div id="bocRateDisplay" class="text-base font-extrabold text-white mt-1">BoC Rate: ${ca.boc_overnight_rate != null ? `\${Number(ca.boc_overnight_rate).toFixed(2)}%` : "Loading..."}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainFx} (<strong>$${ca.usdcad}</strong>)</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainTsx}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">TSX Index: <strong class="text-slate-200">${m.tsx}</strong>${tsxChgHtml}</p>`,
-      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">Canada / BoC &amp; FX (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate != null ? `\${Number(ca.boc_overnight_rate).toFixed(2)}%` : "N/A"}</div><div class="text-[11px] text-slate-300 mt-1">USD/CAD: <strong>${ca.usdcad}</strong>${fxChgHtml}</div><div class="text-[11px] text-slate-300 mt-0.5">TSX: <strong>${m.tsx}</strong>${tsxChgHtml}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${tsxFooter}</p>`
+      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">4. Canada &amp; Loonie</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div id="bocRateDisplay" class="text-base font-extrabold text-white mt-1">BoC Rate: ${ca.boc_overnight_rate != null ? `${Number(ca.boc_overnight_rate).toFixed(2)}%` : "Loading..."}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainFx} (<strong>$${ca.usdcad}</strong>)</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainTsx}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">TSX Index: <strong class="text-slate-200">${m.tsx}</strong>${tsxChgHtml}</p>`,
+      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">Canada / BoC &amp; FX (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate != null ? `${Number(ca.boc_overnight_rate).toFixed(2)}%` : "N/A"}</div><div class="text-[11px] text-slate-300 mt-1">USD/CAD: <strong>${ca.usdcad}</strong>${fxChgHtml}</div><div class="text-[11px] text-slate-300 mt-0.5">TSX: <strong>${m.tsx}</strong>${tsxChgHtml}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${tsxFooter}</p>`
     }
+
   ];
 
 
