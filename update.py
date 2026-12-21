@@ -1246,6 +1246,9 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
         "price": price, "chg_pct": chg_pct,
+        "market_cap": mkt_cap,
+        "inst_own_pct": round(float(info.get("heldPercentInstitutions")) * 100.0, 1) if info.get("heldPercentInstitutions") is not None else None,
+        "short_float_pct": round(float(info.get("shortPercentOfFloat")) * 100.0, 1) if info.get("shortPercentOfFloat") is not None else None,
         "dividend": {"is_payer": is_dividend_payer, "yield_pct": div_yield, "annual_rate": round(div_rate, 2),
                      "payout_ratio": payout_ratio, "ex_div_date": ex_div_str, "days_to_ex_div": days_to_ex_div},
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
@@ -1487,8 +1490,9 @@ def discover_dynamic_candidates(existing_tickers: set) -> tuple[list[str], dict[
             info = yf.Ticker(sym).info or {}
             if str(info.get("quoteType") or "").upper() != "EQUITY":
                 continue
-            if float(info.get("marketCap") or 0) < 5_000_000_000:
+            if float(info.get("marketCap") or 0) < 300_000_000:
                 continue
+
 
             legal = f" {info.get('longName', '')} {info.get('shortName', '')} ".upper()
             if any(lp in legal for lp in ("L.P.", "LIMITED PARTNERSHIP", " LP ", " LP,", " LP.")):
