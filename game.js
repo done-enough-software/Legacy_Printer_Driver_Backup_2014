@@ -498,9 +498,13 @@ function buildStockCard(s, isTracked = false) {
   const isBlindSpot = mCap >= 300_000_000 && mCap <= 5_000_000_000 && instPct !== null && instPct < 35;
   const isForcedSell = Boolean(s.safety?.passed) && Number(s.valuation?.roe_pct || 0) >= 15 && nearLow && (Number(t.rsi14 || 50) <= 35 || String(t.wyckoff_signal || "").includes("SPRING"));
   const isForcedBuy = Boolean(s.safety?.passed) && nearHigh && Number(s.price) > Number(t.sma50 || 0) && ((shortPct !== null && shortPct >= 12) || Number(t.wyckoff_vol_ratio || 0) >= 1.35);
+  const dtc = typeof s.days_to_cover === "number" ? s.days_to_cover : null;
+  const isShortSqueeze = shortPct !== null && shortPct >= 15 && (dtc === null || dtc >= 3.5) && Number(s.price) > Number(t.sma50 || 0) && Number(t.wyckoff_vol_ratio || 0) >= 1.25;
+
   const isInsiderCluster = insBuys >= 2;
 
   const edgeBadges = [
+    isShortSqueeze ? `<span title="Crowded short float (${shortPct}%${dtc !== null ? ` • ${dtc}d to cover` : ""}) breaking above 50-SMA on rising volume" class="bg-rose-950/90 text-rose-300 border border-rose-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🗜️ SQUEEZE SETUP</span>` : "",
     isBlindSpot ? `<span title="Small/Mid-Cap ($${(mCap / 1e9).toFixed(2)}B) with low ${instPct}% institutional ownership" class="bg-cyan-950/90 text-cyan-300 border border-cyan-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">💎 BLIND SPOT</span>` : "",
     isForcedSell ? `<span title="Profitable safe stock washed out near 52W low (RSI ${Number(t.rsi14 || 0).toFixed(0)})" class="bg-purple-950/90 text-purple-300 border border-purple-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">📉 FORCED SELL DIP</span>` : "",
     isForcedBuy ? `<span title="Breakout near 52W high with squeeze/volume pressure${shortPct !== null ? ` (${shortPct}% short float)` : ""}" class="bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🚀 FORCED BUY FLOW</span>` : "",
@@ -584,6 +588,18 @@ function renderWatchlist() {
     .sort((a, b) => Number(b.short_float_pct || 0) - Number(a.short_float_pct || 0))
     .slice(0, 6);
 
+  const shortSqueezeSetups = mergedUniverse
+    .filter(s =>
+      typeof s.short_float_pct === "number" &&
+      s.short_float_pct >= 15 &&
+      (s.days_to_cover == null || Number(s.days_to_cover) >= 3.5) &&
+      Number(s.price) > Number(s.technicals?.sma50 || 0) &&
+      Number(s.technicals?.wyckoff_vol_ratio || 0) >= 1.25
+    )
+    .sort((a, b) => Number(b.short_float_pct || 0) - Number(a.short_float_pct || 0))
+    .slice(0, 6);
+
+  
   const insiderBuySetups = mergedUniverse
     .filter(s => Number(s.catalysts?.net_insider_buys ?? s.net_insider_buys ?? 0) >= 2)
     .sort((a, b) => Number(b.catalysts?.net_insider_buys ?? b.net_insider_buys ?? 0) - Number(a.catalysts?.net_insider_buys ?? a.net_insider_buys ?? 0))
@@ -641,6 +657,11 @@ function renderWatchlist() {
                 <span class="text-emerald-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🚀 Forced Buying Flow:</span>
                 <div class="flex flex-wrap items-center justify-start gap-1.5">
                   ${renderPills(forcedBuySetups, s => typeof s.short_float_pct === "number" ? `(Short ${s.short_float_pct}%)` : `(Vol ${Number(s.technicals?.wyckoff_vol_ratio || 0).toFixed(1)}x)`, "0 safe breakouts with squeeze/volume pressure")}
+                </div>
+
+                <span class="text-rose-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🗜️ Short Squeeze Watch:</span>
+                <div class="flex flex-wrap items-center justify-start gap-1.5">
+                  ${renderPills(shortSqueezeSetups, s => `(Short ${s.short_float_pct}%${s.days_to_cover != null ? ` • ${s.days_to_cover}d DTC` : ""})`, "0 high-short stocks (>15%) breaking out above 50-SMA")}
                 </div>
 
                 <span class="text-amber-200 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🔥 Insider Cluster Buy:</span>
