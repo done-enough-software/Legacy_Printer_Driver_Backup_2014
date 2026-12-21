@@ -2466,7 +2466,8 @@ function renderLivermoreAndHeader() {
         const rsTxt = winner.rel_strength_20d != null
           ? `20D RS ${fmtPct(winner.rel_strength_20d)} • CMF ${fmtCmf(winner.cmf_20d)} — ${winner.flow_label || "INFLOW"}`
           : `${fmtPct(winner.etf_5d_pct)} (5D)`;
-        banner.textContent = `💰 Institutional Money Flow Trend: ${winner.sector} (${mktTag} • ${winner.etf} ${rsTxt})`;
+      banner.innerHTML = `💰 Institutional Money Flow Trend: ${esc(winner.sector)}<br>(${mktTag} • ${esc(winner.etf)} ${esc(rsTxt)})`;
+
 
     } else {
       banner.textContent = "💰 Institutional Money Flow Trend: Run update.py to refresh";
