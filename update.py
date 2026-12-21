@@ -46,7 +46,7 @@ LIVERMORE_SECTOR_POOLS = [
     {"market": "CA", "sector": "Industrials", "etf": "XIN.TO", "pool": ["CNR.TO", "CP.TO", "WSP.TO", "TFII.TO", "TIH.TO"]},
     {"market": "CA", "sector": "Consumer Discretionary", "etf": "XCD.TO", "pool": ["DOL.TO", "QSR.TO", "MG.TO", "ATZ.TO", "GIL.TO"]},
     {"market": "CA", "sector": "Consumer Staples", "etf": "XST.TO", "pool": ["L.TO", "ATD.TO", "MRU.TO", "WN.TO", "EMP-A.TO"]},
-    {"market": "CA", "sector": "Communication Services", "etf": "XTC.TO", "pool": ["BCE.TO", "T.TO", "RCI-B.TO", "QBR-B.TO"]},
+    {"market": "CA", "sector": "Communication Services", "etf": "RING.TO", "pool": ["BCE.TO", "T.TO", "RCI-B.TO", "QBR-B.TO"]},
     {"market": "CA", "sector": "Utilities", "etf": "XUT.TO", "pool": ["FTS.TO", "BIP.TO", "H.TO", "EMA.TO", "ACO-X.TO"]},
     {"market": "CA", "sector": "Health Care", "etf": "XHC.TO", "pool": ["BHC.TO", "SIA.TO", "EXE.TO", "CSH-UN.TO"]},
     {"market": "CA", "sector": "Real Estate", "etf": "XRE.TO", "pool": ["CAR-UN.TO", "REI-UN.TO", "GRT-UN.TO", "DIR-UN.TO", "FCR-UN.TO"]},
