@@ -125,7 +125,12 @@ def get_boc_rate():
 
 
 def build_macro_radar():
-    tickers = ["^GSPC", "^GSPTSE", "^VIX", "HYG", "IEF", "TLT", "^TNX", "^IRX", "CAD=X", "^DJI", "^DJT", "IYT"]
+    tickers = [
+        "^GSPC", "^GSPTSE", "^VIX", "^VIX3M",
+        "HYG", "IEF", "TLT", "^TNX", "^IRX",
+        "CAD=X", "^DJI", "^DJT", "IYT",
+        "RSP", "SPY", "HG=F", "GC=F"
+    ]
     hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker", threads=False)
 
     def close_series(sym):
@@ -134,18 +139,25 @@ def build_macro_radar():
         except Exception:
             return pd.Series(dtype=float)
 
-    spx, tsx, vix = close_series("^GSPC"), close_series("^GSPTSE"), close_series("^VIX")
+    spx, tsx, vix, vix3m = close_series("^GSPC"), close_series("^GSPTSE"), close_series("^VIX"), close_series("^VIX3M")
     hyg, ief, tlt = close_series("HYG"), close_series("IEF"), close_series("TLT")
     tnx, irx, usdcad = close_series("^TNX"), close_series("^IRX"), close_series("CAD=X")
+    rsp, spy = close_series("RSP"), close_series("SPY")
+    copper, gold = close_series("HG=F"), close_series("GC=F")
     dji = close_series("^DJI")
     djt = close_series("^DJT") if len(close_series("^DJT")) >= 50 else close_series("IYT")
-    if len(spx) < 50:
-        spx = close_series("SPY") * 10.0
+    if len(spx) < 50 and len(spy) >= 50:
+        spx = spy * 10.0
 
     spx_last = safe_float(spx.iloc[-1]) if len(spx) else 0
     spx_200 = safe_float(spx.rolling(200).mean().iloc[-1]) if len(spx) >= 200 else spx_last
     spx_50 = safe_float(spx.rolling(50).mean().iloc[-1]) if len(spx) >= 50 else spx_last
     spx_200_prev = safe_float(spx.rolling(200).mean().iloc[-20]) if len(spx) >= 220 else spx_200
+
+    tsx_last = safe_float(tsx.iloc[-1], 0.0) if len(tsx) else 0.0
+    tsx_prev = safe_float(tsx.iloc[-2], tsx_last) if len(tsx) >= 2 else tsx_last
+    tsx_chg_pct = round(((tsx_last / tsx_prev) - 1.0) * 100.0, 2) if tsx_prev > 0 else 0.0
+    tsx_200 = safe_float(tsx.rolling(200).mean().iloc[-1], tsx_last) if len(tsx) >= 200 else tsx_last
 
     dji_last = safe_float(dji.iloc[-1]) if len(dji) else 0
     dji_50 = safe_float(dji.rolling(50).mean().iloc[-1]) if len(dji) >= 50 else dji_last
@@ -172,6 +184,16 @@ def build_macro_radar():
         dow_status = "TRANSITION"
         dow_note = "Mixed 50/200-SMA alignment"
 
+    # Real Equal-Weight vs Cap-Weight Breadth (RSP / SPY)
+    breadth_df = pd.DataFrame({"rsp": rsp, "spy": spy}).dropna()
+    breadth_ratio = (breadth_df["rsp"] / breadth_df["spy"]) if len(breadth_df) else pd.Series(dtype=float)
+    breadth_20d_pct = round(float(((breadth_ratio.iloc[-1] / breadth_ratio.iloc[-20]) - 1.0) * 100.0), 2) if len(breadth_ratio) >= 20 else None
+    breadth_status = (
+        "BROADENING" if (breadth_20d_pct is not None and breadth_20d_pct >= 0.75)
+        else "NARROWING" if (breadth_20d_pct is not None and breadth_20d_pct <= -0.75)
+        else "NEUTRAL"
+    )
+
     upper_buf = spx_200 * 1.01
     lower_buf = spx_200 * 0.99
 
@@ -182,21 +204,32 @@ def build_macro_radar():
         else:
             regime = "SIDEWAYS"
             regime_note = f"SPX above +1% buffer, but Dow {dow_status}. Breakouts gated."
-    elif spx_last < lower_buf and spx_50 < spx_200:
+    elif spx_last < lower_buf and (spx_50 < spx_200 or dow_status == "CONFIRMED BEAR"):
         regime = "BEAR"
         regime_note = f"Below -1% 200-SMA buffer ({dow_status}). Breakouts LOCKED; defensive mode."
     else:
         regime = "SIDEWAYS"
-        regime_note = "Inside ±1% 200-SMA buffer or mixed trend. Track A Support favored."
+        if dow_status == "CONFIRMED BEAR":
+            regime_note = "SPX inside ±1% 200-SMA buffer, but Dow CONFIRMED BEAR. Favor Track A support only."
+        else:
+            regime_note = "Inside ±1% 200-SMA buffer or mixed trend. Track A Support favored."
 
     spx_125 = safe_float(spx.rolling(125).mean().iloc[-1]) if len(spx) >= 125 else spx_last
     mom_pct = ((spx_last / spx_125) - 1) * 100 if spx_125 else 0
     c_mom = np.clip(50 + mom_pct * 6, 0, 100)
 
     vix_last = safe_float(vix.iloc[-1], 18.0) if len(vix) > 0 else 18.0
+    vix3m_last = safe_float(vix3m.iloc[-1]) if len(vix3m) > 0 else None
+    vix_term_ratio = round(float(vix_last / vix3m_last), 3) if (vix3m_last and vix3m_last > 0) else None
+    vix_term_state = (
+        "BACKWARDATION" if (vix_term_ratio is not None and vix_term_ratio >= 1.0)
+        else "CONTANGO" if vix_term_ratio is not None
+        else None
+    )
     c_vix = np.clip(100 - ((vix_last - 11) * (100 / 26)), 0, 100)
 
-    credit_ratio = (hyg / ief).dropna()
+    credit_df = pd.DataFrame({"hyg": hyg, "ief": ief}).dropna()
+    credit_ratio = (credit_df["hyg"] / credit_df["ief"]) if len(credit_df) else pd.Series(dtype=float)
     cr_chg = ((credit_ratio.iloc[-1] / credit_ratio.iloc[-20]) - 1) * 100 if len(credit_ratio) >= 20 else 0
     c_credit = np.clip(50 + cr_chg * 18, 0, 100)
 
@@ -223,8 +256,16 @@ def build_macro_radar():
     aligned = pd.DataFrame({"spx": spx.pct_change(), "tlt": tlt.pct_change()}).dropna()
     corr_60d = round(float(aligned["spx"].tail(60).corr(aligned["tlt"].tail(60))), 2) if len(aligned) >= 60 else None
 
+    # Real Copper / Gold Ratio (HG=F / GC=F)
+    cg_df = pd.DataFrame({"hg": copper, "gc": gold}).dropna()
+    cg_ratio = (cg_df["hg"] / cg_df["gc"]) if len(cg_df) else pd.Series(dtype=float)
+    cg_20d_pct = round(float(((cg_ratio.iloc[-1] / cg_ratio.iloc[-20]) - 1.0) * 100.0), 2) if len(cg_ratio) >= 20 else None
+
     boc = get_boc_rate()
     fx_rate = round(safe_float(usdcad.iloc[-1], 1.38) if len(usdcad) > 0 else 1.38, 4)
+    fx_prev = safe_float(usdcad.iloc[-2], fx_rate) if len(usdcad) >= 2 else fx_rate
+    fx_chg_pct = round(((fx_rate / fx_prev) - 1.0) * 100.0, 2) if fx_prev > 0 else 0.0
+
     if curve_10_3m is not None and curve_10_3m < 0 and cr_chg < -0.5:
         moody_cycle = "CONTRACTION / LIQUIDATION"
     elif curve_10_3m is not None and curve_10_3m < 0.25 and cr_chg <= 0:
@@ -234,7 +275,6 @@ def build_macro_radar():
     else:
         moody_cycle = "RECOVERY / BASE BUILDING"
 
-    
     return {
         "regime": regime,
         "regime_note": regime_note,
@@ -244,12 +284,22 @@ def build_macro_radar():
             "dji": round(dji_last, 2),
             "djt": round(djt_last, 2),
         },
-
+        "breadth": {
+            "rsp_spy_20d_pct": breadth_20d_pct,
+            "status": breadth_status,
+        },
         "moody_cycle": moody_cycle,
         "spx": round(spx_last, 2),
         "spx_200sma": round(spx_200, 2),
-        "tsx": round(safe_float(tsx.iloc[-1], 0.0) if len(tsx) > 0 else 0.0, 2),
+        "tsx": round(tsx_last, 2),
+        "tsx_200sma": round(tsx_200, 2),
+        "tsx_chg_pct": tsx_chg_pct,
         "vix": round(vix_last, 2),
+        "vix_term": {
+            "vix3m": round(vix3m_last, 2) if vix3m_last is not None else None,
+            "ratio": vix_term_ratio,
+            "state": vix_term_state,
+        },
         "fear_greed": {
             "score": fg_score,
             "label": fg_label,
@@ -267,11 +317,13 @@ def build_macro_radar():
             "us_10y": round(y10, 2) if y10 is not None else None,
             "curve_10y_3m": curve_10_3m,
             "stock_bond_corr_60d": corr_60d,
+            "copper_gold_20d_pct": cg_20d_pct,
         },
         "canada": {
             "boc_overnight_rate": boc["rate"],
             "boc_date": boc["date"],
             "usdcad": fx_rate,
+            "usdcad_chg_pct": fx_chg_pct,
         },
     }
 
