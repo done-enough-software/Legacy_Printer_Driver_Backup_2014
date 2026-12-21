@@ -166,20 +166,34 @@ window.toggleMacroFlip = function(cardIdx) {
   }
 };
 
+let macroMarketMode = localStorage.getItem("telemetry_macro_market_v1") || "US";
+
+window.setMacroMarket = function(mode) {
+  macroMarketMode = mode === "CA" ? "CA" : "US";
+  localStorage.setItem("telemetry_macro_market_v1", macroMarketMode);
+  renderMacro();
+};
+
 function renderMacro() {
   const m = telemetry.macro;
-  const fg = m.fear_greed || {};
-  const b = m.bonds_credit || {};
+  const isCA = macroMarketMode === "CA";
   const ca = m.canada || {};
+  const fg = isCA ? (ca.fear_greed || m.fear_greed || {}) : (m.fear_greed || {});
+  const b = m.bonds_credit || {};
 
-  const regimeColor = m.regime === "BULL" ? "text-emerald-400 border-emerald-700/60"
-    : m.regime === "BEAR" ? "text-rose-400 border-rose-700/60"
+  const activeRegime = isCA ? (ca.regime || (Number(m.tsx) >= Number(m.tsx_200sma) ? "BULL" : "SIDEWAYS")) : m.regime;
+  const activeRegimeNote = isCA ? (ca.regime_note || "TSX Composite trend & sector leadership vs. 200-day moving average.") : m.regime_note;
+
+  const regimeColor = activeRegime === "BULL" ? "text-emerald-400 border-emerald-700/60"
+    : activeRegime === "BEAR" ? "text-rose-400 border-rose-700/60"
     : "text-amber-400 border-amber-700/60";
 
   const dow = m.dow_theory || {};
-  const dowBadgeColor = dow.status === "CONFIRMED BULL" ? "text-emerald-400"
-    : dow.status === "CONFIRMED BEAR" ? "text-rose-400"
+  const activeCoreStatus = isCA ? (ca.core_status || "TRANSITION") : (dow.status || "N/A");
+  const dowBadgeColor = activeCoreStatus === "CONFIRMED BULL" ? "text-emerald-400"
+    : activeCoreStatus === "CONFIRMED BEAR" ? "text-rose-400"
     : "text-amber-400";
+
 
   const macroEl = document.getElementById("macroBar");
   if (macroEl) {
@@ -207,15 +221,18 @@ function renderMacro() {
       hgWrap.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 font-bold text-[10px]">🏆 HOLY GRAIL RADAR</span><span class="text-slate-300 font-medium">0 Active Signals Right Now</span><span class="text-slate-400 hidden sm:inline">• Armed for rare overlap where <strong>Buffett + Munger + O'Neil</strong> all trigger <strong>YES</strong></span></div><span class="text-[11px] text-amber-300/90 font-semibold">Phone Push Alert Armed 🔔</span></div>`;
     }
 
-    const brPct = m.breadth?.rsp_spy_20d_pct != null ? Number(m.breadth.rsp_spy_20d_pct) : 0;
+    const brPct = isCA ? Number(ca.breadth_20d_pct ?? 0) : (m.breadth?.rsp_spy_20d_pct != null ? Number(m.breadth.rsp_spy_20d_pct) : 0);
     const fgScore = Math.max(0, Math.min(100, Number(fg.score ?? 50)));
-    const spxDiff = (Number(m.spx) > 0 && Number(m.spx_200sma) > 0) ? (((Number(m.spx) / Number(m.spx_200sma)) - 1) * 100) : 0;
-    const crPct = Number.isFinite(Number(b.hyg_ief_20d_pct)) ? Number(b.hyg_ief_20d_pct) : 0;
+    const spxDiff = isCA
+      ? ((Number(m.tsx) > 0 && Number(m.tsx_200sma) > 0) ? (((Number(m.tsx) / Number(m.tsx_200sma)) - 1) * 100) : 0)
+      : ((Number(m.spx) > 0 && Number(m.spx_200sma) > 0) ? (((Number(m.spx) / Number(m.spx_200sma)) - 1) * 100) : 0);
+    const crPct = isCA ? Number(ca.xbb_20d_pct ?? 0) : (Number.isFinite(Number(b.hyg_ief_20d_pct)) ? Number(b.hyg_ief_20d_pct) : 0);
     const cgPct = b.copper_gold_20d_pct != null ? Number(b.copper_gold_20d_pct) : 0;
 
     let bullPts = 15, chopPts = 30, bearPts = 15;
-    if (m.regime === "BULL") bullPts += 28; else if (m.regime === "BEAR") bearPts += 26; else chopPts += 24;
-    if (dow.status === "CONFIRMED BULL") bullPts += 16; else if (dow.status === "CONFIRMED BEAR") bearPts += 16; else chopPts += 12;
+    if (activeRegime === "BULL") bullPts += 28; else if (activeRegime === "BEAR") bearPts += 26; else chopPts += 24;
+    if (activeCoreStatus === "CONFIRMED BULL") bullPts += 16; else if (activeCoreStatus === "CONFIRMED BEAR") bearPts += 16; else chopPts += 12;
+
     if (brPct >= 0.75) bullPts += 12; else if (brPct <= -0.75) { bearPts += 10; chopPts += 6; } else chopPts += 10;
     if (crPct >= 0.25 && m.vix_term?.state !== "BACKWARDATION") { chopPts += 14; bullPts += 6; } else if (crPct < -0.5 || m.vix_term?.state === "BACKWARDATION") bearPts += 18; else chopPts += 10;
     if (cgPct <= -1.0) { bearPts += 8; chopPts += 6; } else if (cgPct >= 1.0) bullPts += 8;
@@ -234,6 +251,28 @@ function renderMacro() {
     if (!oddsWrap) { oddsWrap = document.createElement("div"); oddsWrap.id = "macroOddsBanner"; macroEl.parentNode.insertBefore(oddsWrap, macroEl); }
     oddsWrap.className = "mb-3 rounded-xl border border-slate-800 bg-slate-900/95 px-3.5 py-2.5";
     oddsWrap.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded border font-bold text-[10px] uppercase tracking-wider ${topBadge}">🎯 MOST LIKELY OUTLOOK: ${topOutcome}</span><span class="text-slate-300">${topSummary}</span></div><div class="flex items-center gap-3 text-[11px] font-bold shrink-0"><span class="text-emerald-400">Rally: ${bullOdds}%</span><span class="text-amber-300">Chop/Grind: ${chopOdds}%</span><span class="text-rose-400">Downside: ${bearOdds}%</span></div></div><div class="mt-2 h-1.5 w-full rounded-full overflow-hidden flex bg-slate-800"><div style="width:${bullOdds}%" class="bg-emerald-500"></div><div style="width:${chopOdds}%" class="bg-amber-400"></div><div style="width:${bearOdds}%" class="bg-rose-500"></div></div>`;
+  
+      let toggleWrap = document.getElementById("macroMarketToggleWrap");
+    if (!toggleWrap) {
+      toggleWrap = document.createElement("div");
+      toggleWrap.id = "macroMarketToggleWrap";
+      macroEl.parentNode.insertBefore(toggleWrap, macroEl);
+    }
+    toggleWrap.className = "mb-2.5 flex flex-wrap items-center justify-between gap-2";
+    toggleWrap.innerHTML = `
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+        Macro Telemetry View: <span class="text-white">${isCA ? "🇨🇦 Canadian Market (S&P/TSX & BoC)" : "🇺🇸 U.S. Market (S&P 500 & Fed)"}</span>
+      </div>
+      <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800" role="group">
+        <button type="button" onclick="setMacroMarket('US')" class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${!isCA ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-slate-200"}">
+          🇺🇸 U.S. Market
+        </button>
+        <button type="button" onclick="setMacroMarket('CA')" class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${isCA ? "bg-rose-600 text-white shadow" : "text-slate-400 hover:text-slate-200"}">
+          🇨🇦 Canada Market
+        </button>
+      </div>
+    `;
+
   }
   const br = m.breadth || {};
   const brPct = br.rsp_spy_20d_pct != null ? Number(br.rsp_spy_20d_pct) : 0;
@@ -265,7 +304,20 @@ function renderMacro() {
   const plainFx = Number(ca.usdcad) >= 1.40 ? "Weak Loonie boosts Canadian exporters" : "Steady Loonie vs. US Dollar";
   const plainTsx = tsxDiff !== null && Number(tsxDiff) >= 0 ? "Canadian stocks above long-term trend" : "Canadian stocks just shy of trend";
 
-    const cards = [
+  const caBrPct = Number(ca.breadth_20d_pct ?? 0);
+  const caBrStatus = ca.breadth_status || "NEUTRAL";
+  const caBrColor = caBrStatus === "BROADENING" ? "text-emerald-400" : caBrStatus === "NARROWING" ? "text-rose-400" : "text-slate-300";
+  const xbbPct = Number(ca.xbb_20d_pct ?? 0);
+  const plainCaCore = activeCoreStatus === "CONFIRMED BULL" ? "Big 6 Banks & Resources both rising" : activeCoreStatus === "CONFIRMED BEAR" ? "Banks & Resource stocks both falling" : "Banks & Resources showing mixed tape";
+  const plainCaBreadth = caBrStatus === "NARROWING" ? "Mid-caps lagging TSX 60 mega-caps" : caBrStatus === "BROADENING" ? "Broad strength across Canadian stocks" : "Broad TSX moving in line with TSX 60";
+  const plainCaFg = fgScore >= 56 ? "TSX sentiment optimistic (low fear)" : fgScore <= 45 ? "TSX sentiment cautious (value zone)" : "Canadian investor mood balanced";
+  const plainCaVol = Number(ca.tsx_hv20 ?? 14) >= 18 ? "Elevated TSX 20-day volatility" : "Calm TSX tape — low realized volatility";
+  const plainCaBond = xbbPct >= -0.5 ? "Canadian bond market stable (XBB)" : "Canadian bond yields rising (XBB dipping)";
+  const plainCaGold = cgPct < 0 ? "Gold outperforming copper (bullish TSX miners)" : "Industrial metals leading (bullish base miners)";
+  const plainUsd = Number(ca.usdcad) >= 1.40 ? "Strong USD pressures U.S. multinationals" : "Balanced USD for global U.S. earnings";
+
+  const cards = !isCA ? [
+
     {
       border: regimeColor,
       front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">1. Market Regime</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="text-xl font-extrabold mt-0.5">${m.regime}</div><div class="text-[11px] font-bold ${dowBadgeColor} mt-0.5">Dow Theory: ${dow.status || "N/A"}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainDow}</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainBreadth}</div></div><p class="text-[11px] text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800/80">S&amp;P 500 is <strong>${Math.abs(spxDiff).toFixed(2)}% ${spxDiff >= 0 ? "above" : "below"}</strong> 200-day avg.</p>`,
@@ -281,12 +333,35 @@ function renderMacro() {
       front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">3. Bond &amp; Economy Health</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="text-base font-extrabold text-white mt-1">${crPct >= 0 ? "No Credit Crunch" : "Credit Stress"}</div><div class="text-[11px] text-emerald-400 font-semibold mt-1">• ${plainCredit}</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainGrowth}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">10-Yr Treasury Rate: <strong class="text-slate-200">${b.us_10y ?? "N/A"}%</strong> (Normal curve)</p>`,
       back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">Bonds &amp; Credit (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">HYG/IEF: ${b.hyg_ief_ratio ?? "N/A"} ${crBadge}</div><div class="text-[11px] text-slate-300 mt-1">US 10Y: <strong>${b.us_10y ?? "N/A"}%</strong> • 10Y-3M: <strong>${curveTag}</strong></div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${cgHtml}Corr60d: <strong class="text-slate-200">${b.stock_bond_corr_60d ?? "N/A"}</strong></p>`
     },
+       {
+      border: "border-slate-800",
+      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">4. U.S. Dollar &amp; S&amp;P 500</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="text-base font-extrabold text-white mt-1">USD/CAD: $${ca.usdcad}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainUsd}</div><div class="text-[11px] text-slate-300 mt-0.5">• ${spxDiff >= 0 ? "S&P 500 holding above 200-SMA" : "S&P 500 testing below 200-SMA"}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">S&amp;P 500 Index: <strong class="text-slate-200">${m.spx}</strong></p>`,
+      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">U.S. FX &amp; Index (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">USD/CAD: <strong>${ca.usdcad}</strong>${fxChgHtml}</div><div class="text-[11px] text-slate-300 mt-1">SPX: <strong>${m.spx}</strong> ${spxDiffHtml}</div><div class="text-[11px] text-slate-300 mt-0.5">US 10Y vs BoC: <strong>${b.us_10y ?? "N/A"}% / ${ca.boc_overnight_rate ?? "N/A"}%</strong></div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">S&amp;P 500 200-SMA: <strong class="text-slate-200">${m.spx_200sma}</strong></p>`
+    }
+
+    ] : [
+    {
+      border: regimeColor,
+      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">1. TSX Market Regime</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="text-xl font-extrabold mt-0.5">${activeRegime}</div><div class="text-[11px] font-bold ${dowBadgeColor} mt-0.5">Banks &amp; Resources: ${activeCoreStatus}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainCaCore}</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainCaBreadth}</div></div><p class="text-[11px] text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800/80">S&amp;P/TSX is <strong>${Math.abs(Number(tsxDiff || 0)).toFixed(2)}% ${Number(tsxDiff || 0) >= 0 ? "above" : "below"}</strong> 200-day avg.</p>`,
+      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">TSX Regime (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-base font-extrabold mt-0.5">${activeRegime} <span class="text-[10px] font-semibold text-slate-400">(${activeCoreStatus})</span></div><div class="text-[11px] text-slate-300 mt-0.5">ZEB.TO: <strong>$${ca.zeb_price ?? "N/A"}</strong> • XEG.TO: <strong>$${ca.xeg_price ?? "N/A"}</strong></div><div class="text-[11px] mt-0.5"><span class="${caBrColor} font-semibold">XIC/XIU 20d: ${caBrPct >= 0 ? "+" : ""}${caBrPct.toFixed(2)}% (${caBrStatus})</span></div></div><p class="text-[11px] text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800/80 leading-snug">${activeRegimeNote}</p>`
+    },
     {
       border: "border-slate-800",
-      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">4. Canada &amp; Loonie</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div id="bocRateDisplay" class="text-base font-extrabold text-white mt-1">BoC Rate: ${ca.boc_overnight_rate != null ? `${Number(ca.boc_overnight_rate).toFixed(2)}%` : "Loading..."}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainFx} (<strong>$${ca.usdcad}</strong>)</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainTsx}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">TSX Index: <strong class="text-slate-200">${m.tsx}</strong>${tsxChgHtml}</p>`,
-      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">Canada / BoC &amp; FX (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate != null ? `${Number(ca.boc_overnight_rate).toFixed(2)}%` : "N/A"}</div><div class="text-[11px] text-slate-300 mt-1">USD/CAD: <strong>${ca.usdcad}</strong>${fxChgHtml}</div><div class="text-[11px] text-slate-300 mt-0.5">TSX: <strong>${m.tsx}</strong>${tsxChgHtml}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${tsxFooter}</p>`
+      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">2. TSX Sentiment Gauge</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="flex items-center gap-2.5 mt-1"><svg viewBox="0 0 120 68" class="w-24 h-14 shrink-0 overflow-visible"><defs><linearGradient id="fgArcGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#10b981"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient></defs><path d="M 12 58 A 48 48 0 0 1 108 58" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/><path d="M 12 58 A 48 48 0 0 1 108 58" fill="none" stroke="url(#fgArcGrad)" stroke-width="8" stroke-linecap="round"/><g style="transform: rotate(${gaugeDeg}deg); transform-origin: 60px 58px; transition: transform 0.6s ease;"><polygon points="58,58 62,58 60,16" fill="#f8fafc"/></g><circle cx="60" cy="58" r="5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><text x="6" y="67" fill="#34d399" font-size="7" font-weight="bold">FEAR</text><text x="93" y="67" fill="#fb7185" font-size="7" font-weight="bold">GREED</text></svg><div><div class="text-base font-extrabold text-white leading-tight">${fg.score} <span class="text-[11px] text-slate-400">/ 100</span></div><div class="text-xs font-extrabold ${fgColor}">${fg.label}</div></div></div><div class="text-[11px] text-slate-300 mt-1">• ${plainCaFg}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">• <strong class="text-slate-200">${plainCaVol}</strong></p>`,
+      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">TSX Sentiment (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-base font-extrabold text-white mt-0.5">${fg.score} / 100 <span class="text-xs font-bold ${fgColor}">(${fg.label})</span></div><div class="text-[11px] text-slate-300 mt-1.5">TSX 20D Realized Vol: <strong>${ca.tsx_hv20 ?? "N/A"}%</strong></div><div class="text-[11px] text-slate-300 mt-0.5">TSX: <strong>${m.tsx}</strong> ${tsxDiffHtml}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">TSX 200-SMA: <strong class="text-slate-200">${m.tsx_200sma}</strong></p>`
+    },
+    {
+      border: "border-slate-800",
+      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">3. CA Bonds &amp; Resources</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="text-base font-extrabold text-white mt-1">${crPct >= 0 ? "No Credit Crunch" : "Credit Stress"}</div><div class="text-[11px] text-emerald-400 font-semibold mt-1">• ${plainCaBond}</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainCaGold}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">XBB Bond ETF (20d): <strong class="text-slate-200">${xbbPct >= 0 ? "+" : ""}${xbbPct.toFixed(2)}%</strong></p>`,
+      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">CA Bonds &amp; Metals (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">XBB.TO 20d: <span class="${xbbPct >= 0 ? "text-emerald-400" : "text-rose-400"}">${xbbPct >= 0 ? "+" : ""}${xbbPct.toFixed(2)}%</span></div><div class="text-[11px] text-slate-300 mt-1">Copper/Gold 20d: <strong class="${cgPct >= 0 ? "text-emerald-400" : "text-rose-400"}">${cgPct >= 0 ? "+" : ""}${cgPct.toFixed(2)}%</strong></div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">NA Credit (HYG/IEF): <strong class="text-slate-200">${crPct >= 0 ? "+" : ""}${crPct.toFixed(2)}%</strong></p>`
+    },
+    {
+      border: "border-slate-800",
+      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">4. Canada &amp; Loonie</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div id="bocRateDisplay" class="text-base font-extrabold text-white mt-1">BoC Rate: ${ca.boc_overnight_rate != null ? `\${Number(ca.boc_overnight_rate).toFixed(2)}%` : "Loading..."}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainFx} (<strong>$${ca.usdcad}</strong>)</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainTsx}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">TSX Index: <strong class="text-slate-200">${m.tsx}</strong>${tsxChgHtml}</p>`,
+      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">Canada / BoC &amp; FX (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate != null ? `\${Number(ca.boc_overnight_rate).toFixed(2)}%` : "N/A"}</div><div class="text-[11px] text-slate-300 mt-1">USD/CAD: <strong>${ca.usdcad}</strong>${fxChgHtml}</div><div class="text-[11px] text-slate-300 mt-0.5">TSX: <strong>${m.tsx}</strong>${tsxChgHtml}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${tsxFooter}</p>`
     }
   ];
+
 
   macroEl.style.alignItems = "stretch";
   macroEl.innerHTML = cards.map((c, idx) => `<div onclick="toggleMacroFlip(${idx})" title="Click card to flip between Plain English and Technical View" style="perspective:1000px; display:flex;" class="cursor-pointer select-none"><div id="macroCardInner-${idx}" data-flipped="0" style="display:grid; grid-template-columns:1fr; width:100%; transform-style:preserve-3d; transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);"><div style="grid-area:1/1; backface-visibility:hidden;" class="bg-slate-900 border ${c.border} hover:border-slate-600 rounded-xl p-3.5 flex flex-col justify-between">${c.front}</div><div style="grid-area:1/1; backface-visibility:hidden; transform:rotateY(180deg);" class="bg-slate-950 border ${c.border} rounded-xl p-3.5 flex flex-col justify-between">${c.back}</div></div></div>`).join("");
