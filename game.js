@@ -259,19 +259,19 @@ function renderMacro() {
       macroEl.parentNode.insertBefore(toggleWrap, macroEl);
     }
     toggleWrap.className = "mb-2.5 flex flex-wrap items-center justify-between gap-2";
+    const usFlagSvg = `<svg viewBox="0 0 60 34" class="w-full h-full object-cover" preserveAspectRatio="none"><rect width="60" height="34" fill="#b22234"/><path d="M0,4 H60 M0,9.2 H60 M0,14.4 H60 M0,19.6 H60 M0,24.8 H60 M0,30 H60" stroke="#fff" stroke-width="2.6"/><rect width="26" height="18.3" fill="#3c3b6e"/></svg>`;
+    const caFlagSvg = `<svg viewBox="0 0 60 34" class="w-full h-full object-cover" preserveAspectRatio="none"><rect width="60" height="34" fill="#fff"/><rect width="15" height="34" fill="#d80621"/><rect x="45" width="15" height="34" fill="#d80621"/><polygon points="30,6 32,12 37,11 34,16 38,18 31,19 31,26 29,26 29,19 22,18 26,16 23,11 28,12" fill="#d80621"/></svg>`;
     toggleWrap.innerHTML = `
       <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-        Macro Telemetry View: <span class="text-white">${isCA ? "🇨🇦 Canadian Market (S&P/TSX & BoC)" : "🇺🇸 U.S. Market (S&P 500 & Fed)"}</span>
+        Macro Telemetry View: <span class="text-white">${isCA ? "Canadian Market (S&amp;P/TSX &amp; BoC)" : "U.S. Market (S&amp;P 500 &amp; Fed)"}</span>
       </div>
-      <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800" role="group">
-        <button type="button" onclick="setMacroMarket('US')" class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${!isCA ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-slate-200"}">
-          🇺🇸 U.S. Market
-        </button>
-        <button type="button" onclick="setMacroMarket('CA')" class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${isCA ? "bg-rose-600 text-white shadow" : "text-slate-400 hover:text-slate-200"}">
-          🇨🇦 Canada Market
-        </button>
-      </div>
+      <label class="relative inline-block w-[60px] h-[34px] cursor-pointer select-none shadow-md" title="Switch between U.S. and Canadian Market Data">
+        <input type="checkbox" ${isCA ? "checked" : ""} onchange="setMacroMarket(this.checked ? 'CA' : 'US')" class="sr-only">
+        <span class="block w-full h-full overflow-hidden border border-slate-700">${isCA ? caFlagSvg : usFlagSvg}</span>
+        <span style="position:absolute; left:4px; bottom:4px; width:26px; height:26px; background:#fff; transition:transform 0.3s ease; transform:${isCA ? "translateX(26px)" : "translateX(0)"}; box-shadow:0 1px 3px rgba(0,0,0,0.45);"></span>
+      </label>
     `;
+
 
   }
   const br = m.breadth || {};
@@ -315,6 +315,9 @@ function renderMacro() {
   const plainCaBond = xbbPct >= -0.5 ? "Canadian bond market stable (XBB)" : "Canadian bond yields rising (XBB dipping)";
   const plainCaGold = cgPct < 0 ? "Gold outperforming copper (bullish TSX miners)" : "Industrial metals leading (bullish base miners)";
   const plainUsd = Number(ca.usdcad) >= 1.40 ? "Strong USD pressures U.S. multinationals" : "Balanced USD for global U.S. earnings";
+  const tsxDiffHtml = (Number(m.tsx) > 0 && Number(m.tsx_200sma) > 0)
+    ? `<span class="${Number(tsxDiff || 0) >= 0 ? "text-emerald-400" : "text-rose-400"} font-semibold">(${Number(tsxDiff || 0) >= 0 ? "+" : ""}${Number(tsxDiff || 0).toFixed(2)}% vs 200SMA)</span>`
+    : `(200SMA: ${m.tsx_200sma})`;
 
   const cards = !isCA ? [
 
