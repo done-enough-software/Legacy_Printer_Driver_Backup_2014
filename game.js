@@ -218,27 +218,69 @@ function renderMacro() {
   }
 
   
+    const br = m.breadth || {};
+  const brPct = br.rsp_spy_20d_pct;
+  const brColor = br.status === "BROADENING" ? "text-emerald-400" : br.status === "NARROWING" ? "text-rose-400" : "text-slate-300";
+  const brHtml = brPct != null ? `<div class="text-[11px] mt-0.5"><span class="${brColor} font-semibold">RSP/SPY 20d: ${brPct >= 0 ? "+" : ""}${Number(brPct).toFixed(2)}% (${br.status})</span></div>` : "";
+
+  const fgScore = Math.max(0, Math.min(100, Number(fg.score ?? 50)));
+  const fgColor = fgScore >= 75 ? "text-rose-400" : fgScore >= 56 ? "text-amber-300" : fgScore <= 25 ? "text-emerald-400" : fgScore <= 45 ? "text-sky-300" : "text-slate-300";
+  const spxDiff = (Number(m.spx) > 0 && Number(m.spx_200sma) > 0) ? (((Number(m.spx) / Number(m.spx_200sma)) - 1) * 100).toFixed(2) : null;
+  const spxDiffHtml = spxDiff !== null ? `<span class="${Number(spxDiff) >= 0 ? "text-emerald-400" : "text-rose-400"} font-semibold">(${Number(spxDiff) >= 0 ? "+" : ""}${spxDiff}% vs 200SMA)</span>` : `(200SMA: ${m.spx_200sma})`;
+  const vt = m.vix_term || {};
+  const vtHtml = vt.ratio != null ? `• Term: <strong class="${vt.state === "BACKWARDATION" ? "text-rose-400" : "text-emerald-400"}">${vt.ratio} (${vt.state === "BACKWARDATION" ? "Backwardation" : "Contango"})</strong>` : "";
+
+  const crPct = Number(b.hyg_ief_20d_pct);
+  const crBadge = Number.isFinite(crPct) ? `<span class="${crPct >= 0 ? "text-emerald-400" : "text-rose-400"} font-semibold">${crPct >= 0 ? "▲ +" : "▼ "}${crPct.toFixed(2)}% • ${crPct >= 0 ? "Risk-On" : "Defensive"}</span>` : `<span class="text-slate-400">N/A</span>`;
+  const curveVal = Number(b.curve_10y_3m);
+  const curveTag = Number.isFinite(curveVal) ? `${curveVal >= 0 ? "+" : ""}${curveVal.toFixed(2)} (${curveVal >= 0 ? "Normal" : "Inverted"})` : "N/A";
+  const cgHtml = b.copper_gold_20d_pct != null ? `Cu/Au 20d: <strong class="${Number(b.copper_gold_20d_pct) >= 0 ? "text-emerald-400" : "text-rose-400"}">${Number(b.copper_gold_20d_pct) >= 0 ? "+" : ""}${Number(b.copper_gold_20d_pct).toFixed(2)}%</strong> • ` : "";
+
+  const fxChgHtml = ca.usdcad_chg_pct != null ? ` <span class="${Number(ca.usdcad_chg_pct) >= 0 ? "text-amber-300" : "text-emerald-400"}">(${Number(ca.usdcad_chg_pct) >= 0 ? "+" : ""}${Number(ca.usdcad_chg_pct).toFixed(2)}%)</span>` : "";
+  const tsxChgHtml = m.tsx_chg_pct != null ? ` <span class="${Number(m.tsx_chg_pct) >= 0 ? "text-emerald-400" : "text-rose-400"}">(${Number(m.tsx_chg_pct) >= 0 ? "+" : ""}${Number(m.tsx_chg_pct).toFixed(2)}%)</span>` : "";
+  const tsxDiff = (Number(m.tsx) > 0 && Number(m.tsx_200sma) > 0) ? (((Number(m.tsx) / Number(m.tsx_200sma)) - 1) * 100).toFixed(2) : null;
+  const tsxFooter = tsxDiff !== null ? `TSX vs 200-SMA (${m.tsx_200sma}): <strong class="${Number(tsxDiff) >= 0 ? "text-emerald-400" : "text-rose-400"}">${Number(tsxDiff) >= 0 ? "+" : ""}${tsxDiff}%</strong>` : `BoC Policy &amp; TSX Benchmark`;
+
   document.getElementById("macroBar").innerHTML = `
-    <div class="bg-slate-900 border ${regimeColor} rounded-xl p-3.5">
-      <div class="text-[11px] uppercase text-slate-400">Market Regime</div>
-      <div class="text-lg font-extrabold mt-0.5">${m.regime}</div>
-      <div class="text-[11px] font-semibold ${dowBadgeColor} mt-0.5">Dow Theory: ${dow.status || "N/A"} ${dow.dji ? `(DJI ${dow.dji} / DJT ${dow.djt})` : ""}</div>
-      <p class="text-[11px] text-slate-300 mt-1 leading-snug">${m.regime_note}</p>
+    <div class="bg-slate-900 border ${regimeColor} rounded-xl p-3.5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-[11px] uppercase text-slate-400">Market Regime</div>
+          ${m.moody_cycle ? `<span class="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-[9px] font-bold text-slate-300">${esc(m.moody_cycle)}</span>` : ""}
+        </div>
+        <div class="text-lg font-extrabold mt-0.5">${m.regime}</div>
+        <div class="text-[11px] font-semibold ${dowBadgeColor} mt-0.5">Dow Theory: ${dow.status || "N/A"} ${dow.dji ? `(DJI ${dow.dji} / DJT ${dow.djt})` : ""}</div>
+        ${brHtml}
+      </div>
+      <p class="text-[11px] text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800/80 leading-snug">${m.regime_note}</p>
     </div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-      <div class="text-[11px] uppercase text-slate-400">5-Factor Fear & Greed</div>
-      <div class="text-lg font-extrabold text-white mt-0.5">${fg.score} / 100 <span class="text-xs font-normal text-slate-300">(${fg.label})</span></div>
-      <p class="text-[11px] text-slate-400 mt-1">VIX: ${m.vix} • SPX: ${m.spx} (200SMA: ${m.spx_200sma})</p>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
+      <div>
+        <div class="text-[11px] uppercase text-slate-400">5-Factor Fear &amp; Greed</div>
+        <div class="text-lg font-extrabold text-white mt-0.5">${fg.score} / 100 <span class="text-xs font-bold ${fgColor}">(${fg.label})</span></div>
+        <div class="relative h-1.5 w-full rounded-full mt-2 bg-gradient-to-r from-emerald-500 via-slate-500 to-rose-500">
+          <div style="left:calc(${fgScore}% - 4px);" class="absolute -top-0.5 w-2.5 h-2.5 rounded-full bg-white border border-slate-950 shadow"></div>
+        </div>
+        <div class="text-[11px] text-slate-300 mt-2">VIX: <strong>${m.vix}</strong> ${vtHtml}</div>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">SPX: <strong class="text-slate-200">${m.spx}</strong> ${spxDiffHtml}</p>
     </div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-      <div class="text-[11px] uppercase text-slate-400">Bonds & Credit Spreads</div>
-      <div class="text-sm font-bold text-white mt-1">HYG/IEF: ${b.hyg_ief_ratio ?? "N/A"} (${b.hyg_ief_20d_pct}%)</div>
-      <p class="text-[11px] text-slate-400 mt-1">US 10Y: ${b.us_10y ?? "N/A"}% • 10Y-3M: ${b.curve_10y_3m ?? "N/A"} • Corr60d: ${b.stock_bond_corr_60d ?? "N/A"}</p>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
+      <div>
+        <div class="text-[11px] uppercase text-slate-400">Bonds &amp; Credit Spreads</div>
+        <div class="text-sm font-bold text-white mt-1">HYG/IEF: ${b.hyg_ief_ratio ?? "N/A"} ${crBadge}</div>
+        <div class="text-[11px] text-slate-300 mt-1">US 10Y: <strong>${b.us_10y ?? "N/A"}%</strong> • 10Y-3M: <strong>${curveTag}</strong></div>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${cgHtml}Corr60d: <strong class="text-slate-200">${b.stock_bond_corr_60d ?? "N/A"}</strong></p>
     </div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-      <div class="text-[11px] uppercase text-slate-400">Canada / BoC & FX</div>
-      <div id="bocRateDisplay" class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate != null ? `${Number(ca.boc_overnight_rate).toFixed(2)}%` : "Loading..."}</div>
-      <p class="text-[11px] text-slate-400 mt-1">USD/CAD: ${ca.usdcad} • TSX: ${m.tsx}</p>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
+      <div>
+        <div class="text-[11px] uppercase text-slate-400">Canada / BoC &amp; FX</div>
+        <div id="bocRateDisplay" class="text-sm font-bold text-white mt-1">BoC Overnight: ${ca.boc_overnight_rate != null ? `${Number(ca.boc_overnight_rate).toFixed(2)}%` : "Loading..."}</div>
+        <div class="text-[11px] text-slate-300 mt-1">USD/CAD: <strong>${ca.usdcad}</strong>${fxChgHtml}</div>
+        <div class="text-[11px] text-slate-300 mt-0.5">TSX: <strong>${m.tsx}</strong>${tsxChgHtml}</div>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${tsxFooter}</p>
     </div>
   `;
 
