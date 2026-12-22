@@ -1528,7 +1528,7 @@ def scan_livermore_sectors(sector_additions: dict | None = None) -> dict:
     for i in range(0, len(all_tks), 25):
         chunk = all_tks[i:i + 25]
         try:
-            raw = yf.download(chunk, period="4mo", interval="1d", group_by="ticker", auto_adjust=True, progress=False, threads=False)
+            raw = yf.download(chunk, period="4mo", interval="1d", group_by="ticker", auto_adjust=False, progress=False, threads=False)
         except Exception:
             continue
         if raw is None or raw.empty:
