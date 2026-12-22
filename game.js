@@ -607,7 +607,7 @@ function renderWatchlist() {
 
   
   const valueSetups = mergedUniverse
-    .filter(s => (s.valuation?.would_buffett_buy || s.valuation?.would_munger_buy) && s.safety?.passed)
+    .filter(s => (s.valuation?.would_buffett_buy || s.valuation?.would_munger_buy) && s.safety?.passed && Number(s.valuation?.margin_of_safety_pct ?? 0) > 0)
     .sort((a, b) => (Number(b.valuation?.margin_of_safety_pct) || -999) - (Number(a.valuation?.margin_of_safety_pct) || -999))
     .slice(0, 6);
 
@@ -629,45 +629,47 @@ function renderWatchlist() {
     trackedWrap.innerHTML = `
       <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
         <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Live Universe Scans (${mergedUniverse.length} Audited Stocks)</div>
-                <div style="display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; row-gap: 0.5rem; align-items: start;" class="text-xs">
-          <span class="text-emerald-400 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Buffett/Munger Value:</span>
-          <div class="flex flex-wrap items-center justify-start gap-1.5">
-            ${renderPills(valueSetups, s => `(MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "0 passing all moat + MoS gates")}
-          </div>
+          <div style="display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; row-gap: 0.5rem; align-items: start;" class="text-xs">
+        ${valueSetups.length ? `<span class="text-emerald-400 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Buffett/Munger Value:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(valueSetups, s => `(MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "")}
+        </div>` : ""}
 
-          <span class="text-sky-400 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📉 RSI(2) ≤ 15 Pullback:</span>
-          <div class="flex flex-wrap items-center justify-start gap-1.5">
-            ${renderPills(pullbackSetups, s => `(RSI2: ${s.technicals?.rsi2})`, "0 oversold above 200-SMA")}
-          </div>
+        ${pullbackSetups.length ? `<span class="text-sky-400 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📉 RSI(2) ≤ 15 Pullback:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(pullbackSetups, s => `(RSI2: ${s.technicals?.rsi2})`, "")}
+        </div>` : ""}
 
-          <span class="text-amber-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🚀 O'Neil CAN SLIM:</span>
-          <div class="flex flex-wrap items-center justify-start gap-1.5">
-            ${renderPills(breakoutSetups, s => `(${Number(s.price).toFixed(2)})`, "0 passing all 7 CAN SLIM rules")}
-          </div>
-                <span class="text-cyan-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Institutional Blind Spot:</span>
-                <div class="flex flex-wrap items-center justify-start gap-1.5">
-                  ${renderPills(blindSpotSetups, s => `($${(Number(s.market_cap)/1e9).toFixed(1)}B • Inst ${s.inst_own_pct}%)`, "0 small/mid-caps with <35% inst. ownership")}
-                </div>
+        ${breakoutSetups.length ? `<span class="text-amber-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🚀 O'Neil CAN SLIM:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(breakoutSetups, s => `($${Number(s.price).toFixed(2)})`, "")}
+        </div>` : ""}
 
-                <span class="text-purple-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📉 Forced Selling Dip:</span>
-                <div class="flex flex-wrap items-center justify-start gap-1.5">
-                  ${renderPills(forcedSellSetups, s => `(RSI ${Number(s.technicals?.rsi14 || 0).toFixed(0)})`, "0 profitable stocks washed out near 52W low")}
-                </div>
+        ${blindSpotSetups.length ? `<span class="text-cyan-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Institutional Blind Spot:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(blindSpotSetups, s => `($${(Number(s.market_cap)/1e9).toFixed(1)}B • Inst ${s.inst_own_pct}%)`, "")}
+        </div>` : ""}
 
-                <span class="text-emerald-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🚀 Forced Buying Flow:</span>
-                <div class="flex flex-wrap items-center justify-start gap-1.5">
-                  ${renderPills(forcedBuySetups, s => typeof s.short_float_pct === "number" ? `(Short ${s.short_float_pct}%)` : `(Vol ${Number(s.technicals?.wyckoff_vol_ratio || 0).toFixed(1)}x)`, "0 safe breakouts with squeeze/volume pressure")}
-                </div>
+        ${forcedSellSetups.length ? `<span class="text-purple-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📉 Forced Selling Dip:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(forcedSellSetups, s => `(RSI ${Number(s.technicals?.rsi14 || 0).toFixed(0)})`, "")}
+        </div>` : ""}
 
-                <span class="text-rose-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🗜️ Short Squeeze Watch:</span>
-                <div class="flex flex-wrap items-center justify-start gap-1.5">
-                  ${renderPills(shortSqueezeSetups, s => `(Short ${s.short_float_pct}%${s.days_to_cover != null ? ` • ${s.days_to_cover}d DTC` : ""})`, "0 high-short stocks (>15%) breaking out above 50-SMA")}
-                </div>
+        ${forcedBuySetups.length ? `<span class="text-emerald-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🚀 Forced Buying Flow:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(forcedBuySetups, s => typeof s.short_float_pct === "number" ? `(Short ${s.short_float_pct}%)` : `(Vol ${Number(s.technicals?.rel_vol || 0).toFixed(1)}x)`, "")}
+        </div>` : ""}
 
-                <span class="text-amber-200 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🔥 Insider Cluster Buy:</span>
-                <div class="flex flex-wrap items-center justify-start gap-1.5">
-                  ${renderPills(insiderBuySetups, s => `(${s.catalysts?.net_insider_buys ?? s.net_insider_buys} buys)`, "0 stocks with ≥2 real insider purchases")}
-                </div>
+        ${shortSqueezeSetups.length ? `<span class="text-rose-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🗜️ Short Squeeze Watch:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(shortSqueezeSetups, s => `(Short ${s.short_float_pct}%${s.days_to_cover != null ? ` • ${s.days_to_cover}d DTC` : ""})`, "")}
+        </div>` : ""}
+
+        ${insiderBuySetups.length ? `<span class="text-amber-200 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🔥 Insider Cluster Buy:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(insiderBuySetups, s => `(${s.catalysts?.net_insider_buys ?? s.net_insider_buys} buys)`, "")}
+        </div>` : ""}
+
 
         </div>
       </div>
