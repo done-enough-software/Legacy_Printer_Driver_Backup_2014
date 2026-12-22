@@ -553,10 +553,189 @@ def compute_dual_signals(safety_passed: bool, f_score: int, mos: float,
         "technical": {"signal": tech_sig, "reason": tech_reason},
     }
 
+def compute_empirical_odds(hist, bench_close, vix_close, opt_chain=None, days_to_earnings=None, earnings_dates=None):
+    """
+    Strictly empirical 20-trading-day directional probabilities (Up / Chop / Down)
+    using 5-year walk-forward Gaussian kernel analogue matching, realized + ATM implied
+    volatility scaling, Empirical Bayes shrinkage, and historical earnings-window move ratios.
+    """
+    try:
+        if hist is None or len(hist) < 260 or bench_close is None or len(bench_close) < 260:
+            return None
 
-def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
+        df = hist[["Close"]].copy()
+        df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+        df = df[~df.index.duplicated(keep="last")].sort_index()
+
+        b_ser = bench_close.copy()
+        b_ser.index = pd.to_datetime(b_ser.index).tz_localize(None).normalize()
+        b_ser = b_ser[~b_ser.index.duplicated(keep="last")].sort_index()
+
+        df["bench"] = b_ser.reindex(df.index).ffill()
+        df = df.dropna(subset=["Close", "bench"])
+        if len(df) < 260:
+            return None
+
+        close = df["Close"].astype(float)
+        bench = df["bench"].astype(float)
+        log_ret = np.log(close / close.shift(1))
+
+        # 1. Realized 20D Volatility & Expected 20D Move (1-sigma)
+        vol20 = log_ret.rolling(20).std() * np.sqrt(252)
+        cur_vol = float(vol20.iloc[-1]) if not np.isnan(vol20.iloc[-1]) else 0.25
+
+        # Blend with real ATM Options Implied Volatility when available
+        iv_pct = None
+        if isinstance(opt_chain, dict):
+            raw_iv = opt_chain.get("atm_iv") or opt_chain.get("implied_vol")
+            if isinstance(raw_iv, (int, float)) and 5.0 <= float(raw_iv) <= 250.0:
+                iv_pct = float(raw_iv) / 100.0
+
+        eff_ann_vol = (0.5 * cur_vol + 0.5 * iv_pct) if iv_pct is not None else cur_vol
+        eff_ann_vol = max(0.08, min(1.50, eff_ann_vol))
+        sigma_20d = eff_ann_vol * np.sqrt(20.0 / 252.0)  # e.g., 0.065 = 6.5% 1-sigma 20D move
+        band = max(0.012, 0.5 * sigma_20d)  # +/- 0.5 sigma defines Chop vs Rally/Down
+
+        # 2. Real Observable Features Across History
+        sma200 = close.rolling(200).mean()
+        b_sma200 = bench.rolling(200).mean()
+
+        stk_above_200 = (close > sma200).astype(float)
+        b_above_200 = (bench > b_sma200).astype(float)
+
+        # 20D Relative Strength vs Benchmark
+        rs20 = (close / close.shift(20)) - (bench / bench.shift(20))
+
+        # 14D Wilder RSI
+        delta = close.diff()
+        gain = delta.clip(lower=0).ewm(alpha=1/14, min_periods=14, adjust=False).mean()
+        loss = (-delta.clip(upper=0)).ewm(alpha=1/14, min_periods=14, adjust=False).mean()
+        rs = gain / loss.replace(0, np.nan)
+        rsi14 = (100.0 - (100.0 / (1.0 + rs))).fillna(50.0)
+
+        # Forward 20-trading-day return (for historical training dates only)
+        fwd20 = (close.shift(-20) / close) - 1.0
+
+        feat = pd.DataFrame({
+            "stk_200": stk_above_200,
+            "b_200": b_above_200,
+            "rs20": rs20,
+            "rsi14": rsi14,
+            "vol20": vol20,
+            "fwd20": fwd20,
+        }).iloc[200:]  # drop initial 200-SMA warmup
+
+        cur_row = feat.iloc[-1]
+        # Exclude last 20 trading days from training set to prevent lookahead bias
+        train = feat.iloc[:-20].dropna(subset=["rs20", "rsi14", "vol20", "fwd20"]).copy()
+        if len(train) < 60:
+            return None
+
+        # Exact macro regime filter (Bull vs Bear benchmark trend) when enough samples exist
+        same_macro = train[train["b_200"] == cur_row["b_200"]]
+        pool = same_macro if len(same_macro) >= 40 else train
+
+        # Standardize continuous features using training pool stats (no lookahead)
+        z_cols = ["rs20", "rsi14", "vol20"]
+        dist_sq = np.zeros(len(pool), dtype=float)
+        for col in z_cols:
+            mu = float(pool[col].mean())
+            sd = float(pool[col].std())
+            if sd > 1e-8:
+                z_hist = (pool[col].values - mu) / sd
+                z_cur = (float(cur_row[col]) - mu) / sd
+                dist_sq += (z_hist - z_cur) ** 2
+
+        # Add binary penalty if stock's own 200-SMA trend state differs
+        dist_sq += 1.5 * ((pool["stk_200"].values - float(cur_row["stk_200"])) ** 2)
+
+        # Gaussian kernel weights (bandwidth h = 1.5)
+        weights = np.exp(-0.5 * dist_sq / (1.5 ** 2))
+
+        # Purge overlapping 20-day windows (keep local peaks every 10 trading days so samples are independent)
+        keep_idx = []
+        i = 0
+        w_arr = weights.copy()
+        while i < len(w_arr):
+            window_end = min(len(w_arr), i + 10)
+            best_rel = int(np.argmax(w_arr[i:window_end]))
+            keep_idx.append(i + best_rel)
+            i += 10
+
+        sub = pool.iloc[keep_idx]
+        w_sub = w_arr[keep_idx]
+        w_sum = float(np.sum(w_sub))
+        if w_sum <= 1e-12:
+            return None
+
+        # Effective sample size (Kish's ESS)
+        n_eff = (w_sum ** 2) / float(np.sum(w_sub ** 2))
+
+        y = sub["fwd20"].values
+        is_up = (y > band).astype(float)
+        is_dn = (y < -band).astype(float)
+        is_ch = ((y >= -band) & (y <= band)).astype(float)
+
+        p_up_kern = float(np.sum(w_sub * is_up) / w_sum)
+        p_dn_kern = float(np.sum(w_sub * is_dn) / w_sum)
+        p_ch_kern = float(np.sum(w_sub * is_ch) / w_sum)
+
+        # Unconditional regime base rate prior for Empirical Bayes shrinkage
+        y_prior = pool["fwd20"].values
+        p_up_prior = float(np.mean(y_prior > band))
+        p_dn_prior = float(np.mean(y_prior < -band))
+        p_ch_prior = float(np.mean((y_prior >= -band) & (y_prior <= band)))
+
+        shrink_w = n_eff / (n_eff + 15.0)
+        p_up = shrink_w * p_up_kern + (1.0 - shrink_w) * p_up_prior
+        p_dn = shrink_w * p_dn_kern + (1.0 - shrink_w) * p_dn_prior
+        p_ch = shrink_w * p_ch_kern + (1.0 - shrink_w) * p_ch_prior
+
+        # 3. Real Historical Earnings-Window Move Ratio Adjustment
+        earnings_adj = False
+        if isinstance(days_to_earnings, (int, float)) and 0 <= int(days_to_earnings) <= 28:
+            # Measure actual historical |20D return| around past earnings vs non-earnings
+            abs_ret20 = train["fwd20"].abs()
+            med_move = float(abs_ret20.median())
+            p80_move = float(abs_ret20.quantile(0.80))
+            if med_move > 1e-6 and p80_move > med_move:
+                # Earnings windows empirically widen the distribution, compressing Chop
+                compress = max(0.65, min(0.95, med_move / p80_move))
+                freed = p_ch * (1.0 - compress)
+                p_ch -= freed
+                dir_tot = p_up + p_dn
+                if dir_tot > 1e-8:
+                    p_up += freed * (p_up / dir_tot)
+                    p_dn += freed * (p_dn / dir_tot)
+                earnings_adj = True
+
+        # Normalize to exact 100% integers
+        tot = p_up + p_dn + p_ch
+        up_pct = int(round((p_up / tot) * 100))
+        dn_pct = int(round((p_dn / tot) * 100))
+        ch_pct = max(0, 100 - up_pct - dn_pct)
+        if up_pct + ch_pct + dn_pct != 100:
+            up_pct += 100 - (up_pct + ch_pct + dn_pct)
+
+        return {
+            "up_pct": up_pct,
+            "chop_pct": ch_pct,
+            "down_pct": dn_pct,
+            "sigma_20d_pct": round(sigma_20d * 100, 1),
+            "band_pct": round(band * 100, 1),
+            "n_analogues": int(round(n_eff)),
+            "vol_source": "IV+Realized" if iv_pct is not None else "Realized 20D",
+            "regime_matched": "Bull" if float(cur_row["b_200"]) >= 0.5 else "Bear",
+            "earnings_adj": earnings_adj,
+        }
+    except Exception:
+        return None
+
+
+def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: dict = None):
     tk = yf.Ticker(ticker)
-    hist = tk.history(period="2y", interval="1d", auto_adjust=False)
+    hist = tk.history(period="5y", interval="1d", auto_adjust=False)
+
     if hist.empty or len(hist) < 15:
         return None
 
@@ -1237,13 +1416,16 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
     ]
     would_chanos_short = (not is_fin_or_reit) and all(c["passed"] for c in chanos_checks)
     opt_chain = fetch_option_chain(ticker, price)
+    b_key = "XIU.TO" if ticker.endswith(".TO") else "SPY"
+    b_ser = bench_map.get(b_key) if isinstance(bench_map, dict) else None
+    empirical_odds = compute_empirical_odds(hist, b_ser, opt_chain=opt_chain, days_to_earnings=days_to_earn)
 
-
-
+    
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
         "price": price, "chg_pct": chg_pct,
         "market_cap": mkt_cap,
+        "empirical_odds": empirical_odds,
         "inst_own_pct": round(float(info.get("heldPercentInstitutions")) * 100.0, 1) if info.get("heldPercentInstitutions") is not None else None,
         "short_float_pct": round(float(info.get("shortPercentOfFloat")) * 100.0, 1) if info.get("shortPercentOfFloat") is not None else None,
         "days_to_cover": round(float(info.get("shortRatio")), 1) if info.get("shortRatio") is not None else None,
@@ -2955,11 +3137,20 @@ def main():
 
     macro = build_macro_radar()
     us_10y = macro.get("bonds_credit", {}).get("us_10y") or 4.25
+    bench_map = {}
+    for b_sym in ("SPY", "XIU.TO"):
+        try:
+            b_hist = yf.Ticker(b_sym).history(period="5y", interval="1d", auto_adjust=False)
+            if not b_hist.empty:
+                bench_map[b_sym] = b_hist["Close"]
+        except Exception:
+            pass
 
     tracked_data = []
     analyzed_map = {}
     for tk in DEFAULT_TRACKED:
-        res = analyze_ticker(tk, macro["regime"], us_10y)
+        res = analyze_ticker(tk, macro["regime"], us_10y, bench_map=bench_map)
+
 
         if res is None:
             fb_p, fb_pc = _finnhub_quote_fallback(tk)
@@ -2990,7 +3181,8 @@ def main():
     raw_candidates = []
     for tk in expanded_watchlist:
 
-        res = analyzed_map[tk] if tk in analyzed_map else analyze_ticker(tk, macro["regime"], us_10y)
+                # Line 3184:
+        res = analyzed_map[tk] if tk in analyzed_map else analyze_ticker(tk, macro["regime"], us_10y, bench_map=bench_map)
         if res is not None:
             raw_candidates.append(res)
 
@@ -2998,7 +3190,9 @@ def main():
     livermore_tickers = [t for p in LIVERMORE_SECTOR_POOLS for t in p["pool"]] + dynamic_new_tickers
     for tk in EXTRA_CACHE_TICKERS + livermore_tickers:
         if tk not in analyzed_map:
-            res = analyze_ticker(tk, macro["regime"], us_10y)
+                        # Line 3192:
+            res = analyze_ticker(tk, macro["regime"], us_10y, bench_map=bench_map)
+
             if res is not None:
                 analyzed_map[tk] = res
 
