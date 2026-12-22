@@ -930,11 +930,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25):
                 intrinsic_value = round(price * 0.50, 2)
                 model_used = "Distressed Negative-Equity Floor"
 
-        margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
+    margin_of_safety = round(((intrinsic_value - price) / intrinsic_value) * 100, 1) if intrinsic_value > 0 else 0.0
     
-
-
-
     sma50 = float(close.rolling(min(50, len(close))).mean().iloc[-1])
     sma200 = float(close.rolling(200).mean().iloc[-1]) if len(close) >= 200 else sma50
     rsi2 = round(float(calc_rsi(close, 2).iloc[-1]), 1)
