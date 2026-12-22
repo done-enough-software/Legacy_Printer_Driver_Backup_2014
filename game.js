@@ -525,6 +525,20 @@ function buildStockCard(s, isTracked = false) {
   const modelBadge = shortModel
     ? `<div class="mt-1"><span class="inline-block px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[10px] font-medium">${shortModel}</span></div>`
     : "";
+  const eo = s.empirical_odds;
+  const oddsBlock = (eo && typeof eo.up_pct === "number")
+    ? `<div class="mt-2 pt-2 border-t border-slate-800/80 text-[10px]" title="5Y walk-forward Gaussian kernel analogue model (${eo.regime_matched} regime, n=${eo.n_analogues} independent samples, ±${eo.band_pct}% threshold from ${eo.vol_source} 1σ move ±${eo.sigma_20d_pct}%${eo.earnings_adj ? ', adjusted for upcoming earnings' : ''})">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="uppercase font-semibold tracking-wider text-slate-300">20D Empirical Odds</span>
+          <span>n=${eo.n_analogues} • ±${eo.sigma_20d_pct}% 1σ</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1 text-center font-bold">
+          <span class="px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-800/50">Up ${eo.up_pct}%</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Chop ${eo.chop_pct}%</span>
+          <span class="px-1.5 py-0.5 rounded bg-rose-950/70 text-rose-300 border border-rose-800/50">Down ${eo.down_pct}%</span>
+        </div>
+      </div>`
+    : "";
 
 
   return `
@@ -552,6 +566,7 @@ function buildStockCard(s, isTracked = false) {
         <span class="px-2 py-0.5 rounded bg-slate-950 text-slate-200 border border-slate-800 font-semibold">${getDualSignals(s).value.signal === "BUY" ? "🟢" : getDualSignals(s).value.signal === "SELL" ? "🔴" : "🟡"} Value: ${getDualSignals(s).value.signal}</span>
         <span class="px-2 py-0.5 rounded bg-slate-950 text-slate-200 border border-slate-800 font-semibold">${getDualSignals(s).technical.signal === "BUY" ? "🟢" : getDualSignals(s).technical.signal === "SELL" ? "🔴" : "🟡"} Tech: ${getDualSignals(s).technical.signal}</span>
       </div>
+      ${oddsBlock}
 
     </div>
   `;
