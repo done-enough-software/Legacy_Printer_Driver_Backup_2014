@@ -310,7 +310,7 @@ function renderMacro() {
   const caBrColor = caBrStatus === "BROADENING" ? "text-emerald-400" : caBrStatus === "NARROWING" ? "text-rose-400" : "text-slate-300";
   const xbbPct = Number(ca.xbb_20d_pct ?? 0);
   const plainCaCore = activeCoreStatus === "CONFIRMED BULL" ? "Big 6 Banks & Resources both rising" : activeCoreStatus === "CONFIRMED BEAR" ? "Banks & Resource stocks both falling" : "Banks & Resources showing mixed tape";
-  const plainCaBreadth = caBrStatus === "NARROWING" ? "Mid-caps lagging TSX 60 mega-caps" : caBrStatus === "BROADENING" ? "Broad strength across Canadian stocks" : "Broad TSX moving in line with TSX 60";
+  const plainCaBreadth = caBrStatus === "NARROWING" ? "Mid-caps lagging TSX 60 mega-caps" : caBrStatus === "BROADENING" ? (activeCoreStatus === "CONFIRMED BEAR" ? "Mixed breadth across Canadian stocks" : "Broad strength across Canadian stocks") : "Broad TSX moving in line with TSX 60";
   const plainCaFg = fgScore >= 56 ? "TSX sentiment optimistic (low fear)" : fgScore <= 45 ? "TSX sentiment cautious (value zone)" : "Canadian investor mood balanced";
   const plainCaVol = Number(ca.tsx_hv20 ?? 14) >= 18 ? "Elevated TSX 20-day volatility" : "Calm TSX tape — low realized volatility";
   const plainCaBond = xbbPct >= -0.5 ? "Canadian bond market stable (XBB)" : "Canadian bond yields rising (XBB dipping)";
