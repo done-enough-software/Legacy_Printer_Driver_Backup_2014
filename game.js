@@ -120,7 +120,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-        const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v19") || "{}");
+        const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v20") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0 && Array.isArray(v?.valuation?.munger_checks) && v.valuation.munger_checks.length > 0;
@@ -2435,25 +2435,29 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
           const var20 = r20.reduce((a, b) => a + (b - mean20) ** 2, 0) / Math.max(1, r20.length - 1);
           const sigma20 = Math.max(0.02, Math.sqrt(var20) * Math.sqrt(20));
           const getFeat = (idx) => {
-            if (idx < 60) return null;
-            const s20 = closes.slice(idx - 19, idx + 1).reduce((a, b) => a + b, 0) / 20;
-            const s50 = closes.slice(idx - 49, idx + 1).reduce((a, b) => a + b, 0) / 50;
-            const r10 = rets.slice(idx - 10, idx);
-            const r60 = rets.slice(idx - 60, idx);
+            if (idx < 25) return null;
+            const winFast = Math.min(20, idx + 1);
+            const winSlow = Math.min(50, idx + 1);
+            const s20 = closes.slice(idx - winFast + 1, idx + 1).reduce((a, b) => a + b, 0) / winFast;
+            const s50 = closes.slice(idx - winSlow + 1, idx + 1).reduce((a, b) => a + b, 0) / winSlow;
+            const r10 = rets.slice(Math.max(0, idx - 10), idx);
+            const r60 = rets.slice(Math.max(0, idx - 60), idx);
             const sd = arr => {
+              if (arr.length < 2) return 0;
               const m = arr.reduce((a, b) => a + b, 0) / arr.length;
-              return Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, arr.length - 1));
+              return Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / (arr.length - 1));
             };
             const hv10 = sd(r10), hv60 = sd(r60);
             const vc = hv60 > 0 ? Math.min(2.5, Math.max(0.35, hv10 / hv60)) : 1.0;
             return [(closes[idx] - s20) / s20, (s20 - s50) / s50, vc];
           };
+
           const cur = getFeat(n - 1);
           if (!cur) return null;
                     let wUp = 0, wDown = 0, wChop = 0, wEv = 0, samples = 0, tbTp = 0, tbRes = 0;
           const upMoves = [], dnMoves = [];
           const hasHL = Array.isArray(highs) && Array.isArray(lows) && highs.length === n && lows.length === n;
-          for (let i = 50; i < n - 20; i++) {
+          for (let i = 25; i < n - 20; i++) {
             const f = getFeat(i);
             if (!f) continue;
             const d2 = ((cur[0] - f[0]) / 0.05) ** 2 + ((cur[1] - f[1]) / 0.08) ** 2 + ((cur[2] - f[2]) / 0.25) ** 2;
@@ -2477,7 +2481,7 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
             samples++;
           }
           const tot = wUp + wDown + wChop;
-          if (!tot || samples < 10) return null;
+          if (!tot || samples < 5) return null;
           const med = arr => {
             if (!arr.length) return null;
             const s = [...arr].sort((a, b) => a - b);
@@ -2736,9 +2740,9 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v19") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v20") || "{}");
     savedAdhoc[raw] = adhoc;
-        localStorage.setItem("telemetry_adhoc_cache_v19", JSON.stringify(savedAdhoc));
+        localStorage.setItem("telemetry_adhoc_cache_v20", JSON.stringify(savedAdhoc));
 
 
     renderWatchlist();
