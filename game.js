@@ -952,7 +952,12 @@ function buildOptionsStrategyCard(s) {
               <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeClass}">${isTFSA ? "TFSA" : "MARGIN"}</span>
             </div>
           </div>
+            ${s.adaptive_regime ? `<div class="flex flex-wrap items-center gap-1.5 text-[10px] pt-0.5">
+            <span class="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 font-semibold">5Y+ Core: ${s.adaptive_regime.core_stance}</span>
+            <span class="px-1.5 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-700/60 font-semibold">Tactical: ${s.adaptive_regime.tactical_stance}</span>
+          </div>` : ""}
           <div class="font-bold text-indigo-300 text-xs">${strategy} <span class="text-slate-400 font-normal">(${dte})</span></div>
+
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-xs">
             <div>Leg / Entry: <strong>${leg1}</strong></div>
             <div>Scale / Hedge: <strong>${leg2}</strong></div>
@@ -1703,7 +1708,10 @@ function selectStock(s) {
 
         
         <div class="mb-1"><span class="inline-block px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-semibold">Model: ${s.valuation.model}</span></div>
-        <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong>${s.valuation.net_cash_per_share > 0 ? ` <span class="text-xs text-emerald-400">(incl. ${s.valuation.net_cash_per_share} ${s.currency}/sh Net Cash)</span>` : ""}</div>
+          <div>Fair Value Estimate: <strong>${s.valuation.intrinsic_value} ${s.currency}</strong>${s.valuation.net_cash_per_share > 0 ? ` <span class="text-xs text-emerald-400">(incl. +${s.valuation.net_cash_per_share} net cash/sh)</span>` : ""}</div>
+          ${s.earnings_history ? `<div class="text-xs text-slate-300 pt-0.5">Earnings (ERN): <strong class="${s.earnings_history.beat_rate_pct >= 75 ? "text-emerald-400" : "text-slate-200"}">${s.earnings_history.beats}/${s.earnings_history.total} Beats (${s.earnings_history.beat_rate_pct}%)</strong>${typeof s.earnings_history.avg_1d_move_pct === "number" ? ` <span class="text-slate-400">• Avg 1D Move ±${s.earnings_history.avg_1d_move_pct}%</span>` : ""}</div>` : ""}
+          ${s.peer_comps ? `<div class="text-xs text-slate-300 pt-0.5">Peer Comps (RV): <strong>Fwd P/E ${s.forward_pe ?? "N/A"}x</strong> <span class="text-slate-400">(Peers ${s.peer_comps.peer_forward_pe ?? "N/A"}x)</span> • <strong>ROE ${s.governance?.roe_pct ?? "N/A"}%</strong> <span class="text-slate-400">(Peers ${s.peer_comps.peer_roe_pct ?? "N/A"}%)</span></div>` : ""}
+
       </div>
 
       <div id="sec2BackBuffett" class="hidden space-y-2">
