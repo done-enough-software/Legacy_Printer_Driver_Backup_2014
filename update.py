@@ -651,18 +651,33 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         # Forward 20-trading-day return (for historical training dates only)
         fwd20 = (close.shift(-20) / close) - 1.0
 
+        # Volatility expansion/compression ratio (HV10 / HV60) & forward benchmark return
+        vol10 = log_ret.rolling(10).std() * np.sqrt(252)
+        vol60 = log_ret.rolling(60).std() * np.sqrt(252)
+        vol_comp = (vol10 / vol60.replace(0, np.nan)).fillna(1.0).clip(0.35, 2.50)
+        b_fwd20 = (bench.shift(-20) / bench) - 1.0
+
+        # 60D rolling market beta (Stock vs SPY / XIU.TO)
+        b_ret = np.log(bench / bench.shift(1))
+        cov60 = log_ret.rolling(60).cov(b_ret)
+        bvar60 = b_ret.rolling(60).var().replace(0, np.nan)
+        beta_ser = (cov60 / bvar60).fillna(1.0).clip(0.2, 2.5)
+
         feat = pd.DataFrame({
             "stk_200": stk_above_200,
             "b_200": b_above_200,
             "rs20": rs20,
             "rsi14": rsi14,
             "vol20": vol20,
+            "vol_comp": vol_comp,
             "fwd20": fwd20,
+            "b_fwd20": b_fwd20,
+            "beta": beta_ser,
         }).iloc[200:]  # drop initial 200-SMA warmup
 
         cur_row = feat.iloc[-1]
         # Exclude last 20 trading days from training set to prevent lookahead bias
-        train = feat.iloc[:-20].dropna(subset=["rs20", "rsi14", "vol20", "fwd20"]).copy()
+        train = feat.iloc[:-20].dropna(subset=["rs20", "rsi14", "vol20", "vol_comp", "fwd20"]).copy()
         if len(train) < 60:
             return None
 
@@ -671,7 +686,7 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         pool = same_macro if len(same_macro) >= 40 else train
 
         # Standardize continuous features using training pool stats (no lookahead)
-        z_cols = ["rs20", "rsi14", "vol20"]
+        z_cols = ["rs20", "rsi14", "vol20", "vol_comp"]
         dist_sq = np.zeros(len(pool), dtype=float)
         for col in z_cols:
             mu = float(pool[col].mean())
@@ -684,12 +699,10 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         # Add binary penalty if stock's own 200-SMA trend state differs
         dist_sq += 1.5 * ((pool["stk_200"].values - float(cur_row["stk_200"])) ** 2)
 
-        # Gaussian kernel weights (bandwidth h = 1.5)
         # Exponential time-decay (1.5-year half-life = 378 trading days) + Gaussian kernel weights
         age_days = np.maximum(0.0, (df.index[-1] - pool.index).days * (252.0 / 365.25))
         time_decay = np.exp(-np.log(2.0) * age_days / 378.0)
         weights = np.exp(-0.5 * dist_sq / (1.5 ** 2)) * time_decay
-
 
         # Purge overlapping 20-day windows (keep local peaks every 10 trading days so samples are independent)
         keep_idx = []
@@ -733,12 +746,10 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         # 3. Real Historical Earnings-Window Move Ratio Adjustment
         earnings_adj = False
         if isinstance(days_to_earnings, (int, float)) and 0 <= int(days_to_earnings) <= 28:
-            # Measure actual historical |20D return| around past earnings vs non-earnings
             abs_ret20 = train["fwd20"].abs()
             med_move = float(abs_ret20.median())
             p80_move = float(abs_ret20.quantile(0.80))
             if med_move > 1e-6 and p80_move > med_move:
-                # Earnings windows empirically widen the distribution, compressing Chop
                 compress = max(0.65, min(0.95, med_move / p80_move))
                 freed = p_ch * (1.0 - compress)
                 p_ch -= freed
@@ -756,15 +767,27 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         if up_pct + ch_pct + dn_pct != 100:
             up_pct += 100 - (up_pct + ch_pct + dn_pct)
 
+        # Beta-adjusted idiosyncratic alpha vs benchmark (SPY / XIU.TO)
+        b_y = sub["b_fwd20"].fillna(0.0).values
+        beta_sub = sub["beta"].fillna(1.0).values
+        alpha_y = y - (beta_sub * b_y)
+        alpha_ev_pct = round(float(np.sum(w_sub * alpha_y) / w_sum) * 100, 2)
+        beat_bench_pct = int(round((float(np.sum(w_sub * (alpha_y > 0).astype(float)) / w_sum)) * 100))
+        vc_val = round(float(cur_row["vol_comp"]), 2)
+        vol_regime = "COMPRESSED" if vc_val <= 0.80 else ("EXPANDING" if vc_val >= 1.25 else "NORMAL")
+
         return {
             "up_pct": up_pct,
             "chop_pct": ch_pct,
             "down_pct": dn_pct,
-            "ev_pct": round(float(np.sum(w_sub * y_sub) / w_sum) * 100, 2),
-            "med_up_pct": round(float(np.median(y_sub[y_sub > band])) * 100, 1) if np.any(y_sub > band) else round(band * 100, 1),
-            "med_dn_pct": round(float(np.median(y_sub[y_sub < -band])) * 100, 1) if np.any(y_sub < -band) else round(-band * 100, 1),
-            "target_before_stop_pct": _calc_triple_barrier(df, pool.index[keep_idx], sigma_20),
-
+            "ev_pct": round(float(np.sum(w_sub * y) / w_sum) * 100, 2),
+            "med_up_pct": round(float(np.median(y[y > band])) * 100, 1) if np.any(y > band) else round(band * 100, 1),
+            "med_dn_pct": round(float(np.median(y[y < -band])) * 100, 1) if np.any(y < -band) else round(-band * 100, 1),
+            "target_before_stop_pct": _calc_triple_barrier(df, pool.index[keep_idx], sigma_20d),
+            "alpha_ev_pct": alpha_ev_pct,
+            "beat_bench_pct": beat_bench_pct,
+            "vol_comp_ratio": vc_val,
+            "vol_regime": vol_regime,
             "sigma_20d_pct": round(sigma_20d * 100, 1),
             "band_pct": round(band * 100, 1),
             "n_analogues": int(round(n_eff)),
