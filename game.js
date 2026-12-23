@@ -631,9 +631,15 @@ function renderWatchlist() {
     .sort((a, b) => Number(a.technicals?.rsi2 ?? 50) - Number(b.technicals?.rsi2 ?? 50))
     .slice(0, 6);
 
-  const breakoutSetups = mergedUniverse
+    const breakoutSetups = mergedUniverse
     .filter(s => s.valuation?.would_oneil_buy)
     .slice(0, 6);
+
+  const topUpsideOddsSetups = mergedUniverse
+    .filter(s => s.empirical_odds && typeof s.empirical_odds.up_pct === "number")
+    .sort((a, b) => Number(b.empirical_odds.up_pct) - Number(a.empirical_odds.up_pct))
+    .slice(0, 8);
+
 
   const renderPills = (list, fmtFn, emptyTxt) => list.length
     ? list.map(s => `<button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${s.ticker} <span class="text-slate-400 font-normal">${fmtFn(s)}</span></button>`).join("")
@@ -683,6 +689,10 @@ function renderWatchlist() {
         ${insiderBuySetups.length ? `<span class="text-amber-200 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🔥 Insider Cluster Buy:</span>
         <div class="flex flex-wrap items-center justify-start gap-1.5">
           ${renderPills(insiderBuySetups, s => `(${s.catalysts?.net_insider_buys ?? s.net_insider_buys} buys)`, "")}
+        </div>` : ""}
+        ${topUpsideOddsSetups.length ? `<span class="text-emerald-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📈 Top 20D Upside Odds:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(topUpsideOddsSetups, s => `(Up ${s.empirical_odds.up_pct}% • Down ${s.empirical_odds.down_pct}%)`, "")}
         </div>` : ""}
 
 
