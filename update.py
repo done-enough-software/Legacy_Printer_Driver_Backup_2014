@@ -585,7 +585,7 @@ def _calc_triple_barrier(df, analogue_dates, barrier_pct):
     return int(round((hits_tp / resolved) * 100)) if resolved >= 5 else None
 
 
-def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, days_to_earnings=None, earnings_dates=None):
+def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, days_to_earnings=None, earnings_dates=None, earnings_history=None):
     """
     Strictly empirical 20-trading-day directional probabilities (Up / Chop / Down)
     using 5-year walk-forward Gaussian kernel analogue matching, realized + ATM implied
@@ -622,14 +622,27 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         # Blend with real ATM Options Implied Volatility when available
         iv_pct = None
         if isinstance(opt_chain, dict):
-            raw_iv = opt_chain.get("atm_iv") or opt_chain.get("implied_vol")
+            raw_iv = opt_chain.get("atm_iv") or opt_chain.get("call_iv") or opt_chain.get("implied_vol")
             if isinstance(raw_iv, (int, float)) and 5.0 <= float(raw_iv) <= 250.0:
                 iv_pct = float(raw_iv) / 100.0
 
-        eff_ann_vol = (0.5 * cur_vol + 0.5 * iv_pct) if iv_pct is not None else cur_vol
+        if iv_pct is not None:
+            iv_w = 0.70 if (cur_vol > 0 and iv_pct / cur_vol >= 1.20) else 0.50
+            eff_ann_vol = ((1.0 - iv_w) * cur_vol) + (iv_w * iv_pct)
+        else:
+            eff_ann_vol = cur_vol
         eff_ann_vol = max(0.08, min(1.50, eff_ann_vol))
-        sigma_20d = eff_ann_vol * np.sqrt(20.0 / 252.0)  # e.g., 0.065 = 6.5% 1-sigma 20D move
-        band = max(0.012, 0.5 * sigma_20d)  # +/- 0.5 sigma defines Chop vs Rally/Down
+        sigma_20d = eff_ann_vol * np.sqrt(20.0 / 252.0)
+
+        # Event-Variance Scaling: add actual historical 1D earnings gap variance when earnings fall inside 28D
+        if isinstance(days_to_earnings, (int, float)) and 0 <= int(days_to_earnings) <= 28:
+            avg_1d = (earnings_history or {}).get("avg_1d_move_pct")
+            if isinstance(avg_1d, (int, float)) and avg_1d > 0:
+                sigma_earn = float(avg_1d) / 100.0
+                sigma_20d = float(np.sqrt(sigma_20d ** 2 + sigma_earn ** 2))
+
+        band = max(0.012, 0.5 * sigma_20d) # +/- 0.5 sigma defines Chop vs Rally/Down
+
 
         # 2. Real Observable Features Across History
         sma200 = close.rolling(200).mean()
@@ -758,6 +771,21 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
                     p_up += freed * (p_up / dir_tot)
                     p_dn += freed * (p_dn / dir_tot)
                 earnings_adj = True
+            # Empirical Post-Earnings Announcement Drift (PEAD) tilt from historical beat rate
+            eh = earnings_history or {}
+            if eh.get("total", 0) >= 4 and isinstance(eh.get("beat_rate_pct"), (int, float)):
+                br = float(eh["beat_rate_pct"])
+                if br >= 75.0 and p_dn > 0.04:
+                    shift = min(0.04, p_dn * 0.15)
+                    p_up += shift
+                    p_dn -= shift
+                    earnings_adj = True
+                elif br <= 25.0 and p_up > 0.04:
+                    shift = min(0.04, p_up * 0.15)
+                    p_dn += shift
+                    p_up -= shift
+                    earnings_adj = True
+
 
         # Normalize to exact 100% integers
         tot = p_up + p_dn + p_ch
@@ -1485,9 +1513,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
     opt_chain = fetch_option_chain(ticker, price)
     b_key = "XIU.TO" if ticker.endswith(".TO") else "SPY"
     b_ser = bench_map.get(b_key) if isinstance(bench_map, dict) else None
-    empirical_odds = compute_empirical_odds(hist, b_ser, opt_chain=opt_chain, days_to_earnings=days_to_earn)
-
-            # --- Bloomberg ERN <GO>: Real EPS Beat Rate & Historical 1D Post-Earnings Move ---
+        # --- Bloomberg ERN <GO>: Real EPS Beat Rate & Historical 1D Post-Earnings Move ---
         earnings_history = None
         try:
             ed_df = getattr(tk, "earnings_dates", None)
@@ -1513,6 +1539,8 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
                     }
         except Exception:
             earnings_history = None
+
+        empirical_odds = compute_empirical_odds(hist, b_ser, opt_chain=opt_chain, days_to_earnings=days_to_earn, earnings_history=earnings_history)
 
         # --- Multi-Timeframe Adaptive Playbook (5Y+ Core Holdings + Tactical Options/Swings) ---
         eo_vol_reg = (empirical_odds or {}).get("vol_regime", "NORMAL")
