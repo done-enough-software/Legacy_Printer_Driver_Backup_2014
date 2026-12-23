@@ -1513,34 +1513,34 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
     opt_chain = fetch_option_chain(ticker, price)
     b_key = "XIU.TO" if ticker.endswith(".TO") else "SPY"
     b_ser = bench_map.get(b_key) if isinstance(bench_map, dict) else None
-        # --- Bloomberg ERN <GO>: Real EPS Beat Rate & Historical 1D Post-Earnings Move ---
+    # --- Bloomberg ERN <GO>: Real EPS Beat Rate & Historical 1D Post-Earnings Move ---
+    earnings_history = None
+    try:
+        ed_df = getattr(tk, "earnings_dates", None)
+        if ed_df is not None and not ed_df.empty and "Reported EPS" in ed_df.columns and "EPS Estimate" in ed_df.columns:
+            past_ed = ed_df.dropna(subset=["Reported EPS", "EPS Estimate"]).copy()
+            past_ed.index = pd.to_datetime(past_ed.index).tz_localize(None).normalize()
+            past_ed = past_ed[past_ed.index < pd.Timestamp.now().normalize()].head(8)
+            if len(past_ed) > 0:
+                beats = int((past_ed["Reported EPS"] > past_ed["EPS Estimate"]).sum())
+                total_q = int(len(past_ed))
+                moves_1d = []
+                h_idx = pd.to_datetime(hist.index).tz_localize(None).normalize()
+                closes_arr = hist["Close"].values
+                for dt in past_ed.index:
+                    pos = h_idx.searchsorted(dt)
+                    if 1 <= pos < len(closes_arr) and closes_arr[pos - 1] > 0:
+                        moves_1d.append(abs((closes_arr[pos] - closes_arr[pos - 1]) / closes_arr[pos - 1]) * 100.0)
+                earnings_history = {
+                    "beats": beats,
+                    "total": total_q,
+                    "beat_rate_pct": int(round((beats / total_q) * 100)),
+                    "avg_1d_move_pct": round(float(np.mean(moves_1d)), 1) if moves_1d else None,
+                }
+    except Exception:
         earnings_history = None
-        try:
-            ed_df = getattr(tk, "earnings_dates", None)
-            if ed_df is not None and not ed_df.empty and "Reported EPS" in ed_df.columns and "EPS Estimate" in ed_df.columns:
-                past_ed = ed_df.dropna(subset=["Reported EPS", "EPS Estimate"]).copy()
-                past_ed.index = pd.to_datetime(past_ed.index).tz_localize(None).normalize()
-                past_ed = past_ed[past_ed.index < pd.Timestamp.now().normalize()].head(8)
-                if len(past_ed) > 0:
-                    beats = int((past_ed["Reported EPS"] > past_ed["EPS Estimate"]).sum())
-                    total_q = int(len(past_ed))
-                    moves_1d = []
-                    h_idx = pd.to_datetime(hist.index).tz_localize(None).normalize()
-                    closes_arr = hist["Close"].values
-                    for dt in past_ed.index:
-                        pos = h_idx.searchsorted(dt)
-                        if 1 <= pos < len(closes_arr) and closes_arr[pos - 1] > 0:
-                            moves_1d.append(abs((closes_arr[pos] - closes_arr[pos - 1]) / closes_arr[pos - 1]) * 100.0)
-                    earnings_history = {
-                        "beats": beats,
-                        "total": total_q,
-                        "beat_rate_pct": int(round((beats / total_q) * 100)),
-                        "avg_1d_move_pct": round(float(np.mean(moves_1d)), 1) if moves_1d else None,
-                    }
-        except Exception:
-            earnings_history = None
 
-        empirical_odds = compute_empirical_odds(hist, b_ser, opt_chain=opt_chain, days_to_earnings=days_to_earn, earnings_history=earnings_history)
+    empirical_odds = compute_empirical_odds(hist, b_ser, opt_chain=opt_chain, days_to_earnings=days_to_earn, earnings_history=earnings_history)
 
         # --- Multi-Timeframe Adaptive Playbook (5Y+ Core Holdings + Tactical Options/Swings) ---
         eo_vol_reg = (empirical_odds or {}).get("vol_regime", "NORMAL")
