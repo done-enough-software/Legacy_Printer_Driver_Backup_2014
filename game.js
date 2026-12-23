@@ -903,29 +903,39 @@ function buildOptionsStrategyCard(s) {
       <div><span class="text-emerald-300 font-semibold">¼-Kelly Allocation:</span> <span class="text-slate-200 font-bold">${quarterKellyPct}% of portfolio</span> <span class="text-slate-400">(p=${Math.round(winProb * 100)}%, 2×ATR stop -$${stopDist}/sh)</span></div>
     </div>
   `;
+  
+   return `
+    <div class="md:col-span-3 flip-wrap" id="optFlipBox">
+      <div class="flip-inner h-full">
+        <div class="flip-front bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5 space-y-1.5 h-full">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold text-white text-sm">4. Optimal Options & ATR Playbook</div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="document.getElementById('optFlipBox').classList.add('is-flipped')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-950/80 text-indigo-300 border border-indigo-700/60 hover:bg-indigo-900/60">Chart ↻</button>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeClass}">${isTFSA ? "TFSA" : "MARGIN"}</span>
+            </div>
+          </div>
+          <div class="font-bold text-indigo-300 text-xs">${strategy} <span class="text-slate-400 font-normal">(${dte})</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-xs">
+            <div>Leg / Entry: <strong>${leg1}</strong></div>
+            <div>Scale / Hedge: <strong>${leg2}</strong></div>
+            <div class="text-slate-300">${plan}</div>
+          </div>
 
-  
-  
-  return `
-    <div class="md:col-span-3 bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5 space-y-1.5">
-      <div class="flex items-center justify-between gap-2">
-        <div class="font-bold text-white text-sm">4. Optimal Options & ATR Playbook</div>
-        <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeClass}">${isTFSA ? "TFSA" : "MARGIN"}</span>
+          ${chainHtml}
+          ${thorpHtml}
+        </div>
+        <div class="flip-back bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="font-bold text-white text-sm">4. Options Payoff & Chain</div>
+            <button type="button" onclick="document.getElementById('optFlipBox').classList.remove('is-flipped')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700">← Playbook</button>
+          </div>
+          ${buildOptionsChartHtml(s)}
+        </div>
       </div>
-      <div class="font-bold text-indigo-300 text-xs">${strategy} <span class="text-slate-400 font-normal">(${dte})</span></div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-xs">
-        <div>Leg / Entry: <strong>${leg1}</strong></div>
-        <div>Scale / Hedge: <strong>${leg2}</strong></div>
-        <div class="text-slate-300">${plan}</div>
-      </div>
-          
-      ${chainHtml}
-      ${thorpHtml}
     </div>
-
-
-    
   `;
+
 }
 
 function buildGovernanceCard(s) {
@@ -1396,7 +1406,97 @@ function renderUniversalRedFlags(u) {
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
 }
+function buildOptionsChartHtml(s) {
+  const S = Number(s.price || 0);
+  if (!S) return '<div class="text-xs text-slate-400">Price unavailable for options chart.</div>';
+  const cur = s.currency === "CAD" ? "CA$" : "$";
+  const opt = s.options || {};
+  const hv = (Number(opt.hv20 || 30) / 100) || 0.30;
+  const iv = (Number(opt.call_iv || opt.put_iv || opt.hv20 || 30) / 100) || hv;
+  const t = 27 / 365;
+  const isBear = s.action_signal === "SHORT" || s.action_signal === "SELL";
+  const strike = Number(isBear ? (opt.put_strike || S * 0.96) : (opt.call_strike || S * 1.04));
+  const prem = Number(isBear ? (opt.put_mid || S * 0.025) : (opt.call_mid || S * 0.025));
+  const be = +(isBear ? strike - prem : strike + prem).toFixed(2);
+
+  // Build SVG expiration P&L curve (-15% to +15% around spot)
+  const minP = S * 0.85, maxP = S * 1.15;
+  const pts = [];
+  for (let i = 0; i <= 30; i++) {
+    const p = minP + (maxP - minP) * (i / 30);
+    const intrinsic = isBear ? Math.max(0, strike - p) : Math.max(0, p - strike);
+    pts.push({ p, pnl: (intrinsic - prem) * 100 });
+  }
+  const maxLoss = -prem * 100;
+  const maxGain = Math.max(...pts.map(x => x.pnl), Math.abs(maxLoss) * 1.5);
+  const w = 280, h = 86, pad = 10;
+  const toX = p => pad + ((p - minP) / (maxP - minP)) * (w - pad * 2);
+  const toY = v => h - pad - ((v - maxLoss) / (maxGain - maxLoss)) * (h - pad * 2);
+  const zeroY = toY(0);
+  const poly = pts.map(pt => `${toX(pt.p).toFixed(1)},${toY(pt.pnl).toFixed(1)}`).join(" ");
+  const spotX = toX(S).toFixed(1);
+  const beX = toX(Math.min(maxP, Math.max(minP, be))).toFixed(1);
+
+  // Build 5-strike Black-Scholes mini chain around current price
+  const normCdf = x => {
+    const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+    const sign = x < 0 ? -1 : 1;
+    const z = Math.abs(x) / Math.SQRT2;
+    const u = 1 / (1 + p * z);
+    const y = 1 - (((((a5 * u + a4) * u) + a3) * u + a2) * u + a1) * u * Math.exp(-z * z);
+    return 0.5 * (1 + sign * y);
+  };
+  const step = S >= 200 ? 5 : S >= 50 ? 2.5 : S >= 15 ? 1 : 0.5;
+  const atm = Math.round(S / step) * step;
+  const rows = [-2, -1, 0, 1, 2].map(k => {
+    const K = +(atm + k * step).toFixed(2);
+    const d1 = (Math.log(S / K) + 0.5 * iv * iv * t) / (iv * Math.sqrt(t));
+    const d2 = d1 - iv * Math.sqrt(t);
+    const callP = Math.max(0.01, S * normCdf(d1) - K * normCdf(d2));
+    const putP = Math.max(0.01, K * normCdf(-d2) - S * normCdf(-d1));
+    const cDel = normCdf(d1).toFixed(2);
+    const pDel = (normCdf(d1) - 1).toFixed(2);
+    const isAtm = k === 0;
+    return `<tr class="${isAtm ? "bg-indigo-950/50 text-white font-semibold" : "text-slate-300"}">
+      <td class="py-1 text-emerald-400">${cur}${callP.toFixed(2)} <span class="text-slate-500">(${cDel})</span></td>
+      <td class="py-1 text-center font-mono ${isAtm ? "text-amber-300" : "text-slate-400"}">${cur}${K}</td>
+      <td class="py-1 text-right text-rose-400">${cur}${putP.toFixed(2)} <span class="text-slate-500">(${pDel})</span></td>
+    </tr>`;
+  }).join("");
+
+  return `
+    <div class="mb-2 bg-slate-950/80 border border-slate-800 rounded p-2">
+      <div class="flex justify-between text-[11px] mb-1">
+        <span class="text-slate-300 font-semibold">${isBear ? "Long Put" : "Long Call"} ${cur}${strike.toFixed(2)} Payoff (27DTE)</span>
+        <span class="text-amber-300">BE: ${cur}${be}</span>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" class="w-full h-20 overflow-visible">
+        <line x1="${pad}" y1="${zeroY.toFixed(1)}" x2="${w - pad}" y2="${zeroY.toFixed(1)}" stroke="#475569" stroke-dasharray="3 3" stroke-width="1"/>
+        <line x1="${spotX}" y1="${pad}" x2="${spotX}" y2="${h - pad}" stroke="#38bdf8" stroke-dasharray="2 2" stroke-width="1"/>
+        <polyline fill="none" stroke="${isBear ? "#fb7185" : "#34d399"}" stroke-width="2" points="${poly}"/>
+        <circle cx="${beX}" cy="${zeroY.toFixed(1)}" r="3" fill="#fbbf24"/>
+      </svg>
+      <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+        <span>Max Risk: <b class="text-rose-400">-${cur}${(prem * 100).toFixed(0)}</b>/ct</span>
+        <span class="text-sky-400">Spot: ${cur}${S.toFixed(2)}</span>
+        <span>IV: <b class="text-slate-200">${(iv * 100).toFixed(1)}%</b></span>
+      </div>
+    </div>
+    <table class="w-full text-[11px]">
+      <thead>
+        <tr class="text-slate-400 border-b border-slate-800">
+          <th class="py-1 text-left">Call (Δ)</th>
+          <th class="py-1 text-center">Strike</th>
+          <th class="py-1 text-right">Put (Δ)</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
 function selectStock(s) {
+
   selectedStock = s;
   const panel = document.getElementById("detailPanel");
   panel.classList.remove("hidden");
