@@ -120,7 +120,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-        const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v18") || "{}");
+        const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v19") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0 && Array.isArray(v?.valuation?.munger_checks) && v.valuation.munger_checks.length > 0;
@@ -1809,7 +1809,12 @@ function selectStock(s) {
           <span>20D EV: <strong class="${s.empirical_odds.ev_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">${s.empirical_odds.ev_pct >= 0 ? "+" : ""}${s.empirical_odds.ev_pct}%</strong> <span class="text-slate-500">(Med +${s.empirical_odds.med_up_pct}% / ${s.empirical_odds.med_dn_pct}%)</span></span>
           ${typeof s.empirical_odds.target_before_stop_pct === "number" ? `<span>Hit +1σ Before -1σ: <strong class="${s.empirical_odds.target_before_stop_pct >= 50 ? "text-emerald-400" : "text-amber-300"}">${s.empirical_odds.target_before_stop_pct}%</strong></span>` : ""}
         </div>` : ""}
+        ${(typeof s.empirical_odds.alpha_ev_pct === "number" || s.empirical_odds.vol_regime) ? `<div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 mt-1">
+          ${typeof s.empirical_odds.alpha_ev_pct === "number" ? `<span>vs Index: <strong class="${s.empirical_odds.alpha_ev_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">${s.empirical_odds.alpha_ev_pct >= 0 ? "+" : ""}${s.empirical_odds.alpha_ev_pct}% Alpha</strong> <span class="text-slate-500">(Beats ${s.empirical_odds.beat_bench_pct}%)</span></span>` : "<span></span>"}
+          ${s.empirical_odds.vol_regime ? `<span>Vol: <strong class="${s.empirical_odds.vol_regime === "COMPRESSED" ? "text-sky-400" : s.empirical_odds.vol_regime === "EXPANDING" ? "text-amber-300" : "text-slate-300"}">${s.empirical_odds.vol_regime} (${s.empirical_odds.vol_comp_ratio}x)</strong></span>` : ""}
+        </div>` : ""}
       </div>` : ""}
+
 
     </div>
 
@@ -2430,10 +2435,18 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
           const var20 = r20.reduce((a, b) => a + (b - mean20) ** 2, 0) / Math.max(1, r20.length - 1);
           const sigma20 = Math.max(0.02, Math.sqrt(var20) * Math.sqrt(20));
           const getFeat = (idx) => {
-            if (idx < 50) return null;
+            if (idx < 60) return null;
             const s20 = closes.slice(idx - 19, idx + 1).reduce((a, b) => a + b, 0) / 20;
             const s50 = closes.slice(idx - 49, idx + 1).reduce((a, b) => a + b, 0) / 50;
-            return [(closes[idx] - s20) / s20, (s20 - s50) / s50];
+            const r10 = rets.slice(idx - 10, idx);
+            const r60 = rets.slice(idx - 60, idx);
+            const sd = arr => {
+              const m = arr.reduce((a, b) => a + b, 0) / arr.length;
+              return Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, arr.length - 1));
+            };
+            const hv10 = sd(r10), hv60 = sd(r60);
+            const vc = hv60 > 0 ? Math.min(2.5, Math.max(0.35, hv10 / hv60)) : 1.0;
+            return [(closes[idx] - s20) / s20, (s20 - s50) / s50, vc];
           };
           const cur = getFeat(n - 1);
           if (!cur) return null;
@@ -2443,7 +2456,7 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
           for (let i = 50; i < n - 20; i++) {
             const f = getFeat(i);
             if (!f) continue;
-            const d2 = ((cur[0] - f[0]) / 0.05) ** 2 + ((cur[1] - f[1]) / 0.08) ** 2;
+            const d2 = ((cur[0] - f[0]) / 0.05) ** 2 + ((cur[1] - f[1]) / 0.08) ** 2 + ((cur[2] - f[2]) / 0.25) ** 2;
             const decay = Math.exp(-Math.LN2 * (n - 1 - i) / 378);
             const w = Math.exp(-0.5 * d2) * decay;
             const fwd = (closes[i + 20] - closes[i]) / closes[i];
@@ -2485,6 +2498,9 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
             med_up_pct: medUp !== null ? +medUp.toFixed(1) : sigPct,
             med_dn_pct: medDn !== null ? +medDn.toFixed(1) : -sigPct,
             target_before_stop_pct: tbRes >= 5 ? Math.round((tbTp / tbRes) * 100) : null,
+            vol_comp_ratio: +cur[2].toFixed(2),
+            vol_regime: cur[2] <= 0.80 ? "COMPRESSED" : cur[2] >= 1.25 ? "EXPANDING" : "NORMAL",
+
             sigma_20d_pct: sigPct,
             band_pct: bndPct,
             threshold_pct: bndPct,
@@ -2720,9 +2736,9 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v18") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v19") || "{}");
     savedAdhoc[raw] = adhoc;
-        localStorage.setItem("telemetry_adhoc_cache_v18", JSON.stringify(savedAdhoc));
+        localStorage.setItem("telemetry_adhoc_cache_v19", JSON.stringify(savedAdhoc));
 
 
     renderWatchlist();
