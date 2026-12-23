@@ -1657,8 +1657,20 @@ function selectStock(s) {
       <div>Gann 50% Swing Midpoint: <strong>${s.technicals.high_52w && s.technicals.low_52w ? ((s.technicals.high_52w + s.technicals.low_52w) / 2).toFixed(2) : "N/A"}</strong></div>
       <div>14-Methods Signal: <strong>${(() => { const t = s.technicals || {}; const v = s.valuation || {}; const quality = Number(v.roe_pct || 0) >= 15; const rng = t.high_52w > t.low_52w ? ((s.price - t.low_52w) / (t.high_52w - t.low_52w)) * 100 : 50; if (rng <= 25 && quality && s.safety && s.safety.passed) return "PANIC / CAPITULATION ZONE (Quality Pullback)"; if (rng <= 25 && !quality) return "WEAK EARNINGS DROP (Avoid Catching Knife)"; if (t.darvas_low && s.price <= t.darvas_low * 1.02) return "SUPPORT TEST (Tight Stop Below Low)"; if (rng >= 80) return "EXTENDED RALLY (Trail Stop)"; return rng <= 45 ? "NORMAL REACTION (Watch Exhaustion)" : "MID-RANGE SWING"; })()}</strong></div>
       <div>School Risk Guardrail: <strong>Stop ${(s.price - 2 * (s.technicals.atr14 || s.price * 0.02)).toFixed(2)} | Move to Breakeven at ${(s.price + (s.technicals.atr14 || s.price * 0.02)).toFixed(2)}</strong></div>
-      <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
+            <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
+      ${(s.empirical_odds && typeof s.empirical_odds.up_pct === "number") ? `<div class="mt-2 pt-2 border-t border-slate-800/80">
+        <div class="flex items-center justify-between text-[11px] mb-1">
+          <span class="text-slate-400 font-semibold">20D Empirical Odds <span class="text-slate-500">(${s.empirical_odds.regime || "REGIME"} • ±${s.empirical_odds.threshold_pct}% • n=${s.empirical_odds.n_samples})</span></span>
+          <span class="font-bold"><span class="text-emerald-400">Up ${s.empirical_odds.up_pct}%</span> · <span class="text-slate-300">Chop ${s.empirical_odds.chop_pct}%</span> · <span class="text-rose-400">Down ${s.empirical_odds.down_pct}%</span></span>
+        </div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden flex bg-slate-800">
+          <div style="width:${s.empirical_odds.up_pct}%" class="bg-emerald-500"></div>
+          <div style="width:${s.empirical_odds.chop_pct}%" class="bg-slate-500"></div>
+          <div style="width:${s.empirical_odds.down_pct}%" class="bg-rose-500"></div>
+        </div>
+      </div>` : ""}
     </div>
+
     ${buildOptionsStrategyCard(s)}
     ${buildGovernanceCard(s)}
     ${buildWyckoff10Card(s)}
@@ -2265,7 +2277,50 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
     : null;
 
     
-    const adhoc = {
+          const adhoc = {
+        empirical_odds: (() => {
+          if (!Array.isArray(closes) || closes.length < 70) return null;
+          const n = closes.length;
+          const rets = [];
+          for (let i = 1; i < n; i++) rets.push(Math.log(closes[i] / closes[i - 1]));
+          const r20 = rets.slice(-20);
+          const mean20 = r20.reduce((a, b) => a + b, 0) / r20.length;
+          const var20 = r20.reduce((a, b) => a + (b - mean20) ** 2, 0) / Math.max(1, r20.length - 1);
+          const sigma20 = Math.max(0.02, Math.sqrt(var20) * Math.sqrt(20));
+          const getFeat = (idx) => {
+            if (idx < 50) return null;
+            const s20 = closes.slice(idx - 19, idx + 1).reduce((a, b) => a + b, 0) / 20;
+            const s50 = closes.slice(idx - 49, idx + 1).reduce((a, b) => a + b, 0) / 50;
+            return [(closes[idx] - s20) / s20, (s20 - s50) / s50];
+          };
+          const cur = getFeat(n - 1);
+          if (!cur) return null;
+          let wUp = 0, wDown = 0, wChop = 0, samples = 0;
+          for (let i = 50; i < n - 20; i++) {
+            const f = getFeat(i);
+            if (!f) continue;
+            const d2 = ((cur[0] - f[0]) / 0.05) ** 2 + ((cur[1] - f[1]) / 0.08) ** 2;
+            const w = Math.exp(-0.5 * d2);
+            const fwd = (closes[i + 20] - closes[i]) / closes[i];
+            if (fwd > sigma20) wUp += w;
+            else if (fwd < -sigma20) wDown += w;
+            else wChop += w;
+            samples++;
+          }
+          const tot = wUp + wDown + wChop;
+          if (!tot || samples < 10) return null;
+          const up = Math.round((wUp / tot) * 100);
+          const down = Math.round((wDown / tot) * 100);
+          return {
+            up_pct: up,
+            down_pct: down,
+            chop_pct: Math.max(0, 100 - up - down),
+            threshold_pct: +(sigma20 * 100).toFixed(1),
+            n_samples: samples,
+            regime: cur[1] > 0.01 ? "1Y UPTREND" : cur[1] < -0.01 ? "1Y DOWNTREND" : "1Y RANGE"
+          };
+        })(),
+
       ticker: raw,
       name: (prof && prof.name) ? prof.name : raw,
       sector,
