@@ -553,6 +553,38 @@ def compute_dual_signals(safety_passed: bool, f_score: int, mos: float,
         "technical": {"signal": tech_sig, "reason": tech_reason},
     }
 
+def _calc_triple_barrier(df, analogue_dates, barrier_pct):
+    """First-passage % of analogues hitting +1 sigma profit target before -1 sigma stop-loss within 20 trading days."""
+    if "High" not in df.columns or "Low" not in df.columns or len(analogue_dates) == 0 or barrier_pct <= 0:
+        return None
+    closes = df["Close"].values
+    highs = df["High"].values
+    lows = df["Low"].values
+    idx_map = {dt: i for i, dt in enumerate(df.index)}
+    hits_tp, resolved = 0, 0
+    for dt in analogue_dates:
+        i = idx_map.get(dt)
+        if i is None or i + 20 >= len(closes):
+            continue
+        entry = closes[i]
+        if entry <= 0:
+            continue
+        tp_px = entry * (1.0 + barrier_pct)
+        sl_px = entry * (1.0 - barrier_pct)
+        for d in range(1, 21):
+            hi, lo = highs[i + d], lows[i + d]
+            if hi >= tp_px and lo <= sl_px:
+                break
+            if hi >= tp_px:
+                hits_tp += 1
+                resolved += 1
+                break
+            if lo <= sl_px:
+                resolved += 1
+                break
+    return int(round((hits_tp / resolved) * 100)) if resolved >= 5 else None
+
+
 def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, days_to_earnings=None, earnings_dates=None):
     """
     Strictly empirical 20-trading-day directional probabilities (Up / Chop / Down)
@@ -563,7 +595,10 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         if hist is None or len(hist) < 260 or bench_close is None or len(bench_close) < 260:
             return None
 
-        df = hist[["Close"]].copy()
+        cols = [c for c in ["Close", "High", "Low"] if c in hist.columns]
+        df = hist[cols].copy()
+
+  
         df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
         df = df[~df.index.duplicated(keep="last")].sort_index()
 
@@ -650,7 +685,11 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         dist_sq += 1.5 * ((pool["stk_200"].values - float(cur_row["stk_200"])) ** 2)
 
         # Gaussian kernel weights (bandwidth h = 1.5)
-        weights = np.exp(-0.5 * dist_sq / (1.5 ** 2))
+        # Exponential time-decay (1.5-year half-life = 378 trading days) + Gaussian kernel weights
+        age_days = np.maximum(0.0, (df.index[-1] - pool.index).days * (252.0 / 365.25))
+        time_decay = np.exp(-np.log(2.0) * age_days / 378.0)
+        weights = np.exp(-0.5 * dist_sq / (1.5 ** 2)) * time_decay
+
 
         # Purge overlapping 20-day windows (keep local peaks every 10 trading days so samples are independent)
         keep_idx = []
@@ -721,6 +760,11 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
             "up_pct": up_pct,
             "chop_pct": ch_pct,
             "down_pct": dn_pct,
+            "ev_pct": round(float(np.sum(w_sub * y_sub) / w_sum) * 100, 2),
+            "med_up_pct": round(float(np.median(y_sub[y_sub > band])) * 100, 1) if np.any(y_sub > band) else round(band * 100, 1),
+            "med_dn_pct": round(float(np.median(y_sub[y_sub < -band])) * 100, 1) if np.any(y_sub < -band) else round(-band * 100, 1),
+            "target_before_stop_pct": _calc_triple_barrier(df, pool.index[keep_idx], sigma_20),
+
             "sigma_20d_pct": round(sigma_20d * 100, 1),
             "band_pct": round(band * 100, 1),
             "n_analogues": int(round(n_eff)),
