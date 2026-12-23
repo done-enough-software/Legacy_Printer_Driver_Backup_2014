@@ -948,7 +948,7 @@ function buildOptionsStrategyCard(s) {
           <div class="flex items-center justify-between gap-2">
             <div class="font-bold text-white text-sm">4. Optimal Options & ATR Playbook</div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="document.getElementById('optFlipBox').classList.add('is-flipped')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-950/80 text-indigo-300 border border-indigo-700/60 hover:bg-indigo-900/60">Chart ↻</button>
+              <button type="button" onclick="document.getElementById('optFlipBox').classList.add('is-flipped')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer;">Chart ↻</button>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeClass}">${isTFSA ? "TFSA" : "MARGIN"}</span>
             </div>
           </div>
@@ -970,7 +970,7 @@ function buildOptionsStrategyCard(s) {
         <div class="flip-back bg-slate-950 border border-indigo-900/60 rounded-xl p-3.5">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="font-bold text-white text-sm">4. Options Payoff & Chain</div>
-            <button type="button" onclick="document.getElementById('optFlipBox').classList.remove('is-flipped')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700">← Playbook</button>
+            <button type="button" onclick="document.getElementById('optFlipBox').classList.remove('is-flipped')" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer;">← Playbook</button>
           </div>
           ${buildOptionsChartHtml(s)}
         </div>
