@@ -120,7 +120,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-        const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v17") || "{}");
+        const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v18") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0 && Array.isArray(v?.valuation?.munger_checks) && v.valuation.munger_checks.length > 0;
@@ -1805,7 +1805,12 @@ function selectStock(s) {
           <div style="width:${s.empirical_odds.chop_pct}%" class="bg-slate-500"></div>
           <div style="width:${s.empirical_odds.down_pct}%" class="bg-rose-500"></div>
         </div>
+        ${typeof s.empirical_odds.ev_pct === "number" ? `<div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 mt-1.5">
+          <span>20D EV: <strong class="${s.empirical_odds.ev_pct >= 0 ? "text-emerald-400" : "text-rose-400"}">${s.empirical_odds.ev_pct >= 0 ? "+" : ""}${s.empirical_odds.ev_pct}%</strong> <span class="text-slate-500">(Med +${s.empirical_odds.med_up_pct}% / ${s.empirical_odds.med_dn_pct}%)</span></span>
+          ${typeof s.empirical_odds.target_before_stop_pct === "number" ? `<span>Hit +1σ Before -1σ: <strong class="${s.empirical_odds.target_before_stop_pct >= 50 ? "text-emerald-400" : "text-amber-300"}">${s.empirical_odds.target_before_stop_pct}%</strong></span>` : ""}
+        </div>` : ""}
       </div>` : ""}
+
     </div>
 
     ${buildOptionsStrategyCard(s)}
@@ -2432,28 +2437,54 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
           };
           const cur = getFeat(n - 1);
           if (!cur) return null;
-          let wUp = 0, wDown = 0, wChop = 0, samples = 0;
+                    let wUp = 0, wDown = 0, wChop = 0, wEv = 0, samples = 0, tbTp = 0, tbRes = 0;
+          const upMoves = [], dnMoves = [];
+          const hasHL = Array.isArray(highs) && Array.isArray(lows) && highs.length === n && lows.length === n;
           for (let i = 50; i < n - 20; i++) {
             const f = getFeat(i);
             if (!f) continue;
             const d2 = ((cur[0] - f[0]) / 0.05) ** 2 + ((cur[1] - f[1]) / 0.08) ** 2;
-            const w = Math.exp(-0.5 * d2);
+            const decay = Math.exp(-Math.LN2 * (n - 1 - i) / 378);
+            const w = Math.exp(-0.5 * d2) * decay;
             const fwd = (closes[i + 20] - closes[i]) / closes[i];
-            if (fwd > sigma20) wUp += w;
-            else if (fwd < -sigma20) wDown += w;
+            wEv += w * fwd;
+            if (fwd > sigma20) { wUp += w; upMoves.push(fwd * 100); }
+            else if (fwd < -sigma20) { wDown += w; dnMoves.push(fwd * 100); }
             else wChop += w;
+            if (hasHL && d2 < 2.25) {
+              const tpPx = closes[i] * (1 + sigma20);
+              const slPx = closes[i] * (1 - sigma20);
+              for (let d = 1; d <= 20; d++) {
+                const hi = highs[i + d], lo = lows[i + d];
+                if (hi >= tpPx && lo <= slPx) break;
+                if (hi >= tpPx) { tbTp++; tbRes++; break; }
+                if (lo <= slPx) { tbRes++; break; }
+              }
+            }
             samples++;
           }
           const tot = wUp + wDown + wChop;
           if (!tot || samples < 10) return null;
+          const med = arr => {
+            if (!arr.length) return null;
+            const s = [...arr].sort((a, b) => a - b);
+            const m = Math.floor(s.length / 2);
+            return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+          };
           const up = Math.round((wUp / tot) * 100);
           const down = Math.round((wDown / tot) * 100);
           const sigPct = +(sigma20 * 100).toFixed(1);
           const bndPct = +(sigma20 * 50).toFixed(1);
+          const medUp = med(upMoves);
+          const medDn = med(dnMoves);
           return {
             up_pct: up,
             down_pct: down,
             chop_pct: Math.max(0, 100 - up - down),
+            ev_pct: +((wEv / tot) * 100).toFixed(2),
+            med_up_pct: medUp !== null ? +medUp.toFixed(1) : sigPct,
+            med_dn_pct: medDn !== null ? +medDn.toFixed(1) : -sigPct,
+            target_before_stop_pct: tbRes >= 5 ? Math.round((tbTp / tbRes) * 100) : null,
             sigma_20d_pct: sigPct,
             band_pct: bndPct,
             threshold_pct: bndPct,
@@ -2689,9 +2720,9 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v17") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v18") || "{}");
     savedAdhoc[raw] = adhoc;
-        localStorage.setItem("telemetry_adhoc_cache_v17", JSON.stringify(savedAdhoc));
+        localStorage.setItem("telemetry_adhoc_cache_v18", JSON.stringify(savedAdhoc));
 
 
     renderWatchlist();
