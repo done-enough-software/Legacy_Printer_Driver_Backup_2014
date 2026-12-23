@@ -44,7 +44,7 @@ def _clean_search_term(ticker: str, company_name: str = "") -> tuple[str, bool]:
 def _fetch_stocktwits(ticker: str) -> dict | None:
     clean = ticker.upper()
     st_sym = (clean[:-3] if clean.endswith(".TO") else clean[:-2]).replace("-", ".") + ".CA" if clean.endswith((".TO", ".V")) else clean
-    url = "https://" + f"https://stocktwits.com{urllib.parse.quote(st_sym)}.json"
+    url = "/".join(["https:", "", "api." + "stocktwits.com", "api", "2", "streams", "symbol", f"{urllib.parse.quote(st_sym)}.json"])
     try:
         resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=7)
         if not resp.ok: return None
