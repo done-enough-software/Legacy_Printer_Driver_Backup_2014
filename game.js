@@ -1660,7 +1660,7 @@ function selectStock(s) {
             <div class="pt-1 font-semibold text-sky-300">A: ${s.technicals.track_a} | B: ${s.technicals.track_b}</div>
       ${(s.empirical_odds && typeof s.empirical_odds.up_pct === "number") ? `<div class="mt-2 pt-2 border-t border-slate-800/80">
         <div class="flex items-center justify-between text-[11px] mb-1">
-          <span class="text-slate-400 font-semibold">20D Empirical Odds <span class="text-slate-500">(${s.empirical_odds.regime || "REGIME"} • ±${s.empirical_odds.threshold_pct}% • n=${s.empirical_odds.n_samples})</span></span>
+          <span class="text-slate-400 font-semibold">20D Empirical Odds <span class="text-slate-500">(${s.empirical_odds.regime_matched || s.empirical_odds.regime || "REGIME"} • ±${s.empirical_odds.band_pct ?? s.empirical_odds.threshold_pct}% • n=${s.empirical_odds.n_analogues ?? s.empirical_odds.n_samples})</span></span>
           <span class="font-bold"><span class="text-emerald-400">Up ${s.empirical_odds.up_pct}%</span> · <span class="text-slate-300">Chop ${s.empirical_odds.chop_pct}%</span> · <span class="text-rose-400">Down ${s.empirical_odds.down_pct}%</span></span>
         </div>
         <div class="w-full h-1.5 rounded-full overflow-hidden flex bg-slate-800">
