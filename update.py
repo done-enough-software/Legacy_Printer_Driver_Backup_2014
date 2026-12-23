@@ -553,7 +553,7 @@ def compute_dual_signals(safety_passed: bool, f_score: int, mos: float,
         "technical": {"signal": tech_sig, "reason": tech_reason},
     }
 
-def compute_empirical_odds(hist, bench_close, vix_close, opt_chain=None, days_to_earnings=None, earnings_dates=None):
+def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, days_to_earnings=None, earnings_dates=None):
     """
     Strictly empirical 20-trading-day directional probabilities (Up / Chop / Down)
     using 5-year walk-forward Gaussian kernel analogue matching, realized + ATM implied
@@ -3601,7 +3601,7 @@ def main():
                 continue
 
 
-            audit_cache["_edgar_updated_ts"] = edgar_ts if prev_audit_cache else time.time()
+        audit_cache["_edgar_updated_ts"] = edgar_ts if prev_audit_cache else time.time()
 
         with open("audit_cache.json", "w", encoding="utf-8") as f:
             json.dump(audit_cache, f)
