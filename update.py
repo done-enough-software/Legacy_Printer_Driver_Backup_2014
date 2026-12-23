@@ -22,7 +22,7 @@ WATCHLIST = [
     "JPM", "BAC", "WFC", "C", "XOM", "CVX", "COP", "SLB", "JNJ", "PFE", "MRK", "ABBV",
     "KO", "PEP", "WMT", "DIS"
 ]
-DEFAULT_TRACKED = ["NVO", "GME", "SPCX", "DIS", "NFLX", "NVDA"]
+DEFAULT_TRACKED = ["NVO", "GME", "SPCX", "DIS", "NFLX", "NVDA", "SLF.TO", "UBS"]
 SEC_USER_AGENT = "LegacyPrinterDriverBackup/1.0 (contact@example.com)"
 
 LIVERMORE_SECTOR_POOLS = [
