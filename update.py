@@ -1487,12 +1487,78 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
     b_ser = bench_map.get(b_key) if isinstance(bench_map, dict) else None
     empirical_odds = compute_empirical_odds(hist, b_ser, opt_chain=opt_chain, days_to_earnings=days_to_earn)
 
+            # --- Bloomberg ERN <GO>: Real EPS Beat Rate & Historical 1D Post-Earnings Move ---
+        earnings_history = None
+        try:
+            ed_df = getattr(tk, "earnings_dates", None)
+            if ed_df is not None and not ed_df.empty and "Reported EPS" in ed_df.columns and "EPS Estimate" in ed_df.columns:
+                past_ed = ed_df.dropna(subset=["Reported EPS", "EPS Estimate"]).copy()
+                past_ed.index = pd.to_datetime(past_ed.index).tz_localize(None).normalize()
+                past_ed = past_ed[past_ed.index < pd.Timestamp.now().normalize()].head(8)
+                if len(past_ed) > 0:
+                    beats = int((past_ed["Reported EPS"] > past_ed["EPS Estimate"]).sum())
+                    total_q = int(len(past_ed))
+                    moves_1d = []
+                    h_idx = pd.to_datetime(hist.index).tz_localize(None).normalize()
+                    closes_arr = hist["Close"].values
+                    for dt in past_ed.index:
+                        pos = h_idx.searchsorted(dt)
+                        if 1 <= pos < len(closes_arr) and closes_arr[pos - 1] > 0:
+                            moves_1d.append(abs((closes_arr[pos] - closes_arr[pos - 1]) / closes_arr[pos - 1]) * 100.0)
+                    earnings_history = {
+                        "beats": beats,
+                        "total": total_q,
+                        "beat_rate_pct": int(round((beats / total_q) * 100)),
+                        "avg_1d_move_pct": round(float(np.mean(moves_1d)), 1) if moves_1d else None,
+                    }
+        except Exception:
+            earnings_history = None
+
+        # --- Multi-Timeframe Adaptive Playbook (5Y+ Core Holdings + Tactical Options/Swings) ---
+        eo_vol_reg = (empirical_odds or {}).get("vol_regime", "NORMAL")
+        eo_ev = float((empirical_odds or {}).get("ev_pct") or 0.0)
+        iv_vs_hv = None
+        if isinstance(opt_chain, dict) and opt_chain.get("call_iv") and hv20 and hv20 > 0:
+            iv_vs_hv = round(float(opt_chain["call_iv"]) / float(hv20), 2)
+
+        if price > sma200 and mos_val >= 10:
+            core_stance = "ACCUMULATE / HOLD CORE (5Y+)"
+        elif price > sma200 and mos_val <= -20:
+            core_stance = "HOLD CORE + OVERWRITE COVERED CALLS"
+        elif price < sma200 and mos_val >= 15:
+            core_stance = "STAGED ACCUMULATION ON WEAKNESS"
+        else:
+            core_stance = "HOLD CORE / MONITOR QUALITY"
+
+        if eo_vol_reg == "COMPRESSED":
+            tactical_stance = "VOL COMPRESSION BREAKOUT (Long Calls / Debit Spreads)"
+        elif iv_vs_hv is not None and iv_vs_hv >= 1.25:
+            tactical_stance = "RICH IV HARVEST (Covered Calls / Cash-Secured Puts)"
+        elif price > sma50 and price > sma200 and eo_ev > 0:
+            tactical_stance = "UPTREND CONTINUATION (Stock Trend / Call Debit Spread)"
+        elif price < sma200:
+            tactical_stance = "DEFENSIVE REGIME (Protective Puts / Bear Call Spread)"
+        else:
+            tactical_stance = "RANGE MEAN-REVERSION (Sell OTM Premium / Patient Limits)"
+
+        adaptive_regime = {
+            "core_stance": core_stance,
+            "tactical_stance": tactical_stance,
+            "iv_vs_hv": iv_vs_hv,
+            "vol_regime": eo_vol_reg,
+        }
+
     
     return {
         "ticker": ticker, "name": name, "currency": currency, "sector": sector,
         "price": price, "chg_pct": chg_pct,
         "market_cap": mkt_cap,
         "empirical_odds": empirical_odds,
+        "earnings_history": earnings_history,
+        "adaptive_regime": adaptive_regime,
+        "trailing_pe": round(float(info.get("trailingPE")), 1) if isinstance(info.get("trailingPE"), (int, float)) else None,
+        "forward_pe": round(float(info.get("forwardPE")), 1) if isinstance(info.get("forwardPE"), (int, float)) else None,
+        "ev_ebitda": round(float(info.get("enterpriseToEbitda")), 1) if isinstance(info.get("enterpriseToEbitda"), (int, float)) else None,
         "inst_own_pct": round(float(info.get("heldPercentInstitutions")) * 100.0, 1) if info.get("heldPercentInstitutions") is not None else None,
         "short_float_pct": round(float(info.get("shortPercentOfFloat")) * 100.0, 1) if info.get("shortPercentOfFloat") is not None else None,
         "days_to_cover": round(float(info.get("shortRatio")), 1) if info.get("shortRatio") is not None else None,
@@ -3432,6 +3498,30 @@ def main():
         if isinstance(obj, list):
             return [_clean_nan(v) for v in obj]
         return obj
+    # --- Bloomberg RV <GO>: Real Sector Peer Comps ---
+    all_stocks = []
+    if isinstance(output, dict):
+        for v in output.values():
+            if isinstance(v, list) and v and isinstance(v[0], dict) and "ticker" in v[0]:
+                all_stocks.extend(v)
+    by_sec = {}
+    for st in all_stocks:
+        sec = st.get("sector")
+        if sec and sec != "Unknown":
+            by_sec.setdefault(sec, []).append(st)
+    for st in all_stocks:
+        peers = [p for p in by_sec.get(st.get("sector"), []) if p.get("ticker") != st.get("ticker")]
+        if peers:
+            fpes = [p["forward_pe"] for p in peers if isinstance(p.get("forward_pe"), (int, float)) and 0 < p["forward_pe"] < 150]
+            roes = [p["governance"]["roe_pct"] for p in peers if isinstance((p.get("governance") or {}).get("roe_pct"), (int, float))]
+            evs = [p["ev_ebitda"] for p in peers if isinstance(p.get("ev_ebitda"), (int, float)) and 0 < p["ev_ebitda"] < 100]
+            st["peer_comps"] = {
+                "peer_count": len(peers),
+                "peer_tickers": [p["ticker"] for p in peers[:4]],
+                "peer_forward_pe": round(float(np.mean(fpes)), 1) if fpes else None,
+                "peer_roe_pct": round(float(np.mean(roes)), 1) if roes else None,
+                "peer_ev_ebitda": round(float(np.mean(evs)), 1) if evs else None,
+            }
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(_clean_nan(output), f, indent=2, allow_nan=False)
