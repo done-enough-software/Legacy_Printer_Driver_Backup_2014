@@ -1542,38 +1542,38 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
 
     empirical_odds = compute_empirical_odds(hist, b_ser, opt_chain=opt_chain, days_to_earnings=days_to_earn, earnings_history=earnings_history)
 
-        # --- Multi-Timeframe Adaptive Playbook (5Y+ Core Holdings + Tactical Options/Swings) ---
-        eo_vol_reg = (empirical_odds or {}).get("vol_regime", "NORMAL")
-        eo_ev = float((empirical_odds or {}).get("ev_pct") or 0.0)
-        iv_vs_hv = None
-        if isinstance(opt_chain, dict) and opt_chain.get("call_iv") and hv20 and hv20 > 0:
-            iv_vs_hv = round(float(opt_chain["call_iv"]) / float(hv20), 2)
+    # --- Multi-Timeframe Adaptive Playbook (5Y+ Core Holdings + Tactical Options/Swings) ---
+    eo_vol_reg = (empirical_odds or {}).get("vol_regime", "NORMAL")
+    eo_ev = float((empirical_odds or {}).get("ev_pct") or 0.0)
+    iv_vs_hv = None
+    if isinstance(opt_chain, dict) and opt_chain.get("call_iv") and hv20 and hv20 > 0:
+        iv_vs_hv = round(float(opt_chain["call_iv"]) / float(hv20), 2)
 
-        if price > sma200 and mos_val >= 10:
-            core_stance = "ACCUMULATE / HOLD CORE (5Y+)"
-        elif price > sma200 and mos_val <= -20:
-            core_stance = "HOLD CORE + OVERWRITE COVERED CALLS"
-        elif price < sma200 and mos_val >= 15:
-            core_stance = "STAGED ACCUMULATION ON WEAKNESS"
-        else:
-            core_stance = "HOLD CORE / MONITOR QUALITY"
+    if price > sma200 and mos_val >= 10:
+        core_stance = "ACCUMULATE / HOLD CORE (5Y+)"
+    elif price > sma200 and mos_val <= -20:
+        core_stance = "HOLD CORE + OVERWRITE COVERED CALLS"
+    elif price < sma200 and mos_val >= 15:
+        core_stance = "STAGED ACCUMULATION ON WEAKNESS"
+    else:
+        core_stance = "HOLD CORE / MONITOR QUALITY"
 
-        if eo_vol_reg == "COMPRESSED":
-            tactical_stance = "VOL COMPRESSION BREAKOUT (Long Calls / Debit Spreads)"
-        elif iv_vs_hv is not None and iv_vs_hv >= 1.25:
-            tactical_stance = "RICH IV HARVEST (Covered Calls / Cash-Secured Puts)"
-        elif price > sma50 and price > sma200 and eo_ev > 0:
-            tactical_stance = "UPTREND CONTINUATION (Stock Trend / Call Debit Spread)"
-        elif price < sma200:
-            tactical_stance = "DEFENSIVE REGIME (Protective Puts / Bear Call Spread)"
-        else:
-            tactical_stance = "RANGE MEAN-REVERSION (Sell OTM Premium / Patient Limits)"
+    if eo_vol_reg == "COMPRESSED":
+        tactical_stance = "VOL COMPRESSION BREAKOUT (Long Calls / Debit Spreads)"
+    elif iv_vs_hv is not None and iv_vs_hv >= 1.25:
+        tactical_stance = "RICH IV HARVEST (Covered Calls / Cash-Secured Puts)"
+    elif price > sma50 and price > sma200 and eo_ev > 0:
+        tactical_stance = "UPTREND CONTINUATION (Stock Trend / Call Debit Spread)"
+    elif price < sma200:
+        tactical_stance = "DEFENSIVE REGIME (Protective Puts / Bear Call Spread)"
+    else:
+        tactical_stance = "RANGE MEAN-REVERSION (Sell OTM Premium / Patient Limits)"
 
-        adaptive_regime = {
-            "core_stance": core_stance,
-            "tactical_stance": tactical_stance,
-            "iv_vs_hv": iv_vs_hv,
-            "vol_regime": eo_vol_reg,
+    adaptive_regime = {
+        "core_stance": core_stance,
+        "tactical_stance": tactical_stance,
+        "iv_vs_hv": iv_vs_hv,
+        "vol_regime": eo_vol_reg,
         }
 
     
