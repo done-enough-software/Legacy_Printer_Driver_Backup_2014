@@ -120,7 +120,7 @@ async function init() {
     
     Object.values(telemetry.all_stocks || {}).forEach(s => { if (s && s.ticker) liveCache[s.ticker] = s; });
 
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v16") || "{}");
+        const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v17") || "{}");
     Object.entries(savedAdhoc).forEach(([k, v]) => {
       const isCa = /\.(TO|V|CN)$/i.test(k);
       const hasNewAudit = Array.isArray(v?.valuation?.oneil_checks) && v.valuation.oneil_checks.length > 0 && Array.isArray(v?.valuation?.munger_checks) && v.valuation.munger_checks.length > 0;
@@ -1994,7 +1994,7 @@ document.getElementById("btnLookup").addEventListener("click", async () => {
     const fromSec = nowSec - (300 * 86400);
 
     
-     const yhTarget = ["https:", "", "query1" + ".finance" + ".yahoo.com", "v8", "finance", "chart", `${encodeURIComponent(raw)}?range=1y&interval=1d`].join("/");
+    const yhTarget = ["https:", "", "query1" + ".finance" + ".yahoo.com", "v8", "finance", "chart", `${encodeURIComponent(raw)}?range=5y&interval=1d`].join("/");
     const yhPromise = (async () => {
       const proxies = [
         ["https:", "", "corsproxy.io", "?"].join("/") + encodeURIComponent(yhTarget),
@@ -2311,14 +2311,22 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
           if (!tot || samples < 10) return null;
           const up = Math.round((wUp / tot) * 100);
           const down = Math.round((wDown / tot) * 100);
+          const sigPct = +(sigma20 * 100).toFixed(1);
+          const bndPct = +(sigma20 * 50).toFixed(1);
           return {
             up_pct: up,
             down_pct: down,
             chop_pct: Math.max(0, 100 - up - down),
-            threshold_pct: +(sigma20 * 100).toFixed(1),
+            sigma_20d_pct: sigPct,
+            band_pct: bndPct,
+            threshold_pct: bndPct,
+            n_analogues: samples,
             n_samples: samples,
-            regime: cur[1] > 0.01 ? "1Y UPTREND" : cur[1] < -0.01 ? "1Y DOWNTREND" : "1Y RANGE"
+            vol_source: "Realized 20D",
+            regime_matched: cur[1] > 0.01 ? "Bull" : cur[1] < -0.01 ? "Bear" : "Range",
+            regime: cur[1] > 0.01 ? "5Y UPTREND" : cur[1] < -0.01 ? "5Y DOWNTREND" : "5Y RANGE"
           };
+
         })(),
 
       ticker: raw,
@@ -2544,9 +2552,10 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
     };
 
     liveCache[raw] = adhoc;
-    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v16") || "{}");
+    const savedAdhoc = JSON.parse(localStorage.getItem("telemetry_adhoc_cache_v17") || "{}");
     savedAdhoc[raw] = adhoc;
-        localStorage.setItem("telemetry_adhoc_cache_v16", JSON.stringify(savedAdhoc));
+        localStorage.setItem("telemetry_adhoc_cache_v17", JSON.stringify(savedAdhoc));
+
 
     renderWatchlist();
     renderMacro();
