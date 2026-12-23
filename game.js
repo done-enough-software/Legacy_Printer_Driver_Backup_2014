@@ -1264,7 +1264,7 @@ function buildHypeCard(s) {
     ? `<div style="background:${finalDiv.bg}; border:1px solid ${finalDiv.border}; color:${finalDiv.color}; padding:6px 10px; border-radius:6px; font-size:11px; font-weight:600; letter-spacing:0.03em;">${esc(finalDiv.label)}</div>`
     : "";
 
-  const isTrackedPush = Array.isArray(window.STATE?.tracked_watchlist) && window.STATE.tracked_watchlist.some(x => (x.ticker || "").toUpperCase() === (s.ticker || "").toUpperCase());
+  const isTrackedPush = Array.isArray(trackedTickers) && trackedTickers.includes((s.ticker || "").toUpperCase());
   const pushBadge = isTrackedPush
     ? `<span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-700/50 text-emerald-300 text-[10px] font-semibold">🔔 Push Armed (Tracked)</span>`
     : `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 text-[10px]">🔕 Watchlist-Only Push</span>`;
