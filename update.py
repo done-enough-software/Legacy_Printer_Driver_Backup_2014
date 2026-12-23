@@ -790,7 +790,7 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
             "vol_regime": vol_regime,
             "sigma_20d_pct": round(sigma_20d * 100, 1),
             "band_pct": round(band * 100, 1),
-            "n_analogues": int(round(n_eff)),
+            "n_analogues": int(len(keep_idx)),
             "vol_source": "IV+Realized" if iv_pct is not None else "Realized 20D",
             "regime_matched": "Bull" if float(cur_row["b_200"]) >= 0.5 else "Bear",
             "earnings_adj": earnings_adj,
