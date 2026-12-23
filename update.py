@@ -1527,8 +1527,9 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
                 moves_1d = []
                 h_idx = pd.to_datetime(hist.index).tz_localize(None).normalize()
                 closes_arr = hist["Close"].values
-                for dt in past_ed.index:
-                    pos = h_idx.searchsorted(dt)
+                for earn_dt in past_ed.index:
+                    pos = h_idx.searchsorted(earn_dt)
+
                     if 1 <= pos < len(closes_arr) and closes_arr[pos - 1] > 0:
                         moves_1d.append(abs((closes_arr[pos] - closes_arr[pos - 1]) / closes_arr[pos - 1]) * 100.0)
                 earnings_history = {
