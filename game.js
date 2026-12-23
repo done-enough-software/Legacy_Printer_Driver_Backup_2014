@@ -897,12 +897,49 @@ function buildOptionsStrategyCard(s) {
   const quarterKellyPct = +(Math.min(10, fullKelly * 0.25 * 100)).toFixed(1);
   const stopDist = +(2 * atr).toFixed(2);
 
+    const optData = s.options || {};
+  const isBearPlay = s.action_signal === "SHORT" || s.action_signal === "SELL";
+  const optBid = Number(isBearPlay ? optData.put_bid : optData.call_bid);
+  const optAsk = Number(isBearPlay ? optData.put_ask : optData.call_ask);
+  const optMid = Number(isBearPlay ? optData.put_mid : optData.call_mid);
+  const hasRealQuote = optBid > 0 && optAsk > 0 && optMid > 0;
+  const spreadPct = hasRealQuote ? +(((optAsk - optBid) / optMid) * 100).toFixed(1) : null;
+  const dirOdds = s.empirical_odds ? (isBearPlay ? Number(s.empirical_odds.down_pct || 0) : Number(s.empirical_odds.up_pct || 0)) : null;
+
+  let slippageBadge = "";
+  if (spreadPct !== null) {
+    const isHigh = spreadPct > 15;
+    const isMod = spreadPct >= 8 && spreadPct <= 15;
+    const cls = isHigh
+      ? "bg-rose-950/90 text-rose-300 border-rose-700/70"
+      : isMod
+      ? "bg-amber-950/90 text-amber-300 border-amber-700/70"
+      : "bg-emerald-950/90 text-emerald-300 border-emerald-700/70";
+    const label = isHigh ? `HIGH SLIPPAGE (${spreadPct}%)` : isMod ? `MOD SPREAD (${spreadPct}%)` : `TIGHT SPREAD (${spreadPct}%)`;
+    const oddsNote = dirOdds !== null
+      ? (isHigh && dirOdds < 60
+          ? `<span class="text-rose-400 ml-1">• Spread exceeds ${dirOdds}% directional edge (use shares)</span>`
+          : `<span class="text-slate-400 ml-1">• ${dirOdds}% ${isBearPlay ? "Down" : "Up"} odds clears friction</span>`)
+      : "";
+    slippageBadge = `<div class="mt-1.5 flex flex-wrap items-center gap-1 text-[10px]">
+      <span class="px-1.5 py-0.5 rounded font-bold border ${cls}">${label}</span>
+      ${oddsNote}
+    </div>`;
+  } else if (s.currency === "CAD" || !optData.source || optData.source === "theoretical") {
+    const oddsNote = dirOdds !== null ? ` • ${dirOdds}% ${isBearPlay ? "Down" : "Up"} odds (check MX/US limit spread)` : "";
+    slippageBadge = `<div class="mt-1.5 text-[10px] text-slate-400">
+      <span class="px-1.5 py-0.5 rounded font-bold border bg-slate-900 text-slate-300 border-slate-700">MODEL QUOTE (NO LIVE SPREAD)</span>${oddsNote}
+    </div>`;
+  }
+
   const thorpHtml = `
     <div class="mt-2 pt-2 border-t border-indigo-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px]">
       <div><span class="text-indigo-300 font-semibold">Ed Thorp Vol Edge:</span> <span class="text-slate-300">${volEdgeText}</span></div>
-      <div><span class="text-emerald-300 font-semibold">¼-Kelly Allocation:</span> <span class="text-slate-200 font-bold">${quarterKellyPct}% of portfolio</span> <span class="text-slate-400">(p=${Math.round(winProb * 100)}%, 2×ATR stop -$${stopDist}/sh)</span></div>
+      <div><span class="text-emerald-300 font-semibold">¼-Kelly Allocation:</span> <span class="text-slate-200 font-bold">${quarterKellyPct}% of portfolio</span></div>
     </div>
+    ${slippageBadge}
   `;
+
   
    return `
     <div class="md:col-span-3 flip-wrap" id="optFlipBox">
