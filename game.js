@@ -1560,6 +1560,9 @@ function selectStock(s) {
   detTrackBtn.className = alreadyTracked
     ? "mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 text-xs font-bold"
     : "mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer";
+    detTrackBtn.style.backgroundColor = alreadyTracked ? "#022c22" : "#4f46e5";
+  detTrackBtn.style.color = alreadyTracked ? "#6ee7b7" : "#ffffff";
+
   detTrackBtn.textContent = alreadyTracked
     ? `✓ In Tracked Holdings (${trackedTickers.length}/6)`
     : `+ Add ${s.ticker} to Tracked Holdings? (${trackedTickers.length}/6)`;
