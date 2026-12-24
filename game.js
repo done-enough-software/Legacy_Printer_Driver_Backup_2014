@@ -502,14 +502,24 @@ function buildStockCard(s, isTracked = false) {
   const isShortSqueeze = shortPct !== null && shortPct >= 15 && (dtc === null || dtc >= 3.5) && Number(s.price) > Number(t.sma50 || 0) && Number(t.wyckoff_vol_ratio || 0) >= 1.25;
 
   const isInsiderCluster = insBuys >= 2;
+  const cat = s.catalysts || {};
+  const govAw = cat.gov_contract;
+  const isBuybackOpen = Boolean(cat.buyback_window_open);
+  const isIndexAdd = Boolean(cat.index_inclusion);
+  const isDilutionRisk = Boolean(cat.dilution_risk);
 
   const edgeBadges = [
+    govAw ? `<span title="Material gov contract: $${govAw.amount_m}M (${govAw.pct_mcap}% of market cap) from ${esc(govAw.agency)}" class="bg-blue-950/90 text-blue-300 border border-blue-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🏛️ GOV AWARD (${govAw.pct_mcap}% CAP)</span>` : "",
+    isIndexAdd ? `<span title="Upcoming S&P / TSX index inclusion (forced passive ETF buying)" class="bg-indigo-950/90 text-indigo-300 border border-indigo-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">📈 INDEX ADD</span>` : "",
+    isBuybackOpen ? `<span title="Active share repurchaser in open post-earnings buyback window" class="bg-teal-950/90 text-teal-300 border border-teal-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🔄 BUYBACK OPEN</span>` : "",
     isShortSqueeze ? `<span title="Crowded short float (${shortPct}%${dtc !== null ? ` • ${dtc}d to cover` : ""}) breaking above 50-SMA on rising volume" class="bg-rose-950/90 text-rose-300 border border-rose-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🗜️ SQUEEZE SETUP</span>` : "",
     isBlindSpot ? `<span title="Small/Mid-Cap ($${(mCap / 1e9).toFixed(2)}B) with low ${instPct}% institutional ownership" class="bg-cyan-950/90 text-cyan-300 border border-cyan-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">💎 BLIND SPOT</span>` : "",
     isForcedSell ? `<span title="Profitable safe stock washed out near 52W low (RSI ${Number(t.rsi14 || 0).toFixed(0)})" class="bg-purple-950/90 text-purple-300 border border-purple-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">📉 FORCED SELL DIP</span>` : "",
     isForcedBuy ? `<span title="Breakout near 52W high with squeeze/volume pressure${shortPct !== null ? ` (${shortPct}% short float)` : ""}" class="bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🚀 FORCED BUY FLOW</span>` : "",
-    isInsiderCluster ? `<span title="${insBuys} real insider purchases in filings" class="bg-amber-950/90 text-amber-300 border border-amber-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🔥 INSIDER BUY (${insBuys})</span>` : ""
+    isInsiderCluster ? `<span title="${insBuys} real insider purchases in filings" class="bg-amber-950/90 text-amber-300 border border-amber-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">🔥 INSIDER BUY (${insBuys})</span>` : "",
+    isDilutionRisk ? `<span title="Recent secondary offering (424B5/S-3/Bought Deal) or heavy share dilution" class="bg-rose-950/90 text-rose-300 border border-rose-700/60 px-1.5 py-0.5 rounded text-[9px] font-bold">⚠️ DILUTION RISK</span>` : ""
   ].filter(Boolean).join("");
+
 
 
     const rawModel = String(s.valuation?.model || "");
@@ -635,10 +645,35 @@ function renderWatchlist() {
     .filter(s => s.valuation?.would_oneil_buy)
     .slice(0, 6);
 
-  const topUpsideOddsSetups = mergedUniverse
-    .filter(s => s.empirical_odds && typeof s.empirical_odds.up_pct === "number")
-    .sort((a, b) => Number(b.empirical_odds.up_pct) - Number(a.empirical_odds.up_pct))
+   const topUpsideOddsSetups = mergedUniverse
+    .filter(s => {
+      const eo = s.empirical_odds;
+      if (!eo || typeof eo.up_pct !== "number") return false;
+      const cat = s.catalysts || {};
+      const dEarn = cat.days_to_earnings;
+      const safeEarnings = dEarn == null || dEarn < 0 || dEarn > 20;
+      const barrierOk = eo.target_before_stop_pct == null || eo.target_before_stop_pct >= 52;
+      return (
+        s.safety?.passed &&
+        !cat.dilution_risk &&
+        Number(s.price) >= Number(s.technicals?.sma200 || 0) &&
+        Number(eo.n_analogues || 0) >= 8 &&
+        Number(eo.down_pct ?? 100) <= 25 &&
+        safeEarnings &&
+        barrierOk
+      );
+    })
+    .sort((a, b) => {
+      const catBonus = (st) => {
+        const c = st.catalysts || {};
+        return (c.gov_contract ? 6 : 0) + (c.index_inclusion ? 5 : 0) + (c.buyback_window_open ? 3 : 0);
+      };
+      const scoreA = (a.empirical_odds.alpha_ev_pct ?? a.empirical_odds.ev_pct ?? 0) * 10 + (a.empirical_odds.up_pct - a.empirical_odds.down_pct) + catBonus(a);
+      const scoreB = (b.empirical_odds.alpha_ev_pct ?? b.empirical_odds.ev_pct ?? 0) * 10 + (b.empirical_odds.up_pct - b.empirical_odds.down_pct) + catBonus(b);
+      return scoreB - scoreA;
+    })
     .slice(0, 8);
+
 
 
   const renderPills = (list, fmtFn, emptyTxt) => list.length
@@ -2436,50 +2471,81 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
 
     
           const adhoc = {
-        empirical_odds: (() => {
-          if (!Array.isArray(closes) || closes.length < 70) return null;
+                empirical_odds: (() => {
+          if (!Array.isArray(closes) || closes.length < 75) return null;
           const n = closes.length;
+          const vols = bars.map(b => Number(b.v || 0));
+          const opens = bars.map(b => Number(b.o || b.c));
+          const highs = bars.map(b => Number(b.h || b.c));
+          const lows = bars.map(b => Number(b.l || b.c));
+
           const rets = [];
           for (let i = 1; i < n; i++) rets.push(Math.log(closes[i] / closes[i - 1]));
+
           const r20 = rets.slice(-20);
           const mean20 = r20.reduce((a, b) => a + b, 0) / r20.length;
           const var20 = r20.reduce((a, b) => a + (b - mean20) ** 2, 0) / Math.max(1, r20.length - 1);
           const sigma20 = Math.max(0.02, Math.sqrt(var20) * Math.sqrt(20));
+
           const getFeat = (idx) => {
-            if (idx < 25) return null;
-            const winFast = Math.min(20, idx + 1);
-            const winSlow = Math.min(50, idx + 1);
-            const s20 = closes.slice(idx - winFast + 1, idx + 1).reduce((a, b) => a + b, 0) / winFast;
-            const s50 = closes.slice(idx - winSlow + 1, idx + 1).reduce((a, b) => a + b, 0) / winSlow;
-            const r10 = rets.slice(Math.max(0, idx - 10), idx);
-            const r60 = rets.slice(Math.max(0, idx - 60), idx);
+            if (idx < 50) return null;
+            const win20 = closes.slice(idx - 19, idx + 1);
+            const s20 = win20.reduce((a, b) => a + b, 0) / 20;
+            const sd20 = Math.max(1e-6, Math.sqrt(win20.reduce((a, b) => a + (b - s20) ** 2, 0) / 19));
+            const pctB = Math.max(-0.5, Math.min(1.5, (closes[idx] - (s20 - 2 * sd20)) / (4 * sd20)));
+
+            const s50 = closes.slice(idx - 49, idx + 1).reduce((a, b) => a + b, 0) / 50;
+            const trend50 = (s20 - s50) / s50;
+
             const sd = arr => {
               if (arr.length < 2) return 0;
               const m = arr.reduce((a, b) => a + b, 0) / arr.length;
               return Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / (arr.length - 1));
             };
-            const hv10 = sd(r10), hv60 = sd(r60);
+            const hv10 = sd(rets.slice(Math.max(0, idx - 10), idx));
+            const hv60 = sd(rets.slice(Math.max(0, idx - 60), idx));
             const vc = hv60 > 0 ? Math.min(2.5, Math.max(0.35, hv10 / hv60)) : 1.0;
-            return [(closes[idx] - s20) / s20, (s20 - s50) / s50, vc];
+
+            const r2Val = computeLiveRSI(closes.slice(Math.max(0, idx - 14), idx + 1), 2) / 100;
+
+            let uVol = 0, dVol = 0;
+            for (let k = idx - 19; k <= idx; k++) {
+              if (closes[k] >= opens[k]) uVol += vols[k];
+              else dVol += vols[k];
+            }
+            const volFlow = (uVol + dVol) > 0 ? Math.max(-1.5, Math.min(1.5, Math.log((uVol + 1) / (dVol + 1)))) : 0;
+
+            return [pctB, trend50, vc, r2Val, volFlow];
           };
 
           const cur = getFeat(n - 1);
           if (!cur) return null;
-                    let wUp = 0, wDown = 0, wChop = 0, wEv = 0, samples = 0, tbTp = 0, tbRes = 0;
+
+          let wUp = 0, wDown = 0, wChop = 0, wEv = 0, wSq = 0, samples = 0, tbTp = 0, tbRes = 0;
           const upMoves = [], dnMoves = [];
-          const hasHL = Array.isArray(highs) && Array.isArray(lows) && highs.length === n && lows.length === n;
-          for (let i = 25; i < n - 20; i++) {
+
+          for (let i = 50; i < n - 20; i += 5) {
             const f = getFeat(i);
             if (!f) continue;
-            const d2 = ((cur[0] - f[0]) / 0.05) ** 2 + ((cur[1] - f[1]) / 0.08) ** 2 + ((cur[2] - f[2]) / 0.25) ** 2;
+
+            const d2 =
+              ((cur[0] - f[0]) / 0.25) ** 2 +
+              ((cur[1] - f[1]) / 0.08) ** 2 +
+              ((cur[2] - f[2]) / 0.25) ** 2 +
+              ((cur[3] - f[3]) / 0.30) ** 2 +
+              ((cur[4] - f[4]) / 0.45) ** 2;
+
             const decay = Math.exp(-Math.LN2 * (n - 1 - i) / 378);
             const w = Math.exp(-0.5 * d2) * decay;
             const fwd = (closes[i + 20] - closes[i]) / closes[i];
+
             wEv += w * fwd;
-            if (fwd > sigma20) { wUp += w; upMoves.push(fwd * 100); }
-            else if (fwd < -sigma20) { wDown += w; dnMoves.push(fwd * 100); }
+            wSq += w * w;
+            if (fwd > sigma20 * 0.5) { wUp += w; upMoves.push(fwd * 100); }
+            else if (fwd < -sigma20 * 0.5) { wDown += w; dnMoves.push(fwd * 100); }
             else wChop += w;
-            if (hasHL && d2 < 2.25) {
+
+            if (d2 < 3.5) {
               const tpPx = closes[i] * (1 + sigma20);
               const slPx = closes[i] * (1 - sigma20);
               for (let d = 1; d <= 20; d++) {
@@ -2491,42 +2557,52 @@ const hDiv = (hScore >= 45 && wyckoffSignal.startsWith("DISTRIBUTION"))
             }
             samples++;
           }
+
           const tot = wUp + wDown + wChop;
           if (!tot || samples < 5) return null;
+
+          const nEff = (tot * tot) / Math.max(wSq, 1e-9);
+          const priorK = 8.0;
+          const upShrunk = (nEff * (wUp / tot) + priorK * 0.35) / (nEff + priorK);
+          const dnShrunk = (nEff * (wDown / tot) + priorK * 0.35) / (nEff + priorK);
+
+          const up = Math.round(upShrunk * 100);
+          const down = Math.round(dnShrunk * 100);
+          const chop = Math.max(0, 100 - up - down);
+          const evShrunk = ((nEff * (wEv / tot)) / (nEff + priorK)) * 100;
+
           const med = arr => {
             if (!arr.length) return null;
             const s = [...arr].sort((a, b) => a - b);
             const m = Math.floor(s.length / 2);
             return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
           };
-          const up = Math.round((wUp / tot) * 100);
-          const down = Math.round((wDown / tot) * 100);
           const sigPct = +(sigma20 * 100).toFixed(1);
           const bndPct = +(sigma20 * 50).toFixed(1);
           const medUp = med(upMoves);
           const medDn = med(dnMoves);
+
           return {
             up_pct: up,
             down_pct: down,
-            chop_pct: Math.max(0, 100 - up - down),
-            ev_pct: +((wEv / tot) * 100).toFixed(2),
+            chop_pct: chop,
+            ev_pct: +evShrunk.toFixed(2),
             med_up_pct: medUp !== null ? +medUp.toFixed(1) : sigPct,
             med_dn_pct: medDn !== null ? +medDn.toFixed(1) : -sigPct,
             target_before_stop_pct: tbRes >= 5 ? Math.round((tbTp / tbRes) * 100) : null,
             vol_comp_ratio: +cur[2].toFixed(2),
             vol_regime: cur[2] <= 0.80 ? "COMPRESSED" : cur[2] >= 1.25 ? "EXPANDING" : "NORMAL",
-
             sigma_20d_pct: sigPct,
             band_pct: bndPct,
             threshold_pct: bndPct,
-            n_analogues: samples,
+            n_analogues: Math.max(1, Math.round(nEff)),
             n_samples: samples,
-            vol_source: "Realized 20D",
+            vol_source: "Realized 20D (5-Factor)",
             regime_matched: cur[1] > 0.01 ? "Bull" : cur[1] < -0.01 ? "Bear" : "Range",
             regime: cur[1] > 0.01 ? "5Y UPTREND" : cur[1] < -0.01 ? "5Y DOWNTREND" : "5Y RANGE"
           };
-
         })(),
+
 
       ticker: raw,
       name: (prof && prof.name) ? prof.name : raw,
