@@ -425,18 +425,23 @@ def check_sec_audit_flags(ticker: str):
         alerts, filings_list = [], []
         cutoff = (dt.date.today() - dt.timedelta(days=60)).isoformat()
 
+        dilution_30d = False
+        cutoff_30d = (dt.date.today() - dt.timedelta(days=30)).isoformat()
         for form, fdate, item in zip(forms, dates, items):
-            if form in ("10-K", "10-Q", "8-K", "NT 10-K", "NT 10-Q"):
+            if form in ("10-K", "10-Q", "8-K", "NT 10-K", "NT 10-Q", "424B5", "S-3"):
                 filings_list.append(f"{form} ({fdate})")
             if fdate >= cutoff:
                 if form.startswith("NT"):
                     alerts.append(f"Late filing notice ({form} on {fdate})")
                 if form == "8-K" and ("4.01" in str(item) or "4.02" in str(item)):
                     alerts.append(f"8-K Audit/Restatement Item {item} on {fdate}")
+            if fdate >= cutoff_30d and form in ("424B5", "S-3", "S-3ASR"):
+                dilution_30d = True
 
         return {
             "jurisdiction": "US (SEC EDGAR)",
             "flag": len(alerts) > 0,
+            "dilution_30d": dilution_30d,
             "status": "; ".join(alerts) if alerts else "Clean (No NT or Item 4.01/4.02 flags in 60d)",
             "recent_filings": filings_list[:5],
             "universal_red_flags": run_universal_checks(cik),
@@ -3287,6 +3292,308 @@ def run_connors_rsi2_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> di
         "last_run_date": today_str,
     }
 
+import csv
+import io
+import xml.etree.ElementTree as ET
+
+
+def fetch_sp_index_additions() -> set:
+    added = set()
+        urls = [
+        "https://" + "www.spglobal." + "com/spdji/en/rss/rss-details/?rssFeedName=corporate-news",
+        "https://" + "www.spglobal." + "com/spdji/en/rss/rss-details/?rssFeedName=index-announcements",
+    ]
+
+    for url in urls:
+        try:
+            r = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+            if not r.ok:
+                continue
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item")[:40]:
+                blob = f"{item.findtext('title') or ''} {item.findtext('description') or ''}"
+                if re.search(r"\b(set to join|to join|added to|addition|rebalance|tsx)\b", blob, re.I):
+                    for tk in re.findall(r"\(([A-Z]{1,5}(?:-[A-Z])?(?:\.TO)?)\)", blob):
+                        clean = tk.upper()
+                        added.add(clean)
+                        if not clean.endswith(".TO"):
+                            added.add(f"{clean}.TO")
+                    for ca_tk in re.findall(r"TSX:\s*([A-Z]{1,5}(?:\.[A-Z])?)", blob, re.I):
+                        added.add(f"{ca_tk.upper().replace('.', '-')}.TO")
+        except Exception:
+            continue
+    return added
+
+
+def fetch_canadabuys_map() -> dict:
+    ca_awards = {}
+    try:
+        url = "https://canada.ca"
+        r = requests.get(url, timeout=20, stream=True)
+        if not r.ok:
+            return ca_awards
+        cutoff = (dt.date.today() - dt.timedelta(days=21)).isoformat()
+        lines_iter = (line for line in r.iter_lines(decode_unicode=True) if line)
+        reader = csv.DictReader(lines_iter)
+        for row in reader:
+            aw_date = str(row.get("awardDate-dateAttribution") or "")[:10]
+            if aw_date and aw_date < cutoff:
+                continue
+            vendor = str(row.get("supplierLegalName-nomLegalFournisseur") or "").upper().strip()
+            val = safe_float(row.get("contractAmount-montantContrat"), 0.0)
+            if vendor and val and val >= 15_000_000:
+                if val > ca_awards.get(vendor, {}).get("amount", 0.0):
+                    ca_awards[vendor] = {
+                        "amount": val,
+                        "agency": str(row.get("contractingEntityName-nomEntiteContractante-eng") or "Gov of Canada"),
+                    }
+    except Exception:
+        pass
+    return ca_awards
+
+
+def fetch_us_gov_contract(company_name: str, market_cap: float) -> dict | None:
+    if not market_cap or market_cap <= 0:
+        return None
+    clean_name = re.sub(
+        r"\b(Inc|Corp|Corporation|Ltd|Limited|Holdings|Group|Company|Co|PLC|LP)\b\.?",
+        "",
+        company_name or "",
+        flags=re.I,
+    ).strip(" ,.")
+    if len(clean_name) < 3:
+        return None
+    start_dt = (dt.date.today() - dt.timedelta(days=14)).isoformat()
+    end_dt = dt.date.today().isoformat()
+    payload = {
+        "fields": ["Award Amount", "Awarding Agency", "Description"],
+        "filters": {
+            "recipient_search_text": [clean_name],
+            "time_period": [{"start_date": start_dt, "end_date": end_dt}],
+            "award_type_codes": ["A", "B", "C", "D"],
+            "award_amounts": [{"lower_bound": 20_000_000}],
+        },
+        "limit": 3,
+        "page": 1,
+        "sort": "Award Amount",
+        "order": "desc",
+    }
+    try:
+        r = requests.post("https://usaspending.gov", json=payload, timeout=8)
+        if r.ok:
+            for row in r.json().get("results", []):
+                amt = safe_float(row.get("Award Amount"), 0.0)
+                desc = str(row.get("Description") or "").upper()
+                if "IDIQ" in desc:
+                    continue
+                pct = (amt / market_cap) * 100.0
+                if pct >= 2.0 or amt >= 250_000_000:
+                    return {
+                        "amount_m": round(amt / 1e6, 1),
+                        "pct_mcap": round(pct, 2),
+                        "agency": str(row.get("Awarding Agency") or "U.S. Gov"),
+                    }
+    except Exception:
+        pass
+    return None
+
+
+def check_ca_bought_deal_news(ticker: str, company_name: str) -> bool:
+    clean_co = re.sub(r"\b(Inc|Corp|Corporation|Ltd|Limited|Holdings|Group)\b\.?", "", company_name or "", flags=re.I).strip()
+    if len(clean_co) < 3:
+        return False
+    q = requests.utils.quote(f'"{clean_co}" ("bought deal" OR "public offering" OR "private placement")')
+    url = "https://" + "news.google." + f"com/rss/search?q={q}+when:14d&hl=en-CA&gl=CA&ceid=CA:en"
+
+    try:
+        r = requests.get(url, timeout=8)
+        if r.ok:
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item")[:5]:
+                title = (item.findtext("title") or "").lower()
+                if any(k in title for k in ("bought deal", "public offering", "treasury offering", "private placement")):
+                    return True
+    except Exception:
+        pass
+    return False
+def apply_pooled_odds_and_catalysts(stock_dict: dict, bench_map: dict):
+    spy_ser = bench_map.get("SPY")
+    xiu_ser = bench_map.get("XIU.TO")
+    spy_closes = spy_ser.dropna().values.astype(float) if spy_ser is not None else np.array([])
+    xiu_closes = xiu_ser.dropna().values.astype(float) if xiu_ser is not None else np.array([])
+
+    sector_pools, stock_current = {}, {}
+    for tk, s in stock_dict.items():
+        if not isinstance(s, dict):
+            continue
+        bars = s.get("ohlcv") or []
+        if len(bars) < 80:
+            continue
+        closes = np.array([float(b["c"]) for b in bars], dtype=float)
+        opens = np.array([float(b.get("o", b["c"])) for b in bars], dtype=float)
+        highs = np.array([float(b.get("h", b["c"])) for b in bars], dtype=float)
+        lows = np.array([float(b.get("l", b["c"])) for b in bars], dtype=float)
+        vols = np.array([float(b.get("v", 0)) for b in bars], dtype=float)
+        if np.any(closes <= 0):
+            continue
+
+        rets = np.diff(np.log(closes))
+        sigma_20 = max(0.02, float(np.std(rets[-20:], ddof=1) * np.sqrt(20)))
+        cur = s.get("currency", "USD")
+        bench = xiu_closes if cur == "CAD" else spy_closes
+        pool_key = (cur, s.get("sector", "General"))
+        sector_pools.setdefault(pool_key, [])
+
+        deltas = np.diff(closes)
+        gains = np.where(deltas > 0, deltas, 0.0)
+        losses = np.where(deltas < 0, -deltas, 0.0)
+
+        n = len(closes)
+        for i in range(60, n):
+            is_today = (i == n - 1)
+            if not is_today and ((n - 1 - i) % 5 != 0 or i >= n - 20):
+                continue
+            win20 = closes[i - 19 : i + 1]
+            s20 = np.mean(win20)
+            sd20 = max(np.std(win20, ddof=1), 1e-6)
+            pct_b = float(np.clip((closes[i] - (s20 - 2.0 * sd20)) / (4.0 * sd20), -0.5, 1.5))
+            s50 = np.mean(closes[i - 49 : i + 1])
+            trend_50 = (s20 - s50) / s50
+            hv10 = np.std(rets[i - 10 : i], ddof=1)
+            hv60 = np.std(rets[i - 60 : i], ddof=1)
+            vc = float(np.clip(hv10 / hv60, 0.35, 2.5)) if hv60 > 0 else 1.0
+            avg_g, avg_l = np.mean(gains[i - 2 : i]), np.mean(losses[i - 2 : i])
+            rsi2 = 1.0 if avg_l == 0 else (1.0 - 1.0 / (1.0 + avg_g / avg_l))
+            c_sl, o_sl, v_sl = closes[i - 19 : i + 1], opens[i - 19 : i + 1], vols[i - 19 : i + 1]
+            u_vol, d_vol = np.sum(v_sl[c_sl >= o_sl]), np.sum(v_sl[c_sl < o_sl])
+            vol_flow = float(np.clip(np.log((u_vol + 1.0) / (d_vol + 1.0)), -1.5, 1.5)) if (u_vol + d_vol) > 0 else 0.0
+            feat = np.array([pct_b, trend_50, vc, rsi2, vol_flow], dtype=float)
+
+            if is_today:
+                stock_current[tk] = (pool_key, feat, sigma_20)
+            else:
+                fwd_ret = (closes[i + 20] - closes[i]) / closes[i]
+                b_idx = len(bench) - (n - i)
+                bench_fwd = (bench[b_idx + 20] - bench[b_idx]) / bench[b_idx] if 0 <= b_idx < len(bench) - 20 else 0.0
+                alpha_ret = fwd_ret - bench_fwd
+                tp_px, sl_px = closes[i] * (1.0 + sigma_20), closes[i] * (1.0 - sigma_20)
+                barrier = 0
+                for d in range(1, 21):
+                    hi, lo = highs[i + d], lows[i + d]
+                    if hi >= tp_px and lo <= sl_px:
+                        break
+                    if hi >= tp_px:
+                        barrier = 1
+                        break
+                    if lo <= sl_px:
+                        barrier = -1
+                        break
+                sector_pools[pool_key].append((tk, feat, fwd_ret, alpha_ret, sigma_20, barrier, n - 1 - i))
+
+    scales = np.array([0.25, 0.08, 0.25, 0.30, 0.45], dtype=float)
+    for tk, (pool_key, cur_feat, cur_sigma) in stock_current.items():
+        pool = sector_pools.get(pool_key, [])
+        if len(pool) < 15:
+            continue
+        w_up = w_dn = w_ch = w_ev = w_alpha = w_sq = 0.0
+        tb_tp = tb_res = beat_b = tot_b = 0
+        up_moves, dn_moves = [], []
+
+        for p_tk, p_feat, fwd, alpha, p_sig, barrier, age in pool:
+            d2 = float(np.sum(((cur_feat - p_feat) / scales) ** 2))
+            if d2 > 9.0:
+                continue
+            w = (2.5 if p_tk == tk else 1.0) * np.exp(-0.5 * d2) * np.exp(-np.log(2.0) * age / 378.0)
+            w_ev += w * fwd
+            w_alpha += w * alpha
+            w_sq += w * w
+            z_move = fwd / max(p_sig, 0.02)
+            if z_move > 0.5:
+                w_up += w
+                up_moves.append(fwd * 100.0)
+            elif z_move < -0.5:
+                w_dn += w
+                dn_moves.append(fwd * 100.0)
+            else:
+                w_ch += w
+            if d2 < 3.5:
+                tot_b += 1
+                if alpha > 0:
+                    beat_b += 1
+                if barrier != 0:
+                    tb_res += 1
+                    if barrier == 1:
+                        tb_tp += 1
+
+        tot = w_up + w_dn + w_ch
+        if tot <= 0:
+            continue
+        n_eff = (tot * tot) / max(w_sq, 1e-9)
+        k = 12.0
+        up_pct = int(round(((n_eff * (w_up / tot) + k * 0.35) / (n_eff + k)) * 100))
+        dn_pct = int(round(((n_eff * (w_dn / tot) + k * 0.35) / (n_eff + k)) * 100))
+        ch_pct = max(0, 100 - up_pct - dn_pct)
+        sig_pct = round(cur_sigma * 100.0, 1)
+
+        existing_eo = stock_dict[tk].get("empirical_odds") or {}
+        stock_dict[tk]["empirical_odds"] = {
+            **existing_eo,
+            "up_pct": up_pct,
+            "down_pct": dn_pct,
+            "chop_pct": ch_pct,
+            "ev_pct": round(((n_eff * (w_ev / tot)) / (n_eff + k)) * 100.0, 2),
+            "alpha_ev_pct": round(((n_eff * (w_alpha / tot)) / (n_eff + k)) * 100.0, 2),
+            "beat_bench_pct": int(round((beat_b / tot_b) * 100)) if tot_b >= 5 else existing_eo.get("beat_bench_pct", 50),
+            "med_up_pct": round(float(np.median(up_moves)), 1) if up_moves else sig_pct,
+            "med_dn_pct": round(float(np.median(dn_moves)), 1) if dn_moves else -sig_pct,
+            "target_before_stop_pct": int(round((tb_tp / tb_res) * 100)) if tb_res >= 5 else existing_eo.get("target_before_stop_pct"),
+            "vol_comp_ratio": round(float(cur_feat[2]), 2),
+            "vol_regime": "COMPRESSED" if cur_feat[2] <= 0.80 else ("EXPANDING" if cur_feat[2] >= 1.25 else "NORMAL"),
+            "sigma_20d_pct": sig_pct,
+            "band_pct": round(sig_pct * 0.5, 1),
+            "n_analogues": max(1, int(round(n_eff))),
+            "vol_source": "Pooled 5-Factor (%B + Vol + RSI2)",
+            "regime_matched": "Bull" if cur_feat[1] > 0.01 else ("Bear" if cur_feat[1] < -0.01 else "Range"),
+        }
+
+    index_adds = fetch_sp_index_additions()
+    ca_awards_map = fetch_canadabuys_map()
+    for tk, s in stock_dict.items():
+        if not isinstance(s, dict):
+            continue
+        cat = s.setdefault("catalysts", {})
+        gov = s.get("governance") or {}
+        sec_aud = (s.get("safety") or {}).get("sec_audit") or {}
+        mcap = safe_float(s.get("market_cap"), 0.0)
+        is_cad = s.get("currency") == "CAD" or tk.upper().endswith((".TO", ".V"))
+        share_chg = gov.get("share_chg_pct")
+        d_earn = cat.get("days_to_earnings")
+
+        cat["buyback_window_open"] = bool(isinstance(share_chg, (int, float)) and share_chg <= -2.0 and isinstance(d_earn, (int, float)) and 45 <= d_earn <= 88)
+        cat["index_inclusion"] = tk.upper() in index_adds
+        t_pe, f_pe = safe_float(s.get("trailing_pe")), safe_float(s.get("forward_pe"))
+        q_rev = safe_float((s.get("valuation") or {}).get("q_eps_growth"), 0.0)
+        cat["est_revision_up"] = bool(t_pe and f_pe and f_pe > 0 and (t_pe / f_pe) >= 1.15 and q_rev >= 10.0)
+
+        if 100_000_000 <= mcap <= 35_000_000_000:
+            best_award = None
+            if is_cad:
+                clean_co = re.sub(r"\b(INC|CORP|CORPORATION|LTD|LIMITED|GROUP|HOLDINGS)\b\.?", "", str(s.get("name") or "").upper()).strip(" ,.")
+                if len(clean_co) >= 4:
+                    for vendor, aw in ca_awards_map.items():
+                        if clean_co in vendor:
+                            pct = (aw["amount"] / mcap) * 100.0
+                            if pct >= 2.0:
+                                best_award = {"amount_m": round(aw["amount"] / 1e6, 1), "pct_mcap": round(pct, 2), "agency": aw["agency"]}
+                            break
+            if not best_award:
+                best_award = fetch_us_gov_contract(s.get("name", ""), mcap)
+            if best_award:
+                cat["gov_contract"] = best_award
+
+        ca_diluted = check_ca_bought_deal_news(tk, s.get("name", "")) if is_cad else False
+        cat["dilution_risk"] = bool(sec_aud.get("dilution_30d") or ca_diluted or (isinstance(share_chg, (int, float)) and share_chg >= 6.0))
+
 
 def main():
     prev_data = {}
@@ -3357,6 +3664,14 @@ def main():
 
             if res is not None:
                 analyzed_map[tk] = res
+
+    all_pool = {**analyzed_map, **{s["ticker"]: s for s in raw_candidates}}
+    apply_pooled_odds_and_catalysts(all_pool, bench_map)
+    for s in tracked_data:
+        if s["ticker"] in all_pool:
+            s["empirical_odds"] = all_pool[s["ticker"]].get("empirical_odds")
+            s["catalysts"] = all_pool[s["ticker"]].get("catalysts", s.get("catalysts", {}))
+
 
     
     def _rank_best(item):
