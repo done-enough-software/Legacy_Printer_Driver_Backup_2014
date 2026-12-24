@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24 22:01 UTC",
+  "updated_utc": "2026-12-24 23:46 UTC",
   "macro": {
     "regime": "SIDEWAYS",
     "regime_note": "Inside \u00b11% 200-SMA buffer or mixed trend. Track A Support favored.",
@@ -47,8 +47,8 @@
     "canada": {
       "boc_overnight_rate": 2.75,
       "boc_date": "2026-12-23",
-      "usdcad": 1.4348,
-      "usdcad_chg_pct": 0.03,
+      "usdcad": 1.434,
+      "usdcad_chg_pct": -0.02,
       "regime": "SIDEWAYS",
       "regime_note": "TSX above 200-SMA, but Banks/Resources in CONFIRMED BEAR.",
       "core_status": "CONFIRMED BEAR",
@@ -267,9 +267,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 34.97,
+        "intrinsic_value": 34.98,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -13.3,
+        "margin_of_safety_pct": -13.2,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.07,
         "us_10y_yield": 5.03,
@@ -293,7 +293,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.07% vs 10Y Treasury 5.03% (-0.96% spread) \u2022 MoS -13.3%"
+            "detail": "Owner Earn Yield 4.07% vs 10Y Treasury 5.03% (-0.96% spread) \u2022 MoS -13.2%"
           }
         ],
         "would_munger_buy": false,
@@ -306,12 +306,12 @@
           {
             "step": "2. Pricing Power Moat (Margin)",
             "passed": true,
-            "detail": "Gross Margin 565.4% (req \u226540%) \u2022 Avg Op Margin 43.0% (req \u226518%)"
+            "detail": "Gross Margin 565.3% (req \u226540%) \u2022 Avg Op Margin 43.0% (req \u226518%)"
           },
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $104.49B vs Free Cash Flow $-73.06B"
+            "detail": "Net Debt $104.49B vs Free Cash Flow $-73.05B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -321,7 +321,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -13.3% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -13.2% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -372,7 +372,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": true,
-            "detail": "FCF $-73.06B \u2022 Accruals 15.73% of Assets"
+            "detail": "FCF $-73.05B \u2022 Accruals 15.73% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -387,7 +387,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -13.3% (\u2264-15% overvalued) \u2022 Price 39.61 vs 50-SMA (40.02)"
+            "detail": "MoS -13.2% (\u2264-15% overvalued) \u2022 Price 39.61 vs 50-SMA (40.02)"
           }
         ],
         "canslim_c_pass": false,
@@ -4443,7 +4443,7 @@
           "h": 39.74,
           "l": 39.29,
           "c": 39.61,
-          "v": 3853067
+          "v": 3862046
         }
       ],
       "governance": {
@@ -4492,12 +4492,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "Media Spike (7 articles/48h)"
+          "Media Spike (8 articles/48h)"
         ],
         "vol_ratio": 0.37,
         "ret_5d": -1.5,
         "iv_skew": "IV 30% vs HV 26%",
-        "news_48h": 7,
+        "news_48h": 8,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -4539,7 +4539,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS -13.3% \u2022 F-Score 4/9"
+          "reason": "MoS -13.2% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "SELL",
@@ -4597,7 +4597,7 @@
       },
       "trailing_pe": 15.3,
       "forward_pe": 15.2,
-      "ev_ebitda": 13.9,
+      "ev_ebitda": 14.5,
       "inst_own_pct": 37.4,
       "short_float_pct": 9.3,
       "days_to_cover": 6.3,
@@ -8962,7 +8962,7 @@
           "h": 22.31,
           "l": 21.3,
           "c": 22.22,
-          "v": 5866360
+          "v": 5896116
         }
       ],
       "governance": {
@@ -9075,7 +9075,7 @@
         ],
         "peer_forward_pe": 17.9,
         "peer_roe_pct": 19.2,
-        "peer_ev_ebitda": 14.3
+        "peer_ev_ebitda": 14.4
       }
     },
     {
@@ -9118,7 +9118,7 @@
       },
       "trailing_pe": 646.5,
       "forward_pe": 56.6,
-      "ev_ebitda": 174.9,
+      "ev_ebitda": 175.2,
       "inst_own_pct": 49.4,
       "short_float_pct": 2.3,
       "days_to_cover": 1.5,
@@ -10547,7 +10547,7 @@
           "h": 157.2,
           "l": 154.9,
           "c": 155.15,
-          "v": 44070872
+          "v": 44347471
         }
       ],
       "governance": {
@@ -10595,19 +10595,19 @@
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #6 (38 mentions)",
-          "StockTwits 100% Bullish",
+          "Reddit Top #6 (31 mentions)",
+          "StockTwits 86% Bullish",
           "StockTwits Surge (30 msgs/24h)",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.38,
         "ret_5d": 1.8,
         "iv_skew": "IV 43% vs HV 42%",
-        "news_48h": 18,
+        "news_48h": 19,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": 6,
-        "reddit_mentions": 38,
+        "reddit_mentions": 31,
         "divergence": null,
         "history": [
           {
@@ -10694,7 +10694,7 @@
       },
       "trailing_pe": 24.2,
       "forward_pe": 15.8,
-      "ev_ebitda": 12.4,
+      "ev_ebitda": 12.5,
       "inst_own_pct": 79.5,
       "short_float_pct": 1.4,
       "days_to_cover": 2.1,
@@ -15129,7 +15129,7 @@
           "h": 136.63,
           "l": 135.25,
           "c": 136.27,
-          "v": 3465377
+          "v": 3525869
         }
       ],
       "governance": {
@@ -15180,7 +15180,7 @@
         "status": "yellow",
         "reasons": [
           "+7.8% in 5d",
-          "StockTwits 85% Bullish",
+          "StockTwits 84% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+2)",
           "Media Spike (15 articles/48h)"
@@ -15245,7 +15245,7 @@
         ],
         "peer_forward_pe": 17.5,
         "peer_roe_pct": 53.5,
-        "peer_ev_ebitda": 17.2
+        "peer_ev_ebitda": 17.5
       }
     },
     {
@@ -15289,7 +15289,7 @@
       },
       "trailing_pe": 19.0,
       "forward_pe": 17.5,
-      "ev_ebitda": 17.2,
+      "ev_ebitda": 17.5,
       "inst_own_pct": 82.8,
       "short_float_pct": 2.3,
       "days_to_cover": 2.3,
@@ -19667,7 +19667,7 @@
           "h": 65.75,
           "l": 64.82,
           "c": 65.59,
-          "v": 18329773
+          "v": 18554143
         }
       ],
       "governance": {
@@ -19709,24 +19709,24 @@
         }
       },
       "hype": {
-        "score": 54,
+        "score": 45,
         "media_score": 0,
-        "crowd_score": 38,
+        "crowd_score": 30,
         "media_level": "DEAD QUIET",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
           "+8.4% in 5d",
-          "StockTwits 75% Bullish",
+          "StockTwits 73% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Options IV Spike (IV 47% vs HV 30%)",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
-        "vol_ratio": 0.44,
+        "vol_ratio": 0.45,
         "ret_5d": 8.4,
         "iv_skew": "IV 47% vs HV 30%",
-        "news_48h": 18,
+        "news_48h": 20,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -19761,7 +19761,7 @@
           {
             "date": "2026-12-24",
             "media": 0,
-            "crowd": 38
+            "crowd": 30
           }
         ]
       },
@@ -19782,7 +19782,7 @@
         ],
         "peer_forward_pe": 15.8,
         "peer_roe_pct": 9.1,
-        "peer_ev_ebitda": 12.4
+        "peer_ev_ebitda": 12.5
       }
     },
     {
@@ -19826,7 +19826,7 @@
       },
       "trailing_pe": 15.2,
       "forward_pe": 8.5,
-      "ev_ebitda": 13.7,
+      "ev_ebitda": 13.8,
       "inst_own_pct": 71.9,
       "short_float_pct": 1.4,
       "days_to_cover": 0.9,
@@ -24264,7 +24264,7 @@
           "h": 143.57,
           "l": 139.88,
           "c": 141.83,
-          "v": 115038005
+          "v": 116821516
         }
       ],
       "governance": {
@@ -24304,28 +24304,32 @@
         }
       },
       "hype": {
-        "score": 44,
-        "media_score": 0,
-        "crowd_score": 29,
-        "media_level": "DEAD QUIET",
-        "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "score": 46,
+        "media_score": -13,
+        "crowd_score": 47,
+        "media_level": "NORMAL (DOWN)",
+        "crowd_level": "ELEVATED HYPE",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
-          "Reddit Top #2 (152 mentions)",
+          "Reddit Top #2 (138 mentions)",
+          "StockTwits 93% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (4,894C vs 1,213P)",
-          "Media Spike (21 articles/48h)"
+          "Media Spike (23 articles/48h)"
         ],
         "vol_ratio": 0.42,
         "ret_5d": 2.9,
         "iv_skew": "IV 47% vs HV 70%",
-        "news_48h": 21,
+        "news_48h": 23,
         "bull_hits": 0,
-        "bear_hits": 0,
+        "bear_hits": 1,
         "reddit_rank": 2,
-        "reddit_mentions": 152,
-        "divergence": null,
+        "reddit_mentions": 138,
+        "divergence": {
+          "type": "trap",
+          "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
+        },
         "history": [
           {
             "date": "2026-12-19",
@@ -24354,8 +24358,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 0,
-            "crowd": 29
+            "media": -13,
+            "crowd": 47
           }
         ]
       },
@@ -24377,7 +24381,7 @@
         ],
         "peer_forward_pe": 11.6,
         "peer_roe_pct": 17.5,
-        "peer_ev_ebitda": 9.7
+        "peer_ev_ebitda": 9.8
       }
     },
     {
@@ -24421,7 +24425,7 @@
       },
       "trailing_pe": 18.6,
       "forward_pe": 11.6,
-      "ev_ebitda": -8.4,
+      "ev_ebitda": -8.3,
       "inst_own_pct": 56.4,
       "short_float_pct": null,
       "days_to_cover": 4.0,
@@ -33135,7 +33139,7 @@
           "h": 44.2,
           "l": 43.85,
           "c": 44.16,
-          "v": 932724
+          "v": 932753
         }
       ],
       "governance": {
@@ -33246,7 +33250,7 @@
         "med_up_pct": 5.9,
         "med_dn_pct": -4.8,
         "target_before_stop_pct": 51,
-        "alpha_ev_pct": -0.57,
+        "alpha_ev_pct": -0.56,
         "beat_bench_pct": 43,
         "vol_comp_ratio": 1.07,
         "vol_regime": "NORMAL",
@@ -33271,7 +33275,7 @@
       },
       "trailing_pe": 17.9,
       "forward_pe": 16.6,
-      "ev_ebitda": 12.1,
+      "ev_ebitda": 12.2,
       "inst_own_pct": 80.1,
       "short_float_pct": 2.4,
       "days_to_cover": 3.0,
@@ -33542,7 +33546,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": false,
-            "detail": "20D Up/Down Vol Ratio 0.79x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 0.8x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -33606,7 +33610,7 @@
         "darvas_low": 132.44,
         "volume_poc": 167.82,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.79,
+        "wyckoff_vol_ratio": 0.8,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -37641,7 +37645,7 @@
           "h": 142.09,
           "l": 139.9,
           "c": 141.93,
-          "v": 2991616
+          "v": 3147797
         }
       ],
       "governance": {
@@ -37690,12 +37694,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 83% Bullish",
-          "Media Spike (13 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
-        "vol_ratio": 0.32,
+        "vol_ratio": 0.34,
         "ret_5d": 4.0,
         "iv_skew": "IV 22% vs HV 22%",
-        "news_48h": 13,
+        "news_48h": 14,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -42131,7 +42135,7 @@
           "h": 42.34,
           "l": 41.47,
           "c": 41.91,
-          "v": 1660063
+          "v": 1660856
         }
       ],
       "governance": {
@@ -46634,7 +46638,7 @@
           "h": 56.55,
           "l": 55.95,
           "c": 56.53,
-          "v": 4220238
+          "v": 5240814
         }
       ],
       "governance": {
@@ -46683,12 +46687,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 83% Bullish",
-          "Media Spike (12 articles/48h)"
+          "Media Spike (11 articles/48h)"
         ],
-        "vol_ratio": 0.27,
+        "vol_ratio": 0.33,
         "ret_5d": 4.8,
         "iv_skew": "IV 25% vs HV 41%",
-        "news_48h": 12,
+        "news_48h": 11,
         "bull_hits": 3,
         "bear_hits": 2,
         "reddit_rank": null,
@@ -46791,7 +46795,7 @@
       },
       "trailing_pe": 14.3,
       "forward_pe": 11.6,
-      "ev_ebitda": 9.7,
+      "ev_ebitda": 9.8,
       "inst_own_pct": 73.4,
       "short_float_pct": null,
       "days_to_cover": 5.4,
@@ -51165,7 +51169,7 @@
         ],
         "peer_forward_pe": 8.5,
         "peer_roe_pct": 117.4,
-        "peer_ev_ebitda": 13.7
+        "peer_ev_ebitda": 13.8
       }
     },
     {
@@ -51209,7 +51213,7 @@
       },
       "trailing_pe": 18.6,
       "forward_pe": 17.9,
-      "ev_ebitda": 14.3,
+      "ev_ebitda": 14.4,
       "inst_own_pct": 36.4,
       "short_float_pct": null,
       "days_to_cover": 3.5,
@@ -51337,13 +51341,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.36,
+        "intrinsic_value": 91.32,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 3.3,
+        "margin_of_safety_pct": 3.2,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.11,
+        "owner_earn_yield": 7.1,
         "us_10y_yield": 5.03,
-        "treasury_spread": 2.08,
+        "treasury_spread": 2.07,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -51363,7 +51367,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 7.11% vs 10Y Treasury 5.03% (+2.08% spread) \u2022 MoS +3.3%"
+            "detail": "Owner Earn Yield 7.1% vs 10Y Treasury 5.03% (+2.07% spread) \u2022 MoS +3.2%"
           }
         ],
         "would_munger_buy": false,
@@ -51391,7 +51395,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety 3.3% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety 3.2% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -51442,7 +51446,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $5.7B \u2022 Accruals -10.46% of Assets"
+            "detail": "FCF $5.7B \u2022 Accruals -10.45% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -51457,7 +51461,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": false,
-            "detail": "MoS +3.3% (\u2264-15% overvalued) \u2022 Price 88.36 vs 50-SMA (83.94)"
+            "detail": "MoS +3.2% (\u2264-15% overvalued) \u2022 Price 88.36 vs 50-SMA (83.94)"
           }
         ],
         "canslim_c_pass": false,
@@ -55547,7 +55551,7 @@
         "vol_ratio": 0.14,
         "ret_5d": 3.9,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -55589,7 +55593,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +3.3% \u2022 F-Score 7/9"
+          "reason": "MoS +3.2% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -55606,7 +55610,7 @@
         ],
         "peer_forward_pe": 15.2,
         "peer_roe_pct": 13.1,
-        "peer_ev_ebitda": 13.9
+        "peer_ev_ebitda": 14.5
       }
     },
     {
@@ -59954,27 +59958,31 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 41,
-        "media_score": 36,
-        "crowd_score": 20,
+        "score": 49,
+        "media_score": 33,
+        "crowd_score": 19,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "+5.1% in 5d",
           "StockTwits 86% Bullish",
-          "Bullish Headlines (+3)"
+          "Bullish Headlines (+3)",
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 0.11,
         "ret_5d": 5.1,
         "iv_skew": null,
-        "news_48h": 5,
+        "news_48h": 6,
         "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
-        "divergence": null,
+        "divergence": {
+          "type": "trap",
+          "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
+        },
         "history": [
           {
             "date": "2026-12-19",
@@ -60003,8 +60011,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 36,
-            "crowd": 20
+            "media": 33,
+            "crowd": 19
           }
         ]
       },
@@ -60043,7 +60051,7 @@
       "cmf_20d": 0.12,
       "flow_score": 21.67,
       "flow_label": "STRONG INFLOW",
-      "etf_vol_ratio": 0.49,
+      "etf_vol_ratio": 0.5,
       "leader": "APP",
       "leader_5d_pct": 12.35,
       "leader_ok": true,
@@ -60051,7 +60059,7 @@
       "sister_5d_pct": 17.45,
       "sister_ok": true,
       "signal": "BUY (TANDEM BREAKOUT)",
-      "activity_score": 32.22
+      "activity_score": 32.27
     },
     "flow_leader_ca": {
       "market": "CA",
@@ -60123,7 +60131,7 @@
       "cmf_20d": 0.12,
       "flow_score": 21.67,
       "flow_label": "STRONG INFLOW",
-      "etf_vol_ratio": 0.49,
+      "etf_vol_ratio": 0.5,
       "leader": "APP",
       "leader_5d_pct": 12.35,
       "leader_ok": true,
@@ -60131,7 +60139,7 @@
       "sister_5d_pct": 17.45,
       "sister_ok": true,
       "signal": "BUY (TANDEM BREAKOUT)",
-      "activity_score": 32.22
+      "activity_score": 32.27
     },
     "top_ca": {
       "market": "CA",
@@ -60164,7 +60172,7 @@
         "cmf_20d": 0.2,
         "flow_score": 9.32,
         "flow_label": "STRONG INFLOW",
-        "etf_vol_ratio": 0.28,
+        "etf_vol_ratio": 0.29,
         "leader": "AGLT",
         "leader_5d_pct": 40.3,
         "leader_ok": true,
@@ -60172,7 +60180,7 @@
         "sister_5d_pct": 14.22,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 49.25
+        "activity_score": 49.3
       },
       {
         "market": "US",
@@ -60244,7 +60252,7 @@
         "cmf_20d": 0.14,
         "flow_score": 9.16,
         "flow_label": "STRONG INFLOW",
-        "etf_vol_ratio": 0.32,
+        "etf_vol_ratio": 0.33,
         "leader": "XE",
         "leader_5d_pct": 22.44,
         "leader_ok": true,
@@ -60252,7 +60260,7 @@
         "sister_5d_pct": 6.25,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 29.25
+        "activity_score": 29.3
       },
       {
         "market": "US",
@@ -60284,7 +60292,7 @@
         "cmf_20d": -0.15,
         "flow_score": -14.4,
         "flow_label": "OUTFLOW",
-        "etf_vol_ratio": 0.26,
+        "etf_vol_ratio": 0.27,
         "leader": "MO",
         "leader_5d_pct": 2.19,
         "leader_ok": true,
@@ -60292,7 +60300,7 @@
         "sister_5d_pct": 2.67,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 2.17
+        "activity_score": 2.22
       },
       {
         "market": "US",
@@ -60304,7 +60312,7 @@
         "cmf_20d": 0.12,
         "flow_score": 21.67,
         "flow_label": "STRONG INFLOW",
-        "etf_vol_ratio": 0.49,
+        "etf_vol_ratio": 0.5,
         "leader": "APP",
         "leader_5d_pct": 12.35,
         "leader_ok": true,
@@ -60312,7 +60320,7 @@
         "sister_5d_pct": 17.45,
         "sister_ok": true,
         "signal": "BUY (TANDEM BREAKOUT)",
-        "activity_score": 32.22
+        "activity_score": 32.27
       },
       {
         "market": "US",
@@ -60599,7 +60607,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:01 ET)",
+    "market_status": "Closed \u2022 After-Hours (18:46 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -60607,7 +60615,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4348,
+    "usdcad_used": 1.434,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -60616,7 +60624,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:01 ET)",
+    "market_status": "Closed \u2022 After-Hours (18:46 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -60624,7 +60632,7 @@
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4348,
+    "usdcad_used": 1.434,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -60633,14 +60641,14 @@
   "livermore_short_sim": {
     "mecha_livermore_short_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:01 ET)",
+    "market_status": "Closed \u2022 After-Hours (18:46 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "total_equity_cad": 40000.0,
     "net_profit_cad": 0.0,
     "net_profit_pct": 0.0,
     "total_commissions_cad": 0.0,
-    "usdcad_used": 1.4348,
+    "usdcad_used": 1.434,
     "open_positions": [],
     "closed_trades": [],
     "last_events": [],
@@ -60649,14 +60657,14 @@
   "chanos_sim": {
     "chanos_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:01 ET)",
+    "market_status": "Closed \u2022 After-Hours (18:46 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 32815.51,
-    "total_equity_cad": 38544.67,
-    "net_profit_cad": -1455.33,
+    "total_equity_cad": 38544.7,
+    "net_profit_cad": -1455.3,
     "net_profit_pct": -3.64,
     "total_commissions_cad": 187.59,
-    "usdcad_used": 1.4348,
+    "usdcad_used": 1.434,
     "open_positions": [
       {
         "ticker": "AAL",
@@ -60668,7 +60676,7 @@
         "shares": 110,
         "collateral_cad": 1989.71,
         "entry_comm_cad": 14.41,
-        "unrealized_pnl_cad": 36.3,
+        "unrealized_pnl_cad": 36.28,
         "stop_price": 13.81
       },
       {
@@ -60681,7 +60689,7 @@
         "shares": 15,
         "collateral_cad": 1987.48,
         "entry_comm_cad": 14.41,
-        "unrealized_pnl_cad": -52.73,
+        "unrealized_pnl_cad": -52.7,
         "stop_price": 101.12
       },
       {
@@ -60694,7 +60702,7 @@
         "shares": 10,
         "collateral_cad": 1814.74,
         "entry_comm_cad": 14.41,
-        "unrealized_pnl_cad": -46.34,
+        "unrealized_pnl_cad": -46.32,
         "stop_price": 138.5
       }
     ],
@@ -60781,7 +60789,7 @@
   "connors_sim": {
     "connors_v1": true,
     "market_open": false,
-    "market_status": "Closed \u2022 After-Hours (17:01 ET)",
+    "market_status": "Closed \u2022 After-Hours (18:46 ET)",
     "start_capital_cad": 40000.0,
     "cash_cad": 40389.18,
     "open_value_cad": 0,
@@ -60789,7 +60797,7 @@
     "net_profit_cad": 389.18,
     "net_profit_pct": 0.97,
     "total_commissions_cad": 221.97,
-    "usdcad_used": 1.4348,
+    "usdcad_used": 1.434,
     "open_positions": [],
     "closed_trades": [
       {
@@ -61119,9 +61127,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 34.97,
+        "intrinsic_value": 34.98,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -13.3,
+        "margin_of_safety_pct": -13.2,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.07,
         "us_10y_yield": 5.03,
@@ -61145,7 +61153,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.07% vs 10Y Treasury 5.03% (-0.96% spread) \u2022 MoS -13.3%"
+            "detail": "Owner Earn Yield 4.07% vs 10Y Treasury 5.03% (-0.96% spread) \u2022 MoS -13.2%"
           }
         ],
         "would_munger_buy": false,
@@ -61158,12 +61166,12 @@
           {
             "step": "2. Pricing Power Moat (Margin)",
             "passed": true,
-            "detail": "Gross Margin 565.4% (req \u226540%) \u2022 Avg Op Margin 43.0% (req \u226518%)"
+            "detail": "Gross Margin 565.3% (req \u226540%) \u2022 Avg Op Margin 43.0% (req \u226518%)"
           },
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $104.49B vs Free Cash Flow $-73.06B"
+            "detail": "Net Debt $104.49B vs Free Cash Flow $-73.05B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -61173,7 +61181,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -13.3% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -13.2% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -61224,7 +61232,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": true,
-            "detail": "FCF $-73.06B \u2022 Accruals 15.73% of Assets"
+            "detail": "FCF $-73.05B \u2022 Accruals 15.73% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -61239,7 +61247,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -13.3% (\u2264-15% overvalued) \u2022 Price 39.61 vs 50-SMA (40.02)"
+            "detail": "MoS -13.2% (\u2264-15% overvalued) \u2022 Price 39.61 vs 50-SMA (40.02)"
           }
         ],
         "canslim_c_pass": false,
@@ -65295,7 +65303,7 @@
           "h": 39.74,
           "l": 39.29,
           "c": 39.61,
-          "v": 3853067
+          "v": 3862046
         }
       ],
       "governance": {
@@ -65344,12 +65352,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "Media Spike (7 articles/48h)"
+          "Media Spike (8 articles/48h)"
         ],
         "vol_ratio": 0.37,
         "ret_5d": -1.5,
         "iv_skew": "IV 30% vs HV 26%",
-        "news_48h": 7,
+        "news_48h": 8,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -65391,7 +65399,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS -13.3% \u2022 F-Score 4/9"
+          "reason": "MoS -13.2% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "SELL",
@@ -65449,7 +65457,7 @@
       },
       "trailing_pe": 15.3,
       "forward_pe": 15.2,
-      "ev_ebitda": 13.9,
+      "ev_ebitda": 14.5,
       "inst_own_pct": 37.4,
       "short_float_pct": 9.3,
       "days_to_cover": 6.3,
@@ -69814,7 +69822,7 @@
           "h": 22.31,
           "l": 21.3,
           "c": 22.22,
-          "v": 5866360
+          "v": 5896116
         }
       ],
       "governance": {
@@ -69927,7 +69935,7 @@
         ],
         "peer_forward_pe": 17.9,
         "peer_roe_pct": 19.2,
-        "peer_ev_ebitda": 14.3
+        "peer_ev_ebitda": 14.4
       }
     },
     "SPCX": {
@@ -69970,7 +69978,7 @@
       },
       "trailing_pe": 646.5,
       "forward_pe": 56.6,
-      "ev_ebitda": 174.9,
+      "ev_ebitda": 175.2,
       "inst_own_pct": 49.4,
       "short_float_pct": 2.3,
       "days_to_cover": 1.5,
@@ -71399,7 +71407,7 @@
           "h": 157.2,
           "l": 154.9,
           "c": 155.15,
-          "v": 44070872
+          "v": 44347471
         }
       ],
       "governance": {
@@ -71447,19 +71455,19 @@
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #6 (38 mentions)",
-          "StockTwits 100% Bullish",
+          "Reddit Top #6 (31 mentions)",
+          "StockTwits 86% Bullish",
           "StockTwits Surge (30 msgs/24h)",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.38,
         "ret_5d": 1.8,
         "iv_skew": "IV 43% vs HV 42%",
-        "news_48h": 18,
+        "news_48h": 19,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": 6,
-        "reddit_mentions": 38,
+        "reddit_mentions": 31,
         "divergence": null,
         "history": [
           {
@@ -71546,7 +71554,7 @@
       },
       "trailing_pe": 24.2,
       "forward_pe": 15.8,
-      "ev_ebitda": 12.4,
+      "ev_ebitda": 12.5,
       "inst_own_pct": 79.5,
       "short_float_pct": 1.4,
       "days_to_cover": 2.1,
@@ -75981,7 +75989,7 @@
           "h": 136.63,
           "l": 135.25,
           "c": 136.27,
-          "v": 3465377
+          "v": 3525869
         }
       ],
       "governance": {
@@ -76032,7 +76040,7 @@
         "status": "yellow",
         "reasons": [
           "+7.8% in 5d",
-          "StockTwits 85% Bullish",
+          "StockTwits 84% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+2)",
           "Media Spike (15 articles/48h)"
@@ -76097,7 +76105,7 @@
         ],
         "peer_forward_pe": 17.5,
         "peer_roe_pct": 53.5,
-        "peer_ev_ebitda": 17.2
+        "peer_ev_ebitda": 17.5
       }
     },
     "NFLX": {
@@ -76141,7 +76149,7 @@
       },
       "trailing_pe": 19.0,
       "forward_pe": 17.5,
-      "ev_ebitda": 17.2,
+      "ev_ebitda": 17.5,
       "inst_own_pct": 82.8,
       "short_float_pct": 2.3,
       "days_to_cover": 2.3,
@@ -80519,7 +80527,7 @@
           "h": 65.75,
           "l": 64.82,
           "c": 65.59,
-          "v": 18329773
+          "v": 18554143
         }
       ],
       "governance": {
@@ -80561,24 +80569,24 @@
         }
       },
       "hype": {
-        "score": 54,
+        "score": 45,
         "media_score": 0,
-        "crowd_score": 38,
+        "crowd_score": 30,
         "media_level": "DEAD QUIET",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
           "+8.4% in 5d",
-          "StockTwits 75% Bullish",
+          "StockTwits 73% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Options IV Spike (IV 47% vs HV 30%)",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
-        "vol_ratio": 0.44,
+        "vol_ratio": 0.45,
         "ret_5d": 8.4,
         "iv_skew": "IV 47% vs HV 30%",
-        "news_48h": 18,
+        "news_48h": 20,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -80613,7 +80621,7 @@
           {
             "date": "2026-12-24",
             "media": 0,
-            "crowd": 38
+            "crowd": 30
           }
         ]
       },
@@ -80634,7 +80642,7 @@
         ],
         "peer_forward_pe": 15.8,
         "peer_roe_pct": 9.1,
-        "peer_ev_ebitda": 12.4
+        "peer_ev_ebitda": 12.5
       }
     },
     "NVDA": {
@@ -80678,7 +80686,7 @@
       },
       "trailing_pe": 15.2,
       "forward_pe": 8.5,
-      "ev_ebitda": 13.7,
+      "ev_ebitda": 13.8,
       "inst_own_pct": 71.9,
       "short_float_pct": 1.4,
       "days_to_cover": 0.9,
@@ -85116,7 +85124,7 @@
           "h": 143.57,
           "l": 139.88,
           "c": 141.83,
-          "v": 115038005
+          "v": 116821516
         }
       ],
       "governance": {
@@ -85156,28 +85164,32 @@
         }
       },
       "hype": {
-        "score": 44,
-        "media_score": 0,
-        "crowd_score": 29,
-        "media_level": "DEAD QUIET",
-        "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "score": 46,
+        "media_score": -13,
+        "crowd_score": 47,
+        "media_level": "NORMAL (DOWN)",
+        "crowd_level": "ELEVATED HYPE",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
-          "Reddit Top #2 (152 mentions)",
+          "Reddit Top #2 (138 mentions)",
+          "StockTwits 93% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (4,894C vs 1,213P)",
-          "Media Spike (21 articles/48h)"
+          "Media Spike (23 articles/48h)"
         ],
         "vol_ratio": 0.42,
         "ret_5d": 2.9,
         "iv_skew": "IV 47% vs HV 70%",
-        "news_48h": 21,
+        "news_48h": 23,
         "bull_hits": 0,
-        "bear_hits": 0,
+        "bear_hits": 1,
         "reddit_rank": 2,
-        "reddit_mentions": 152,
-        "divergence": null,
+        "reddit_mentions": 138,
+        "divergence": {
+          "type": "trap",
+          "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
+        },
         "history": [
           {
             "date": "2026-12-19",
@@ -85206,8 +85218,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 0,
-            "crowd": 29
+            "media": -13,
+            "crowd": 47
           }
         ]
       },
@@ -85229,7 +85241,7 @@
         ],
         "peer_forward_pe": 11.6,
         "peer_roe_pct": 17.5,
-        "peer_ev_ebitda": 9.7
+        "peer_ev_ebitda": 9.8
       }
     },
     "SLF.TO": {
@@ -85273,7 +85285,7 @@
       },
       "trailing_pe": 18.6,
       "forward_pe": 11.6,
-      "ev_ebitda": -8.4,
+      "ev_ebitda": -8.3,
       "inst_own_pct": 56.4,
       "short_float_pct": null,
       "days_to_cover": 4.0,
@@ -93987,7 +93999,7 @@
           "h": 44.2,
           "l": 43.85,
           "c": 44.16,
-          "v": 932724
+          "v": 932753
         }
       ],
       "governance": {
@@ -94096,7 +94108,7 @@
         "med_up_pct": 9.9,
         "med_dn_pct": -8.3,
         "target_before_stop_pct": 66,
-        "alpha_ev_pct": 0.93,
+        "alpha_ev_pct": 0.94,
         "beat_bench_pct": 55,
         "vol_comp_ratio": 0.53,
         "vol_regime": "COMPRESSED",
@@ -94121,7 +94133,7 @@
       },
       "trailing_pe": 437.2,
       "forward_pe": 181.8,
-      "ev_ebitda": 149.5,
+      "ev_ebitda": 149.3,
       "inst_own_pct": 44.9,
       "short_float_pct": 1.9,
       "days_to_cover": 1.7,
@@ -98484,7 +98496,7 @@
           "h": 399.41,
           "l": 393.03,
           "c": 393.52,
-          "v": 13664500
+          "v": 13762933
         }
       ],
       "governance": {
@@ -98529,26 +98541,26 @@
         }
       },
       "hype": {
-        "score": 16,
+        "score": 36,
         "media_score": 14,
-        "crowd_score": 6,
+        "crowd_score": 23,
         "media_level": "NORMAL (UP)",
-        "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "crowd_level": "NORMAL (UP)",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
-          "Reddit Top #8 (30 mentions)",
+          "Reddit Top #7 (28 mentions)",
           "StockTwits Surge (30 msgs/24h)",
           "Media Spike (18 articles/48h)"
         ],
-        "vol_ratio": 0.39,
+        "vol_ratio": 0.4,
         "ret_5d": 4.7,
         "iv_skew": "IV 44% vs HV 57%",
         "news_48h": 18,
         "bull_hits": 2,
         "bear_hits": 1,
-        "reddit_rank": 8,
-        "reddit_mentions": 30,
+        "reddit_rank": 7,
+        "reddit_mentions": 28,
         "divergence": null,
         "history": [
           {
@@ -98579,7 +98591,7 @@
           {
             "date": "2026-12-24",
             "media": 14,
-            "crowd": 6
+            "crowd": 23
           }
         ]
       },
@@ -98635,7 +98647,7 @@
       },
       "trailing_pe": null,
       "forward_pe": 6.9,
-      "ev_ebitda": 24.3,
+      "ev_ebitda": 24.4,
       "inst_own_pct": 69.4,
       "short_float_pct": 0.0,
       "days_to_cover": 0.0,
@@ -103013,7 +103025,7 @@
           "h": 12.83,
           "l": 12.56,
           "c": 12.75,
-          "v": 19394415
+          "v": 19567490
         }
       ],
       "governance": {
@@ -103057,9 +103069,9 @@
       },
       "hype": {
         "score": 42,
-        "media_score": 14,
+        "media_score": 0,
         "crowd_score": 28,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
@@ -103067,13 +103079,13 @@
           "+9.8% in 5d",
           "StockTwits 83% Bullish",
           "Call Gamma Skew (831C vs 23P)",
-          "Media Spike (19 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 0.34,
         "ret_5d": 9.8,
         "iv_skew": "IV 32% vs HV 44%",
-        "news_48h": 19,
-        "bull_hits": 1,
+        "news_48h": 20,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -103106,7 +103118,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 14,
+            "media": 0,
             "crowd": 28
           }
         ]
@@ -107562,7 +107574,7 @@
           "h": 24.48,
           "l": 24.13,
           "c": 24.44,
-          "v": 13060803
+          "v": 13091539
         }
       ],
       "governance": {
@@ -112070,7 +112082,7 @@
           "h": 3.97,
           "l": 3.77,
           "c": 3.91,
-          "v": 19776629
+          "v": 19827753
         }
       ],
       "governance": {
@@ -112113,20 +112125,20 @@
         }
       },
       "hype": {
-        "score": 67,
+        "score": 79,
         "media_score": 27,
-        "crowd_score": 34,
+        "crowd_score": 44,
         "media_level": "NORMAL (UP)",
         "crowd_level": "ELEVATED HYPE",
-        "level": "HEAVY BUZZ",
-        "status": "yellow",
+        "level": "CROWD FRENZY",
+        "status": "red",
         "reasons": [
           "+7.1% in 5d",
+          "Reddit Top #75 (4 mentions)",
           "StockTwits 90% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (2,831C vs 111P)",
-          "Bullish Headlines (+3)",
-          "Media Spike (11 articles/48h)"
+          "Bullish Headlines (+3)"
         ],
         "vol_ratio": 0.84,
         "ret_5d": 7.1,
@@ -112134,8 +112146,8 @@
         "news_48h": 11,
         "bull_hits": 3,
         "bear_hits": 0,
-        "reddit_rank": 90,
-        "reddit_mentions": 3,
+        "reddit_rank": 75,
+        "reddit_mentions": 4,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
@@ -112169,7 +112181,7 @@
           {
             "date": "2026-12-24",
             "media": 27,
-            "crowd": 34
+            "crowd": 44
           }
         ]
       },
@@ -112225,7 +112237,7 @@
       },
       "trailing_pe": 47.0,
       "forward_pe": 42.0,
-      "ev_ebitda": 31.2,
+      "ev_ebitda": 31.4,
       "inst_own_pct": 74.5,
       "short_float_pct": 2.0,
       "days_to_cover": 3.2,
@@ -116605,7 +116617,7 @@
           "h": 1053.08,
           "l": 1047.38,
           "c": 1051.81,
-          "v": 756335
+          "v": 757495
         }
       ],
       "governance": {
@@ -116647,23 +116659,22 @@
         }
       },
       "hype": {
-        "score": 0,
-        "media_score": -20,
-        "crowd_score": 18,
+        "score": 10,
+        "media_score": -14,
+        "crowd_score": 16,
         "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
         "level": "DEAD QUIET",
         "status": "slate",
         "reasons": [
           "StockTwits 80% Bullish",
-          "Bearish Headlines (-2)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (16 articles/48h)"
         ],
         "vol_ratio": 0.32,
         "ret_5d": 3.1,
         "iv_skew": "IV 21% vs HV 19%",
-        "news_48h": 17,
-        "bull_hits": 0,
+        "news_48h": 16,
+        "bull_hits": 1,
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -116696,8 +116707,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": -20,
-            "crowd": 18
+            "media": -14,
+            "crowd": 16
           }
         ]
       },
@@ -116753,7 +116764,7 @@
       },
       "trailing_pe": 25.1,
       "forward_pe": 20.7,
-      "ev_ebitda": 16.3,
+      "ev_ebitda": 16.5,
       "inst_own_pct": 78.8,
       "short_float_pct": 2.7,
       "days_to_cover": 3.4,
@@ -121134,7 +121145,7 @@
           "h": 744.64,
           "l": 729.51,
           "c": 736.89,
-          "v": 5360391
+          "v": 5385109
         }
       ],
       "governance": {
@@ -121186,8 +121197,8 @@
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
-          "Reddit Top #28 (9 mentions)",
-          "StockTwits 73% Bullish",
+          "Reddit Top #34 (8 mentions)",
+          "StockTwits 69% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Media Spike (20 articles/48h)"
         ],
@@ -121197,8 +121208,8 @@
         "news_48h": 20,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 28,
-        "reddit_mentions": 9,
+        "reddit_rank": 34,
+        "reddit_mentions": 8,
         "divergence": null,
         "history": [
           {
@@ -121285,7 +121296,7 @@
       },
       "trailing_pe": 38.5,
       "forward_pe": 32.7,
-      "ev_ebitda": 29.2,
+      "ev_ebitda": 29.5,
       "inst_own_pct": 66.5,
       "short_float_pct": 1.1,
       "days_to_cover": 3.2,
@@ -125696,7 +125707,7 @@
           "h": 345.83,
           "l": 342.6,
           "c": 345.67,
-          "v": 12884293
+          "v": 12929927
         }
       ],
       "governance": {
@@ -125748,12 +125759,12 @@
         "reasons": [
           "+5.2% in 5d",
           "Reddit Top #19 (12 mentions)",
-          "StockTwits 80% Bullish",
+          "StockTwits 92% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+2)",
           "Media Spike (18 articles/48h)"
         ],
-        "vol_ratio": 0.28,
+        "vol_ratio": 0.29,
         "ret_5d": 5.2,
         "iv_skew": "IV 23% vs HV 21%",
         "news_48h": 18,
@@ -125847,7 +125858,7 @@
       },
       "trailing_pe": 24.4,
       "forward_pe": 19.3,
-      "ev_ebitda": 17.0,
+      "ev_ebitda": 17.2,
       "inst_own_pct": 77.0,
       "short_float_pct": 1.1,
       "days_to_cover": 2.7,
@@ -130244,7 +130255,7 @@
           "h": 466.84,
           "l": 462.58,
           "c": 466.63,
-          "v": 7223103
+          "v": 7264202
         }
       ],
       "governance": {
@@ -130286,27 +130297,27 @@
         }
       },
       "hype": {
-        "score": 62,
-        "media_score": 0,
-        "crowd_score": 45,
-        "media_level": "DEAD QUIET",
+        "score": 47,
+        "media_score": 14,
+        "crowd_score": 32,
+        "media_level": "NORMAL (UP)",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
           "+6.2% in 5d",
-          "Reddit Top #25 (9 mentions)",
-          "StockTwits 75% Bullish",
+          "Reddit Top #26 (9 mentions)",
+          "StockTwits 73% Bullish",
           "StockTwits Surge (30 msgs/24h)",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 0.26,
         "ret_5d": 6.2,
         "iv_skew": "IV 37% vs HV 38%",
-        "news_48h": 18,
-        "bull_hits": 1,
+        "news_48h": 20,
+        "bull_hits": 2,
         "bear_hits": 1,
-        "reddit_rank": 25,
+        "reddit_rank": 26,
         "reddit_mentions": 9,
         "divergence": {
           "type": "trap",
@@ -130340,8 +130351,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 0,
-            "crowd": 45
+            "media": 14,
+            "crowd": 32
           }
         ]
       },
@@ -130397,7 +130408,7 @@
       },
       "trailing_pe": 42.8,
       "forward_pe": 12.9,
-      "ev_ebitda": 30.4,
+      "ev_ebitda": 30.3,
       "inst_own_pct": 79.6,
       "short_float_pct": 1.3,
       "days_to_cover": 1.9,
@@ -134748,7 +134759,7 @@
           "h": 401.18,
           "l": 396.32,
           "c": 398.38,
-          "v": 9699134
+          "v": 9754935
         }
       ],
       "governance": {
@@ -134792,26 +134803,26 @@
         }
       },
       "hype": {
-        "score": 25,
-        "media_score": 23,
-        "crowd_score": -2,
+        "score": 46,
+        "media_score": 27,
+        "crowd_score": 15,
         "media_level": "NORMAL (UP)",
-        "crowd_level": "DEAD QUIET",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "crowd_level": "NORMAL (UP)",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
-          "Reddit Top #68 (4 mentions)",
+          "Reddit Top #64 (4 mentions)",
           "StockTwits Surge (30 msgs/24h)",
-          "Bullish Headlines (+3)",
-          "Media Spike (21 articles/48h)"
+          "Bullish Headlines (+4)",
+          "Media Spike (22 articles/48h)"
         ],
         "vol_ratio": 0.28,
         "ret_5d": 2.4,
         "iv_skew": "IV 40% vs HV 58%",
-        "news_48h": 21,
-        "bull_hits": 3,
+        "news_48h": 22,
+        "bull_hits": 4,
         "bear_hits": 0,
-        "reddit_rank": 68,
+        "reddit_rank": 64,
         "reddit_mentions": 4,
         "divergence": null,
         "history": [
@@ -134842,8 +134853,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 23,
-            "crowd": -2
+            "media": 27,
+            "crowd": 15
           }
         ]
       },
@@ -139296,7 +139307,7 @@
           "h": 120.81,
           "l": 118.9,
           "c": 120.04,
-          "v": 9146054
+          "v": 9224696
         }
       ],
       "governance": {
@@ -139349,16 +139360,16 @@
         "reasons": [
           "StockTwits 100% Bullish",
           "StockTwits Surge (30 msgs/24h)",
-          "Media Spike (21 articles/48h)"
+          "Media Spike (22 articles/48h)"
         ],
         "vol_ratio": 0.24,
         "ret_5d": 0.0,
         "iv_skew": "IV 48% vs HV 62%",
-        "news_48h": 21,
+        "news_48h": 22,
         "bull_hits": 0,
         "bear_hits": 1,
-        "reddit_rank": 98,
-        "reddit_mentions": 2,
+        "reddit_rank": null,
+        "reddit_mentions": 0,
         "divergence": null,
         "history": [
           {
@@ -143801,7 +143812,7 @@
           "h": 312.15,
           "l": 309.92,
           "c": 311.5,
-          "v": 2148988
+          "v": 2155963
         }
       ],
       "governance": {
@@ -148274,7 +148285,7 @@
           "h": 47.49,
           "l": 46.99,
           "c": 47.45,
-          "v": 14107271
+          "v": 14152789
         }
       ],
       "governance": {
@@ -152764,7 +152775,7 @@
           "h": 822.47,
           "l": 815.97,
           "c": 819.19,
-          "v": 512603
+          "v": 513881
         }
       ],
       "governance": {
@@ -152808,22 +152819,23 @@
         }
       },
       "hype": {
-        "score": 26,
-        "media_score": 13,
-        "crowd_score": 14,
+        "score": 36,
+        "media_score": 20,
+        "crowd_score": 13,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
+          "Bullish Headlines (+3)",
           "Media Spike (13 articles/48h)"
         ],
         "vol_ratio": 0.23,
         "ret_5d": 0.6,
         "iv_skew": "IV 33% vs HV 27%",
         "news_48h": 13,
-        "bull_hits": 2,
+        "bull_hits": 3,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -152856,8 +152868,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 13,
-            "crowd": 14
+            "media": 20,
+            "crowd": 13
           }
         ]
       },
@@ -157237,7 +157249,7 @@
           "h": 169.28,
           "l": 167.6,
           "c": 168.66,
-          "v": 1454241
+          "v": 1457116
         }
       ],
       "governance": {
@@ -161715,7 +161727,7 @@
           "h": 79.92,
           "l": 79.33,
           "c": 79.84,
-          "v": 3555825
+          "v": 3560033
         }
       ],
       "governance": {
@@ -161767,12 +161779,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 86% Bullish",
-          "Media Spike (15 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 0.25,
         "ret_5d": 3.8,
         "iv_skew": "IV 29% vs HV 25%",
-        "news_48h": 15,
+        "news_48h": 14,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -161863,7 +161875,7 @@
       },
       "trailing_pe": 16.2,
       "forward_pe": 13.1,
-      "ev_ebitda": 8.7,
+      "ev_ebitda": 8.8,
       "inst_own_pct": 67.7,
       "short_float_pct": 1.2,
       "days_to_cover": 2.7,
@@ -166188,7 +166200,7 @@
           "h": 160.24,
           "l": 159.27,
           "c": 160.16,
-          "v": 4925901
+          "v": 4938963
         }
       ],
       "governance": {
@@ -166230,21 +166242,22 @@
         }
       },
       "hype": {
-        "score": 16,
+        "score": 34,
         "media_score": 14,
-        "crowd_score": 6,
+        "crowd_score": 21,
         "media_level": "NORMAL (UP)",
-        "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "crowd_level": "NORMAL (UP)",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
           "+6.7% in 5d",
-          "Media Spike (16 articles/48h)"
+          "StockTwits 75% Bullish",
+          "Media Spike (15 articles/48h)"
         ],
         "vol_ratio": 0.33,
         "ret_5d": 6.7,
         "iv_skew": "IV 26% vs HV 29%",
-        "news_48h": 16,
+        "news_48h": 15,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -166279,7 +166292,7 @@
           {
             "date": "2026-12-24",
             "media": 14,
-            "crowd": 6
+            "crowd": 21
           }
         ]
       },
@@ -170717,7 +170730,7 @@
           "h": 210.27,
           "l": 208.43,
           "c": 209.73,
-          "v": 2118647
+          "v": 2123329
         }
       ],
       "governance": {
@@ -170759,9 +170772,9 @@
         }
       },
       "hype": {
-        "score": 44,
-        "media_score": 19,
-        "crowd_score": 19,
+        "score": 34,
+        "media_score": 14,
+        "crowd_score": 21,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
@@ -170769,14 +170782,13 @@
         "reasons": [
           "+6.6% in 5d",
           "StockTwits 100% Bullish",
-          "Bullish Headlines (+2)",
-          "Media Spike (19 articles/48h)"
+          "Media Spike (18 articles/48h)"
         ],
         "vol_ratio": 0.26,
         "ret_5d": 6.6,
         "iv_skew": "IV 26% vs HV 29%",
-        "news_48h": 19,
-        "bull_hits": 2,
+        "news_48h": 18,
+        "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -170809,8 +170821,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 19,
-            "crowd": 19
+            "media": 14,
+            "crowd": 21
           }
         ]
       },
@@ -175215,7 +175227,7 @@
           "h": 136.89,
           "l": 135.27,
           "c": 136.24,
-          "v": 2181724
+          "v": 2183058
         }
       ],
       "governance": {
@@ -175362,7 +175374,7 @@
       },
       "trailing_pe": 22.1,
       "forward_pe": 15.3,
-      "ev_ebitda": 10.7,
+      "ev_ebitda": 10.8,
       "inst_own_pct": 93.7,
       "short_float_pct": 4.1,
       "days_to_cover": 4.9,
@@ -179717,7 +179729,7 @@
           "h": 47.22,
           "l": 46.2,
           "c": 47.03,
-          "v": 3074644
+          "v": 3078762
         }
       ],
       "governance": {
@@ -179761,9 +179773,9 @@
       },
       "hype": {
         "score": 26,
-        "media_score": 14,
+        "media_score": 0,
         "crowd_score": 22,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
@@ -179774,8 +179786,8 @@
         "vol_ratio": 0.29,
         "ret_5d": 8.3,
         "iv_skew": "IV 37% vs HV 38%",
-        "news_48h": 2,
-        "bull_hits": 1,
+        "news_48h": 4,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -179808,7 +179820,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 14,
+            "media": 0,
             "crowd": 22
           }
         ]
@@ -184216,7 +184228,7 @@
           "h": 148.61,
           "l": 146.34,
           "c": 147.72,
-          "v": 866890
+          "v": 867354
         }
       ],
       "governance": {
@@ -184362,7 +184374,7 @@
       },
       "trailing_pe": 33.7,
       "forward_pe": 26.0,
-      "ev_ebitda": 18.5,
+      "ev_ebitda": 18.6,
       "inst_own_pct": 90.5,
       "short_float_pct": 1.6,
       "days_to_cover": 3.1,
@@ -188730,7 +188742,7 @@
           "h": 508.73,
           "l": 504.7,
           "c": 508.25,
-          "v": 598019
+          "v": 598533
         }
       ],
       "governance": {
@@ -188783,7 +188795,7 @@
         "vol_ratio": 0.27,
         "ret_5d": 3.3,
         "iv_skew": "IV 22% vs HV 18%",
-        "news_48h": 3,
+        "news_48h": 2,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -188874,7 +188886,7 @@
       },
       "trailing_pe": 123.9,
       "forward_pe": 19.1,
-      "ev_ebitda": 18.2,
+      "ev_ebitda": 18.4,
       "inst_own_pct": 94.6,
       "short_float_pct": 2.0,
       "days_to_cover": 4.3,
@@ -193271,7 +193283,7 @@
           "h": 296.38,
           "l": 293.42,
           "c": 296.16,
-          "v": 209656
+          "v": 213838
         }
       ],
       "governance": {
@@ -193418,7 +193430,7 @@
       },
       "trailing_pe": 21.5,
       "forward_pe": 12.6,
-      "ev_ebitda": 9.3,
+      "ev_ebitda": 9.2,
       "inst_own_pct": 89.1,
       "short_float_pct": 1.8,
       "days_to_cover": 1.5,
@@ -197781,7 +197793,7 @@
           "h": 51.98,
           "l": 51.08,
           "c": 51.18,
-          "v": 3511857
+          "v": 3513622
         }
       ],
       "governance": {
@@ -197823,20 +197835,21 @@
         }
       },
       "hype": {
-        "score": 18,
+        "score": 26,
         "media_score": 0,
-        "crowd_score": 15,
+        "crowd_score": 14,
         "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
-          "StockTwits 100% Bullish"
+          "StockTwits 100% Bullish",
+          "Media Spike (8 articles/48h)"
         ],
         "vol_ratio": 0.26,
         "ret_5d": 1.4,
         "iv_skew": "IV 49% vs HV 41%",
-        "news_48h": 3,
+        "news_48h": 8,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -197871,7 +197884,7 @@
           {
             "date": "2026-12-24",
             "media": 0,
-            "crowd": 15
+            "crowd": 14
           }
         ]
       },
@@ -197898,7 +197911,7 @@
         "up_pct": 52,
         "chop_pct": 30,
         "down_pct": 18,
-        "ev_pct": 5.66,
+        "ev_pct": 5.67,
         "med_up_pct": 12.3,
         "med_dn_pct": -9.3,
         "target_before_stop_pct": 81,
@@ -202315,7 +202328,7 @@
           "h": 109.41,
           "l": 108.04,
           "c": 108.69,
-          "v": 2153732
+          "v": 2294308
         }
       ],
       "governance": {
@@ -202366,12 +202379,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 88% Bullish",
-          "Media Spike (8 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
-        "vol_ratio": 0.32,
+        "vol_ratio": 0.34,
         "ret_5d": 3.8,
         "iv_skew": "IV 44% vs HV 41%",
-        "news_48h": 8,
+        "news_48h": 9,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -202462,7 +202475,7 @@
       },
       "trailing_pe": 17.7,
       "forward_pe": 11.4,
-      "ev_ebitda": 9.9,
+      "ev_ebitda": 10.0,
       "inst_own_pct": 81.6,
       "short_float_pct": 2.6,
       "days_to_cover": 2.8,
@@ -202778,7 +202791,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.68x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 1.69x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -202842,7 +202855,7 @@
         "darvas_low": 238.51,
         "volume_poc": 134.15,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.68,
+        "wyckoff_vol_ratio": 1.69,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -206877,7 +206890,7 @@
           "h": 275.95,
           "l": 272.7,
           "c": 275.76,
-          "v": 505331
+          "v": 523600
         }
       ],
       "governance": {
@@ -206930,12 +206943,12 @@
         "reasons": [
           "+8.7% in 5d",
           "StockTwits 100% Bullish",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (18 articles/48h)"
         ],
-        "vol_ratio": 0.33,
+        "vol_ratio": 0.34,
         "ret_5d": 8.7,
         "iv_skew": "IV 40% vs HV 44%",
-        "news_48h": 17,
+        "news_48h": 18,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -211417,7 +211430,7 @@
           "h": 591.45,
           "l": 584.4,
           "c": 588.78,
-          "v": 809776
+          "v": 811520
         }
       ],
       "governance": {
@@ -211465,13 +211478,13 @@
         "level": "DEAD QUIET",
         "status": "slate",
         "reasons": [
-          "StockTwits 86% Bullish",
-          "Media Spike (16 articles/48h)"
+          "StockTwits 100% Bullish",
+          "Media Spike (15 articles/48h)"
         ],
         "vol_ratio": 0.25,
         "ret_5d": 3.4,
         "iv_skew": "IV 38% vs HV 45%",
-        "news_48h": 16,
+        "news_48h": 15,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -215958,7 +215971,7 @@
           "h": 361.61,
           "l": 355.29,
           "c": 360.12,
-          "v": 1633120
+          "v": 1635299
         }
       ],
       "governance": {
@@ -216000,15 +216013,16 @@
         }
       },
       "hype": {
-        "score": 34,
+        "score": 46,
         "media_score": 14,
-        "crowd_score": 21,
+        "crowd_score": 31,
         "media_level": "NORMAL (UP)",
-        "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "crowd_level": "ELEVATED HYPE",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "+8.5% in 5d",
+          "Reddit Top #66 (4 mentions)",
           "StockTwits 100% Bullish",
           "Media Spike (18 articles/48h)"
         ],
@@ -216018,8 +216032,8 @@
         "news_48h": 18,
         "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": 100,
-        "reddit_mentions": 2,
+        "reddit_rank": 66,
+        "reddit_mentions": 4,
         "divergence": null,
         "history": [
           {
@@ -216050,7 +216064,7 @@
           {
             "date": "2026-12-24",
             "media": 14,
-            "crowd": 21
+            "crowd": 31
           }
         ]
       },
@@ -220474,7 +220488,7 @@
           "h": 290.68,
           "l": 288.61,
           "c": 290.1,
-          "v": 851135
+          "v": 852762
         }
       ],
       "governance": {
@@ -220522,12 +220536,12 @@
         "level": "DEAD QUIET",
         "status": "slate",
         "reasons": [
-          "Media Spike (8 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
         "vol_ratio": 0.28,
         "ret_5d": 4.1,
         "iv_skew": "IV 26% vs HV 18%",
-        "news_48h": 8,
+        "news_48h": 9,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -220593,7 +220607,7 @@
         "med_up_pct": 11.2,
         "med_dn_pct": -10.1,
         "target_before_stop_pct": 58,
-        "alpha_ev_pct": 0.44,
+        "alpha_ev_pct": 0.43,
         "beat_bench_pct": 59,
         "vol_comp_ratio": 1.0,
         "vol_regime": "NORMAL",
@@ -220618,7 +220632,7 @@
       },
       "trailing_pe": 11.3,
       "forward_pe": 23.7,
-      "ev_ebitda": 9.4,
+      "ev_ebitda": 9.5,
       "inst_own_pct": 82.8,
       "short_float_pct": 2.6,
       "days_to_cover": 2.9,
@@ -220951,7 +220965,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.21x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 1.22x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -221015,7 +221029,7 @@
         "darvas_low": 212.97,
         "volume_poc": 206.52,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.21,
+        "wyckoff_vol_ratio": 1.22,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -225050,7 +225064,7 @@
           "h": 235.03,
           "l": 231.08,
           "c": 234.48,
-          "v": 773569
+          "v": 783533
         }
       ],
       "governance": {
@@ -229608,11 +229622,11 @@
           "h": 336.8,
           "l": 334.12,
           "c": 335.28,
-          "v": 595437
+          "v": 596137
         }
       ],
       "governance": {
-        "score": 5,
+        "score": 4,
         "max_score": 5,
         "label": "TRUSTED STEWARDS",
         "cash_conversion": 1.09,
@@ -229620,7 +229634,7 @@
         "share_chg_pct": -1.27,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.14,
-        "net_insider_buys": 3,
+        "net_insider_buys": 0,
         "overall_risk": 2,
         "board_risk": 1,
         "audit_risk": 3,
@@ -229752,7 +229766,7 @@
       },
       "trailing_pe": 22.2,
       "forward_pe": 25.1,
-      "ev_ebitda": 17.1,
+      "ev_ebitda": 17.2,
       "inst_own_pct": 69.1,
       "short_float_pct": 1.0,
       "days_to_cover": 1.9,
@@ -234116,7 +234130,7 @@
           "h": 275.58,
           "l": 273.16,
           "c": 274.21,
-          "v": 13888584
+          "v": 13949829
         }
       ],
       "governance": {
@@ -234159,29 +234173,29 @@
         }
       },
       "hype": {
-        "score": 54,
+        "score": 48,
         "media_score": -13,
-        "crowd_score": 54,
+        "crowd_score": 49,
         "media_level": "NORMAL (DOWN)",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
           "+5.7% in 5d",
-          "Reddit Top #21 (11 mentions)",
-          "StockTwits 78% Bullish",
+          "Reddit Top #27 (9 mentions)",
+          "StockTwits 75% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (864C vs 3P)",
-          "Media Spike (23 articles/48h)"
+          "Media Spike (22 articles/48h)"
         ],
         "vol_ratio": 0.33,
         "ret_5d": 5.7,
         "iv_skew": "IV 28% vs HV 27%",
-        "news_48h": 23,
+        "news_48h": 22,
         "bull_hits": 0,
         "bear_hits": 1,
-        "reddit_rank": 21,
-        "reddit_mentions": 11,
+        "reddit_rank": 27,
+        "reddit_mentions": 9,
         "divergence": null,
         "history": [
           {
@@ -234212,7 +234226,7 @@
           {
             "date": "2026-12-24",
             "media": -13,
-            "crowd": 54
+            "crowd": 49
           }
         ]
       },
@@ -238639,7 +238653,7 @@
           "h": 333.23,
           "l": 330.63,
           "c": 332.4,
-          "v": 1090091
+          "v": 1090880
         }
       ],
       "governance": {
@@ -238757,7 +238771,7 @@
         "up_pct": 29,
         "chop_pct": 46,
         "down_pct": 25,
-        "ev_pct": 0.44,
+        "ev_pct": 0.43,
         "med_up_pct": 9.3,
         "med_dn_pct": -9.2,
         "target_before_stop_pct": 46,
@@ -243158,7 +243172,7 @@
           "h": 287.45,
           "l": 284.8,
           "c": 287.03,
-          "v": 1297170
+          "v": 1344930
         }
       ],
       "governance": {
@@ -243209,10 +243223,10 @@
         "status": "indigo",
         "reasons": [
           "StockTwits 83% Bearish",
-          "StockTwits Surge (18 msgs/24h)",
+          "StockTwits Surge (17 msgs/24h)",
           "Media Spike (10 articles/48h)"
         ],
-        "vol_ratio": 0.3,
+        "vol_ratio": 0.31,
         "ret_5d": 2.6,
         "iv_skew": "IV 20% vs HV 18%",
         "news_48h": 10,
@@ -243304,9 +243318,9 @@
         "iv_vs_hv": null,
         "vol_regime": "COMPRESSED"
       },
-      "trailing_pe": 18.3,
+      "trailing_pe": 18.4,
       "forward_pe": 17.4,
-      "ev_ebitda": 12.6,
+      "ev_ebitda": 12.7,
       "inst_own_pct": 81.2,
       "short_float_pct": 2.1,
       "days_to_cover": 2.9,
@@ -247693,7 +247707,7 @@
           "h": 219.79,
           "l": 217.85,
           "c": 219.4,
-          "v": 744455
+          "v": 744976
         }
       ],
       "governance": {
@@ -247837,7 +247851,7 @@
       },
       "trailing_pe": 47.4,
       "forward_pe": 38.6,
-      "ev_ebitda": 22.9,
+      "ev_ebitda": 23.2,
       "inst_own_pct": 38.0,
       "short_float_pct": 2.2,
       "days_to_cover": 3.7,
@@ -252244,7 +252258,7 @@
           "h": 124.82,
           "l": 123.36,
           "c": 124.71,
-          "v": 14552166
+          "v": 14563347
         }
       ],
       "governance": {
@@ -252285,7 +252299,7 @@
       },
       "hype": {
         "score": 0,
-        "media_score": -18,
+        "media_score": -19,
         "crowd_score": 18,
         "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
@@ -252294,12 +252308,12 @@
         "reasons": [
           "StockTwits 80% Bullish",
           "Bearish Headlines (-2)",
-          "Media Spike (20 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.6,
         "ret_5d": 3.8,
         "iv_skew": "IV 23% vs HV 17%",
-        "news_48h": 20,
+        "news_48h": 19,
         "bull_hits": 0,
         "bear_hits": 2,
         "reddit_rank": null,
@@ -252333,7 +252347,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": -18,
+            "media": -19,
             "crowd": 18
           }
         ]
@@ -252390,7 +252404,7 @@
       },
       "trailing_pe": 26.6,
       "forward_pe": 23.7,
-      "ev_ebitda": 17.2,
+      "ev_ebitda": 17.3,
       "inst_own_pct": 72.2,
       "short_float_pct": 1.2,
       "days_to_cover": 2.8,
@@ -256775,7 +256789,7 @@
           "h": 176.49,
           "l": 175.14,
           "c": 176.49,
-          "v": 2151543
+          "v": 2154456
         }
       ],
       "governance": {
@@ -256816,21 +256830,21 @@
       },
       "hype": {
         "score": 16,
-        "media_score": 13,
+        "media_score": 0,
         "crowd_score": 6,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "DEAD QUIET",
         "level": "NORMAL (UP)",
         "status": "green",
         "reasons": [
           "Call Gamma Skew (796C vs 11P)",
-          "Media Spike (6 articles/48h)"
+          "Media Spike (7 articles/48h)"
         ],
         "vol_ratio": 0.23,
         "ret_5d": 2.7,
         "iv_skew": "IV 19% vs HV 12%",
-        "news_48h": 6,
-        "bull_hits": 1,
+        "news_48h": 7,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -256863,7 +256877,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 13,
+            "media": 0,
             "crowd": 6
           }
         ]
@@ -256920,7 +256934,7 @@
       },
       "trailing_pe": 27.6,
       "forward_pe": 26.6,
-      "ev_ebitda": 24.7,
+      "ev_ebitda": 24.8,
       "inst_own_pct": 68.3,
       "short_float_pct": 1.4,
       "days_to_cover": 2.9,
@@ -261323,7 +261337,7 @@
           "h": 94.18,
           "l": 93.59,
           "c": 94.07,
-          "v": 6711537
+          "v": 7077123
         }
       ],
       "governance": {
@@ -261376,7 +261390,7 @@
           "StockTwits 70% Bullish",
           "Media Spike (11 articles/48h)"
         ],
-        "vol_ratio": 0.35,
+        "vol_ratio": 0.36,
         "ret_5d": 1.4,
         "iv_skew": "IV 18% vs HV 13%",
         "news_48h": 11,
@@ -261737,7 +261751,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": false,
-            "detail": "20D Up/Down Vol Ratio 0.79x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 0.8x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -261801,7 +261815,7 @@
         "darvas_low": 132.44,
         "volume_poc": 167.82,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.79,
+        "wyckoff_vol_ratio": 0.8,
         "track_a": "BUY PULLBACK",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -265836,7 +265850,7 @@
           "h": 142.09,
           "l": 139.9,
           "c": 141.93,
-          "v": 2991616
+          "v": 3147797
         }
       ],
       "governance": {
@@ -265885,12 +265899,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 83% Bullish",
-          "Media Spike (13 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
-        "vol_ratio": 0.32,
+        "vol_ratio": 0.34,
         "ret_5d": 4.0,
         "iv_skew": "IV 22% vs HV 22%",
-        "news_48h": 13,
+        "news_48h": 14,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -265981,7 +265995,7 @@
       },
       "trailing_pe": 15.3,
       "forward_pe": 18.9,
-      "ev_ebitda": 18.7,
+      "ev_ebitda": 18.9,
       "inst_own_pct": 80.9,
       "short_float_pct": 1.5,
       "days_to_cover": 2.1,
@@ -270341,7 +270355,7 @@
           "h": 293.52,
           "l": 290.9,
           "c": 292.91,
-          "v": 13173169
+          "v": 13247148
         }
       ],
       "governance": {
@@ -270386,27 +270400,27 @@
       },
       "hype": {
         "score": 62,
-        "media_score": 0,
+        "media_score": 14,
         "crowd_score": 45,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #16 (18 mentions)",
-          "StockTwits 88% Bullish",
+          "Reddit Top #18 (15 mentions)",
+          "StockTwits 90% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (1,327C vs 72P)",
-          "Media Spike (16 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.37,
         "ret_5d": 4.6,
         "iv_skew": "IV 32% vs HV 40%",
-        "news_48h": 16,
-        "bull_hits": 1,
+        "news_48h": 19,
+        "bull_hits": 2,
         "bear_hits": 1,
-        "reddit_rank": 16,
-        "reddit_mentions": 18,
+        "reddit_rank": 18,
+        "reddit_mentions": 15,
         "divergence": null,
         "history": [
           {
@@ -270436,7 +270450,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 0,
+            "media": 14,
             "crowd": 45
           }
         ]
@@ -270493,7 +270507,7 @@
       },
       "trailing_pe": 16.7,
       "forward_pe": 12.2,
-      "ev_ebitda": 8.3,
+      "ev_ebitda": 8.4,
       "inst_own_pct": 42.4,
       "short_float_pct": 4.0,
       "days_to_cover": 3.3,
@@ -274932,7 +274946,7 @@
           "h": 173.09,
           "l": 169.7,
           "c": 172.89,
-          "v": 1669977
+          "v": 1670831
         }
       ],
       "governance": {
@@ -274974,9 +274988,9 @@
         }
       },
       "hype": {
-        "score": -7,
-        "media_score": -23,
-        "crowd_score": 17,
+        "score": -2,
+        "media_score": -18,
+        "crowd_score": 16,
         "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
         "level": "DEAD QUIET",
@@ -274985,7 +274999,7 @@
           "+10.5% in 5d",
           "StockTwits 67% Bullish",
           "Put Hedge Surge (2,001P vs 3C)",
-          "Bearish Headlines (-3)",
+          "Bearish Headlines (-2)",
           "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 0.32,
@@ -274993,7 +275007,7 @@
         "iv_skew": "IV 36% vs HV 31%",
         "news_48h": 20,
         "bull_hits": 0,
-        "bear_hits": 3,
+        "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
         "divergence": null,
@@ -275025,8 +275039,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": -23,
-            "crowd": 17
+            "media": -18,
+            "crowd": 16
           }
         ]
       },
@@ -275082,7 +275096,7 @@
       },
       "trailing_pe": 15.2,
       "forward_pe": 19.2,
-      "ev_ebitda": 22.1,
+      "ev_ebitda": 22.2,
       "inst_own_pct": 87.9,
       "short_float_pct": 0.0,
       "days_to_cover": 0.0,
@@ -279424,7 +279438,7 @@
           "h": 84.0,
           "l": 83.5,
           "c": 83.95,
-          "v": 2904528
+          "v": 2968643
         }
       ],
       "governance": {
@@ -279477,7 +279491,7 @@
           "Bullish Headlines (+3)",
           "Media Spike (10 articles/48h)"
         ],
-        "vol_ratio": 0.28,
+        "vol_ratio": 0.29,
         "ret_5d": 3.2,
         "iv_skew": "IV 24% vs HV 22%",
         "news_48h": 10,
@@ -279571,7 +279585,7 @@
       },
       "trailing_pe": 21.5,
       "forward_pe": 19.1,
-      "ev_ebitda": 12.6,
+      "ev_ebitda": 12.7,
       "inst_own_pct": 73.7,
       "short_float_pct": 3.2,
       "days_to_cover": 4.3,
@@ -283933,7 +283947,7 @@
           "h": 94.4,
           "l": 93.15,
           "c": 94.38,
-          "v": 1642223
+          "v": 1643840
         }
       ],
       "governance": {
@@ -284077,7 +284091,7 @@
       },
       "trailing_pe": 18.9,
       "forward_pe": 18.0,
-      "ev_ebitda": 11.7,
+      "ev_ebitda": 11.8,
       "inst_own_pct": 71.1,
       "short_float_pct": 3.4,
       "days_to_cover": 4.5,
@@ -288444,7 +288458,7 @@
           "h": 129.27,
           "l": 127.59,
           "c": 129.14,
-          "v": 1569215
+          "v": 1570469
         }
       ],
       "governance": {
@@ -288487,21 +288501,21 @@
       },
       "hype": {
         "score": 26,
-        "media_score": 13,
+        "media_score": 0,
         "crowd_score": 14,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "StockTwits 83% Bullish",
-          "Media Spike (9 articles/48h)"
+          "Media Spike (11 articles/48h)"
         ],
         "vol_ratio": 0.36,
         "ret_5d": 3.1,
         "iv_skew": "IV 16% vs HV 13%",
-        "news_48h": 9,
-        "bull_hits": 2,
+        "news_48h": 11,
+        "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -288534,7 +288548,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 13,
+            "media": 0,
             "crowd": 14
           }
         ]
@@ -293012,7 +293026,7 @@
           "h": 282.93,
           "l": 280.03,
           "c": 280.65,
-          "v": 954134
+          "v": 955474
         }
       ],
       "governance": {
@@ -293053,9 +293067,9 @@
       },
       "hype": {
         "score": 26,
-        "media_score": 13,
+        "media_score": 0,
         "crowd_score": 14,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
@@ -293067,7 +293081,7 @@
         "ret_5d": 4.7,
         "iv_skew": "IV 40% vs HV 50%",
         "news_48h": 10,
-        "bull_hits": 1,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -293100,7 +293114,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 13,
+            "media": 0,
             "crowd": 14
           }
         ]
@@ -293157,7 +293171,7 @@
       },
       "trailing_pe": 20.7,
       "forward_pe": 18.3,
-      "ev_ebitda": 13.1,
+      "ev_ebitda": 13.2,
       "inst_own_pct": 94.2,
       "short_float_pct": 4.7,
       "days_to_cover": 6.6,
@@ -297539,7 +297553,7 @@
           "h": 126.76,
           "l": 125.48,
           "c": 126.73,
-          "v": 935946
+          "v": 936640
         }
       ],
       "governance": {
@@ -302037,7 +302051,7 @@
           "h": 1351.11,
           "l": 1332.5,
           "c": 1349.81,
-          "v": 888244
+          "v": 905769
         }
       ],
       "governance": {
@@ -302088,13 +302102,13 @@
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "StockTwits Surge (22 msgs/24h)",
-          "Media Spike (19 articles/48h)"
+          "StockTwits Surge (23 msgs/24h)",
+          "Media Spike (20 articles/48h)"
         ],
-        "vol_ratio": 0.29,
+        "vol_ratio": 0.3,
         "ret_5d": 1.9,
         "iv_skew": "IV 34% vs HV 20%",
-        "news_48h": 19,
+        "news_48h": 20,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -306537,7 +306551,7 @@
           "h": 257.89,
           "l": 256.24,
           "c": 257.76,
-          "v": 1492039
+          "v": 1496921
         }
       ],
       "governance": {
@@ -306587,13 +306601,13 @@
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
-          "StockTwits 88% Bullish",
-          "Media Spike (18 articles/48h)"
+          "StockTwits 86% Bullish",
+          "Media Spike (17 articles/48h)"
         ],
-        "vol_ratio": 0.18,
+        "vol_ratio": 0.19,
         "ret_5d": 1.9,
         "iv_skew": "IV 24% vs HV 19%",
-        "news_48h": 18,
+        "news_48h": 17,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -311077,7 +311091,7 @@
           "h": 353.64,
           "l": 346.0,
           "c": 350.35,
-          "v": 2047356
+          "v": 2049338
         }
       ],
       "governance": {
@@ -311119,23 +311133,24 @@
         }
       },
       "hype": {
-        "score": 36,
-        "media_score": 13,
-        "crowd_score": 23,
+        "score": 46,
+        "media_score": 20,
+        "crowd_score": 21,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "StockTwits 88% Bullish",
           "Options IV Spike (IV 41% vs HV 24%)",
-          "Media Spike (9 articles/48h)"
+          "Bullish Headlines (+2)",
+          "Media Spike (12 articles/48h)"
         ],
         "vol_ratio": 0.33,
         "ret_5d": 0.3,
         "iv_skew": "IV 41% vs HV 24%",
-        "news_48h": 9,
-        "bull_hits": 1,
+        "news_48h": 12,
+        "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -311168,8 +311183,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 13,
-            "crowd": 23
+            "media": 20,
+            "crowd": 21
           }
         ]
       },
@@ -311225,7 +311240,7 @@
       },
       "trailing_pe": 50.3,
       "forward_pe": 18.0,
-      "ev_ebitda": 18.4,
+      "ev_ebitda": 18.5,
       "inst_own_pct": 77.6,
       "short_float_pct": 1.1,
       "days_to_cover": 2.9,
@@ -315590,7 +315605,7 @@
           "h": 292.81,
           "l": 290.03,
           "c": 292.62,
-          "v": 1256272
+          "v": 1260134
         }
       ],
       "governance": {
@@ -315602,7 +315617,7 @@
         "share_chg_pct": 0.15,
         "sbc_fcf_pct": 5.4,
         "insider_own_pct": 0.19,
-        "net_insider_buys": -2,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 5,
         "audit_risk": 6,
@@ -315639,12 +315654,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "Media Spike (13 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 0.21,
         "ret_5d": 2.7,
         "iv_skew": "IV 24% vs HV 16%",
-        "news_48h": 13,
+        "news_48h": 14,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -315735,7 +315750,7 @@
       },
       "trailing_pe": 140.3,
       "forward_pe": 15.6,
-      "ev_ebitda": 13.0,
+      "ev_ebitda": 13.1,
       "inst_own_pct": 82.4,
       "short_float_pct": 1.2,
       "days_to_cover": 2.8,
@@ -320109,7 +320124,7 @@
           "h": 139.14,
           "l": 137.73,
           "c": 138.86,
-          "v": 3651674
+          "v": 3656102
         }
       ],
       "governance": {
@@ -320152,7 +320167,7 @@
       },
       "hype": {
         "score": 41,
-        "media_score": 23,
+        "media_score": 22,
         "crowd_score": 12,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
@@ -320161,12 +320176,12 @@
         "reasons": [
           "StockTwits 93% Bullish",
           "Bullish Headlines (+3)",
-          "Media Spike (21 articles/48h)"
+          "Media Spike (22 articles/48h)"
         ],
         "vol_ratio": 0.3,
         "ret_5d": 0.7,
         "iv_skew": "IV 28% vs HV 19%",
-        "news_48h": 21,
+        "news_48h": 22,
         "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -320200,7 +320215,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 23,
+            "media": 22,
             "crowd": 12
           }
         ]
@@ -324635,7 +324650,7 @@
           "h": 133.25,
           "l": 131.85,
           "c": 133.04,
-          "v": 955963
+          "v": 957114
         }
       ],
       "governance": {
@@ -324647,7 +324662,7 @@
         "share_chg_pct": 0.31,
         "sbc_fcf_pct": 3.7,
         "insider_own_pct": 0.31,
-        "net_insider_buys": -1,
+        "net_insider_buys": 0,
         "overall_risk": 7,
         "board_risk": 4,
         "audit_risk": 2,
@@ -324675,22 +324690,22 @@
         }
       },
       "hype": {
-        "score": 0,
-        "media_score": -13,
-        "crowd_score": 8,
-        "media_level": "NORMAL (DOWN)",
+        "score": 16,
+        "media_score": 0,
+        "crowd_score": 6,
+        "media_level": "DEAD QUIET",
         "crowd_level": "DEAD QUIET",
-        "level": "DEAD QUIET",
-        "status": "slate",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
           "Call Gamma Skew (905C vs 153P)",
-          "Media Spike (10 articles/48h)"
+          "Media Spike (12 articles/48h)"
         ],
         "vol_ratio": 0.23,
         "ret_5d": 3.1,
         "iv_skew": "IV 26% vs HV 17%",
-        "news_48h": 10,
-        "bull_hits": 0,
+        "news_48h": 12,
+        "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -324723,8 +324738,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": -13,
-            "crowd": 8
+            "media": 0,
+            "crowd": 6
           }
         ]
       },
@@ -324755,7 +324770,7 @@
         "med_up_pct": 4.8,
         "med_dn_pct": -4.5,
         "target_before_stop_pct": 56,
-        "alpha_ev_pct": -2.36,
+        "alpha_ev_pct": -2.35,
         "beat_bench_pct": 15,
         "vol_comp_ratio": 0.35,
         "vol_regime": "COMPRESSED",
@@ -324780,7 +324795,7 @@
       },
       "trailing_pe": 28.8,
       "forward_pe": 29.2,
-      "ev_ebitda": 20.2,
+      "ev_ebitda": 20.4,
       "inst_own_pct": 98.0,
       "short_float_pct": 1.7,
       "days_to_cover": 2.5,
@@ -329185,7 +329200,7 @@
           "h": 204.29,
           "l": 201.43,
           "c": 204.29,
-          "v": 610249
+          "v": 613922
         }
       ],
       "governance": {
@@ -329235,7 +329250,7 @@
         "reasons": [
           "StockTwits 86% Bullish"
         ],
-        "vol_ratio": 0.21,
+        "vol_ratio": 0.22,
         "ret_5d": 4.2,
         "iv_skew": "IV 21% vs HV 18%",
         "news_48h": 3,
@@ -329329,7 +329344,7 @@
       },
       "trailing_pe": 64.1,
       "forward_pe": 52.5,
-      "ev_ebitda": 27.5,
+      "ev_ebitda": 27.8,
       "inst_own_pct": 101.0,
       "short_float_pct": 2.3,
       "days_to_cover": 2.5,
@@ -333731,7 +333746,7 @@
           "h": 1074.8,
           "l": 1061.36,
           "c": 1072.96,
-          "v": 225389
+          "v": 225462
         }
       ],
       "governance": {
@@ -333743,14 +333758,12 @@
         "share_chg_pct": 0.97,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.29,
-        "net_insider_buys": -12,
+        "net_insider_buys": 0,
         "overall_risk": 3,
         "board_risk": 8,
         "audit_risk": 2,
         "comp_risk": 7,
-        "flags": [
-          "Heavy insider selling (-12 net)"
-        ]
+        "flags": []
       },
       "options_chain": {
         "expiry": "2027-02-19",
@@ -333782,12 +333795,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "Media Spike (9 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 0.34,
         "ret_5d": 2.2,
         "iv_skew": "IV 32% vs HV 26%",
-        "news_48h": 9,
+        "news_48h": 10,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -333878,7 +333891,7 @@
       },
       "trailing_pe": 113.1,
       "forward_pe": 89.7,
-      "ev_ebitda": 57.7,
+      "ev_ebitda": 58.4,
       "inst_own_pct": 100.3,
       "short_float_pct": 2.5,
       "days_to_cover": 5.1,
@@ -334114,8 +334127,8 @@
           },
           {
             "step": "S \u2014 Supply & Demand (Volume)",
-            "passed": false,
-            "detail": "20D Up/Down Vol Ratio 1.09x (req \u22651.10x institutional accumulation)"
+            "passed": true,
+            "detail": "20D Up/Down Vol Ratio 1.1x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -334179,7 +334192,7 @@
         "darvas_low": 240.35,
         "volume_poc": 87.17,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.09,
+        "wyckoff_vol_ratio": 1.1,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -338214,7 +338227,7 @@
           "h": 266.83,
           "l": 262.67,
           "c": 266.81,
-          "v": 951360
+          "v": 987443
         }
       ],
       "governance": {
@@ -338267,10 +338280,10 @@
         "level": "NORMAL (UP)",
         "status": "green",
         "reasons": [
-          "StockTwits 67% Bullish",
+          "StockTwits 60% Bullish",
           "Media Spike (8 articles/48h)"
         ],
-        "vol_ratio": 0.29,
+        "vol_ratio": 0.3,
         "ret_5d": 4.9,
         "iv_skew": "IV 26% vs HV 18%",
         "news_48h": 8,
@@ -338364,7 +338377,7 @@
       },
       "trailing_pe": 41.3,
       "forward_pe": 37.8,
-      "ev_ebitda": 16.6,
+      "ev_ebitda": 16.7,
       "inst_own_pct": 79.7,
       "short_float_pct": 4.4,
       "days_to_cover": 5.4,
@@ -342724,7 +342737,7 @@
           "h": 59.96,
           "l": 59.18,
           "c": 59.93,
-          "v": 1844689
+          "v": 1851852
         }
       ],
       "governance": {
@@ -342996,9 +343009,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 43.34,
-        "net_cash_per_share": 5.394848108291626,
-        "margin_of_safety_pct": -495.0,
+        "intrinsic_value": 43.33,
+        "net_cash_per_share": 5.391840057373047,
+        "margin_of_safety_pct": -495.2,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.54,
         "us_10y_yield": 5.03,
@@ -343022,7 +343035,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.54% vs 10Y Treasury 5.03% (-4.49% spread) \u2022 MoS -495.0%"
+            "detail": "Owner Earn Yield 0.54% vs 10Y Treasury 5.03% (-4.49% spread) \u2022 MoS -495.2%"
           }
         ],
         "would_munger_buy": false,
@@ -343050,7 +343063,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -495.0% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -495.2% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": true,
@@ -343101,7 +343114,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $2.89B \u2022 Accruals -11.1% of Assets"
+            "detail": "FCF $2.89B \u2022 Accruals -11.09% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -343116,7 +343129,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -495.0% (\u2264-15% overvalued) \u2022 Price 257.88 vs 50-SMA (219.11)"
+            "detail": "MoS -495.2% (\u2264-15% overvalued) \u2022 Price 257.88 vs 50-SMA (219.11)"
           }
         ],
         "canslim_c_pass": true,
@@ -347252,7 +347265,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -495.0% \u2022 F-Score 5/9"
+          "reason": "MoS -495.2% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "BUY",
@@ -347301,7 +347314,7 @@
       },
       "trailing_pe": 44.7,
       "forward_pe": 14.7,
-      "ev_ebitda": 28.0,
+      "ev_ebitda": 28.4,
       "inst_own_pct": 42.7,
       "short_float_pct": null,
       "days_to_cover": 2.9,
@@ -347429,7 +347442,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 3364.93,
+        "intrinsic_value": 3363.57,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 16.2,
         "would_buffett_buy": false,
@@ -347534,7 +347547,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.85B \u2022 Accruals -21.07% of Assets"
+            "detail": "FCF $3.85B \u2022 Accruals -21.06% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -351857,13 +351870,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 46.03,
+        "intrinsic_value": 46.01,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 33.1,
+        "margin_of_safety_pct": 33.0,
         "would_buffett_buy": false,
-        "owner_earn_yield": 21.22,
+        "owner_earn_yield": 21.21,
         "us_10y_yield": 5.03,
-        "treasury_spread": 16.19,
+        "treasury_spread": 16.18,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -351883,7 +351896,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": true,
-            "detail": "Owner Earn Yield 21.22% vs 10Y Treasury 5.03% (+16.19% spread) \u2022 MoS +33.1%"
+            "detail": "Owner Earn Yield 21.21% vs 10Y Treasury 5.03% (+16.18% spread) \u2022 MoS +33.0%"
           }
         ],
         "would_munger_buy": false,
@@ -351901,7 +351914,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $5.02B vs Free Cash Flow $1.25B"
+            "detail": "Net Debt $5.02B vs Free Cash Flow $1.24B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -351911,7 +351924,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety 33.1% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety 33.0% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -351962,7 +351975,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.25B \u2022 Accruals -6.12% of Assets"
+            "detail": "FCF $1.24B \u2022 Accruals -6.11% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -351977,7 +351990,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS +33.1% (\u2264-15% overvalued) \u2022 Price 30.81 vs 50-SMA (34.05)"
+            "detail": "MoS +33.0% (\u2264-15% overvalued) \u2022 Price 30.81 vs 50-SMA (34.05)"
           }
         ],
         "canslim_c_pass": false,
@@ -356045,7 +356058,7 @@
         "share_chg_pct": -4.97,
         "sbc_fcf_pct": 10.0,
         "insider_own_pct": 2.02,
-        "net_insider_buys": 0,
+        "net_insider_buys": 6,
         "overall_risk": 7,
         "board_risk": 9,
         "audit_risk": 1,
@@ -356109,7 +356122,7 @@
       "signals": {
         "value": {
           "signal": "BUY",
-          "reason": "MoS +33.1% \u2022 F-Score 9/9"
+          "reason": "MoS +33.0% \u2022 F-Score 9/9"
         },
         "technical": {
           "signal": "SELL",
@@ -356158,7 +356171,7 @@
       },
       "trailing_pe": 56.3,
       "forward_pe": 32.6,
-      "ev_ebitda": 54.8,
+      "ev_ebitda": 55.9,
       "inst_own_pct": 64.2,
       "short_float_pct": null,
       "days_to_cover": 5.3,
@@ -356286,9 +356299,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 144.34,
-        "net_cash_per_share": 14.448436290025711,
-        "margin_of_safety_pct": -71.5,
+        "intrinsic_value": 144.28,
+        "net_cash_per_share": 14.440380153656006,
+        "margin_of_safety_pct": -71.6,
         "would_buffett_buy": false,
         "owner_earn_yield": 1.85,
         "us_10y_yield": 5.03,
@@ -356312,7 +356325,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 1.85% vs 10Y Treasury 5.03% (-3.18% spread) \u2022 MoS -71.5%"
+            "detail": "Owner Earn Yield 1.85% vs 10Y Treasury 5.03% (-3.18% spread) \u2022 MoS -71.6%"
           }
         ],
         "would_munger_buy": false,
@@ -356340,7 +356353,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -71.5% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -71.6% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -356391,7 +356404,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $0.16B \u2022 Accruals -13.57% of Assets"
+            "detail": "FCF $0.16B \u2022 Accruals -13.55% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -356406,7 +356419,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -71.5% (\u2264-15% overvalued) \u2022 Price 247.61 vs 50-SMA (222.53)"
+            "detail": "MoS -71.6% (\u2264-15% overvalued) \u2022 Price 247.61 vs 50-SMA (222.53)"
           }
         ],
         "canslim_c_pass": false,
@@ -360540,7 +360553,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -71.5% \u2022 F-Score 8/9"
+          "reason": "MoS -71.6% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "BUY",
@@ -360589,7 +360602,7 @@
       },
       "trailing_pe": 22.4,
       "forward_pe": 10.5,
-      "ev_ebitda": 22.5,
+      "ev_ebitda": 22.7,
       "inst_own_pct": 76.5,
       "short_float_pct": 0.9,
       "days_to_cover": 1.9,
@@ -360717,13 +360730,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 296.42,
-        "net_cash_per_share": 33.35910066962242,
+        "intrinsic_value": 296.34,
+        "net_cash_per_share": 33.340500354766846,
         "margin_of_safety_pct": -11.0,
         "would_buffett_buy": false,
-        "owner_earn_yield": 2.97,
+        "owner_earn_yield": 2.96,
         "us_10y_yield": 5.03,
-        "treasury_spread": -2.06,
+        "treasury_spread": -2.07,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -360743,7 +360756,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 2.97% vs 10Y Treasury 5.03% (-2.06% spread) \u2022 MoS -11.0%"
+            "detail": "Owner Earn Yield 2.96% vs 10Y Treasury 5.03% (-2.07% spread) \u2022 MoS -11.0%"
           }
         ],
         "would_munger_buy": false,
@@ -360761,7 +360774,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $0.18B vs Free Cash Flow $0.75B"
+            "detail": "Net Debt $0.18B vs Free Cash Flow $0.74B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -360822,7 +360835,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $0.75B \u2022 Accruals -1.58% of Assets"
+            "detail": "FCF $0.74B \u2022 Accruals -1.57% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -364897,22 +364910,20 @@
         }
       ],
       "governance": {
-        "score": 3,
+        "score": 4,
         "max_score": 5,
-        "label": "SOLID / WATCH",
+        "label": "TRUSTED STEWARDS",
         "cash_conversion": 0.79,
         "roe_pct": 30.2,
         "share_chg_pct": -1.03,
         "sbc_fcf_pct": 15.2,
         "insider_own_pct": 1.0,
-        "net_insider_buys": -5,
+        "net_insider_buys": 1,
         "overall_risk": 2,
         "board_risk": 3,
         "audit_risk": 1,
         "comp_risk": 2,
-        "flags": [
-          "Heavy insider selling (-5 net)"
-        ]
+        "flags": []
       },
       "options_chain": null,
       "hype": {
@@ -378078,20 +378089,21 @@
       },
       "options_chain": null,
       "hype": {
-        "score": -18,
-        "media_score": 14,
-        "crowd_score": -15,
+        "score": -10,
+        "media_score": 13,
+        "crowd_score": -16,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
-        "level": "NORMAL (DOWN)",
-        "status": "green",
+        "level": "DEAD QUIET",
+        "status": "slate",
         "reasons": [
-          "StockTwits 88% Bearish"
+          "StockTwits 88% Bearish",
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 0.2,
         "ret_5d": 1.6,
         "iv_skew": null,
-        "news_48h": 5,
+        "news_48h": 6,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -378125,8 +378137,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 14,
-            "crowd": -15
+            "media": 13,
+            "crowd": -16
           }
         ]
       },
@@ -400094,7 +400106,7 @@
         "vol_ratio": 0.14,
         "ret_5d": 5.1,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 1,
         "bear_hits": 2,
         "reddit_rank": null,
@@ -404491,21 +404503,19 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 10,
-        "media_score": 29,
-        "crowd_score": -2,
+        "score": 0,
+        "media_score": 17,
+        "crowd_score": 0,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
-        "reasons": [
-          "Bullish Headlines (+2)"
-        ],
+        "reasons": [],
         "vol_ratio": 0.23,
         "ret_5d": 3.5,
         "iv_skew": null,
         "news_48h": 1,
-        "bull_hits": 2,
+        "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -404538,8 +404548,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 29,
-            "crowd": -2
+            "media": 17,
+            "crowd": 0
           }
         ]
       },
@@ -408903,9 +408913,9 @@
       "options_chain": null,
       "hype": {
         "score": 18,
-        "media_score": 0,
+        "media_score": -17,
         "crowd_score": 15,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
         "level": "NORMAL (UP)",
         "status": "green",
@@ -408917,7 +408927,7 @@
         "iv_skew": null,
         "news_48h": 0,
         "bull_hits": 0,
-        "bear_hits": 0,
+        "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
         "divergence": null,
@@ -408949,7 +408959,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 0,
+            "media": -17,
             "crowd": 15
           }
         ]
@@ -409006,7 +409016,7 @@
       },
       "trailing_pe": 14.4,
       "forward_pe": 16.0,
-      "ev_ebitda": 11.4,
+      "ev_ebitda": 11.5,
       "inst_own_pct": 71.8,
       "short_float_pct": 0.4,
       "days_to_cover": 2.5,
@@ -409135,9 +409145,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 118.08,
-        "net_cash_per_share": 9.369244188070297,
-        "margin_of_safety_pct": -108.1,
+        "intrinsic_value": 118.01,
+        "net_cash_per_share": 9.364020099639893,
+        "margin_of_safety_pct": -108.3,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.84,
         "us_10y_yield": 5.03,
@@ -409161,7 +409171,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.84% vs 10Y Treasury 5.03% (-0.19% spread) \u2022 MoS -108.1%"
+            "detail": "Owner Earn Yield 4.84% vs 10Y Treasury 5.03% (-0.19% spread) \u2022 MoS -108.3%"
           }
         ],
         "would_munger_buy": false,
@@ -409179,7 +409189,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": true,
-            "detail": "Net Debt $0.0B vs Free Cash Flow $7.23B"
+            "detail": "Net Debt $0.0B vs Free Cash Flow $7.22B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -409189,7 +409199,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -108.1% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -108.3% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -409240,7 +409250,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $7.23B \u2022 Accruals -15.43% of Assets"
+            "detail": "FCF $7.22B \u2022 Accruals -15.42% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -409255,7 +409265,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -108.1% (\u2264-15% overvalued) \u2022 Price 245.76 vs 50-SMA (248.06)"
+            "detail": "MoS -108.3% (\u2264-15% overvalued) \u2022 Price 245.76 vs 50-SMA (248.06)"
           }
         ],
         "canslim_c_pass": true,
@@ -413333,7 +413343,7 @@
       "options_chain": null,
       "hype": {
         "score": 0,
-        "media_score": -21,
+        "media_score": -22,
         "crowd_score": 18,
         "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
@@ -413342,12 +413352,12 @@
         "reasons": [
           "StockTwits 95% Bullish",
           "Bearish Headlines (-2)",
-          "Media Spike (9 articles/48h)"
+          "Media Spike (8 articles/48h)"
         ],
         "vol_ratio": 0.45,
         "ret_5d": 1.4,
         "iv_skew": null,
-        "news_48h": 9,
+        "news_48h": 8,
         "bull_hits": 0,
         "bear_hits": 2,
         "reddit_rank": null,
@@ -413381,7 +413391,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": -21,
+            "media": -22,
             "crowd": 18
           }
         ]
@@ -413389,7 +413399,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -108.1% \u2022 F-Score 9/9"
+          "reason": "MoS -108.3% \u2022 F-Score 9/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -413567,13 +413577,13 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 49.23,
-        "net_cash_per_share": 0.8034880161285402,
+        "intrinsic_value": 49.2,
+        "net_cash_per_share": 0.803040008544922,
         "margin_of_safety_pct": -4.1,
         "would_buffett_buy": false,
-        "owner_earn_yield": 6.94,
+        "owner_earn_yield": 6.93,
         "us_10y_yield": 5.03,
-        "treasury_spread": 1.91,
+        "treasury_spread": 1.9,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -413593,7 +413603,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 6.94% vs 10Y Treasury 5.03% (+1.91% spread) \u2022 MoS -4.1%"
+            "detail": "Owner Earn Yield 6.93% vs 10Y Treasury 5.03% (+1.90% spread) \u2022 MoS -4.1%"
           }
         ],
         "would_munger_buy": true,
@@ -413672,7 +413682,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $7.21B \u2022 Accruals -11.71% of Assets"
+            "detail": "FCF $7.21B \u2022 Accruals -11.7% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -417997,13 +418007,13 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 40.24,
+        "intrinsic_value": 40.22,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -139.2,
+        "margin_of_safety_pct": -139.3,
         "would_buffett_buy": false,
-        "owner_earn_yield": 9.85,
+        "owner_earn_yield": 9.84,
         "us_10y_yield": 5.03,
-        "treasury_spread": 4.82,
+        "treasury_spread": 4.81,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -418023,7 +418033,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 9.85% vs 10Y Treasury 5.03% (+4.82% spread) \u2022 MoS -139.2%"
+            "detail": "Owner Earn Yield 9.84% vs 10Y Treasury 5.03% (+4.81% spread) \u2022 MoS -139.3%"
           }
         ],
         "would_munger_buy": false,
@@ -418036,7 +418046,7 @@
           {
             "step": "2. Pricing Power Moat (Margin)",
             "passed": false,
-            "detail": "Gross Margin 21.6% (req \u226540%) \u2022 Avg Op Margin 16.5% (req \u226518%)"
+            "detail": "Gross Margin 21.7% (req \u226540%) \u2022 Avg Op Margin 16.5% (req \u226518%)"
           },
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
@@ -418051,7 +418061,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -139.2% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -139.3% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -418102,7 +418112,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.74B \u2022 Accruals -6.66% of Assets"
+            "detail": "FCF $3.74B \u2022 Accruals -6.65% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -418117,7 +418127,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -139.2% (\u2264-15% overvalued) \u2022 Price 96.25 vs 50-SMA (96.89)"
+            "detail": "MoS -139.3% (\u2264-15% overvalued) \u2022 Price 96.25 vs 50-SMA (96.89)"
           }
         ],
         "canslim_c_pass": false,
@@ -422249,7 +422259,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -139.2% \u2022 F-Score 8/9"
+          "reason": "MoS -139.3% \u2022 F-Score 8/9"
         },
         "technical": {
           "signal": "SELL",
@@ -426733,7 +426743,7 @@
       },
       "trailing_pe": 30.8,
       "forward_pe": 28.8,
-      "ev_ebitda": 30.7,
+      "ev_ebitda": 31.0,
       "inst_own_pct": 73.0,
       "short_float_pct": null,
       "days_to_cover": 4.1,
@@ -426866,9 +426876,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 24.23,
+        "intrinsic_value": 24.21,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -712.6,
+        "margin_of_safety_pct": -713.3,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.75,
         "us_10y_yield": 5.03,
@@ -426892,7 +426902,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.75% vs 10Y Treasury 5.03% (-4.28% spread) \u2022 MoS -712.6%"
+            "detail": "Owner Earn Yield 0.75% vs 10Y Treasury 5.03% (-4.28% spread) \u2022 MoS -713.3%"
           }
         ],
         "would_munger_buy": false,
@@ -426905,7 +426915,7 @@
           {
             "step": "2. Pricing Power Moat (Margin)",
             "passed": true,
-            "detail": "Gross Margin 50.3% (req \u226540%) \u2022 Avg Op Margin 55.5% (req \u226518%)"
+            "detail": "Gross Margin 50.4% (req \u226540%) \u2022 Avg Op Margin 55.5% (req \u226518%)"
           },
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
@@ -426920,7 +426930,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -712.6% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -713.3% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -426971,7 +426981,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.39B \u2022 Accruals -13.82% of Assets"
+            "detail": "FCF $1.39B \u2022 Accruals -13.81% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -426986,7 +426996,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -712.6% (\u2264-15% overvalued) \u2022 Price 196.89 vs 50-SMA (184.15)"
+            "detail": "MoS -713.3% (\u2264-15% overvalued) \u2022 Price 196.89 vs 50-SMA (184.15)"
           }
         ],
         "canslim_c_pass": false,
@@ -431118,7 +431128,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -712.6% \u2022 F-Score 6/9"
+          "reason": "MoS -713.3% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "BUY",
@@ -439914,7 +439924,7 @@
         }
       ],
       "governance": {
-        "score": 2,
+        "score": 3,
         "max_score": 5,
         "label": "SOLID / WATCH",
         "cash_conversion": 1.28,
@@ -439922,7 +439932,7 @@
         "share_chg_pct": -3.85,
         "sbc_fcf_pct": null,
         "insider_own_pct": 0.04,
-        "net_insider_buys": 0,
+        "net_insider_buys": 12,
         "overall_risk": 6,
         "board_risk": 4,
         "audit_risk": 3,
@@ -444579,13 +444589,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 178.25,
+        "intrinsic_value": 178.18,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 23.8,
+        "margin_of_safety_pct": 23.7,
         "would_buffett_buy": false,
-        "owner_earn_yield": 9.15,
+        "owner_earn_yield": 9.14,
         "us_10y_yield": 5.03,
-        "treasury_spread": 4.12,
+        "treasury_spread": 4.11,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -444605,7 +444615,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": true,
-            "detail": "Owner Earn Yield 9.15% vs 10Y Treasury 5.03% (+4.12% spread) \u2022 MoS +23.8%"
+            "detail": "Owner Earn Yield 9.14% vs 10Y Treasury 5.03% (+4.11% spread) \u2022 MoS +23.7%"
           }
         ],
         "would_munger_buy": false,
@@ -444633,7 +444643,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety 23.8% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety 23.7% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -444684,12 +444694,12 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $1.12B \u2022 Accruals -14.55% of Assets"
+            "detail": "FCF $1.12B \u2022 Accruals -14.54% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": false,
-            "detail": "Net Debt/EBITDA 1.82x \u2022 Altman Z N/A"
+            "detail": "Net Debt/EBITDA 1.83x \u2022 Altman Z N/A"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -444699,7 +444709,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS +23.8% (\u2264-15% overvalued) \u2022 Price 135.89 vs 50-SMA (138.95)"
+            "detail": "MoS +23.7% (\u2264-15% overvalued) \u2022 Price 135.89 vs 50-SMA (138.95)"
           }
         ],
         "canslim_c_pass": false,
@@ -448779,9 +448789,9 @@
       "options_chain": null,
       "hype": {
         "score": -9,
-        "media_score": -12,
+        "media_score": 0,
         "crowd_score": -8,
-        "media_level": "NORMAL (DOWN)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
@@ -448791,9 +448801,9 @@
         "vol_ratio": 0.19,
         "ret_5d": 2.7,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 1,
-        "bear_hits": 2,
+        "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
         "divergence": null,
@@ -448825,7 +448835,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": -12,
+            "media": 0,
             "crowd": -8
           }
         ]
@@ -448833,7 +448843,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +23.8% \u2022 F-Score 5/9"
+          "reason": "MoS +23.7% \u2022 F-Score 5/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -457741,7 +457751,7 @@
       },
       "trailing_pe": 18.2,
       "forward_pe": 18.6,
-      "ev_ebitda": 19.0,
+      "ev_ebitda": 19.1,
       "inst_own_pct": 93.4,
       "short_float_pct": 1.1,
       "days_to_cover": 3.2,
@@ -457871,7 +457881,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 57.34,
+        "intrinsic_value": 57.32,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": -101.0,
         "would_buffett_buy": false,
@@ -462059,14 +462069,13 @@
         "share_chg_pct": 6.75,
         "sbc_fcf_pct": 10.4,
         "insider_own_pct": 1.31,
-        "net_insider_buys": -10,
+        "net_insider_buys": 0,
         "overall_risk": 3,
         "board_risk": 4,
         "audit_risk": 4,
         "comp_risk": 3,
         "flags": [
-          "Share dilution (+6.75% YoY)",
-          "Heavy insider selling (-10 net)"
+          "Share dilution (+6.75% YoY)"
         ]
       },
       "options_chain": null,
@@ -462303,13 +462312,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 68.32,
+        "intrinsic_value": 68.29,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -27.9,
+        "margin_of_safety_pct": -28.0,
         "would_buffett_buy": false,
-        "owner_earn_yield": 11.24,
+        "owner_earn_yield": 11.23,
         "us_10y_yield": 5.03,
-        "treasury_spread": 6.21,
+        "treasury_spread": 6.2,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -462329,7 +462338,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 11.24% vs 10Y Treasury 5.03% (+6.21% spread) \u2022 MoS -27.9%"
+            "detail": "Owner Earn Yield 11.23% vs 10Y Treasury 5.03% (+6.20% spread) \u2022 MoS -28.0%"
           }
         ],
         "would_munger_buy": false,
@@ -462357,7 +462366,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -27.9% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -28.0% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -462408,7 +462417,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.85B \u2022 Accruals -13.79% of Assets"
+            "detail": "FCF $3.85B \u2022 Accruals -13.78% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -462423,7 +462432,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -27.9% (\u2264-15% overvalued) \u2022 Price 87.41 vs 50-SMA (89.03)"
+            "detail": "MoS -28.0% (\u2264-15% overvalued) \u2022 Price 87.41 vs 50-SMA (89.03)"
           }
         ],
         "canslim_c_pass": true,
@@ -466491,7 +466500,7 @@
         "share_chg_pct": -0.93,
         "sbc_fcf_pct": null,
         "insider_own_pct": 5.66,
-        "net_insider_buys": 0,
+        "net_insider_buys": 10,
         "overall_risk": 7,
         "board_risk": 5,
         "audit_risk": 4,
@@ -466553,7 +466562,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -27.9% \u2022 F-Score 6/9"
+          "reason": "MoS -28.0% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -466602,7 +466611,7 @@
       },
       "trailing_pe": 31.3,
       "forward_pe": 24.1,
-      "ev_ebitda": 22.0,
+      "ev_ebitda": 21.8,
       "inst_own_pct": 44.3,
       "short_float_pct": null,
       "days_to_cover": 2.4,
@@ -471159,7 +471168,7 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 87.44,
+        "intrinsic_value": 87.43,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 43.3,
         "would_buffett_buy": false,
@@ -479887,7 +479896,7 @@
       },
       "trailing_pe": 18.6,
       "forward_pe": 17.9,
-      "ev_ebitda": 14.3,
+      "ev_ebitda": 14.4,
       "inst_own_pct": 36.4,
       "short_float_pct": null,
       "days_to_cover": 3.5,
@@ -480011,13 +480020,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 91.36,
+        "intrinsic_value": 91.32,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": 3.3,
+        "margin_of_safety_pct": 3.2,
         "would_buffett_buy": false,
-        "owner_earn_yield": 7.11,
+        "owner_earn_yield": 7.1,
         "us_10y_yield": 5.03,
-        "treasury_spread": 2.08,
+        "treasury_spread": 2.07,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -480037,7 +480046,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 7.11% vs 10Y Treasury 5.03% (+2.08% spread) \u2022 MoS +3.3%"
+            "detail": "Owner Earn Yield 7.1% vs 10Y Treasury 5.03% (+2.07% spread) \u2022 MoS +3.2%"
           }
         ],
         "would_munger_buy": false,
@@ -480065,7 +480074,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": true,
-            "detail": "Margin of Safety 3.3% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety 3.2% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -480116,7 +480125,7 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $5.7B \u2022 Accruals -10.46% of Assets"
+            "detail": "FCF $5.7B \u2022 Accruals -10.45% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
@@ -480131,7 +480140,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": false,
-            "detail": "MoS +3.3% (\u2264-15% overvalued) \u2022 Price 88.36 vs 50-SMA (83.94)"
+            "detail": "MoS +3.2% (\u2264-15% overvalued) \u2022 Price 88.36 vs 50-SMA (83.94)"
           }
         ],
         "canslim_c_pass": false,
@@ -484221,7 +484230,7 @@
         "vol_ratio": 0.14,
         "ret_5d": 3.9,
         "iv_skew": null,
-        "news_48h": 1,
+        "news_48h": 0,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -484263,7 +484272,7 @@
       "signals": {
         "value": {
           "signal": "HOLD",
-          "reason": "MoS +3.3% \u2022 F-Score 7/9"
+          "reason": "MoS +3.2% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -484312,7 +484321,7 @@
       },
       "trailing_pe": 22.8,
       "forward_pe": 16.3,
-      "ev_ebitda": 13.7,
+      "ev_ebitda": 13.8,
       "inst_own_pct": 48.7,
       "short_float_pct": null,
       "days_to_cover": 4.9,
@@ -488737,7 +488746,7 @@
       },
       "trailing_pe": 30.0,
       "forward_pe": 20.8,
-      "ev_ebitda": 10.1,
+      "ev_ebitda": 10.2,
       "inst_own_pct": 15.0,
       "short_float_pct": null,
       "days_to_cover": 2.1,
@@ -510798,7 +510807,7 @@
         "vol_ratio": 0.36,
         "ret_5d": 5.7,
         "iv_skew": null,
-        "news_48h": 0,
+        "news_48h": 1,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -515320,7 +515329,7 @@
       },
       "trailing_pe": 24.2,
       "forward_pe": 22.0,
-      "ev_ebitda": 14.4,
+      "ev_ebitda": 14.5,
       "inst_own_pct": 59.6,
       "short_float_pct": null,
       "days_to_cover": 2.5,
@@ -520268,7 +520277,7 @@
         "share_chg_pct": -0.29,
         "sbc_fcf_pct": null,
         "insider_own_pct": 24.14,
-        "net_insider_buys": 1,
+        "net_insider_buys": 0,
         "overall_risk": null,
         "board_risk": null,
         "audit_risk": null,
@@ -520290,7 +520299,7 @@
         "vol_ratio": 0.22,
         "ret_5d": 7.8,
         "iv_skew": null,
-        "news_48h": 5,
+        "news_48h": 4,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -524694,7 +524703,7 @@
         "vol_ratio": 0.15,
         "ret_5d": 2.0,
         "iv_skew": null,
-        "news_48h": 0,
+        "news_48h": 1,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -533730,13 +533739,13 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 84.18,
+        "intrinsic_value": 84.15,
         "net_cash_per_share": 0.0,
         "margin_of_safety_pct": 85.2,
         "would_buffett_buy": false,
-        "owner_earn_yield": 32.55,
+        "owner_earn_yield": 32.54,
         "us_10y_yield": 5.03,
-        "treasury_spread": 27.52,
+        "treasury_spread": 27.51,
         "buffett_checks": [
           {
             "step": "1. Operating Track Record",
@@ -533756,7 +533765,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": true,
-            "detail": "Owner Earn Yield 32.55% vs 10Y Treasury 5.03% (+27.52% spread) \u2022 MoS +85.2%"
+            "detail": "Owner Earn Yield 32.54% vs 10Y Treasury 5.03% (+27.51% spread) \u2022 MoS +85.2%"
           }
         ],
         "would_munger_buy": false,
@@ -533769,7 +533778,7 @@
           {
             "step": "2. Pricing Power Moat (Margin)",
             "passed": true,
-            "detail": "Gross Margin 49.2% (req \u226540%) \u2022 Avg Op Margin 19.0% (req \u226518%)"
+            "detail": "Gross Margin 49.3% (req \u226540%) \u2022 Avg Op Margin 19.0% (req \u226518%)"
           },
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
@@ -538031,7 +538040,7 @@
       },
       "trailing_pe": 43.8,
       "forward_pe": 32.3,
-      "ev_ebitda": 19.3,
+      "ev_ebitda": 19.4,
       "inst_own_pct": 31.3,
       "short_float_pct": null,
       "days_to_cover": 6.2,
@@ -542465,7 +542474,7 @@
       },
       "trailing_pe": 23.2,
       "forward_pe": 19.3,
-      "ev_ebitda": 15.7,
+      "ev_ebitda": 15.8,
       "inst_own_pct": 44.8,
       "short_float_pct": null,
       "days_to_cover": 8.1,
@@ -546897,7 +546906,7 @@
       },
       "trailing_pe": 55.6,
       "forward_pe": 92.8,
-      "ev_ebitda": 21.8,
+      "ev_ebitda": 22.0,
       "inst_own_pct": 39.3,
       "short_float_pct": null,
       "days_to_cover": 6.1,
@@ -551307,7 +551316,7 @@
       },
       "trailing_pe": null,
       "forward_pe": 13.2,
-      "ev_ebitda": 18.9,
+      "ev_ebitda": 19.0,
       "inst_own_pct": 39.1,
       "short_float_pct": null,
       "days_to_cover": 5.0,
@@ -555626,7 +555635,7 @@
         "vol_ratio": 0.33,
         "ret_5d": 2.5,
         "iv_skew": null,
-        "news_48h": 0,
+        "news_48h": 1,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -555717,7 +555726,7 @@
       },
       "trailing_pe": 13.2,
       "forward_pe": 14.0,
-      "ev_ebitda": 19.7,
+      "ev_ebitda": 19.8,
       "inst_own_pct": 36.5,
       "short_float_pct": null,
       "days_to_cover": 5.1,
@@ -564526,7 +564535,7 @@
       },
       "trailing_pe": 20.6,
       "forward_pe": 12.0,
-      "ev_ebitda": 18.8,
+      "ev_ebitda": 18.9,
       "inst_own_pct": 30.6,
       "short_float_pct": null,
       "days_to_cover": 7.1,
@@ -568935,7 +568944,7 @@
       },
       "trailing_pe": 4.7,
       "forward_pe": 17.5,
-      "ev_ebitda": 29.7,
+      "ev_ebitda": 29.8,
       "inst_own_pct": 42.2,
       "short_float_pct": null,
       "days_to_cover": 5.2,
@@ -577743,7 +577752,7 @@
           "h": 12.44,
           "l": 12.22,
           "c": 12.32,
-          "v": 18467266
+          "v": 18537409
         }
       ],
       "governance": {
@@ -582197,7 +582206,7 @@
           "h": 366.86,
           "l": 356.87,
           "c": 359.32,
-          "v": 1411859
+          "v": 1412815
         }
       ],
       "governance": {
@@ -586691,7 +586700,7 @@
           "h": 62.22,
           "l": 61.49,
           "c": 61.89,
-          "v": 1463543
+          "v": 1464226
         }
       ],
       "governance": {
@@ -591159,11 +591168,11 @@
           "h": 11.58,
           "l": 11.36,
           "c": 11.41,
-          "v": 6325042
+          "v": 7475293
         }
       ],
       "governance": {
-        "score": 2,
+        "score": 3,
         "max_score": 5,
         "label": "SOLID / WATCH",
         "cash_conversion": 3.19,
@@ -591171,7 +591180,7 @@
         "share_chg_pct": 62.76,
         "sbc_fcf_pct": 4.1,
         "insider_own_pct": 1.08,
-        "net_insider_buys": 0,
+        "net_insider_buys": 5,
         "overall_risk": 6,
         "board_risk": 2,
         "audit_risk": 4,
@@ -591212,7 +591221,7 @@
           "StockTwits 86% Bullish",
           "Call Gamma Skew (573C vs 26P)"
         ],
-        "vol_ratio": 0.42,
+        "vol_ratio": 0.5,
         "ret_5d": 2.5,
         "iv_skew": "IV 57% vs HV 69%",
         "news_48h": 5,
@@ -591283,7 +591292,7 @@
       },
       "trailing_pe": null,
       "forward_pe": -23.6,
-      "ev_ebitda": -8.1,
+      "ev_ebitda": -9.8,
       "inst_own_pct": 20.7,
       "short_float_pct": null,
       "days_to_cover": 1.1,
@@ -591548,7 +591557,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 2.52x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 2.53x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -591612,7 +591621,7 @@
         "darvas_low": 6.2,
         "volume_poc": 10.29,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 2.52,
+        "wyckoff_vol_ratio": 2.53,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -593391,7 +593400,7 @@
           "h": 18.24,
           "l": 15.28,
           "c": 17.86,
-          "v": 12906560
+          "v": 12982400
         }
       ],
       "governance": {
@@ -593431,26 +593440,25 @@
         }
       },
       "hype": {
-        "score": 93,
-        "media_score": 51,
+        "score": 79,
+        "media_score": 29,
         "crowd_score": 100,
-        "media_level": "ELEVATED HYPE",
+        "media_level": "NORMAL (UP)",
         "crowd_level": "EXTREME FRENZY",
         "level": "CROWD FRENZY",
         "status": "red",
         "reasons": [
-          "Volume 2.4x 20d avg",
+          "Volume 2.41x 20d avg",
           "+40.3% in 5d",
-          "StockTwits 86% Bullish",
+          "StockTwits 77% Bullish",
           "StockTwits Surge (30 msgs/24h)",
-          "Bullish Headlines (+6)",
-          "Media Spike (10 articles/48h)"
+          "Bullish Headlines (+2)"
         ],
-        "vol_ratio": 2.4,
+        "vol_ratio": 2.41,
         "ret_5d": 40.3,
         "iv_skew": "IV 133% vs HV 148%",
-        "news_48h": 10,
-        "bull_hits": 6,
+        "news_48h": 1,
+        "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -593461,7 +593469,7 @@
         "history": [
           {
             "date": "2026-12-24",
-            "media": 51,
+            "media": 29,
             "crowd": 100
           }
         ]
@@ -593518,7 +593526,7 @@
       },
       "trailing_pe": 12.5,
       "forward_pe": 8.8,
-      "ev_ebitda": 4.4,
+      "ev_ebitda": 4.5,
       "inst_own_pct": 100.8,
       "short_float_pct": 2.7,
       "days_to_cover": 3.3,
@@ -597930,7 +597938,7 @@
           "h": 77.47,
           "l": 76.66,
           "c": 77.43,
-          "v": 1036831
+          "v": 1037164
         }
       ],
       "governance": {
@@ -597979,12 +597987,12 @@
         "status": "slate",
         "reasons": [
           "+5.0% in 5d",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (16 articles/48h)"
         ],
         "vol_ratio": 0.29,
         "ret_5d": 5.0,
         "iv_skew": "IV 23% vs HV 22%",
-        "news_48h": 17,
+        "news_48h": 16,
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -602456,7 +602464,7 @@
       },
       "trailing_pe": 81.8,
       "forward_pe": 28.6,
-      "ev_ebitda": 86.6,
+      "ev_ebitda": 84.5,
       "inst_own_pct": 74.4,
       "short_float_pct": 7.0,
       "days_to_cover": 1.6,
@@ -606836,7 +606844,7 @@
           "h": 211.88,
           "l": 204.68,
           "c": 207.05,
-          "v": 1379732
+          "v": 1395793
         }
       ],
       "governance": {
@@ -606889,10 +606897,10 @@
         "reasons": [
           "-12.9% in 5d",
           "StockTwits 100% Bullish",
-          "StockTwits Surge (23 msgs/24h)",
+          "StockTwits Surge (22 msgs/24h)",
           "Media Spike (16 articles/48h)"
         ],
-        "vol_ratio": 0.29,
+        "vol_ratio": 0.3,
         "ret_5d": -12.9,
         "iv_skew": "IV 82% vs HV 105%",
         "news_48h": 16,
@@ -611289,7 +611297,7 @@
           "h": 302.48,
           "l": 294.51,
           "c": 297.52,
-          "v": 2464650
+          "v": 2477731
         }
       ],
       "governance": {
@@ -611332,23 +611340,23 @@
       },
       "hype": {
         "score": 12,
-        "media_score": -14,
+        "media_score": 0,
         "crowd_score": 18,
-        "media_level": "NORMAL (DOWN)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "NORMAL (UP)",
         "status": "green",
         "reasons": [
           "-8.9% in 5d",
-          "StockTwits 89% Bullish",
-          "StockTwits Surge (15 msgs/24h)",
-          "Media Spike (17 articles/48h)"
+          "StockTwits 88% Bullish",
+          "StockTwits Surge (16 msgs/24h)",
+          "Media Spike (18 articles/48h)"
         ],
         "vol_ratio": 0.32,
         "ret_5d": -8.9,
         "iv_skew": "IV 55% vs HV 71%",
-        "news_48h": 17,
-        "bull_hits": 1,
+        "news_48h": 18,
+        "bull_hits": 2,
         "bear_hits": 2,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -611381,7 +611389,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": -14,
+            "media": 0,
             "crowd": 18
           }
         ]
@@ -611917,7 +611925,7 @@
           "h": 161.87,
           "l": 154.52,
           "c": 157.05,
-          "v": 103088750
+          "v": 104027107
         }
       ],
       "governance": {
@@ -611957,25 +611965,26 @@
         }
       },
       "hype": {
-        "score": 57,
-        "media_score": 28,
-        "crowd_score": 24,
+        "score": 74,
+        "media_score": 25,
+        "crowd_score": 40,
         "media_level": "NORMAL (UP)",
-        "crowd_level": "NORMAL (UP)",
-        "level": "HEAVY BUZZ",
-        "status": "yellow",
+        "crowd_level": "ELEVATED HYPE",
+        "level": "CROWD FRENZY",
+        "status": "red",
         "reasons": [
           "+14.2% in 5d",
+          "StockTwits 88% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (1,426C vs 313P)",
-          "Bullish Headlines (+4)",
-          "Media Spike (20 articles/48h)"
+          "Bullish Headlines (+3)",
+          "Media Spike (17 articles/48h)"
         ],
-        "vol_ratio": 0.55,
+        "vol_ratio": 0.56,
         "ret_5d": 14.2,
         "iv_skew": "IV 71% vs HV 96%",
-        "news_48h": 20,
-        "bull_hits": 4,
+        "news_48h": 17,
+        "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -612011,8 +612020,8 @@
           },
           {
             "date": "2026-12-24",
-            "media": 28,
-            "crowd": 24
+            "media": 25,
+            "crowd": 40
           }
         ]
       },
@@ -616406,7 +616415,7 @@
           "h": 42.34,
           "l": 41.47,
           "c": 41.91,
-          "v": 1660063
+          "v": 1660856
         }
       ],
       "governance": {
@@ -616796,7 +616805,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.65x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 1.66x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -616860,7 +616869,7 @@
         "darvas_low": 70.3,
         "volume_poc": 20.08,
         "wyckoff_signal": "ACCUMULATION",
-        "wyckoff_vol_ratio": 1.65,
+        "wyckoff_vol_ratio": 1.66,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -620895,7 +620904,7 @@
           "h": 78.92,
           "l": 77.75,
           "c": 78.47,
-          "v": 2996098
+          "v": 3820614
         }
       ],
       "governance": {
@@ -620949,7 +620958,7 @@
           "Bullish Headlines (+2)",
           "Media Spike (9 articles/48h)"
         ],
-        "vol_ratio": 0.19,
+        "vol_ratio": 0.24,
         "ret_5d": 1.4,
         "iv_skew": "IV 53% vs HV 52%",
         "news_48h": 9,
@@ -621043,7 +621052,7 @@
       },
       "trailing_pe": null,
       "forward_pe": -14.8,
-      "ev_ebitda": -66.4,
+      "ev_ebitda": -66.8,
       "inst_own_pct": 71.0,
       "short_float_pct": 26.3,
       "days_to_cover": 2.4,
@@ -621352,7 +621361,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": false,
-            "detail": "20D Up/Down Vol Ratio 0.9x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 0.91x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -621416,7 +621425,7 @@
         "darvas_low": 10.12,
         "volume_poc": 6.04,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 0.9,
+        "wyckoff_vol_ratio": 0.91,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -625451,7 +625460,7 @@
           "h": 11.86,
           "l": 11.41,
           "c": 11.76,
-          "v": 13522976
+          "v": 13680123
         }
       ],
       "governance": {
@@ -625495,7 +625504,7 @@
       },
       "hype": {
         "score": 51,
-        "media_score": 26,
+        "media_score": 25,
         "crowd_score": 20,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
@@ -625505,12 +625514,12 @@
           "StockTwits 94% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+4)",
-          "Media Spike (16 articles/48h)"
+          "Media Spike (17 articles/48h)"
         ],
-        "vol_ratio": 0.48,
+        "vol_ratio": 0.49,
         "ret_5d": 1.6,
         "iv_skew": "IV 99% vs HV 108%",
-        "news_48h": 16,
+        "news_48h": 17,
         "bull_hits": 4,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -625534,7 +625543,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 26,
+            "media": 25,
             "crowd": 20
           }
         ]
@@ -629944,7 +629953,7 @@
           "h": 509.68,
           "l": 496.9,
           "c": 505.65,
-          "v": 1989643
+          "v": 2168188
         }
       ],
       "governance": {
@@ -629987,7 +629996,7 @@
       },
       "hype": {
         "score": 42,
-        "media_score": 20,
+        "media_score": 19,
         "crowd_score": 18,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
@@ -629997,12 +630006,12 @@
           "+12.3% in 5d",
           "StockTwits 67% Bullish",
           "Bullish Headlines (+2)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
-        "vol_ratio": 0.35,
+        "vol_ratio": 0.38,
         "ret_5d": 12.3,
         "iv_skew": "IV 51% vs HV 61%",
-        "news_48h": 17,
+        "news_48h": 19,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -630036,7 +630045,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 20,
+            "media": 19,
             "crowd": 18
           }
         ]
@@ -634440,7 +634449,7 @@
           "h": 34.44,
           "l": 33.82,
           "c": 34.22,
-          "v": 1359493
+          "v": 1359632
         }
       ],
       "governance": {
@@ -634481,7 +634490,7 @@
       },
       "hype": {
         "score": 44,
-        "media_score": 22,
+        "media_score": 23,
         "crowd_score": 19,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
@@ -634491,12 +634500,12 @@
           "+5.7% in 5d",
           "StockTwits 89% Bullish",
           "Bullish Headlines (+2)",
-          "Media Spike (8 articles/48h)"
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 0.34,
         "ret_5d": 5.7,
         "iv_skew": "IV 39% vs HV 36%",
-        "news_48h": 8,
+        "news_48h": 6,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -634505,7 +634514,7 @@
         "history": [
           {
             "date": "2026-12-24",
-            "media": 22,
+            "media": 23,
             "crowd": 19
           }
         ]
@@ -634562,7 +634571,7 @@
       },
       "trailing_pe": null,
       "forward_pe": -18.3,
-      "ev_ebitda": -21.4,
+      "ev_ebitda": -21.0,
       "inst_own_pct": 51.5,
       "short_float_pct": 25.3,
       "days_to_cover": 3.8,
@@ -634849,7 +634858,7 @@
           {
             "step": "S \u2014 Supply & Demand (Volume)",
             "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.3x (req \u22651.10x institutional accumulation)"
+            "detail": "20D Up/Down Vol Ratio 1.29x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -634913,7 +634922,7 @@
         "darvas_low": 21.74,
         "volume_poc": 26.7,
         "wyckoff_signal": "NEUTRAL TAPE",
-        "wyckoff_vol_ratio": 1.3,
+        "wyckoff_vol_ratio": 1.29,
         "track_a": "WAIT",
         "track_b": "LOCKED (SIDEWAYS REGIME)"
       },
@@ -638948,7 +638957,7 @@
           "h": 29.12,
           "l": 27.75,
           "c": 27.83,
-          "v": 9117413
+          "v": 9197227
         }
       ],
       "governance": {
@@ -638992,29 +639001,28 @@
         }
       },
       "hype": {
-        "score": 72,
+        "score": 60,
         "media_score": 32,
-        "crowd_score": 37,
+        "crowd_score": 27,
         "media_level": "ELEVATED HYPE",
-        "crowd_level": "ELEVATED HYPE",
-        "level": "CROWD FRENZY",
-        "status": "red",
+        "crowd_level": "NORMAL (UP)",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "+7.2% in 5d",
-          "Reddit Top #61 (5 mentions)",
           "StockTwits 76% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+4)",
-          "Media Spike (14 articles/48h)"
+          "Media Spike (15 articles/48h)"
         ],
         "vol_ratio": 0.53,
         "ret_5d": 7.2,
         "iv_skew": "IV 94% vs HV 102%",
-        "news_48h": 14,
+        "news_48h": 15,
         "bull_hits": 4,
         "bear_hits": 0,
-        "reddit_rank": 61,
-        "reddit_mentions": 5,
+        "reddit_rank": 77,
+        "reddit_mentions": 4,
         "divergence": null,
         "history": [
           {
@@ -639045,7 +639053,7 @@
           {
             "date": "2026-12-24",
             "media": 32,
-            "crowd": 37
+            "crowd": 27
           }
         ]
       },
@@ -639101,7 +639109,7 @@
       },
       "trailing_pe": 29.7,
       "forward_pe": 12.7,
-      "ev_ebitda": 2.4,
+      "ev_ebitda": 2.3,
       "inst_own_pct": 7.1,
       "short_float_pct": 0.9,
       "days_to_cover": 1.1,
@@ -639259,9 +639267,9 @@
       },
       "valuation": {
         "model": "Rule-of-40 Growth EV/Sales",
-        "intrinsic_value": 9.33,
+        "intrinsic_value": 9.34,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -231.1,
+        "margin_of_safety_pct": -230.7,
         "would_buffett_buy": false,
         "owner_earn_yield": -0.75,
         "us_10y_yield": 5.03,
@@ -639285,7 +639293,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield -0.75% vs 10Y Treasury 5.03% (-5.78% spread) \u2022 MoS -231.1%"
+            "detail": "Owner Earn Yield -0.75% vs 10Y Treasury 5.03% (-5.78% spread) \u2022 MoS -230.7%"
           }
         ],
         "would_munger_buy": false,
@@ -639298,7 +639306,7 @@
           {
             "step": "2. Pricing Power Moat (Margin)",
             "passed": true,
-            "detail": "Gross Margin 583.8% (req \u226540%) \u2022 Avg Op Margin 8.5% (req \u226518%)"
+            "detail": "Gross Margin 583.6% (req \u226540%) \u2022 Avg Op Margin 8.5% (req \u226518%)"
           },
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
@@ -639313,7 +639321,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -231.1% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -230.7% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -639369,7 +639377,7 @@
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": true,
-            "detail": "Net Debt/EBITDA 46.28x \u2022 Altman Z'' 2.01"
+            "detail": "Net Debt/EBITDA 46.27x \u2022 Altman Z'' 2.01"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -639379,7 +639387,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -231.1% (\u2264-15% overvalued) \u2022 Price 30.89 vs 50-SMA (34.81)"
+            "detail": "MoS -230.7% (\u2264-15% overvalued) \u2022 Price 30.89 vs 50-SMA (34.81)"
           }
         ],
         "canslim_c_pass": true,
@@ -643435,7 +643443,7 @@
           "h": 31.48,
           "l": 30.67,
           "c": 30.89,
-          "v": 3293240
+          "v": 3302943
         }
       ],
       "governance": {
@@ -643476,7 +643484,7 @@
       },
       "hype": {
         "score": 34,
-        "media_score": 36,
+        "media_score": 35,
         "crowd_score": 5,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "DEAD QUIET",
@@ -643486,12 +643494,12 @@
           "-8.7% in 5d",
           "StockTwits 100% Bullish",
           "Bullish Headlines (+5)",
-          "Media Spike (10 articles/48h)"
+          "Media Spike (11 articles/48h)"
         ],
         "vol_ratio": 0.35,
         "ret_5d": -8.7,
         "iv_skew": "IV 61% vs HV 76%",
-        "news_48h": 10,
+        "news_48h": 11,
         "bull_hits": 5,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -643505,7 +643513,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 36,
+            "media": 35,
             "crowd": 5
           }
         ]
@@ -643513,7 +643521,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -231.1% \u2022 F-Score 6/9"
+          "reason": "MoS -230.7% \u2022 F-Score 6/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -643560,9 +643568,9 @@
         "iv_vs_hv": null,
         "vol_regime": "COMPRESSED"
       },
-      "trailing_pe": 139.0,
-      "forward_pe": 47.2,
-      "ev_ebitda": 204.2,
+      "trailing_pe": 141.6,
+      "forward_pe": 47.4,
+      "ev_ebitda": 211.9,
       "inst_own_pct": 88.6,
       "short_float_pct": 8.0,
       "days_to_cover": 2.9,
@@ -643791,9 +643799,9 @@
       },
       "valuation": {
         "model": "Normalized FCF & Earnings Graham DCF",
-        "intrinsic_value": 57.54,
+        "intrinsic_value": 57.38,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -665.6,
+        "margin_of_safety_pct": -667.7,
         "would_buffett_buy": false,
         "owner_earn_yield": 0.29,
         "us_10y_yield": 5.03,
@@ -643817,7 +643825,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 0.29% vs 10Y Treasury 5.03% (-4.74% spread) \u2022 MoS -665.6%"
+            "detail": "Owner Earn Yield 0.29% vs 10Y Treasury 5.03% (-4.74% spread) \u2022 MoS -667.7%"
           }
         ],
         "would_munger_buy": false,
@@ -643845,7 +643853,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -665.6% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -667.7% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -643911,7 +643919,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -665.6% (\u2264-15% overvalued) \u2022 Price 440.53 vs 50-SMA (376.88)"
+            "detail": "MoS -667.7% (\u2264-15% overvalued) \u2022 Price 440.53 vs 50-SMA (376.88)"
           }
         ],
         "canslim_c_pass": false,
@@ -647967,7 +647975,7 @@
           "h": 451.0,
           "l": 424.5,
           "c": 440.53,
-          "v": 769543
+          "v": 769756
         }
       ],
       "governance": {
@@ -648044,7 +648052,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -665.6% \u2022 F-Score 4/9"
+          "reason": "MoS -667.7% \u2022 F-Score 4/9"
         },
         "technical": {
           "signal": "BUY",
@@ -648093,7 +648101,7 @@
       },
       "trailing_pe": 16.8,
       "forward_pe": 17.4,
-      "ev_ebitda": 12.2,
+      "ev_ebitda": 12.3,
       "inst_own_pct": 100.0,
       "short_float_pct": 3.3,
       "days_to_cover": 3.0,
@@ -652433,7 +652441,7 @@
           "h": 49.01,
           "l": 48.08,
           "c": 48.82,
-          "v": 3107375
+          "v": 3108597
         }
       ],
       "governance": {
@@ -652579,7 +652587,7 @@
       },
       "trailing_pe": null,
       "forward_pe": 14.6,
-      "ev_ebitda": -29.8,
+      "ev_ebitda": -30.9,
       "inst_own_pct": 45.1,
       "short_float_pct": 6.1,
       "days_to_cover": 1.1,
@@ -656106,7 +656114,7 @@
           "h": 13.94,
           "l": 13.37,
           "c": 13.7,
-          "v": 31384370
+          "v": 31813813
         }
       ],
       "governance": {
@@ -656150,7 +656158,7 @@
       },
       "hype": {
         "score": 56,
-        "media_score": 13,
+        "media_score": 14,
         "crowd_score": 40,
         "media_level": "NORMAL (UP)",
         "crowd_level": "ELEVATED HYPE",
@@ -656158,18 +656166,18 @@
         "status": "yellow",
         "reasons": [
           "+9.5% in 5d",
-          "Reddit Top #58 (6 mentions)",
+          "Reddit Top #51 (6 mentions)",
           "StockTwits 100% Bullish",
-          "StockTwits Surge (30 msgs/24h)",
-          "Media Spike (13 articles/48h)"
+          "StockTwits Surge (29 msgs/24h)",
+          "Media Spike (15 articles/48h)"
         ],
-        "vol_ratio": 0.77,
+        "vol_ratio": 0.79,
         "ret_5d": 9.5,
         "iv_skew": "IV 88% vs HV 87%",
-        "news_48h": 13,
+        "news_48h": 15,
         "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": 58,
+        "reddit_rank": 51,
         "reddit_mentions": 6,
         "divergence": {
           "type": "trap",
@@ -656188,7 +656196,7 @@
           },
           {
             "date": "2026-12-24",
-            "media": 13,
+            "media": 14,
             "crowd": 40
           }
         ]
@@ -660611,7 +660619,7 @@
           "h": 56.55,
           "l": 55.95,
           "c": 56.53,
-          "v": 4220238
+          "v": 5240814
         }
       ],
       "governance": {
@@ -660660,12 +660668,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 83% Bullish",
-          "Media Spike (12 articles/48h)"
+          "Media Spike (11 articles/48h)"
         ],
-        "vol_ratio": 0.27,
+        "vol_ratio": 0.33,
         "ret_5d": 4.8,
         "iv_skew": "IV 25% vs HV 41%",
-        "news_48h": 12,
+        "news_48h": 11,
         "bull_hits": 3,
         "bear_hits": 2,
         "reddit_rank": null,
@@ -665067,7 +665075,7 @@
           "h": 43.56,
           "l": 43.0,
           "c": 43.45,
-          "v": 2164797
+          "v": 2165151
         }
       ],
       "governance": {
@@ -665116,7 +665124,7 @@
         "status": "blue",
         "reasons": [
           "+5.0% in 5d",
-          "Reddit Top #69 (4 mentions)",
+          "Reddit Top #65 (4 mentions)",
           "StockTwits 86% Bullish"
         ],
         "vol_ratio": 0.34,
@@ -665125,7 +665133,7 @@
         "news_48h": 5,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 69,
+        "reddit_rank": 65,
         "reddit_mentions": 4,
         "divergence": null,
         "history": [
@@ -669541,7 +669549,7 @@
           "h": 588.5,
           "l": 585.76,
           "c": 587.84,
-          "v": 1242602
+          "v": 1251978
         }
       ],
       "governance": {
@@ -674053,7 +674061,7 @@
           "h": 30.81,
           "l": 30.43,
           "c": 30.51,
-          "v": 6644606
+          "v": 6656466
         }
       ],
       "governance": {
@@ -674104,13 +674112,13 @@
         "status": "blue",
         "reasons": [
           "StockTwits 75% Bullish",
-          "StockTwits Surge (19 msgs/24h)",
-          "Media Spike (19 articles/48h)"
+          "StockTwits Surge (18 msgs/24h)",
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 0.34,
         "ret_5d": 4.0,
         "iv_skew": "IV 33% vs HV 38%",
-        "news_48h": 19,
+        "news_48h": 20,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -678573,7 +678581,7 @@
           "h": 12.65,
           "l": 12.4,
           "c": 12.45,
-          "v": 8635926
+          "v": 8654184
         }
       ],
       "governance": {
@@ -678626,12 +678634,12 @@
         "reasons": [
           "StockTwits 100% Bullish",
           "Call Gamma Skew (532C vs 127P)",
-          "Media Spike (9 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 0.24,
         "ret_5d": 0.2,
         "iv_skew": "IV 60% vs HV 50%",
-        "news_48h": 9,
+        "news_48h": 10,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -683035,7 +683043,7 @@
         "vol_ratio": 0.27,
         "ret_5d": 0.5,
         "iv_skew": null,
-        "news_48h": 2,
+        "news_48h": 1,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -687490,7 +687498,7 @@
           "h": 7.02,
           "l": 6.73,
           "c": 6.89,
-          "v": 17395953
+          "v": 17506528
         }
       ],
       "governance": {
@@ -687543,7 +687551,7 @@
         "status": "blue",
         "reasons": [
           "-7.4% in 5d",
-          "StockTwits 70% Bullish",
+          "StockTwits 67% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+3)",
           "Media Spike (8 articles/48h)"
@@ -687754,9 +687762,9 @@
       },
       "valuation": {
         "model": "Mid-Cycle Normalized EV/EBIT",
-        "intrinsic_value": 27.71,
+        "intrinsic_value": 27.73,
         "net_cash_per_share": 0.0,
-        "margin_of_safety_pct": -66.4,
+        "margin_of_safety_pct": -66.2,
         "would_buffett_buy": false,
         "owner_earn_yield": 4.55,
         "us_10y_yield": 5.03,
@@ -687780,7 +687788,7 @@
           {
             "step": "4. Sensible Price (Equity Bond)",
             "passed": false,
-            "detail": "Owner Earn Yield 4.55% vs 10Y Treasury 5.03% (-0.48% spread) \u2022 MoS -66.4%"
+            "detail": "Owner Earn Yield 4.55% vs 10Y Treasury 5.03% (-0.48% spread) \u2022 MoS -66.2%"
           }
         ],
         "would_munger_buy": false,
@@ -687798,7 +687806,7 @@
           {
             "step": "3. Fortress Balance Sheet (Net Debt \u2264 3\u00d7 FCF)",
             "passed": false,
-            "detail": "Net Debt $15.94B vs Free Cash Flow $3.74B"
+            "detail": "Net Debt $15.94B vs Free Cash Flow $3.75B"
           },
           {
             "step": "4. Cannibal Discipline (No Share Dilution)",
@@ -687808,7 +687816,7 @@
           {
             "step": "5. Wonderful Business at a Fair Price",
             "passed": false,
-            "detail": "Margin of Safety -66.4% (allows up to 10% premium for elite compounders)"
+            "detail": "Margin of Safety -66.2% (allows up to 10% premium for elite compounders)"
           }
         ],
         "would_oneil_buy": false,
@@ -687859,12 +687867,12 @@
           {
             "step": "2. Weak Cash Conversion / FCF Burn",
             "passed": false,
-            "detail": "FCF $3.74B \u2022 Accruals 0.31% of Assets"
+            "detail": "FCF $3.75B \u2022 Accruals 0.31% of Assets"
           },
           {
             "step": "3. Heavy Leverage / Distress Zone",
             "passed": false,
-            "detail": "Net Debt/EBITDA 1.43x \u2022 Altman Z N/A"
+            "detail": "Net Debt/EBITDA 1.42x \u2022 Altman Z N/A"
           },
           {
             "step": "4. Accounting & Fundamental Decay",
@@ -687874,7 +687882,7 @@
           {
             "step": "5. Valuation Stretch or Trend Break",
             "passed": true,
-            "detail": "MoS -66.4% (\u2264-15% overvalued) \u2022 Price 46.1 vs 50-SMA (48.61)"
+            "detail": "MoS -66.2% (\u2264-15% overvalued) \u2022 Price 46.1 vs 50-SMA (48.61)"
           }
         ],
         "canslim_c_pass": true,
@@ -691930,7 +691938,7 @@
           "h": 46.35,
           "l": 45.67,
           "c": 46.1,
-          "v": 1552647
+          "v": 1668082
         }
       ],
       "governance": {
@@ -691980,12 +691988,12 @@
         "reasons": [
           "+6.1% in 5d",
           "StockTwits 100% Bullish",
-          "Media Spike (14 articles/48h)"
+          "Media Spike (13 articles/48h)"
         ],
-        "vol_ratio": 0.24,
+        "vol_ratio": 0.26,
         "ret_5d": 6.1,
         "iv_skew": "IV 31% vs HV 31%",
-        "news_48h": 14,
+        "news_48h": 13,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -692002,7 +692010,7 @@
       "signals": {
         "value": {
           "signal": "SELL",
-          "reason": "MoS -66.4% \u2022 F-Score 7/9"
+          "reason": "MoS -66.2% \u2022 F-Score 7/9"
         },
         "technical": {
           "signal": "HOLD",
@@ -696429,7 +696437,7 @@
           "h": 262.26,
           "l": 254.06,
           "c": 257.4,
-          "v": 2861781
+          "v": 2890435
         }
       ],
       "governance": {
@@ -696554,7 +696562,7 @@
       },
       "trailing_pe": null,
       "forward_pe": 40.8,
-      "ev_ebitda": 88.7,
+      "ev_ebitda": 92.1,
       "inst_own_pct": 66.6,
       "short_float_pct": 12.7,
       "days_to_cover": 2.9,
@@ -700942,7 +700950,7 @@
           "h": 102.96,
           "l": 99.06,
           "c": 101.72,
-          "v": 5819683
+          "v": 5863513
         }
       ],
       "governance": {
@@ -700997,14 +701005,14 @@
         "status": "blue",
         "reasons": [
           "+9.5% in 5d",
-          "StockTwits 85% Bullish",
+          "StockTwits 86% Bullish",
           "StockTwits Surge (30 msgs/24h)",
-          "Media Spike (16 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.56,
         "ret_5d": 9.5,
         "iv_skew": "IV 70% vs HV 82%",
-        "news_48h": 16,
+        "news_48h": 19,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
