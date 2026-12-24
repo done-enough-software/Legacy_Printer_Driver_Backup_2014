@@ -221,6 +221,40 @@ function renderMacro() {
       hgWrap.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 font-bold text-[10px]">🏆 HOLY GRAIL RADAR</span><span class="text-slate-300 font-medium">0 Active Signals Right Now</span><span class="text-slate-400 hidden sm:inline">• Armed for rare overlap where <strong>Buffett + Munger + O'Neil</strong> all trigger <strong>YES</strong></span></div><span class="text-[11px] text-amber-300/90 font-semibold">Phone Push Alert Armed 🔔</span></div>`;
     }
 
+      let hcWrap = document.getElementById("highestConvictionBanner");
+  if (!hcWrap) {
+    hcWrap = document.createElement("div");
+    hcWrap.id = "highestConvictionBanner";
+    hgWrap.insertAdjacentElement("afterend", hcWrap);
+  }
+  const hcList = universe.filter(s => {
+    const saf = s.safety || {};
+    const v = s.valuation || {};
+    const t = s.technicals || {};
+    const eo = s.empirical_odds || {};
+    const cat = s.catalysts || {};
+    const mCap = Number(s.market_cap || 0);
+    const instPct = Number(s.inst_own_pct ?? 100);
+    const isBlindSpot = saf.passed && mCap >= 300e6 && mCap <= 10e9 && instPct <= 35;
+    const isCanSlim = Boolean(v.would_oneil_buy);
+    const isTopOdds = saf.passed && !cat.dilution_risk && Number(s.price) >= Number(t.sma200 || 0) && Number(eo.n_analogues || 0) >= 8 && Number(eo.down_pct ?? 100) <= 25 && Number(eo.up_pct || 0) >= 35;
+    const hasCat = Boolean(cat.gov_contract || cat.index_inclusion || cat.buyback_window_open);
+    return isBlindSpot && (isCanSlim || isTopOdds || hasCat);
+  });
+  if (hcList.length > 0) {
+    const hcPills = hcList.map(s => `
+      <button type="button" onclick="selectStockByTicker('${s.ticker}')" style="background-color:#06b6d4;color:#0f172a" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition cursor-pointer shadow">
+        ⭐ ${s.ticker} ($${Number(s.price).toFixed(2)} ${s.currency} • Inst ${Number(s.inst_own_pct ?? 0).toFixed(1)}%)
+      </button>
+    `).join("");
+    hcWrap.className = "mb-3 rounded-xl border-2 border-cyan-400/80 bg-gradient-to-r from-cyan-950/80 via-sky-950/60 to-cyan-950/80 p-3.5 shadow-lg";
+    hcWrap.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div><div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">⭐ HIGHEST CONVICTION RADAR • BLIND SPOT + CATALYST / ODDS OVERLAP</div><div class="text-[11px] text-slate-300 mt-0.5">Under-owned mid-caps (&le;35% inst) breaking out with CAN SLIM, Top 20D Odds, or structural catalysts.</div></div><div class="flex flex-wrap gap-1.5">${hcPills}</div></div>`;
+  } else {
+    hcWrap.className = "mb-3 rounded-xl border border-cyan-500/30 bg-slate-900/90 px-3.5 py-2.5";
+    hcWrap.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2"><span style="background-color:rgba(6,182,212,0.15);color:#67e8f9" class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-extrabold tracking-wide">⭐ HIGHEST CONVICTION RADAR</span><span class="text-slate-400">0 Active Overlap Signals Right Now</span></div><span class="text-[11px] text-slate-500 font-semibold">Blind Spot + Odds / CAN SLIM / Catalyst</span></div>`;
+  }
+
+    
     const brPct = isCA ? Number(ca.breadth_20d_pct ?? 0) : (m.breadth?.rsp_spy_20d_pct != null ? Number(m.breadth.rsp_spy_20d_pct) : 0);
     const fgScore = Math.max(0, Math.min(100, Number(fg.score ?? 50)));
     const spxDiff = isCA
@@ -703,7 +737,13 @@ function renderWatchlist() {
 
         ${blindSpotSetups.length ? `<span class="text-cyan-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Institutional Blind Spot:</span>
         <div class="flex flex-wrap items-center justify-start gap-1.5">
-          ${renderPills(blindSpotSetups, s => `($${(Number(s.market_cap)/1e9).toFixed(1)}B • Inst ${s.inst_own_pct}%)`, "")}
+        ${renderPills(blindSpotSetups, s => {
+      const cat = s.catalysts || {};
+      const isOverlap = Boolean(s.valuation?.would_oneil_buy) || topUpsideOddsSetups.some(x => x.ticker === s.ticker) || Boolean(cat.gov_contract || cat.index_inclusion || cat.buyback_window_open);
+      return `($${(Number(s.market_cap)/1e9).toFixed(1)}B • Inst ${s.inst_own_pct}%)${isOverlap ? " ⭐" : ""}`;
+    }, "")}
+
+
         </div>` : ""}
 
         ${forcedSellSetups.length ? `<span class="text-purple-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📉 Forced Selling Dip:</span>
