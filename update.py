@@ -3299,7 +3299,7 @@ import xml.etree.ElementTree as ET
 
 def fetch_sp_index_additions() -> set:
     added = set()
-        urls = [
+    urls = [
         "https://" + "www.spglobal." + "com/spdji/en/rss/rss-details/?rssFeedName=corporate-news",
         "https://" + "www.spglobal." + "com/spdji/en/rss/rss-details/?rssFeedName=index-announcements",
     ]
