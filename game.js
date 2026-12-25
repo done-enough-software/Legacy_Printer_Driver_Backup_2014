@@ -345,6 +345,7 @@ function renderMacro() {
   const plainTsx = tsxDiff !== null && Number(tsxDiff) >= 0 ? "Canadian stocks above long-term trend" : "Canadian stocks just shy of trend";
 
   const caBrPct = Number(ca.breadth_20d_pct ?? 0);
+  const brStatus = m.breadth_status || (brPct > 0.25 ? "BROADENING" : brPct < -0.25 ? "NARROWING" : "NEUTRAL");
   const caBrStatus = ca.breadth_status || "NEUTRAL";
   const caBrColor = caBrStatus === "BROADENING" ? "text-emerald-400" : caBrStatus === "NARROWING" ? "text-rose-400" : "text-slate-300";
   const xbbPct = Number(ca.xbb_20d_pct ?? 0);
