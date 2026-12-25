@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25 20:30 UTC",
+  "updated_utc": "2026-12-25 20:55 UTC",
   "macro": {
     "macro_health": {
       "score": 59,
@@ -100,7 +100,52 @@
       "fear_greed": {
         "score": 60.8,
         "label": "Greed"
+      },
+      "regime_score": 62,
+      "regime_sub": "QUIET RANGE",
+      "dyn_buf_pct": 0.75,
+      "breadth_5d_pct": -0.3,
+      "macro_health": {
+        "score": 63,
+        "regime": "COOLING / DEFENSIVE",
+        "tilt": "Supportive backdrop for TSX Dividend Compounders & Quality.",
+        "credit": {
+          "score": 65,
+          "z60": 0.0,
+          "label": "Tight / Healthy"
+        },
+        "inflation": {
+          "score": 65,
+          "z60": 0.0,
+          "label": "Cooling / Benign"
+        },
+        "growth": {
+          "score": 48,
+          "wti": null,
+          "wti_20d_pct": 0.0,
+          "label": "Cooling"
+        },
+        "boc_rate": 2.75
+      },
+      "fx": {
+        "score": 41,
+        "regime": "WEAK CAD / EXPORTER BOOST",
+        "note": "USD stretched (95th pct): boosts TSX exporters; wait for pullback to convert CAD\u2192USD.",
+        "cad_usd": 0.6973,
+        "usdcad": 1.4341,
+        "z60": 0.86,
+        "pct52": 95,
+        "wti": null,
+        "wti_20d_pct": 0.0
       }
+    },
+    "fx": {
+      "score": 58,
+      "regime": "BALANCED USD",
+      "note": "Stable USD \u2014 neutral FX impact on S&P 500 earnings.",
+      "dxy": null,
+      "dxy_20d_pct": 0.0,
+      "z60": 0.0
     }
   },
   "tracked_watchlist": [
@@ -4540,8 +4585,8 @@
         "news_48h": 7,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
+        "reddit_rank": 100,
+        "reddit_mentions": 1,
         "divergence": null,
         "history": [
           {
@@ -10644,7 +10689,7 @@
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #16 (9 mentions)",
+          "Reddit Top #17 (8 mentions)",
           "StockTwits 60% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Media Spike (13 articles/48h)"
@@ -10655,8 +10700,8 @@
         "news_48h": 13,
         "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": 16,
-        "reddit_mentions": 9,
+        "reddit_rank": 17,
+        "reddit_mentions": 8,
         "divergence": null,
         "history": [
           {
@@ -15244,7 +15289,7 @@
         "news_48h": 14,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 97,
+        "reddit_rank": 94,
         "reddit_mentions": 1,
         "divergence": null,
         "history": [
@@ -19758,9 +19803,9 @@
         }
       },
       "hype": {
-        "score": 57,
+        "score": 66,
         "media_score": 0,
-        "crowd_score": 40,
+        "crowd_score": 48,
         "media_level": "DEAD QUIET",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
@@ -19768,15 +19813,15 @@
         "reasons": [
           "+8.4% in 5d",
           "Reddit Top #34 (4 mentions)",
-          "StockTwits 73% Bullish",
-          "StockTwits Surge (21 msgs/24h)",
+          "StockTwits 75% Bullish",
+          "StockTwits Surge (22 msgs/24h)",
           "Options IV Spike (IV 47% vs HV 30%)",
-          "Media Spike (20 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.45,
         "ret_5d": 8.4,
         "iv_skew": "IV 47% vs HV 30%",
-        "news_48h": 20,
+        "news_48h": 19,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": 34,
@@ -19816,7 +19861,7 @@
           {
             "date": "2026-12-25",
             "media": 0,
-            "crowd": 40
+            "crowd": 48
           }
         ]
       },
@@ -24367,8 +24412,8 @@
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #2 (38 mentions)",
-          "StockTwits 94% Bullish",
+          "Reddit Top #2 (39 mentions)",
+          "StockTwits 93% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (4,894C vs 1,213P)",
           "Media Spike (21 articles/48h)"
@@ -24380,7 +24425,7 @@
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": 2,
-        "reddit_mentions": 38,
+        "reddit_mentions": 39,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
@@ -60693,7 +60738,7 @@
   "livermore_sim": {
     "mecha_livermore_v1": true,
     "market_open": true,
-    "market_status": "OPEN \u2022 2026-12-25 15:30 ET",
+    "market_status": "OPEN \u2022 2026-12-25 15:55 ET",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -60710,7 +60755,7 @@
   "minervini_sim": {
     "sepa_v1": true,
     "market_open": true,
-    "market_status": "OPEN \u2022 2026-12-25 15:30 ET",
+    "market_status": "OPEN \u2022 2026-12-25 15:55 ET",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "open_value_cad": 0,
@@ -60727,7 +60772,7 @@
   "livermore_short_sim": {
     "mecha_livermore_short_v1": true,
     "market_open": true,
-    "market_status": "OPEN \u2022 2026-12-25 15:30 ET",
+    "market_status": "OPEN \u2022 2026-12-25 15:55 ET",
     "start_capital_cad": 40000.0,
     "cash_cad": 40000.0,
     "total_equity_cad": 40000.0,
@@ -60743,7 +60788,7 @@
   "chanos_sim": {
     "chanos_v1": true,
     "market_open": true,
-    "market_status": "OPEN \u2022 2026-12-25 15:30 ET",
+    "market_status": "OPEN \u2022 2026-12-25 15:55 ET",
     "start_capital_cad": 40000.0,
     "cash_cad": 32815.51,
     "total_equity_cad": 38544.7,
@@ -60875,7 +60920,7 @@
   "connors_sim": {
     "connors_v1": true,
     "market_open": true,
-    "market_status": "OPEN \u2022 2026-12-25 15:30 ET",
+    "market_status": "OPEN \u2022 2026-12-25 15:55 ET",
     "start_capital_cad": 40000.0,
     "cash_cad": 40389.18,
     "open_value_cad": 0,
@@ -65447,8 +65492,8 @@
         "news_48h": 7,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
+        "reddit_rank": 100,
+        "reddit_mentions": 1,
         "divergence": null,
         "history": [
           {
@@ -71551,7 +71596,7 @@
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #16 (9 mentions)",
+          "Reddit Top #17 (8 mentions)",
           "StockTwits 60% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Media Spike (13 articles/48h)"
@@ -71562,8 +71607,8 @@
         "news_48h": 13,
         "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": 16,
-        "reddit_mentions": 9,
+        "reddit_rank": 17,
+        "reddit_mentions": 8,
         "divergence": null,
         "history": [
           {
@@ -76151,7 +76196,7 @@
         "news_48h": 14,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 97,
+        "reddit_rank": 94,
         "reddit_mentions": 1,
         "divergence": null,
         "history": [
@@ -80665,9 +80710,9 @@
         }
       },
       "hype": {
-        "score": 57,
+        "score": 66,
         "media_score": 0,
-        "crowd_score": 40,
+        "crowd_score": 48,
         "media_level": "DEAD QUIET",
         "crowd_level": "ELEVATED HYPE",
         "level": "HEAVY BUZZ",
@@ -80675,15 +80720,15 @@
         "reasons": [
           "+8.4% in 5d",
           "Reddit Top #34 (4 mentions)",
-          "StockTwits 73% Bullish",
-          "StockTwits Surge (21 msgs/24h)",
+          "StockTwits 75% Bullish",
+          "StockTwits Surge (22 msgs/24h)",
           "Options IV Spike (IV 47% vs HV 30%)",
-          "Media Spike (20 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.45,
         "ret_5d": 8.4,
         "iv_skew": "IV 47% vs HV 30%",
-        "news_48h": 20,
+        "news_48h": 19,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": 34,
@@ -80723,7 +80768,7 @@
           {
             "date": "2026-12-25",
             "media": 0,
-            "crowd": 40
+            "crowd": 48
           }
         ]
       },
@@ -85274,8 +85319,8 @@
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #2 (38 mentions)",
-          "StockTwits 94% Bullish",
+          "Reddit Top #2 (39 mentions)",
+          "StockTwits 93% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (4,894C vs 1,213P)",
           "Media Spike (21 articles/48h)"
@@ -85287,7 +85332,7 @@
         "bull_hits": 0,
         "bear_hits": 1,
         "reddit_rank": 2,
-        "reddit_mentions": 38,
+        "reddit_mentions": 39,
         "divergence": {
           "type": "trap",
           "label": "\u26a0\ufe0f RETAIL TRAP \u2022 SMART MONEY DISTRIBUTING"
@@ -98666,7 +98711,7 @@
         "level": "HEAVY BUZZ",
         "status": "yellow",
         "reasons": [
-          "Reddit Top #12 (11 mentions)",
+          "Reddit Top #13 (10 mentions)",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+2)",
           "Media Spike (17 articles/48h)"
@@ -98677,8 +98722,8 @@
         "news_48h": 17,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 12,
-        "reddit_mentions": 11,
+        "reddit_rank": 13,
+        "reddit_mentions": 10,
         "divergence": null,
         "history": [
           {
@@ -112259,7 +112304,7 @@
       },
       "hype": {
         "score": 67,
-        "media_score": 30,
+        "media_score": 33,
         "crowd_score": 34,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "ELEVATED HYPE",
@@ -112271,15 +112316,15 @@
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (2,831C vs 111P)",
           "Bullish Headlines (+3)",
-          "Media Spike (8 articles/48h)"
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 0.84,
         "ret_5d": 7.1,
         "iv_skew": "IV 72% vs HV 69%",
-        "news_48h": 8,
+        "news_48h": 6,
         "bull_hits": 3,
         "bear_hits": 0,
-        "reddit_rank": 83,
+        "reddit_rank": 82,
         "reddit_mentions": 2,
         "divergence": {
           "type": "trap",
@@ -112318,7 +112363,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 30,
+            "media": 33,
             "crowd": 34
           }
         ]
@@ -121332,15 +121377,15 @@
         }
       },
       "hype": {
-        "score": 16,
+        "score": 36,
         "media_score": 0,
-        "crowd_score": 6,
+        "crowd_score": 23,
         "media_level": "DEAD QUIET",
-        "crowd_level": "DEAD QUIET",
-        "level": "NORMAL (UP)",
-        "status": "green",
+        "crowd_level": "NORMAL (UP)",
+        "level": "MILD OPTIMISM",
+        "status": "blue",
         "reasons": [
-          "Reddit Top #21 (8 mentions)",
+          "Reddit Top #20 (8 mentions)",
           "StockTwits Surge (30 msgs/24h)",
           "Media Spike (16 articles/48h)"
         ],
@@ -121350,7 +121395,7 @@
         "news_48h": 16,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 21,
+        "reddit_rank": 20,
         "reddit_mentions": 8,
         "divergence": null,
         "history": [
@@ -121387,7 +121432,7 @@
           {
             "date": "2026-12-25",
             "media": 0,
-            "crowd": 6
+            "crowd": 23
           }
         ]
       },
@@ -125905,8 +125950,8 @@
         "status": "red",
         "reasons": [
           "+5.2% in 5d",
-          "Reddit Top #18 (8 mentions)",
-          "StockTwits 83% Bullish",
+          "Reddit Top #16 (8 mentions)",
+          "StockTwits 86% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+2)",
           "Media Spike (18 articles/48h)"
@@ -125917,7 +125962,7 @@
         "news_48h": 18,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 18,
+        "reddit_rank": 16,
         "reddit_mentions": 8,
         "divergence": null,
         "history": [
@@ -130458,9 +130503,9 @@
         "status": "yellow",
         "reasons": [
           "+6.2% in 5d",
-          "Reddit Top #26 (6 mentions)",
+          "Reddit Top #27 (6 mentions)",
           "StockTwits 100% Bullish",
-          "StockTwits Surge (29 msgs/24h)",
+          "StockTwits Surge (30 msgs/24h)",
           "Media Spike (18 articles/48h)"
         ],
         "vol_ratio": 0.26,
@@ -130469,7 +130514,7 @@
         "news_48h": 18,
         "bull_hits": 1,
         "bear_hits": 1,
-        "reddit_rank": 26,
+        "reddit_rank": 27,
         "reddit_mentions": 6,
         "divergence": {
           "type": "trap",
@@ -134969,14 +135014,14 @@
         "status": "yellow",
         "reasons": [
           "Reddit Top #35 (4 mentions)",
-          "StockTwits 100% Bullish",
+          "StockTwits 86% Bullish",
           "StockTwits Surge (30 msgs/24h)",
-          "Media Spike (19 articles/48h)"
+          "Media Spike (20 articles/48h)"
         ],
         "vol_ratio": 0.28,
         "ret_5d": 2.4,
         "iv_skew": "IV 41% vs HV 58%",
-        "news_48h": 19,
+        "news_48h": 20,
         "bull_hits": 2,
         "bear_hits": 1,
         "reddit_rank": 35,
@@ -139512,9 +139557,9 @@
         }
       },
       "hype": {
-        "score": 10,
-        "media_score": -20,
-        "crowd_score": 26,
+        "score": 5,
+        "media_score": -25,
+        "crowd_score": 27,
         "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
         "level": "DEAD QUIET",
@@ -139523,15 +139568,15 @@
           "StockTwits 93% Bullish",
           "StockTwits Surge (23 msgs/24h)",
           "Bearish Headlines (-3)",
-          "Media Spike (17 articles/48h)"
+          "Media Spike (18 articles/48h)"
         ],
         "vol_ratio": 0.24,
         "ret_5d": 0.0,
         "iv_skew": "IV 49% vs HV 62%",
-        "news_48h": 17,
-        "bull_hits": 1,
+        "news_48h": 18,
+        "bull_hits": 0,
         "bear_hits": 3,
-        "reddit_rank": 100,
+        "reddit_rank": 97,
         "reddit_mentions": 1,
         "divergence": null,
         "history": [
@@ -139567,8 +139612,8 @@
           },
           {
             "date": "2026-12-25",
-            "media": -20,
-            "crowd": 26
+            "media": -25,
+            "crowd": 27
           }
         ]
       },
@@ -148501,14 +148546,15 @@
         }
       },
       "hype": {
-        "score": 26,
+        "score": 38,
         "media_score": 0,
-        "crowd_score": 14,
+        "crowd_score": 24,
         "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
+          "Reddit Top #63 (2 mentions)",
           "StockTwits 78% Bullish",
           "Media Spike (18 articles/48h)"
         ],
@@ -148518,8 +148564,8 @@
         "news_48h": 18,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 94,
-        "reddit_mentions": 1,
+        "reddit_rank": 63,
+        "reddit_mentions": 2,
         "divergence": null,
         "history": [
           {
@@ -148555,7 +148601,7 @@
           {
             "date": "2026-12-25",
             "media": 0,
-            "crowd": 14
+            "crowd": 24
           }
         ]
       },
@@ -198074,7 +198120,7 @@
         "vol_ratio": 0.26,
         "ret_5d": 1.4,
         "iv_skew": "IV 49% vs HV 41%",
-        "news_48h": 3,
+        "news_48h": 4,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -207168,23 +207214,22 @@
         }
       },
       "hype": {
-        "score": 34,
-        "media_score": 13,
-        "crowd_score": 21,
-        "media_level": "NORMAL (UP)",
+        "score": 26,
+        "media_score": 0,
+        "crowd_score": 22,
+        "media_level": "DEAD QUIET",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "+8.7% in 5d",
-          "StockTwits 100% Bullish",
-          "Media Spike (7 articles/48h)"
+          "StockTwits 100% Bullish"
         ],
         "vol_ratio": 0.34,
         "ret_5d": 8.7,
         "iv_skew": "IV 40% vs HV 44%",
-        "news_48h": 7,
-        "bull_hits": 1,
+        "news_48h": 4,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -207222,8 +207267,8 @@
           },
           {
             "date": "2026-12-25",
-            "media": 13,
-            "crowd": 21
+            "media": 0,
+            "crowd": 22
           }
         ]
       },
@@ -216267,7 +216312,7 @@
         "status": "yellow",
         "reasons": [
           "+8.5% in 5d",
-          "Reddit Top #69 (2 mentions)",
+          "Reddit Top #67 (2 mentions)",
           "StockTwits 100% Bullish",
           "Media Spike (11 articles/48h)"
         ],
@@ -216277,7 +216322,7 @@
         "news_48h": 11,
         "bull_hits": 1,
         "bear_hits": 0,
-        "reddit_rank": 69,
+        "reddit_rank": 67,
         "reddit_mentions": 2,
         "divergence": null,
         "history": [
@@ -225361,20 +225406,21 @@
         }
       },
       "hype": {
-        "score": 8,
+        "score": 16,
         "media_score": 0,
-        "crowd_score": 7,
+        "crowd_score": 6,
         "media_level": "DEAD QUIET",
         "crowd_level": "DEAD QUIET",
-        "level": "DEAD QUIET",
-        "status": "slate",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
-          "+6.0% in 5d"
+          "+6.0% in 5d",
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 0.29,
         "ret_5d": 6.0,
         "iv_skew": "IV 32% vs HV 28%",
-        "news_48h": 4,
+        "news_48h": 6,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -225414,7 +225460,7 @@
           {
             "date": "2026-12-25",
             "media": 0,
-            "crowd": 7
+            "crowd": 6
           }
         ]
       },
@@ -234447,19 +234493,19 @@
         "status": "yellow",
         "reasons": [
           "+5.7% in 5d",
-          "Reddit Top #23 (7 mentions)",
-          "StockTwits 100% Bullish",
-          "StockTwits Surge (29 msgs/24h)",
+          "Reddit Top #22 (7 mentions)",
+          "StockTwits 75% Bullish",
+          "StockTwits Surge (28 msgs/24h)",
           "Call Gamma Skew (864C vs 3P)",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.33,
         "ret_5d": 5.7,
         "iv_skew": "IV 28% vs HV 27%",
-        "news_48h": 18,
+        "news_48h": 19,
         "bull_hits": 0,
         "bear_hits": 1,
-        "reddit_rank": 23,
+        "reddit_rank": 22,
         "reddit_mentions": 7,
         "divergence": null,
         "history": [
@@ -243490,7 +243536,7 @@
       },
       "hype": {
         "score": 0,
-        "media_score": 21,
+        "media_score": 22,
         "crowd_score": -18,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (DOWN)",
@@ -243499,16 +243545,16 @@
         "reasons": [
           "StockTwits 78% Bearish",
           "Bullish Headlines (+2)",
-          "Media Spike (9 articles/48h)"
+          "Media Spike (8 articles/48h)"
         ],
         "vol_ratio": 0.31,
         "ret_5d": 2.6,
         "iv_skew": "IV 20% vs HV 18%",
-        "news_48h": 9,
+        "news_48h": 8,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": null,
-        "reddit_mentions": 0,
+        "reddit_rank": 99,
+        "reddit_mentions": 1,
         "divergence": null,
         "history": [
           {
@@ -243543,7 +243589,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 21,
+            "media": 22,
             "crowd": -18
           }
         ]
@@ -252601,7 +252647,7 @@
         "news_48h": 14,
         "bull_hits": 0,
         "bear_hits": 2,
-        "reddit_rank": 92,
+        "reddit_rank": 90,
         "reddit_mentions": 1,
         "divergence": null,
         "history": [
@@ -257136,7 +257182,7 @@
         "news_48h": 11,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 93,
+        "reddit_rank": 91,
         "reddit_mentions": 1,
         "divergence": null,
         "history": [
@@ -261691,7 +261737,7 @@
         "news_48h": 13,
         "bull_hits": 0,
         "bear_hits": 0,
-        "reddit_rank": 96,
+        "reddit_rank": 93,
         "reddit_mentions": 1,
         "divergence": null,
         "history": [
@@ -270712,7 +270758,7 @@
         "level": "CROWD FRENZY",
         "status": "red",
         "reasons": [
-          "Reddit Top #22 (8 mentions)",
+          "Reddit Top #21 (8 mentions)",
           "StockTwits 100% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (1,327C vs 72P)",
@@ -270725,7 +270771,7 @@
         "news_48h": 17,
         "bull_hits": 3,
         "bear_hits": 0,
-        "reddit_rank": 22,
+        "reddit_rank": 21,
         "reddit_mentions": 8,
         "divergence": null,
         "history": [
@@ -288834,12 +288880,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 83% Bullish",
-          "Media Spike (7 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
         "vol_ratio": 0.36,
         "ret_5d": 3.1,
         "iv_skew": "IV 16% vs HV 13%",
-        "news_48h": 7,
+        "news_48h": 9,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -320535,12 +320581,12 @@
         "reasons": [
           "StockTwits 92% Bullish",
           "Bullish Headlines (+2)",
-          "Media Spike (13 articles/48h)"
+          "Media Spike (12 articles/48h)"
         ],
         "vol_ratio": 0.3,
         "ret_5d": 0.7,
         "iv_skew": "IV 29% vs HV 19%",
-        "news_48h": 13,
+        "news_48h": 12,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -325063,12 +325109,12 @@
         "status": "green",
         "reasons": [
           "Call Gamma Skew (905C vs 153P)",
-          "Media Spike (12 articles/48h)"
+          "Media Spike (11 articles/48h)"
         ],
         "vol_ratio": 0.23,
         "ret_5d": 3.1,
         "iv_skew": "IV 26% vs HV 17%",
-        "news_48h": 12,
+        "news_48h": 11,
         "bull_hits": 1,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -334172,12 +334218,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "Media Spike (11 articles/48h)"
+          "Media Spike (12 articles/48h)"
         ],
         "vol_ratio": 0.34,
         "ret_5d": 2.2,
         "iv_skew": "IV 32% vs HV 26%",
-        "news_48h": 11,
+        "news_48h": 12,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -365341,22 +365387,22 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 28,
-        "media_score": 29,
-        "crowd_score": 14,
-        "media_level": "NORMAL (UP)",
+        "score": 33,
+        "media_score": 38,
+        "crowd_score": 13,
+        "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "Bullish Headlines (+2)"
+          "Bullish Headlines (+3)"
         ],
         "vol_ratio": 0.26,
         "ret_5d": -4.9,
         "iv_skew": null,
         "news_48h": 1,
-        "bull_hits": 2,
+        "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -365394,8 +365440,8 @@
           },
           {
             "date": "2026-12-25",
-            "media": 29,
-            "crowd": 14
+            "media": 38,
+            "crowd": 13
           }
         ]
       },
@@ -369749,7 +369795,7 @@
         "vol_ratio": 0.14,
         "ret_5d": 1.8,
         "iv_skew": null,
-        "news_48h": 5,
+        "news_48h": 4,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -387304,7 +387350,7 @@
       "options_chain": null,
       "hype": {
         "score": 1,
-        "media_score": 29,
+        "media_score": 25,
         "crowd_score": -9,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
@@ -387317,7 +387363,7 @@
         "vol_ratio": 0.21,
         "ret_5d": 2.1,
         "iv_skew": null,
-        "news_48h": 0,
+        "news_48h": 3,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -387356,7 +387402,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 29,
+            "media": 25,
             "crowd": -9
           }
         ]
@@ -400540,9 +400586,9 @@
       "options_chain": null,
       "hype": {
         "score": 26,
-        "media_score": 0,
+        "media_score": -17,
         "crowd_score": 22,
-        "media_level": "DEAD QUIET",
+        "media_level": "NORMAL (DOWN)",
         "crowd_level": "NORMAL (UP)",
         "level": "MILD OPTIMISM",
         "status": "blue",
@@ -400555,7 +400601,7 @@
         "iv_skew": null,
         "news_48h": 0,
         "bull_hits": 0,
-        "bear_hits": 0,
+        "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
         "divergence": null,
@@ -400592,7 +400638,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 0,
+            "media": -17,
             "crowd": 22
           }
         ]
@@ -502494,9 +502540,9 @@
       "options_chain": null,
       "hype": {
         "score": 9,
-        "media_score": 17,
+        "media_score": 0,
         "crowd_score": 8,
-        "media_level": "NORMAL (UP)",
+        "media_level": "DEAD QUIET",
         "crowd_level": "DEAD QUIET",
         "level": "DEAD QUIET",
         "status": "slate",
@@ -502507,7 +502553,7 @@
         "ret_5d": 1.5,
         "iv_skew": null,
         "news_48h": 0,
-        "bull_hits": 1,
+        "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -502545,7 +502591,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 17,
+            "media": 0,
             "crowd": 8
           }
         ]
@@ -547419,8 +547465,8 @@
       },
       "options_chain": null,
       "hype": {
-        "score": 34,
-        "media_score": 44,
+        "score": 33,
+        "media_score": 38,
         "crowd_score": 13,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "NORMAL (UP)",
@@ -547428,13 +547474,13 @@
         "status": "blue",
         "reasons": [
           "StockTwits 100% Bullish",
-          "Bullish Headlines (+4)"
+          "Bullish Headlines (+3)"
         ],
         "vol_ratio": 0.4,
         "ret_5d": 1.7,
         "iv_skew": null,
         "news_48h": 0,
-        "bull_hits": 4,
+        "bull_hits": 3,
         "bear_hits": 0,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -547472,7 +547518,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 44,
+            "media": 38,
             "crowd": 13
           }
         ]
@@ -598558,7 +598604,7 @@
       },
       "hype": {
         "score": 84,
-        "media_score": 48,
+        "media_score": 50,
         "crowd_score": 100,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "EXTREME FRENZY",
@@ -598570,12 +598616,12 @@
           "StockTwits 64% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+5)",
-          "Media Spike (8 articles/48h)"
+          "Media Spike (7 articles/48h)"
         ],
         "vol_ratio": 2.41,
         "ret_5d": 40.3,
         "iv_skew": "IV 134% vs HV 148%",
-        "news_48h": 8,
+        "news_48h": 7,
         "bull_hits": 5,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -598592,7 +598638,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 48,
+            "media": 50,
             "crowd": 100
           }
         ]
@@ -621563,16 +621609,15 @@
         }
       },
       "hype": {
-        "score": 28,
+        "score": 37,
         "media_score": 31,
-        "crowd_score": 0,
+        "crowd_score": 7,
         "media_level": "ELEVATED HYPE",
         "crowd_level": "DEAD QUIET",
         "level": "MILD OPTIMISM",
         "status": "blue",
         "reasons": [
           "+14.2% in 5d",
-          "StockTwits 64% Bearish",
           "StockTwits Surge (30 msgs/24h)",
           "Call Gamma Skew (1,426C vs 313P)",
           "Bullish Headlines (+4)",
@@ -621621,7 +621666,7 @@
           {
             "date": "2026-12-25",
             "media": 31,
-            "crowd": 0
+            "crowd": 7
           }
         ]
       },
@@ -635109,7 +635154,7 @@
       },
       "hype": {
         "score": 51,
-        "media_score": 28,
+        "media_score": 29,
         "crowd_score": 20,
         "media_level": "NORMAL (UP)",
         "crowd_level": "NORMAL (UP)",
@@ -635117,14 +635162,14 @@
         "status": "yellow",
         "reasons": [
           "StockTwits 87% Bullish",
-          "StockTwits Surge (26 msgs/24h)",
+          "StockTwits Surge (25 msgs/24h)",
           "Bullish Headlines (+4)",
-          "Media Spike (10 articles/48h)"
+          "Media Spike (9 articles/48h)"
         ],
         "vol_ratio": 0.49,
         "ret_5d": 1.6,
         "iv_skew": "IV 100% vs HV 108%",
-        "news_48h": 10,
+        "news_48h": 9,
         "bull_hits": 4,
         "bear_hits": 1,
         "reddit_rank": null,
@@ -635153,7 +635198,7 @@
           },
           {
             "date": "2026-12-25",
-            "media": 28,
+            "media": 29,
             "crowd": 20
           }
         ]
@@ -644147,17 +644192,17 @@
         }
       },
       "hype": {
-        "score": 72,
+        "score": 66,
         "media_score": 20,
-        "crowd_score": 43,
+        "crowd_score": 38,
         "media_level": "NORMAL (UP)",
         "crowd_level": "ELEVATED HYPE",
-        "level": "CROWD FRENZY",
-        "status": "red",
+        "level": "HEAVY BUZZ",
+        "status": "yellow",
         "reasons": [
           "+7.2% in 5d",
-          "Reddit Top #20 (8 mentions)",
-          "StockTwits 82% Bullish",
+          "Reddit Top #26 (7 mentions)",
+          "StockTwits 83% Bullish",
           "StockTwits Surge (30 msgs/24h)",
           "Bullish Headlines (+2)",
           "Media Spike (12 articles/48h)"
@@ -644168,8 +644213,8 @@
         "news_48h": 12,
         "bull_hits": 2,
         "bear_hits": 0,
-        "reddit_rank": 20,
-        "reddit_mentions": 8,
+        "reddit_rank": 26,
+        "reddit_mentions": 7,
         "divergence": null,
         "history": [
           {
@@ -644205,7 +644250,7 @@
           {
             "date": "2026-12-25",
             "media": 20,
-            "crowd": 43
+            "crowd": 38
           }
         ]
       },
@@ -648710,22 +648755,23 @@
         }
       },
       "hype": {
-        "score": 9,
-        "media_score": 25,
-        "crowd_score": -2,
+        "score": 17,
+        "media_score": 23,
+        "crowd_score": -4,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
-        "level": "DEAD QUIET",
-        "status": "slate",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
           "+6.3% in 5d",
           "StockTwits 65% Bearish",
-          "Bullish Headlines (+2)"
+          "Bullish Headlines (+2)",
+          "Media Spike (6 articles/48h)"
         ],
         "vol_ratio": 0.51,
         "ret_5d": 6.3,
         "iv_skew": "IV 55% vs HV 53%",
-        "news_48h": 5,
+        "news_48h": 6,
         "bull_hits": 2,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -648739,8 +648785,8 @@
           },
           {
             "date": "2026-12-25",
-            "media": 25,
-            "crowd": -2
+            "media": 23,
+            "crowd": -4
           }
         ]
       },
@@ -683749,12 +683795,12 @@
         "status": "blue",
         "reasons": [
           "StockTwits 78% Bullish",
-          "Media Spike (18 articles/48h)"
+          "Media Spike (19 articles/48h)"
         ],
         "vol_ratio": 0.34,
         "ret_5d": 4.0,
         "iv_skew": "IV 34% vs HV 38%",
-        "news_48h": 18,
+        "news_48h": 19,
         "bull_hits": 1,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -701701,24 +701747,23 @@
         }
       },
       "hype": {
-        "score": 21,
-        "media_score": 20,
-        "crowd_score": 0,
+        "score": 11,
+        "media_score": 13,
+        "crowd_score": 1,
         "media_level": "NORMAL (UP)",
         "crowd_level": "DEAD QUIET",
-        "level": "MILD OPTIMISM",
-        "status": "blue",
+        "level": "NORMAL (UP)",
+        "status": "green",
         "reasons": [
           "-10.4% in 5d",
           "StockTwits 79% Bullish",
-          "Bullish Headlines (+3)",
-          "Media Spike (11 articles/48h)"
+          "Media Spike (10 articles/48h)"
         ],
         "vol_ratio": 0.37,
         "ret_5d": -10.4,
         "iv_skew": "IV 73% vs HV 105%",
-        "news_48h": 11,
-        "bull_hits": 3,
+        "news_48h": 10,
+        "bull_hits": 2,
         "bear_hits": 1,
         "reddit_rank": null,
         "reddit_mentions": 0,
@@ -701731,8 +701776,8 @@
           },
           {
             "date": "2026-12-25",
-            "media": 20,
-            "crowd": 0
+            "media": 13,
+            "crowd": 1
           }
         ]
       },
