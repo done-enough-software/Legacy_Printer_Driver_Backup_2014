@@ -227,7 +227,11 @@ function renderMacro() {
     hcWrap.id = "highestConvictionBanner";
     hgWrap.insertAdjacentElement("afterend", hcWrap);
   }
-  const hcList = universe.filter(s => {
+    const hcSeen = new Set();
+  const hcList = [...(data.tracked || []), ...(data.watchlist || []), ...(data.best_opportunities || [])].filter(s => {
+    if (!s || !s.ticker || hcSeen.has(s.ticker)) return false;
+    hcSeen.add(s.ticker);
+
     const saf = s.safety || {};
     const v = s.valuation || {};
     const t = s.technicals || {};
