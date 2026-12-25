@@ -196,25 +196,45 @@ def build_macro_radar():
         else "NEUTRAL"
     )
 
-    upper_buf = spx_200 * 1.01
-    lower_buf = spx_200 * 0.99
+       # --- Volatility-Adjusted Regime + VIX Term Structure + Breadth Acceleration ---
+    vix_s = close_series("^VIX")
+    vix3m_s = close_series("^VIX3M")
+    vix_now = safe_float(vix_s.iloc[-1], 18.0) if len(vix_s) else 18.0
+    vix3m_now = safe_float(vix3m_s.iloc[-1], vix_now) if len(vix3m_s) else vix_now
+    vix_term = "BACKWARDATION" if (vix_now > vix3m_now * 1.02) else "CONTANGO"
+    spx_rvol20 = float(spx.pct_change().dropna().iloc[-20:].std() * np.sqrt(252) * 100.0) if len(spx) >= 21 else vix_now
+    dyn_buf_pct = float(np.clip(0.5 * (max(vix_now, spx_rvol20) / 16.0), 0.75, 2.25))
+    upper_buf = spx_200 * (1.0 + dyn_buf_pct / 100.0)
+    lower_buf = spx_200 * (1.0 - dyn_buf_pct / 100.0)
+    breadth_5d_pct = round(float(((breadth_ratio.iloc[-1] / breadth_ratio.iloc[-5]) - 1.0) * 100.0), 2) if len(breadth_ratio) >= 5 else 0.0
+    spx_vs_200 = ((spx_last / spx_200) - 1.0) * 100.0 if spx_200 else 0.0
+    t_spx = float(np.clip(50.0 + (spx_vs_200 / max(dyn_buf_pct, 0.75)) * 22.0, 0.0, 100.0))
+    t_dow = 85.0 if dow_status == "CONFIRMED BULL" else (15.0 if dow_status == "CONFIRMED BEAR" else 50.0)
+    t_brd = float(np.clip(50.0 + safe_float(breadth_20d_pct, 0.0) * 10.0 + breadth_5d_pct * 8.0, 0.0, 100.0))
+    t_vol = float(np.clip(82.0 - max(0.0, vix_now - 14.0) * 3.0 - (18.0 if vix_term == "BACKWARDATION" else 0.0), 10.0, 95.0))
+    regime_score = int(round(0.40 * t_spx + 0.25 * t_dow + 0.20 * t_brd + 0.15 * t_vol))
+    is_vol_chop = (vix_now >= 19.0 or vix_term == "BACKWARDATION")
 
     if spx_last > upper_buf and spx_50 > spx_200 and spx_200 >= spx_200_prev:
         if dow_status == "CONFIRMED BULL":
             regime = "BULL"
-            regime_note = "Above +1% 200-SMA buffer & Dow-confirmed. Track B Breakouts active."
+            regime_note = f"Above +{dyn_buf_pct:.2f}% vol-adjusted 200-SMA & Dow-confirmed. Track B Breakouts active."
         else:
             regime = "SIDEWAYS"
-            regime_note = f"SPX above +1% buffer, but Dow {dow_status}. Breakouts gated."
+            regime_note = f"SPX above +{dyn_buf_pct:.2f}% buffer, but Dow {dow_status}. Breakouts gated."
     elif spx_last < lower_buf and (spx_50 < spx_200 or dow_status == "CONFIRMED BEAR"):
         regime = "BEAR"
-        regime_note = f"Below -1% 200-SMA buffer ({dow_status}). Breakouts LOCKED; defensive mode."
+        regime_note = f"Below -{dyn_buf_pct:.2f}% vol-adjusted 200-SMA ({dow_status}). Breakouts LOCKED; defensive mode."
     else:
         regime = "SIDEWAYS"
         if dow_status == "CONFIRMED BEAR":
-            regime_note = "SPX inside ±1% 200-SMA buffer, but Dow CONFIRMED BEAR. Favor Track A support only."
+            regime_note = f"SPX inside ±{dyn_buf_pct:.2f}% buffer, but Dow CONFIRMED BEAR. Favor Track A support only."
+        elif is_vol_chop:
+            regime_note = f"Volatile Chop (VIX {vix_now:.1f}, {vix_term}). Cut position size; wait for Track B."
         else:
-            regime_note = "Inside ±1% 200-SMA buffer or mixed trend. Track A Support favored."
+            regime_note = f"Quiet Range (VIX {vix_now:.1f}, ±{dyn_buf_pct:.2f}% buffer). Track A Support favored."
+    regime_sub = "VOLATILE CHOP" if (regime == "SIDEWAYS" and is_vol_chop) else ("QUIET RANGE" if regime == "SIDEWAYS" else ("CONFIRMED UPTREND" if regime == "BULL" else "DEFENSIVE DOWNTREND"))
+
 
     spx_125 = safe_float(spx.rolling(125).mean().iloc[-1]) if len(spx) >= 125 else spx_last
     mom_pct = ((spx_last / spx_125) - 1) * 100 if spx_125 else 0
@@ -403,7 +423,11 @@ def build_macro_radar():
     return {
         "macro_health": macro_health,
         "regime": regime,
-
+        "regime_score": regime_score,
+        "regime_sub": regime_sub,
+        "dyn_buf_pct": round(dyn_buf_pct, 2),
+        "vix_term": vix_term,
+        "breadth_5d_pct": breadth_5d_pct,
         "regime_note": regime_note,
         "dow_theory": {
             "status": dow_status,
