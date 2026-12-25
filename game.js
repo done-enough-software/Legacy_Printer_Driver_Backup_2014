@@ -228,7 +228,8 @@ function renderMacro() {
     hgWrap.insertAdjacentElement("afterend", hcWrap);
   }
     const hcSeen = new Set();
-  const hcList = [...(data.tracked || []), ...(data.watchlist || []), ...(data.best_opportunities || [])].filter(s => {
+    const hcSource = typeof macro !== "undefined" && macro._universe ? macro._universe : (typeof fullUniverse !== "undefined" ? fullUniverse : (typeof cachedData !== "undefined" && cachedData ? [...(cachedData.tracked || []), ...(cachedData.watchlist || []), ...(cachedData.best_opportunities || [])] : []));
+    const hcList = hcSource.filter(s => {
     if (!s || !s.ticker || hcSeen.has(s.ticker)) return false;
     hcSeen.add(s.ticker);
 
