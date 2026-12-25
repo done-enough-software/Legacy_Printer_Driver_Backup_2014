@@ -1769,6 +1769,41 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
         for s in hg_hits
     ]
 
+        # --- ⭐ HIGHEST CONVICTION (Blind Spot + Odds / CAN SLIM / Catalyst) Phone Alert ---
+    prev_hc_log = dict(prev_data.get("highest_conviction_notified") or {})
+    hc_hits = []
+    for tk, s in (new_data.get("all_stocks") or {}).items():
+        if not isinstance(s, dict):
+            continue
+        saf = s.get("safety") or {}
+        v = s.get("valuation") or {}
+        t = s.get("technicals") or {}
+        eo = s.get("empirical_odds") or {}
+        cat = s.get("catalysts") or {}
+        mcap = safe_float(s.get("market_cap"), 0.0)
+        inst_pct = safe_float(s.get("inst_own_pct"), 100.0)
+        is_blind = bool(saf.get("passed") and 300e6 <= mcap <= 10e9 and inst_pct <= 35.0)
+        is_canslim = bool(v.get("would_oneil_buy"))
+        is_top_odds = bool(
+            saf.get("passed")
+            and not cat.get("dilution_risk")
+            and safe_float(s.get("price"), 0.0) >= safe_float(t.get("sma200"), 0.0)
+            and safe_float(eo.get("n_analogues"), 0) >= 8
+            and safe_float(eo.get("down_pct"), 100) <= 25
+            and safe_float(eo.get("up_pct"), 0) >= 35
+        )
+        has_cat = bool(cat.get("gov_contract") or cat.get("index_inclusion") or cat.get("buyback_window_open"))
+        if is_blind and (is_canslim or is_top_odds or has_cat):
+            hc_hits.append(s)
+            last_sent = float(prev_hc_log.get(tk, 0))
+            if (now_ts - last_sent) >= 86400 * 7:
+                reasons = [r for r, flag in [("CAN SLIM", is_canslim), ("Top 20D Odds", is_top_odds), ("Gov Contract", bool(cat.get("gov_contract"))), ("Index Add", bool(cat.get("index_inclusion"))), ("Buyback Open", bool(cat.get("buyback_window_open")))] if flag]
+                msg = f"⭐ HIGHEST CONVICTION: {tk} (${s.get('price')} {s.get('currency', 'USD')}) — Blind Spot (Inst {inst_pct:.1f}%) + {' & '.join(reasons)}"
+                alerts.append(msg)
+                _send_push(app_id, rest_key, f"⭐ Highest Conviction: {tk}", msg)
+                prev_hc_log[tk] = now_ts
+    new_data["highest_conviction_notified"] = prev_hc_log
+
     
     return alerts
 
