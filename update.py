@@ -1884,7 +1884,8 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
                 reasons = [r for r, flag in [("CAN SLIM", is_canslim), ("Top 20D Odds", is_top_odds), ("Gov Contract", bool(cat.get("gov_contract"))), ("Index Add", bool(cat.get("index_inclusion"))), ("Buyback Open", bool(cat.get("buyback_window_open")))] if flag]
                 msg = f"⭐ HIGHEST CONVICTION: {tk} (${s.get('price')} {s.get('currency', 'USD')}) — Blind Spot (Inst {inst_pct:.1f}%) + {' & '.join(reasons)}"
                 alerts.append(msg)
-                _send_push(app_id, rest_key, f"⭐ Highest Conviction: {tk}", msg)
+                _send_push(app_id, rest_key, f"⭐ Highest Conviction: {tk}", msg, [{"field": "tag", "key": "telemetry", "relation": "=", "value": "true"}])
+
                 prev_hc_log[tk] = now_ts
     new_data["highest_conviction_notified"] = prev_hc_log
 
