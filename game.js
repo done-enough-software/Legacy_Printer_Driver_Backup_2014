@@ -346,6 +346,7 @@ function renderMacro() {
 
   const caBrPct = Number(ca.breadth_20d_pct ?? 0);
   const brStatus = m.breadth_status || (brPct > 0.25 ? "BROADENING" : brPct < -0.25 ? "NARROWING" : "NEUTRAL");
+  const fxRate = Number(m.usdcad || ca.usdcad || 1.40);
   const caBrStatus = ca.breadth_status || "NEUTRAL";
   const caBrColor = caBrStatus === "BROADENING" ? "text-emerald-400" : caBrStatus === "NARROWING" ? "text-rose-400" : "text-slate-300";
   const xbbPct = Number(ca.xbb_20d_pct ?? 0);
