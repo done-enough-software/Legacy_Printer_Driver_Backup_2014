@@ -318,9 +318,92 @@ def build_macro_radar():
     ca_fg_score = round(float(np.mean([ca_mom, ca_vol_score, ca_haven, tsx_rsi])), 1)
     ca_fg_label = "Extreme Fear" if ca_fg_score <= 25 else "Fear" if ca_fg_score <= 45 else "Neutral" if ca_fg_score <= 55 else "Greed" if ca_fg_score <= 75 else "Extreme Greed"
 
+    # --- 5-Pillar Institutional Macro & Liquidity Engine (100% Live Market + NY Fed Data) ---
+    lqd = close_series("LQD")
+    tip = close_series("TIP")
+
+    def _z60(ser):
+        s = ser.dropna()
+        if len(s) < 25:
+            return 0.0
+        w = s.iloc[-60:] if len(s) >= 60 else s
+        sd = float(w.std())
+        return float((s.iloc[-1] - w.mean()) / sd) if sd > 1e-9 else 0.0
+
+    # 1. Credit Spreads (HYG / LQD, 35% weight)
+    hl_df = pd.DataFrame({"hyg": hyg, "lqd": lqd if len(lqd) else ief}).dropna()
+    hl_rat = (hl_df["hyg"] / hl_df["lqd"]) if len(hl_df) else pd.Series(dtype=float)
+    z_credit = _z60(hl_rat)
+    hl_20d = float(((hl_rat.iloc[-1] / hl_rat.iloc[-20]) - 1.0) * 100.0) if len(hl_rat) >= 20 else 0.0
+    s_credit = float(np.clip(65.0 + z_credit * 18.0, 0.0, 100.0))
+
+    # 2. Yield Curve Slope (10Y - 3M, 25% weight)
+    tnx_now = safe_float(tnx.iloc[-1], None) if len(tnx) else None
+    irx_now = safe_float(irx.iloc[-1], None) if len(irx) else None
+    yc_spread = round(tnx_now - irx_now, 2) if (tnx_now is not None and irx_now is not None) else None
+    s_curve = float(np.clip(55.0 + (yc_spread * 25.0), 0.0, 100.0)) if yc_spread is not None else 55.0
+
+    # 3. Inflation & Real Yield Gravity (TIP/IEF + 10Y impulse, 15% weight)
+    ti_df = pd.DataFrame({"tip": tip, "ief": ief}).dropna()
+    ti_rat = (ti_df["tip"] / ti_df["ief"]) if len(ti_df) else pd.Series(dtype=float)
+    z_infl = _z60(ti_rat)
+    ti_20d = float(((ti_rat.iloc[-1] / ti_rat.iloc[-20]) - 1.0) * 100.0) if len(ti_rat) >= 20 else 0.0
+    tnx_20d_bps = float((tnx.iloc[-1] - tnx.iloc[-20]) * 100.0) if len(tnx) >= 20 else 0.0
+    real_rate_shock = (tnx_20d_bps / 25.0) - max(0.0, ti_20d)
+    s_infl = float(np.clip(65.0 - max(0.0, z_infl - 0.5) * 22.0 - max(0.0, real_rate_shock) * 15.0, 0.0, 100.0))
+
+    # 4. Industrial Growth Impulse (Copper / Gold, 15% weight)
+    z_cg = _z60(cg_ratio)
+    s_growth = float(np.clip(55.0 + z_cg * 20.0, 0.0, 100.0))
+
+    # 5. Live NY Fed Overnight Reverse Repo (ON RRP, 10% weight)
+    rrp_bil = None
+    try:
+        r_rrp = requests.get(
+            "https://" + "markets.newyorkfed." + "org/api/rp/reverserepo/propositions/search.json?lastNumber=5",
+            timeout=8,
+        )
+        if r_rrp.ok:
+            ops = (r_rrp.json().get("repo") or {}).get("operations") or []
+            for op in ops:
+                amt = safe_float(op.get("totalAmtAccepted"), None)
+                if amt is not None:
+                    rrp_bil = round(amt / 1e9, 1)
+                    break
+    except Exception:
+        rrp_bil = None
+    s_rrp = float(np.clip(35.0 + (rrp_bil / 5.0), 30.0, 95.0)) if rrp_bil is not None else 55.0
+
+    mh_score = int(round(0.35 * s_credit + 0.25 * s_curve + 0.15 * s_infl + 0.15 * s_growth + 0.10 * s_rrp))
+
+    if s_credit < 40 or (s_infl < 42 and s_growth < 48):
+        mh_regime = "TIGHTENING / STAGFLATION"
+        mh_tilt = "Defensive posture: prioritize cash-rich quality, staples & tight stops."
+    elif s_growth >= 55 and s_infl >= 55:
+        mh_regime = "GOLDILOCKS"
+        mh_tilt = "Strongest tailwind for Quality Growth, Tech & Blind Spot mid-caps."
+    elif s_growth >= 55 and s_infl < 55:
+        mh_regime = "REFLATION"
+        mh_tilt = "Tailwind for Energy, Industrials, Materials & TSX resource leaders."
+    else:
+        mh_regime = "COOLING / DEFENSIVE"
+        mh_tilt = "Favor Dividend Compounders, Utilities & low-downside setups."
+
+    macro_health = {
+        "score": mh_score,
+        "regime": mh_regime,
+        "tilt": mh_tilt,
+        "credit": {"score": round(s_credit), "z60": round(z_credit, 2), "chg_20d_pct": round(hl_20d, 2), "label": "Tight / Healthy" if z_credit >= -0.5 else "Widening"},
+        "curve": {"score": round(s_curve), "spread_pct": yc_spread, "tnx": round(tnx_now, 2) if tnx_now is not None else None, "label": "Normal" if (yc_spread is None or yc_spread >= 0) else "Inverted"},
+        "inflation": {"score": round(s_infl), "z60": round(z_infl, 2), "tip_ief_20d_pct": round(ti_20d, 2), "tnx_20d_bps": round(tnx_20d_bps, 0), "label": "Cooling / Benign" if z_infl <= 0.5 else "Firming / Hot"},
+        "growth": {"score": round(s_growth), "z60": round(z_cg, 2), "cg_20d_pct": cg_20d_pct, "label": "Expanding" if z_cg >= 0 else "Cooling"},
+        "fed_rrp": {"score": round(s_rrp), "balance_bil": rrp_bil, "label": f"${rrp_bil}B" if rrp_bil is not None else "N/A"},
+    }
 
     return {
+        "macro_health": macro_health,
         "regime": regime,
+
         "regime_note": regime_note,
         "dow_theory": {
             "status": dow_status,
@@ -3565,9 +3648,13 @@ def apply_pooled_odds_and_catalysts(stock_dict: dict, bench_map: dict):
         if tot <= 0:
             continue
         n_eff = (tot * tot) / max(w_sq, 1e-9)
-        k = 12.0
-        up_pct = int(round(((n_eff * (w_up / tot) + k * 0.35) / (n_eff + k)) * 100))
-        dn_pct = int(round(((n_eff * (w_dn / tot) + k * 0.35) / (n_eff + k)) * 100))
+        mh_val = safe_float(((bench_map.get("_macro_health") or {}).get("score") if isinstance(bench_map, dict) else None), 60.0)
+        k = 16.0 if mh_val < 40 else (10.0 if mh_val >= 68 else 12.0)
+        up_prior = 0.28 if mh_val < 40 else (0.37 if mh_val >= 68 else 0.35)
+        dn_prior = 0.42 if mh_val < 40 else (0.32 if mh_val >= 68 else 0.35)
+        up_pct = int(round(((n_eff * (w_up / tot) + k * up_prior) / (n_eff + k)) * 100))
+        dn_pct = int(round(((n_eff * (w_dn / tot) + k * dn_prior) / (n_eff + k)) * 100))
+
         ch_pct = max(0, 100 - up_pct - dn_pct)
         sig_pct = round(cur_sigma * 100.0, 1)
 
@@ -3702,6 +3789,7 @@ def main():
                 analyzed_map[tk] = res
 
     all_pool = {**analyzed_map, **{s["ticker"]: s for s in raw_candidates}}
+    bench_map["_macro_health"] = macro.get("macro_health")
     apply_pooled_odds_and_catalysts(all_pool, bench_map)
     for s in tracked_data:
         if s["ticker"] in all_pool:
