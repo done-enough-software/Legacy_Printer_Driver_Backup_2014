@@ -358,6 +358,19 @@ function renderMacro() {
   const tsxDiffHtml = (Number(m.tsx) > 0 && Number(m.tsx_200sma) > 0)
     ? `<span class="${Number(tsxDiff || 0) >= 0 ? "text-emerald-400" : "text-rose-400"} font-semibold">(${Number(tsxDiff || 0) >= 0 ? "+" : ""}${Number(tsxDiff || 0).toFixed(2)}% vs 200SMA)</span>`
     : `(200SMA: ${m.tsx_200sma})`;
+  const mh = m.macro_health || {};
+  const mhScore = mh.score != null
+    ? Math.max(0, Math.min(100, Number(mh.score)))
+    : Math.max(0, Math.min(100, Math.round((crPct >= 0 ? 45 : 15) + ((Number.isFinite(curveVal) && curveVal >= 0) ? 30 : 10) + (cgPct >= 0 ? 25 : 8))));
+  const mhDeg = -90 + (mhScore * 1.8);
+  const mhColor = mhScore >= 68 ? "text-emerald-400" : mhScore >= 40 ? "text-amber-300" : "text-rose-400";
+  const mhRegime = mh.regime || (mhScore >= 68 ? "HEALTHY EXPANSION" : mhScore >= 40 ? "COOLING / DEFENSIVE" : "TIGHTENING / STRESS");
+  const mhTilt = mh.tilt || (crPct >= 0 ? plainCredit : "Defensive posture: prioritize cash-rich quality & tight stops.");
+  const mhRrpLabel = mh.fed_rrp?.label ? ` • Fed RRP: <strong class="text-slate-200">${esc(mh.fed_rrp.label)}</strong>` : "";
+  const mhInflLabel = mh.inflation?.label ? ` • Infl: <strong class="${mh.inflation.z60 > 0.5 ? "text-amber-300" : "text-emerald-400"}">${esc(mh.inflation.label)}</strong>` : "";
+  const mhCreditTxt = mh.credit ? `${mh.credit.label} (Z ${mh.credit.z60 >= 0 ? "+" : ""}${mh.credit.z60})` : (crPct >= 0 ? "Tight / Healthy" : "Widening");
+  const mhInflTxt = mh.inflation ? `${mh.inflation.label} (TIP/IEF ${mh.inflation.tip_ief_20d_pct >= 0 ? "+" : ""}${mh.inflation.tip_ief_20d_pct}%)` : "N/A";
+  const mhGrowthTxt = mh.growth ? `${mh.growth.label} (Z ${mh.growth.z60 >= 0 ? "+" : ""}${mh.growth.z60})` : (cgPct >= 0 ? "Expanding" : "Cooling");
 
   const cards = !isCA ? [
 
@@ -372,11 +385,12 @@ function renderMacro() {
       back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">5-Factor Fear &amp; Greed</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-base font-extrabold text-white mt-0.5">${fg.score} / 100 <span class="text-xs font-bold ${fgColor}">(${fg.label})</span></div><div class="text-[11px] text-slate-300 mt-1.5">VIX: <strong>${m.vix}</strong> ${vtHtml}</div><div class="text-[11px] text-slate-300 mt-0.5">SPX: <strong>${m.spx}</strong> ${spxDiffHtml}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">200-SMA Benchmark: <strong class="text-slate-200">${m.spx_200sma}</strong></p>`
     },
     {
-      border: "border-slate-800",
-      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">3. Bond &amp; Economy Health</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="text-base font-extrabold text-white mt-1">${crPct >= 0 ? "No Credit Crunch" : "Credit Stress"}</div><div class="text-[11px] text-emerald-400 font-semibold mt-1">• ${plainCredit}</div><div class="text-[11px] text-slate-300 mt-0.5">• ${plainGrowth}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">10-Yr Treasury Rate: <strong class="text-slate-200">${b.us_10y ?? "N/A"}%</strong> (Normal curve)</p>`,
-      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">Bonds &amp; Credit (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">HYG/IEF: ${b.hyg_ief_ratio ?? "N/A"} ${crBadge}</div><div class="text-[11px] text-slate-300 mt-1">US 10Y: <strong>${b.us_10y ?? "N/A"}%</strong> • 10Y-3M: <strong>${curveTag}</strong></div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${cgHtml}Corr60d: <strong class="text-slate-200">${b.stock_bond_corr_60d ?? "N/A"}</strong></p>`
+      border: mhScore < 40 ? "border-rose-700/60" : "border-slate-800",
+      front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">3. Macro &amp; Liquidity Health</div><span class="text-[10px] text-slate-400 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">⇄ Tech</span></div><div class="flex items-center gap-2.5 mt-1"><svg viewBox="0 0 120 68" class="w-24 h-14 shrink-0 overflow-visible"><defs><linearGradient id="mhArcGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f43f5e"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><path d="M 12 58 A 48 48 0 0 1 108 58" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/><path d="M 12 58 A 48 48 0 0 1 108 58" fill="none" stroke="url(#mhArcGrad)" stroke-width="8" stroke-linecap="round"/><g style="transform: rotate(${mhDeg}deg); transform-origin: 60px 58px; transition: transform 0.6s ease;"><polygon points="58,58 62,58 60,16" fill="#f8fafc"/></g><circle cx="60" cy="58" r="5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><text x="4" y="67" fill="#fb7185" font-size="7" font-weight="bold">TIGHT</text><text x="89" y="67" fill="#34d399" font-size="7" font-weight="bold">HEALTHY</text></svg><div><div class="text-base font-extrabold text-white leading-tight">${mhScore} <span class="text-[11px] text-slate-400">/ 100</span></div><div class="text-[11px] font-extrabold ${mhColor}">${esc(mhRegime)}</div></div></div><div class="text-[11px] text-slate-300 mt-1">• ${esc(mhTilt)}</div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">10Y: <strong class="text-slate-200">${b.us_10y ?? "N/A"}%</strong>${mhRrpLabel}${mhInflLabel}</p>`,
+      back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">5-Pillar Macro Plumbing</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-[11px] text-slate-300 mt-1">Credit (HYG/LQD): <strong>${esc(mhCreditTxt)}</strong></div><div class="text-[11px] text-slate-300 mt-0.5">Curve (10Y-3M): <strong>${curveTag}</strong> • RRP: <strong>${esc(mh.fed_rrp?.label || "N/A")}</strong></div><div class="text-[11px] text-slate-300 mt-0.5">Inflation: <strong>${esc(mhInflTxt)}</strong></div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">Copper/Gold: <strong class="text-slate-200">${esc(mhGrowthTxt)}</strong></p>`
     },
-       {
+
+    {
       border: "border-slate-800",
       front: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">4. U.S. Dollar &amp; S&amp;P 500</div><span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300">⇄ Tech</span></div><div class="text-xl font-extrabold text-white mt-1">USD/CAD: $${ca.usdcad ?? "N/A"}</div><div class="text-[11px] text-slate-300 mt-1">• ${plainUsd}</div><div class="text-[11px] text-slate-300 mt-0.5">• ${spxDiff >= 0 ? "S&P 500 holding above 200-SMA" : (spxDiff <= -1 ? "S&P 500 below 200-SMA (bear trend)" : "S&P 500 testing just below 200-SMA")}</div></div><p class="text-[11px] text-slate-400 mt-2">S&P 500 Index: ${m.spx ?? "N/A"}</p>`,
       back: `<div><div class="flex items-center justify-between gap-2"><div class="text-[11px] uppercase text-slate-400">U.S. FX &amp; Index (Tech)</div><span class="text-[10px] text-amber-300 bg-slate-950 border border-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">← Plain</span></div><div class="text-sm font-bold text-white mt-1">USD/CAD: <strong>${ca.usdcad}</strong>${fxChgHtml}</div><div class="text-[11px] text-slate-300 mt-1">SPX: <strong>${m.spx}</strong> ${spxDiffHtml}</div><div class="text-[11px] text-slate-300 mt-0.5">US 10Y vs BoC: <strong>${b.us_10y ?? "N/A"}% / ${ca.boc_overnight_rate ?? "N/A"}%</strong></div></div><p class="text-[11px] text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">S&amp;P 500 200-SMA: <strong class="text-slate-200">${m.spx_200sma}</strong></p>`
@@ -691,16 +705,20 @@ function renderWatchlist() {
       const cat = s.catalysts || {};
       const dEarn = cat.days_to_earnings;
       const safeEarnings = dEarn == null || dEarn < 0 || dEarn > 20;
-      const barrierOk = eo.target_before_stop_pct == null || eo.target_before_stop_pct >= 52;
+      const macroStress = Number(telemetry?.macro?.macro_health?.score ?? 60) < 40;
+      const maxDownCap = macroStress ? 18 : 25;
+      const minBarrier = macroStress ? 56 : 52;
+      const barrierOk = eo.target_before_stop_pct == null || eo.target_before_stop_pct >= minBarrier;
       return (
         s.safety?.passed &&
         !cat.dilution_risk &&
         Number(s.price) >= Number(s.technicals?.sma200 || 0) &&
         Number(eo.n_analogues || 0) >= 8 &&
-        Number(eo.down_pct ?? 100) <= 25 &&
+        Number(eo.down_pct ?? 100) <= maxDownCap &&
         safeEarnings &&
         barrierOk
       );
+
     })
     .sort((a, b) => {
       const catBonus = (st) => {
