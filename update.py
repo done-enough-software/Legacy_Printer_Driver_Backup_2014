@@ -420,6 +420,72 @@ def build_macro_radar():
         "fed_rrp": {"score": round(s_rrp), "balance_bil": rrp_bil, "label": f"${rrp_bil}B" if rrp_bil is not None else "N/A"},
     }
 
+    # --- Institutional Canadian Regime, Macro & Cross-Border FX Engine ---
+    dxy_s = close_series("DX-Y.NYB")
+    wti_s = close_series("CL=F")
+    xgb_s = close_series("XGB.TO")
+    xcb_s = close_series("XCB.TO")
+    xrb_s = close_series("XRB.TO")
+
+    ca_dyn_buf = float(np.clip(0.5 * (tsx_hv20 / 15.0), 0.75, 2.25))
+    ca_brd_5d = round(float(((ca_br_ratio.iloc[-1] / ca_br_ratio.iloc[-5]) - 1.0) * 100.0), 2) if len(ca_br_ratio) >= 5 else 0.0
+    tsx_vs_200 = ((tsx_last / tsx_200) - 1.0) * 100.0 if tsx_200 else 0.0
+    ca_t_spx = float(np.clip(50.0 + (tsx_vs_200 / max(ca_dyn_buf, 0.75)) * 22.0, 0.0, 100.0))
+    ca_t_core = 85.0 if ca_core_status == "CONFIRMED BULL" else (15.0 if ca_core_status == "CONFIRMED BEAR" else 50.0)
+    ca_t_brd = float(np.clip(50.0 + ca_breadth_20d_pct * 10.0 + ca_brd_5d * 8.0, 0.0, 100.0))
+    ca_t_vol = float(np.clip(82.0 - max(0.0, tsx_hv20 - 12.0) * 3.0, 15.0, 95.0))
+    ca_regime_score = int(round(0.40 * ca_t_spx + 0.25 * ca_t_core + 0.20 * ca_t_brd + 0.15 * ca_t_vol))
+    ca_regime_sub = "VOLATILE CHOP" if (ca_regime == "SIDEWAYS" and tsx_hv20 >= 18.0) else ("QUIET RANGE" if ca_regime == "SIDEWAYS" else ("CONFIRMED UPTREND" if ca_regime == "BULL" else "DEFENSIVE DOWNTREND"))
+
+    ca_cred_df = pd.DataFrame({"xcb": xcb_s, "xgb": xgb_s if len(xgb_s) else xbb}).dropna()
+    ca_cred_rat = (ca_cred_df["xcb"] / ca_cred_df["xgb"]) if len(ca_cred_df) else pd.Series(dtype=float)
+    z_ca_cred = _z60(ca_cred_rat)
+    s_ca_cred = float(np.clip(65.0 + z_ca_cred * 18.0, 0.0, 100.0))
+
+    ca_inf_df = pd.DataFrame({"xrb": xrb_s, "xgb": xgb_s if len(xgb_s) else xbb}).dropna()
+    ca_inf_rat = (ca_inf_df["xrb"] / ca_inf_df["xgb"]) if len(ca_inf_df) else pd.Series(dtype=float)
+    z_ca_inf = _z60(ca_inf_rat)
+    s_ca_inf = float(np.clip(65.0 - max(0.0, z_ca_inf - 0.5) * 22.0, 0.0, 100.0))
+
+    wti_last = round(safe_float(wti_s.iloc[-1], 0.0), 2) if len(wti_s) else None
+    wti_20d = round(float(((wti_s.iloc[-1] / wti_s.iloc[-20]) - 1.0) * 100.0), 2) if len(wti_s) >= 20 else 0.0
+    z_wti = _z60(wti_s)
+    s_ca_grow = float(np.clip(55.0 + ((z_cg + z_wti) * 0.5) * 20.0, 0.0, 100.0))
+
+    boc_val = safe_float(boc.get("rate") if isinstance(boc, dict) else boc, 3.0)
+    ca_mh_score = int(round(0.40 * s_ca_cred + 0.25 * s_curve + 0.20 * s_ca_grow + 0.15 * s_ca_inf))
+    ca_mh_regime = "TIGHTENING / STRESS" if (s_ca_cred < 40 or (s_ca_inf < 42 and s_ca_grow < 48)) else ("GOLDILOCKS" if (s_ca_grow >= 55 and s_ca_inf >= 55) else ("REFLATION" if s_ca_grow >= 55 else "COOLING / DEFENSIVE"))
+    ca_mh_tilt = "Defensive posture: prioritize Big 6 Banks, Utilities & pipelines." if ca_mh_score < 40 else ("Tailwind for TSX Energy, Materials & Industrials." if ca_mh_regime == "REFLATION" else "Supportive backdrop for TSX Dividend Compounders & Quality.")
+
+    # FX Engines: U.S. DXY & Canadian Loonie (CAD/USD)
+    dxy_last = round(safe_float(dxy_s.iloc[-1], 0.0), 2) if len(dxy_s) else None
+    dxy_20d = round(float(((dxy_s.iloc[-1] / dxy_s.iloc[-20]) - 1.0) * 100.0), 2) if len(dxy_s) >= 20 else 0.0
+    z_dxy = _z60(dxy_s)
+    us_fx_score = int(round(np.clip(58.0 - z_dxy * 18.0, 5.0, 95.0)))
+    us_fx_regime = "USD HEADWIND" if z_dxy >= 0.8 else ("USD TAILWIND" if z_dxy <= -0.5 else "BALANCED USD")
+    us_fx_note = "Surging DXY pressures U.S. multinational overseas earnings." if z_dxy >= 0.8 else ("Softer DXY boosts global liquidity & U.S. multinational earnings." if z_dxy <= -0.5 else "Stable USD — neutral FX impact on S&P 500 earnings.")
+
+    cad_usd = round(1.0 / fx_rate, 4) if fx_rate > 0 else 0.72
+    z_usdcad = _z60(usdcad)
+    usdcad_pct52 = int(round(float((usdcad.tail(252) <= usdcad.iloc[-1]).mean() * 100.0))) if len(usdcad) >= 30 else 50
+    ca_fx_score = int(round(np.clip(55.0 - z_usdcad * 16.0 + z_wti * 10.0, 5.0, 95.0)))
+    ca_fx_regime = "WEAK CAD / EXPORTER BOOST" if z_usdcad >= 0.8 else ("STRONG CAD / CHEAP USD" if z_usdcad <= -0.5 else "BALANCED LOONIE")
+    ca_fx_note = f"USD stretched ({usdcad_pct52}th pct): boosts TSX exporters; wait for pullback to convert CAD→USD." if z_usdcad >= 0.8 else ("Strong Loonie makes converting CAD→USD attractive for U.S. buys." if z_usdcad <= -0.5 else "Balanced CAD/USD — normal cross-border conversion conditions.")
+
+    ca_macro_health = {
+        "score": ca_mh_score,
+        "regime": ca_mh_regime,
+        "tilt": ca_mh_tilt,
+        "credit": {"score": round(s_ca_cred), "z60": round(z_ca_cred, 2), "label": "Tight / Healthy" if z_ca_cred >= -0.5 else "Widening"},
+        "inflation": {"score": round(s_ca_inf), "z60": round(z_ca_inf, 2), "label": "Cooling / Benign" if z_ca_inf <= 0.5 else "Firming / Hot"},
+        "growth": {"score": round(s_ca_grow), "wti": wti_last, "wti_20d_pct": wti_20d, "label": "Expanding" if s_ca_grow >= 55 else "Cooling"},
+        "boc_rate": boc_val,
+    }
+    fx_intelligence = {
+        "us": {"score": us_fx_score, "regime": us_fx_regime, "note": us_fx_note, "dxy": dxy_last, "dxy_20d_pct": dxy_20d, "z60": round(z_dxy, 2)},
+        "ca": {"score": ca_fx_score, "regime": ca_fx_regime, "note": ca_fx_note, "cad_usd": cad_usd, "usdcad": fx_rate, "z60": round(z_usdcad, 2), "pct52": usdcad_pct52, "wti": wti_last, "wti_20d_pct": wti_20d},
+    }
+    
     return {
         "macro_health": macro_health,
         "regime": regime,
@@ -430,10 +496,10 @@ def build_macro_radar():
         "breadth_5d_pct": breadth_5d_pct,
         "regime_note": regime_note,
         "dow_theory": {
-            "status": dow_status,
-            "note": dow_note,
-            "dji": round(dji_last, 2),
-            "djt": round(djt_last, 2),
+        "status": dow_status,
+        "note": dow_note,
+        "dji": round(dji_last, 2),
+        "djt": round(djt_last, 2),
         },
         "breadth": {
             "rsp_spy_20d_pct": breadth_20d_pct,
@@ -485,7 +551,15 @@ def build_macro_radar():
             "tsx_hv20": round(tsx_hv20, 1),
             "xbb_20d_pct": round(float(xbb_20d), 2),
             "fear_greed": {"score": ca_fg_score, "label": ca_fg_label},
+            "regime_score": ca_regime_score,
+            "regime_sub": ca_regime_sub,
+            "dyn_buf_pct": round(ca_dyn_buf, 2),
+            "breadth_5d_pct": ca_brd_5d,
+            "macro_health": ca_macro_health,
+            "fx": fx_intelligence["ca"],
         },
+        "fx": fx_intelligence["us"],
+
 
     }
 
