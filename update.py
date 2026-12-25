@@ -1644,7 +1644,8 @@ def _send_push(app_id: str, rest_key: str, headings: str, body: str, filters: li
 
 def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
-    rest_key = os.environ.get("ONESIGNAL_REST_KEY", "").strip()
+    rest_key = (os.environ.get("ONESIGNAL_REST_KEY") or os.environ.get("ONESIGNAL_REST_API_KEY") or "").strip()
+
     if not app_id or not rest_key:
         return []
 
