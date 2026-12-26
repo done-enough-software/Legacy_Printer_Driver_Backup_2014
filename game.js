@@ -402,6 +402,9 @@ function renderMacro() {
   };
   const brd5Txt = m.breadth_5d_pct != null ? ` • 5d: ${m.breadth_5d_pct >= 0 ? "+" : ""}${m.breadth_5d_pct}%` : "";
   const fgTextColor = fgScore <= 25 ? "text-rose-400" : fgScore <= 45 ? "text-amber-300" : fgScore <= 55 ? "text-slate-200" : fgScore <= 75 ? "text-emerald-300" : "text-emerald-400";
+  const fgLabel = fg.label || (fgScore <= 25 ? "EXTREME FEAR" : fgScore <= 45 ? "FEAR" : fgScore <= 55 ? "NEUTRAL" : fgScore <= 75 ? "GREED" : "EXTREME GREED");
+  const fgPlainAdvice = fgScore <= 25 ? "Extreme fear — contrarian support setups shine." : fgScore >= 75 ? "Extreme greed — tighten stops & avoid chasing." : "Balanced sentiment — follow price & volume confirmation.";
+
   const usFx = m.fx || {};
   const usFxScore = usFx.score != null ? Math.max(0, Math.min(100, Number(usFx.score))) : (fxRate >= 1.40 ? 35 : 60);
   const usFxDeg = -90 + (usFxScore * 1.8);
