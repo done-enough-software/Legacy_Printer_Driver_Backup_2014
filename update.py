@@ -114,32 +114,33 @@ def calc_atr(df: pd.DataFrame, period: int = 14) -> pd.Series:
 
 def get_boc_rate():
     try:
-        url = "https://" + "www.bankofcanada.ca/valet/observations/V39079,BD.CDN.10YR.DQ.YLD/json?recent=5"
+        url = "https://" + "www.bankofcanada.ca/valet/observations/V39079,BD.CDN.10YR.DQ.YLD,BD.CDN.2YR.DQ.YLD/json?recent=5"
         r = requests.get(url, timeout=10).json()
         obs = r.get("observations", [])
-        rate, rate_date, ca_10y = None, None, None
+        rate, rate_date, ca_10y, ca_2y = None, None, None, None
         for row in obs:
             if "V39079" in row and row["V39079"].get("v") is not None:
                 rate = safe_float(row["V39079"]["v"])
                 rate_date = row.get("d")
             if "BD.CDN.10YR.DQ.YLD" in row and row["BD.CDN.10YR.DQ.YLD"].get("v") is not None:
                 ca_10y = safe_float(row["BD.CDN.10YR.DQ.YLD"]["v"])
+            if "BD.CDN.2YR.DQ.YLD" in row and row["BD.CDN.2YR.DQ.YLD"].get("v") is not None:
+                ca_2y = safe_float(row["BD.CDN.2YR.DQ.YLD"]["v"])
         if rate is not None or ca_10y is not None:
-            return {"rate": rate, "date": rate_date, "ca_10y": ca_10y}
+            return {"rate": rate, "date": rate_date, "ca_10y": ca_10y, "ca_2y": ca_2y}
     except Exception:
         pass
-    return {"rate": None, "date": None, "ca_10y": None}
-
-
+    return {"rate": None, "date": None, "ca_10y": None, "ca_2y": None}
 
 def build_macro_radar():
     tickers = [
         "^GSPC", "^GSPTSE", "^VIX", "^VIX3M",
-        "HYG", "IEF", "TLT", "^TNX", "^IRX",
+        "HYG", "IEF", "TLT", "LQD", "TIP", "^TNX", "^IRX",
         "CAD=X", "^DJI", "^DJT", "IYT",
-        "RSP", "SPY", "HG=F", "GC=F",
-        "XIU.TO", "XIC.TO", "XBB.TO", "ZEB.TO", "XEG.TO", "XMA.TO"
+        "RSP", "SPY", "HG=F", "GC=F", "CL=F", "USO", "DX-Y.NYB", "UUP",
+        "XIU.TO", "XIC.TO", "XBB.TO", "ZEB.TO", "XEG.TO", "XMA.TO", "XCB.TO", "XGB.TO", "XRB.TO"
     ]
+
 
     hist = yf.download(tickers, period="1y", interval="1d", progress=False, group_by="ticker", threads=False)
 
@@ -554,9 +555,17 @@ def build_macro_radar():
             "ratio": vix_term_ratio,
             "state": vix_term_state,
         },
-        "fear_greed": {
+       "fear_greed": {
             "score": fg_score,
             "label": fg_label,
+            "vix": round(vix_cur, 2),
+            "vix_label": "Elevated" if vix_cur >= 25 else ("Low" if vix_cur <= 15 else "Calm"),
+            "vix_ratio": round(vix_cur / float(vix3m_s.iloc[-1]), 2) if len(vix3m_s) else None,
+            "rsi14": round(float(rsi14), 1),
+            "sp500_vs_200d_pct": round(spx_diff_pct, 2),
+            "sp500_from_52w_high_pct": round(((spx_cur / float(spx_s.tail(252).max())) - 1.0) * 100.0, 2) if len(spx_s) else None,
+            "junk_demand_20d_pct": round(float(cr_chg), 2),
+            "safe_haven_20d_pct": round(float(sh_chg), 2),
             "components": {
                 "momentum": round(float(c_mom), 1),
                 "volatility": round(float(c_vix), 1),
@@ -565,6 +574,7 @@ def build_macro_radar():
                 "rsi_breadth": round(float(c_rsi), 1),
             },
         },
+
         "bonds_credit": {
             "hyg_ief_ratio": round(float(credit_ratio.iloc[-1]), 4) if len(credit_ratio) else None,
             "hyg_ief_20d_pct": round(float(cr_chg), 2),
@@ -850,7 +860,14 @@ def compute_empirical_odds(hist, bench_close, vix_close=None, opt_chain=None, da
         # Blend with real ATM Options Implied Volatility when available
         iv_pct = None
         if isinstance(opt_chain, dict):
-            raw_iv = opt_chain.get("atm_iv") or opt_chain.get("call_iv") or opt_chain.get("implied_vol")
+            raw_iv = (
+                (opt_chain.get("call") or {}).get("iv_pct")
+                or (opt_chain.get("put") or {}).get("iv_pct")
+                or opt_chain.get("atm_iv")
+                or opt_chain.get("call_iv")
+                or opt_chain.get("implied_vol")
+            )
+
             if isinstance(raw_iv, (int, float)) and 5.0 <= float(raw_iv) <= 250.0:
                 iv_pct = float(raw_iv) / 100.0
 
@@ -1775,8 +1792,10 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
     eo_vol_reg = (empirical_odds or {}).get("vol_regime", "NORMAL")
     eo_ev = float((empirical_odds or {}).get("ev_pct") or 0.0)
     iv_vs_hv = None
-    if isinstance(opt_chain, dict) and opt_chain.get("call_iv") and hv20 and hv20 > 0:
-        iv_vs_hv = round(float(opt_chain["call_iv"]) / float(hv20), 2)
+    _hv20 = float((opt_chain or {}).get("hv20") or 0) if isinstance(opt_chain, dict) else 0
+    _call_iv = float(((opt_chain or {}).get("call") or {}).get("iv_pct") or (opt_chain or {}).get("call_iv") or 0) if isinstance(opt_chain, dict) else 0
+    if _call_iv > 0 and _hv20 > 0:
+        iv_vs_hv = round(_call_iv / _hv20, 2)
 
     if price > sma200 and mos_val >= 10:
         core_stance = "ACCUMULATE / HOLD CORE (5Y+)"
@@ -3588,7 +3607,9 @@ def fetch_sp_index_additions() -> set:
 def fetch_canadabuys_map() -> dict:
     ca_awards = {}
     try:
-        url = "https://canada.ca"
+        fy_start = dt.date.today().year if dt.date.today().month >= 4 else dt.date.today().year - 1
+        url = f"https://canadabuys.canada.ca/opendata/pub/{fy_start}-{fy_start + 1}-awardNotice-avisAttribution.csv"
+
         r = requests.get(url, timeout=20, stream=True)
         if not r.ok:
             return ca_awards
@@ -3639,7 +3660,7 @@ def fetch_us_gov_contract(company_name: str, market_cap: float) -> dict | None:
         "order": "desc",
     }
     try:
-        r = requests.post("https://usaspending.gov", json=payload, timeout=8)
+        r = requests.post("https://" + "api.usaspending.gov/api/v2/search/spending_by_award/", json=payload, timeout=8)
         if r.ok:
             for row in r.json().get("results", []):
                 amt = safe_float(row.get("Award Amount"), 0.0)
