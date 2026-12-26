@@ -228,7 +228,7 @@ function renderMacro() {
     hgWrap.insertAdjacentElement("afterend", hcWrap);
   }
     const hcSeen = new Set();
-    const hcSource = typeof macro !== "undefined" && macro._universe ? macro._universe : (typeof fullUniverse !== "undefined" ? fullUniverse : (typeof cachedData !== "undefined" && cachedData ? [...(cachedData.tracked || []), ...(cachedData.watchlist || []), ...(cachedData.best_opportunities || [])] : []));
+    const hcSource = Object.values(mergedMap);
     const hcList = hcSource.filter(s => {
     if (!s || !s.ticker || hcSeen.has(s.ticker)) return false;
     hcSeen.add(s.ticker);
@@ -616,7 +616,7 @@ function buildStockCard(s, isTracked = false) {
   const mCap = Number(s.market_cap || 0);
   const instPct = typeof s.inst_own_pct === "number" ? s.inst_own_pct : null;
   const shortPct = typeof s.short_float_pct === "number" ? s.short_float_pct : null;
-  const insBuys = Number(s.catalysts?.net_insider_buys ?? s.net_insider_buys ?? 0);
+  const insBuys = Number(s.governance?.net_insider_buys ?? s.catalysts?.net_insider_buys ?? s.net_insider_buys ?? 0);
   const t = s.technicals || {};
   const nearLow = Number(s.price) > 0 && Number(t.low_52w) > 0 && Number(s.price) <= Number(t.low_52w) * 1.12;
   const nearHigh = Number(s.price) > 0 && Number(t.high_52w) > 0 && Number(s.price) >= Number(t.high_52w) * 0.95;
@@ -751,11 +751,10 @@ function renderWatchlist() {
     .slice(0, 6);
 
   
-  const insiderBuySetups = mergedUniverse
-    .filter(s => Number(s.catalysts?.net_insider_buys ?? s.net_insider_buys ?? 0) >= 2)
-    .sort((a, b) => Number(b.catalysts?.net_insider_buys ?? b.net_insider_buys ?? 0) - Number(a.catalysts?.net_insider_buys ?? a.net_insider_buys ?? 0))
+    const insiderBuySetups = mergedUniverse
+    .filter(s => Number(s.governance?.net_insider_buys ?? s.catalysts?.net_insider_buys ?? s.net_insider_buys ?? 0) >= 2)
+    .sort((a, b) => Number(b.governance?.net_insider_buys ?? b.catalysts?.net_insider_buys ?? b.net_insider_buys ?? 0) - Number(a.governance?.net_insider_buys ?? a.catalysts?.net_insider_buys ?? a.net_insider_buys ?? 0))
     .slice(0, 6);
-
   
   const valueSetups = mergedUniverse
     .filter(s => (s.valuation?.would_buffett_buy || s.valuation?.would_munger_buy) && s.safety?.passed && Number(s.valuation?.margin_of_safety_pct ?? 0) > 0)
@@ -859,7 +858,7 @@ function renderWatchlist() {
 
         ${insiderBuySetups.length ? `<span class="text-amber-200 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">🔥 Insider Cluster Buy:</span>
         <div class="flex flex-wrap items-center justify-start gap-1.5">
-          ${renderPills(insiderBuySetups, s => `(${s.catalysts?.net_insider_buys ?? s.net_insider_buys} buys)`, "")}
+          ${renderPills(insiderBuySetups, s => `(${s.governance?.net_insider_buys ?? s.catalysts?.net_insider_buys ?? s.net_insider_buys} buys)`, "")}
         </div>` : ""}
         ${topUpsideOddsSetups.length ? `<span class="text-emerald-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📈 Top 20D Upside Odds:</span>
         <div class="flex flex-wrap items-center justify-start gap-1.5">
@@ -1068,11 +1067,13 @@ function buildOptionsStrategyCard(s) {
   const quarterKellyPct = +(Math.min(10, fullKelly * 0.25 * 100)).toFixed(1);
   const stopDist = +(2 * atr).toFixed(2);
 
-    const optData = s.options || {};
-  const isBearPlay = s.action_signal === "SHORT" || s.action_signal === "SELL";
-  const optBid = Number(isBearPlay ? optData.put_bid : optData.call_bid);
-  const optAsk = Number(isBearPlay ? optData.put_ask : optData.call_ask);
-  const optMid = Number(isBearPlay ? optData.put_mid : optData.call_mid);
+  const optData = s.options || {};
+  const isBearPlay = s.action_signal === "SHORT" || s.action_signal === "SELL" || getDualSignals(s).technical.signal === "SELL";
+  const ocLeg = isBearPlay ? (oc?.put || {}) : (oc?.call || {});
+  const optBid = Number(ocLeg.bid ?? (isBearPlay ? optData.put_bid : optData.call_bid) ?? 0);
+  const optAsk = Number(ocLeg.ask ?? (isBearPlay ? optData.put_ask : optData.call_ask) ?? 0);
+  const optMid = Number(ocLeg.mid ?? (isBearPlay ? optData.put_mid : optData.call_mid) ?? 0);
+
   const hasRealQuote = optBid > 0 && optAsk > 0 && optMid > 0;
   const spreadPct = hasRealQuote ? +(((optAsk - optBid) / optMid) * 100).toFixed(1) : null;
   const dirOdds = s.empirical_odds ? (isBearPlay ? Number(s.empirical_odds.down_pct || 0) : Number(s.empirical_odds.up_pct || 0)) : null;
@@ -1614,8 +1615,6 @@ function renderUniversalRedFlags(u) {
   `;
 }
 
-
-
 function selectStockByTicker(tk) {
   if (liveCache[tk]) selectStock(liveCache[tk]);
 }
@@ -1624,12 +1623,14 @@ function buildOptionsChartHtml(s) {
   if (!S) return '<div class="text-xs text-slate-400">Price unavailable for options chart.</div>';
   const cur = s.currency === "CAD" ? "CA$" : "$";
   const opt = s.options || {};
-  const hv = (Number(opt.hv20 || 30) / 100) || 0.30;
-  const iv = (Number(opt.call_iv || opt.put_iv || opt.hv20 || 30) / 100) || hv;
-  const t = 27 / 365;
-  const isBear = s.action_signal === "SHORT" || s.action_signal === "SELL";
-  const strike = Number(isBear ? (opt.put_strike || S * 0.96) : (opt.call_strike || S * 1.04));
-  const prem = Number(isBear ? (opt.put_mid || S * 0.025) : (opt.call_mid || S * 0.025));
+  const oc = s.options_chain || {};
+  const hv = (Number(opt.hv20 || oc.hv20 || 30) / 100) || 0.30;
+  const iv = (Number(oc.call?.iv_pct || oc.put?.iv_pct || opt.call_iv || opt.put_iv || opt.hv20 || 30) / 100) || hv;
+  const t = (Number(oc.dte || 27)) / 365;
+  const isBear = s.action_signal === "SHORT" || s.action_signal === "SELL" || getDualSignals(s).technical.signal === "SELL";
+  const strike = Number(isBear ? (oc.put?.strike || opt.put_strike || S * 0.96) : (oc.call?.strike || opt.call_strike || S * 1.04));
+  const prem = Number(isBear ? (oc.put?.mid || opt.put_mid || S * 0.025) : (oc.call?.mid || opt.call_mid || S * 0.025));
+
   const be = +(isBear ? strike - prem : strike + prem).toFixed(2);
 
   // Build SVG expiration P&L curve (-15% to +15% around spot)
