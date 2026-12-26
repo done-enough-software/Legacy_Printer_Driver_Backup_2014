@@ -214,6 +214,10 @@ def build_macro_radar():
     t_vol = float(np.clip(82.0 - max(0.0, vix_now - 14.0) * 3.0 - (18.0 if vix_term == "BACKWARDATION" else 0.0), 10.0, 95.0))
     regime_score = int(round(0.40 * t_spx + 0.25 * t_dow + 0.20 * t_brd + 0.15 * t_vol))
     is_vol_chop = (vix_now >= 19.0 or vix_term == "BACKWARDATION")
+    spx_5d = float(((spx.iloc[-1] / spx.iloc[-5]) - 1.0) * 100.0) if len(spx) >= 5 else 0.0
+    vix_5d = float(vix_s.iloc[-1] - vix_s.iloc[-5]) if len(vix_s) >= 5 else 0.0
+    regime_delta = int(round(np.clip(spx_5d * 4.5 + breadth_5d_pct * 5.0 - vix_5d * 1.5, -25.0, 25.0)))
+
 
     if spx_last > upper_buf and spx_50 > spx_200 and spx_200 >= spx_200_prev:
         if dow_status == "CONFIRMED BULL":
@@ -422,6 +426,9 @@ def build_macro_radar():
 
     # --- Institutional Canadian Regime, Macro & Cross-Border FX Engine ---
     dxy_s = close_series("DX-Y.NYB")
+    if len(dxy_s) < 5:
+        dxy_s = close_series("UUP")
+
     wti_s = close_series("CL=F")
     xgb_s = close_series("XGB.TO")
     xcb_s = close_series("XCB.TO")
@@ -471,6 +478,14 @@ def build_macro_radar():
     ca_fx_score = int(round(np.clip(55.0 - z_usdcad * 16.0 + z_wti * 10.0, 5.0, 95.0)))
     ca_fx_regime = "WEAK CAD / EXPORTER BOOST" if z_usdcad >= 0.8 else ("STRONG CAD / CHEAP USD" if z_usdcad <= -0.5 else "BALANCED LOONIE")
     ca_fx_note = f"USD stretched ({usdcad_pct52}th pct): boosts TSX exporters; wait for pullback to convert CAD→USD." if z_usdcad >= 0.8 else ("Strong Loonie makes converting CAD→USD attractive for U.S. buys." if z_usdcad <= -0.5 else "Balanced CAD/USD — normal cross-border conversion conditions.")
+    tsx_5d = float(((tsx.iloc[-1] / tsx.iloc[-5]) - 1.0) * 100.0) if len(tsx) >= 5 else 0.0
+    ca_regime_delta = int(round(np.clip(tsx_5d * 4.5 + ca_brd_5d * 5.0, -25.0, 25.0)))
+    fg_delta = int(round(np.clip(spx_5d * 5.0 - vix_5d * 2.0, -25.0, 25.0)))
+    ca_fg_delta = int(round(np.clip(tsx_5d * 5.0 + ca_brd_5d * 4.0, -25.0, 25.0)))
+    mh_delta = int(round(np.clip((float(((hyg_lqd_rat.iloc[-1] / hyg_lqd_rat.iloc[-5]) - 1.0) * 100.0) if len(hyg_lqd_rat) >= 5 else 0.0) * 12.0, -20.0, 20.0)))
+    ca_mh_delta = int(round(np.clip((float(((ca_cred_rat.iloc[-1] / ca_cred_rat.iloc[-5]) - 1.0) * 100.0) if len(ca_cred_rat) >= 5 else 0.0) * 12.0, -20.0, 20.0)))
+    us_fx_delta = int(round(np.clip(-(float(((dxy_s.iloc[-1] / dxy_s.iloc[-5]) - 1.0) * 100.0) if len(dxy_s) >= 5 else 0.0) * 10.0, -20.0, 20.0)))
+    ca_fx_delta = int(round(np.clip(-(float(((usdcad.iloc[-1] / usdcad.iloc[-5]) - 1.0) * 100.0) if len(usdcad) >= 5 else 0.0) * 12.0, -20.0, 20.0)))
 
     ca_macro_health = {
         "score": ca_mh_score,
@@ -490,6 +505,10 @@ def build_macro_radar():
         "macro_health": macro_health,
         "regime": regime,
         "regime_score": regime_score,
+        "regime_delta": regime_delta,
+        "fg_delta": fg_delta,
+        "mh_delta": mh_delta,
+        "fx_delta": us_fx_delta,
         "regime_sub": regime_sub,
         "dyn_buf_pct": round(dyn_buf_pct, 2),
         "vix_term": vix_term,
@@ -552,6 +571,10 @@ def build_macro_radar():
             "xbb_20d_pct": round(float(xbb_20d), 2),
             "fear_greed": {"score": ca_fg_score, "label": ca_fg_label},
             "regime_score": ca_regime_score,
+            "regime_delta": ca_regime_delta,
+            "fg_delta": ca_fg_delta,
+            "mh_delta": ca_mh_delta,
+            "fx_delta": ca_fx_delta,
             "regime_sub": ca_regime_sub,
             "dyn_buf_pct": round(ca_dyn_buf, 2),
             "breadth_5d_pct": ca_brd_5d,
