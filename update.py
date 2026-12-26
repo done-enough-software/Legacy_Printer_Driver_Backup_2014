@@ -556,17 +556,17 @@ def build_macro_radar():
             "ratio": vix_term_ratio,
             "state": vix_term_state,
         },
-       "fear_greed": {
+        "fear_greed": {
             "score": fg_score,
             "label": fg_label,
-            "vix": round(vix_cur, 2),
-            "vix_label": "Elevated" if vix_cur >= 25 else ("Low" if vix_cur <= 15 else "Calm"),
-            "vix_ratio": round(vix_cur / float(vix3m_s.iloc[-1]), 2) if len(vix3m_s) else None,
-            "rsi14": round(float(rsi14), 1),
-            "sp500_vs_200d_pct": round(spx_diff_pct, 2),
-            "sp500_from_52w_high_pct": round(((spx_cur / float(spx_s.tail(252).max())) - 1.0) * 100.0, 2) if len(spx_s) else None,
+            "vix": round(vix_last, 2),
+            "vix_label": "Elevated" if vix_last >= 25 else ("Low" if vix_last <= 15 else "Calm"),
+            "vix_ratio": vix_term_ratio,
+            "rsi14": round(float(spx_rsi), 1),
+            "sp500_vs_200d_pct": round(spx_vs_200, 2),
+            "sp500_from_52w_high_pct": round(((spx_last / float(spx.tail(252).max())) - 1.0) * 100.0, 2) if len(spx) else None,
             "junk_demand_20d_pct": round(float(cr_chg), 2),
-            "safe_haven_20d_pct": round(float(sh_chg), 2),
+            "safe_haven_20d_pct": round(float(spx_20d - tlt_20d), 2),
             "components": {
                 "momentum": round(float(c_mom), 1),
                 "volatility": round(float(c_vix), 1),
@@ -575,6 +575,7 @@ def build_macro_radar():
                 "rsi_breadth": round(float(c_rsi), 1),
             },
         },
+
 
         "bonds_credit": {
             "hyg_ief_ratio": round(float(credit_ratio.iloc[-1]), 4) if len(credit_ratio) else None,
