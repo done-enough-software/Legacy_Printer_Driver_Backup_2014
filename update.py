@@ -114,14 +114,22 @@ def calc_atr(df: pd.DataFrame, period: int = 14) -> pd.Series:
 
 def get_boc_rate():
     try:
-        url = "https://" + "www.bankofcanada.ca/valet/observations/V39079/json?recent=1"
+        url = "https://" + "www.bankofcanada.ca/valet/observations/V39079,BD.CDN.10YR.DQ.YLD/json?recent=5"
         r = requests.get(url, timeout=10).json()
         obs = r.get("observations", [])
-        if obs:
-            return {"rate": safe_float(obs[-1]["V39079"]["v"]), "date": obs[-1]["d"]}
+        rate, rate_date, ca_10y = None, None, None
+        for row in obs:
+            if "V39079" in row and row["V39079"].get("v") is not None:
+                rate = safe_float(row["V39079"]["v"])
+                rate_date = row.get("d")
+            if "BD.CDN.10YR.DQ.YLD" in row and row["BD.CDN.10YR.DQ.YLD"].get("v") is not None:
+                ca_10y = safe_float(row["BD.CDN.10YR.DQ.YLD"]["v"])
+        if rate is not None or ca_10y is not None:
+            return {"rate": rate, "date": rate_date, "ca_10y": ca_10y}
     except Exception:
         pass
-    return {"rate": None, "date": None}
+    return {"rate": None, "date": None, "ca_10y": None}
+
 
 
 def build_macro_radar():
@@ -568,6 +576,7 @@ def build_macro_radar():
         "canada": {
             "boc_overnight_rate": boc["rate"],
             "boc_date": boc["date"],
+            "ca_10y": boc.get("ca_10y"),
             "usdcad": fx_rate,
             "usdcad_chg_pct": fx_chg_pct,
             "regime": ca_regime,
