@@ -1963,8 +1963,13 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
         old_c = int(old_hype.get("crowd_score") or 0)
         if m_sc >= 35 and c_sc <= -15 and not (old_m >= 35 and old_c <= -15):
             tk_alerts.append(f"🚨 {tk} SELL-THE-NEWS DIVERGENCE: Media +{m_sc} vs Tape {c_sc}")
-        elif m_sc <= -30 and c_sc >= 15 and not (old_m <= -30 and old_c >= 15):
-            tk_alerts.append(f"🟢 {tk} STEALTH ACCUMULATION: Media {m_sc} vs Tape +{c_sc}")
+            elif m_sc <= -30 and c_sc >= 15 and not (old_m <= -30 and old_c >= 15):
+            _vr = float((s.get("technicals") or {}).get("vol_ratio") or 0)
+            if _vr >= 1.2:
+                tk_alerts.append(f"🟢 {tk} STEALTH ACCUMULATION ({_vr:.2f}x vol): Media {m_sc} vs Tape +{c_sc}")
+            else:
+                tk_alerts.append(f"🔄 {tk} POST-WASHOUT BOUNCE ({_vr:.2f}x vol): Media {m_sc} vs Tape +{c_sc}")
+
 
         d_ex = s["dividend"].get("days_to_ex_div")
         if d_ex is not None and 0 <= d_ex <= 2:
