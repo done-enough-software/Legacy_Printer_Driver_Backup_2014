@@ -1755,12 +1755,21 @@ function selectStock(s) {
     badge.textContent = `WARNING: ${s.safety.issues.join(" | ")}`;
   }
 
-  const isCa = String(s.ticker).endsWith(".TO") || String(s.currency).toUpperCase() === "CAD";
-  const cleanTk = encodeURIComponent(String(s.ticker).replace(".TO", ""));
-    const filingUrl = isCa
+    const isCa = String(s.ticker).endsWith(".TO") || String(s.currency).toUpperCase() === "CAD";
+  const cleanTk = String(s.ticker).replace(".TO", "").toUpperCase();
+  const cikNum = s.safety?.sec_audit?.universal_red_flags?.cik || (window.__cikMap && window.__cikMap[cleanTk]) || "";
+  if (!isCa && !cikNum && !window.__cikMapLoaded) {
+    window.__cikMapLoaded = true;
+    fetch("./cik_map.json").then(r => r.ok ? r.json() : {}).then(m => {
+      window.__cikMap = m || {};
+      if (selectedStock && selectedStock.ticker === s.ticker && window.__cikMap[cleanTk]) selectStock(selectedStock);
+    }).catch(() => {});
+  }
+  const filingUrl = isCa
     ? ("https://www.sedarplus" + ".ca/csa-party/records/searchRecords.html")
-    : ("https://www.sec" + `.gov/edgar/browse/?CIK=${cleanTk}`);
-
+    : (cikNum
+      ? ("https://www.sec" + `.gov/edgar/browse/?CIK=${encodeURIComponent(cikNum)}`)
+      : ("https://www.sec" + `.gov/cgi-bin/browse-edgar?CIK=${encodeURIComponent(cleanTk)}&action=getcompany`));
   const filingLabel = isCa ? "SEDAR+ Filings ↗" : "SEC 10-K Footnotes ↗";
 
   
