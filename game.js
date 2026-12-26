@@ -401,6 +401,7 @@ function renderMacro() {
     return `<path d="M ${x1} ${y1} A ${r} ${r} 0 0 ${sweep} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><polygon points="${x2},${y2} ${a1x},${a1y} ${a2x},${a2y}" fill="${col}" opacity="0.95"/>`;
   };
   const brd5Txt = m.breadth_5d_pct != null ? ` • 5d: ${m.breadth_5d_pct >= 0 ? "+" : ""}${m.breadth_5d_pct}%` : "";
+  const fgTextColor = fgScore <= 25 ? "text-rose-400" : fgScore <= 45 ? "text-amber-300" : fgScore <= 55 ? "text-slate-200" : fgScore <= 75 ? "text-emerald-300" : "text-emerald-400";
   const usFx = m.fx || {};
   const usFxScore = usFx.score != null ? Math.max(0, Math.min(100, Number(usFx.score))) : (fxRate >= 1.40 ? 35 : 60);
   const usFxDeg = -90 + (usFxScore * 1.8);
