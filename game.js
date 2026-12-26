@@ -1476,13 +1476,21 @@ function buildHypeCard(s) {
       border: "rgba(245,158,11,0.38)",
       color: "#fcd34d"
     };
-  } else if (mScore <= -30 && cScore >= 15) {
-    divState = {
-      label: "💎 STEALTH ACCUMULATION • BEARISH PRESS VS. BUYING TAPE (WALL OF WORRY)",
+    } else if (mScore <= -30 && cScore >= 15) {
+    const volRatio = Number(s.technicals?.vol_ratio ?? s.vol_ratio ?? 0);
+    const hasHeavyVol = volRatio >= 1.2;
+    divState = hasHeavyVol ? {
+      label: `💎 STEALTH ACCUMULATION (${volRatio.toFixed(2)}x VOL) • BEARISH PRESS VS. BUYING TAPE`,
       bg: "rgba(16,185,129,0.12)",
       border: "rgba(16,185,129,0.38)",
       color: "#6ee7b7"
+    } : {
+      label: `🔄 POST-WASHOUT BOUNCE (${volRatio > 0 ? volRatio.toFixed(2) + "x" : "LIGHT"} VOL) • BEARISH PRESS VS. THIN-VOL TAPE`,
+      bg: "rgba(56,189,248,0.12)",
+      border: "rgba(56,189,248,0.38)",
+      color: "#7dd3fc"
     };
+
   } else if (mScore >= 55 && cScore >= 55) {
     divState = {
       label: "🔥 CROWD EUPHORIA • EXTREME CONSENSUS (BLOW-OFF RISK)",
