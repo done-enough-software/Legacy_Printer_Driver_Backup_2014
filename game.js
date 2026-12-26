@@ -1757,9 +1757,10 @@ function selectStock(s) {
 
   const isCa = String(s.ticker).endsWith(".TO") || String(s.currency).toUpperCase() === "CAD";
   const cleanTk = encodeURIComponent(String(s.ticker).replace(".TO", ""));
-  const filingUrl = isCa
+    const filingUrl = isCa
     ? ("https://www.sedarplus" + ".ca/csa-party/records/searchRecords.html")
-    : ("https://www.sec" + `.gov/edgar/searchedgar/companysearch?query=${cleanTk}`);
+    : ("https://www.sec" + `.gov/edgar/browse/?CIK=${cleanTk}`);
+
   const filingLabel = isCa ? "SEDAR+ Filings ↗" : "SEC 10-K Footnotes ↗";
 
   
