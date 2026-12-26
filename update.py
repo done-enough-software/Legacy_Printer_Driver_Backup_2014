@@ -482,7 +482,7 @@ def build_macro_radar():
     ca_regime_delta = int(round(np.clip(tsx_5d * 4.5 + ca_brd_5d * 5.0, -25.0, 25.0)))
     fg_delta = int(round(np.clip(spx_5d * 5.0 - vix_5d * 2.0, -25.0, 25.0)))
     ca_fg_delta = int(round(np.clip(tsx_5d * 5.0 + ca_brd_5d * 4.0, -25.0, 25.0)))
-    mh_delta = int(round(np.clip((float(((cred_rat.iloc[-1] / cred_rat.iloc[-5]) - 1.0) * 100.0) if len(cred_rat) >= 5 else 0.0) * 12.0, -20.0, 20.0)))
+    mh_delta = int(round(np.clip((s_cred - 65.0) * 0.4 + (s_curve - 60.0) * 0.3, -20.0, 20.0)))
     ca_mh_delta = int(round(np.clip((float(((ca_cred_rat.iloc[-1] / ca_cred_rat.iloc[-5]) - 1.0) * 100.0) if len(ca_cred_rat) >= 5 else 0.0) * 12.0, -20.0, 20.0)))
     us_fx_delta = int(round(np.clip(-(float(((dxy_s.iloc[-1] / dxy_s.iloc[-5]) - 1.0) * 100.0) if len(dxy_s) >= 5 else 0.0) * 10.0, -20.0, 20.0)))
     ca_fx_delta = int(round(np.clip(-(float(((usdcad.iloc[-1] / usdcad.iloc[-5]) - 1.0) * 100.0) if len(usdcad) >= 5 else 0.0) * 12.0, -20.0, 20.0)))
