@@ -438,16 +438,17 @@ def build_macro_radar():
     if len(dxy_s) < 5:
         dxy_s = close_series("UUP")
 
-        wti_s = close_series("CL=F")
-        if wti_s.empty:
-            try:
-                _wti_h = yf.Ticker("CL=F").history(period="6mo")["Close"].dropna()
-                if len(_wti_h) > 0:
-                    wti_s = _wti_h
-            except Exception:
-                pass
-        if wti_s.empty:
-            wti_s = close_series("USO")
+    wti_s = close_series("CL=F")
+    if wti_s.empty:
+        try:
+            _wti_h = yf.Ticker("CL=F").history(period="6mo")["Close"].dropna()
+            if len(_wti_h) > 0:
+                wti_s = _wti_h
+        except Exception:
+            pass
+    if wti_s.empty:
+        wti_s = close_series("USO")
+
 
     xgb_s = close_series("XGB.TO")
     xcb_s = close_series("XCB.TO")
