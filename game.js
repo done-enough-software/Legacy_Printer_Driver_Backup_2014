@@ -486,8 +486,16 @@ function renderMacro() {
 
   ];
 
-  macroEl.style.alignItems = "stretch";
-  macroEl.innerHTML = cards.map((c, idx) => `<div onclick="toggleMacroFlip(${idx})" title="Click card to flip between Plain English and Technical View" style="perspective:1000px; display:flex;" class="cursor-pointer select-none"><div id="macroCardInner-${idx}" data-flipped="0" style="display:grid; grid-template-columns:1fr; width:100%; transform-style:preserve-3d; transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);"><div style="grid-area:1/1; backface-visibility:hidden;" class="bg-slate-900 border ${c.border} hover:border-slate-600 rounded-xl p-3.5 flex flex-col justify-between">${c.front}</div><div style="grid-area:1/1; backface-visibility:hidden; transform:rotateY(180deg);" class="bg-slate-950 border ${c.border} rounded-xl p-3.5 flex flex-col justify-between">${c.back}</div></div></div>`).join("").replace(/viewBox="0 0 120 68"/g, 'viewBox="0 0 120 68" style="width:96px;height:56px;min-width:96px;max-width:96px;flex-shrink:0;"');
+   macroEl.style.alignItems = "stretch";
+  macroEl.innerHTML = cards.map((c, idx) => `<div onclick="toggleMacroFlip(${idx})" title="Click card to flip between Plain English and Technical View" style="perspective:1000px; display:flex;" class="cursor-pointer select-none"><div id="macroCardInner-${idx}" data-flipped="0" style="display:grid; grid-template-columns:1fr; width:100%; transform-style:preserve-3d; transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);"><div style="grid-area:1/1; backface-visibility:hidden;" class="bg-slate-900 border ${c.border} hover:border-slate-600 rounded-xl p-3.5 flex flex-col justify-between">${c.front}</div><div style="grid-area:1/1; backface-visibility:hidden; transform:rotateY(180deg);" class="bg-slate-950 border ${c.border} rounded-xl p-3.5 flex flex-col justify-between">${c.back}</div></div></div>`).join("").replace(/viewBox="0 0 120 68"/g, 'viewBox="0 0 120 68" style="width:140px;height:78px;min-width:140px;max-width:140px;flex-shrink:0;"');
+  macroEl.querySelectorAll("svg[viewBox='0 0 120 68']").forEach(svg => {
+    const row = svg.parentElement;
+    const textBox = svg.nextElementSibling;
+    if (row && textBox) {
+      row.style.cssText = "display:flex; flex-direction:column-reverse; align-items:center; text-align:center; gap:6px; margin-top:6px;";
+    }
+  });
+
 
   if (ca.boc_overnight_rate == null) {
     const bocUrl = "https://" + "www.bankofcanada.ca/valet/observations/V39079/json?recent=1";
