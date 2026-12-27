@@ -725,7 +725,7 @@ function renderWatchlist() {
     .filter(s => s && s.ticker && (!divOnly || s.dividend?.is_payer));
 
     const blindSpotSetups = mergedUniverse
-    .filter(s => Number(s.market_cap || 0) >= 300_000_000 && Number(s.market_cap || 0) <= 5_000_000_000 && typeof s.inst_own_pct === "number" && s.inst_own_pct < 35)
+    .filter(s => Number(s.market_cap || 0) >= 300_000_000 && Number(s.market_cap || 0) <= 10_000_000_000 && typeof s.inst_own_pct === "number" && s.inst_own_pct < 35)
     .sort((a, b) => Number(a.inst_own_pct) - Number(b.inst_own_pct))
     .slice(0, 6);
 
