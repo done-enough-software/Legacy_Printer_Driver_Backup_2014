@@ -803,18 +803,75 @@ function renderWatchlist() {
     })
     .slice(0, 8);
 
-
-
   const renderPills = (list, fmtFn, emptyTxt) => list.length
     ? list.map(s => `<button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${s.ticker} <span class="text-slate-400 font-normal">${fmtFn(s)}</span></button>`).join("")
     : `<span class="text-[11px] text-slate-500">${emptyTxt}</span>`;
 
   if (trackedWrap) {
-    const isTrackedHidden = Boolean(panelCollapsed.tracked);
-    trackedWrap.innerHTML = `
-      <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+      const _mObj = telemetry?.macro || {};
+  const _mScore = Number(_mObj?.macro_health?.score ?? 50);
+  const _mLabel = String(_mObj?.macro_health?.regime || _mObj?.regime || "").toUpperCase();
+  const _isBear = _mScore < 40 || _mLabel.includes("BEAR") || _mLabel.includes("STRESS");
+  const _isBull = !_isBear && (_mScore >= 65 || _mLabel.includes("BULL") || _mLabel.includes("EXPANSION"));
+  const _regimeMode = _isBear ? "BEAR" : (_isBull ? "BULL" : "SIDEWAYS");
+
+  const _us3m = Number(_mObj?.us_3m_yield ?? _mObj?.tbill_3m ?? 4.25);
+  const _ca3m = Number(_mObj?.ca_macro?.boc_rate ?? _mObj?.boc_rate ?? 2.75);
+  const _topEqEv = topUpsideOddsSetups.length ? Number(topUpsideOddsSetups[0]?.empirical_odds?.ev_pct ?? 0) : 0;
+  const _tbillFavored = _isBear || (!_isBull && (_topEqEv < 1.2 || pullbackSetups.length === 0));
+
+  const maPullbackSetups = mergedUniverse.filter(s => {
+    const t = s.technicals || {};
+    const c = s.catalysts || {};
+    const p = Number(s.price || 0);
+    const s20 = Number(t.sma20 || 0);
+    const s50 = Number(t.sma50 || 0);
+    const s200 = Number(t.sma200 || 0);
+    const rsi14 = Number(t.rsi14 ?? 50);
+    const nearSupport = s50 > 0 && p >= s50 * 0.985 && p <= Math.max(s20, s50) * 1.025;
+    return s.safety?.passed && !c.dilution_risk && s200 > 0 && s50 > s200 && p > s200 && nearSupport && rsi14 >= 38 && rsi14 <= 56;
+  }).slice(0, 6);
+
+  const _playbook = _regimeMode === "BULL" ? {
+    title: "🟢 BULL REGIME PLAYBOOK: MA Pullback Trend-Following + CAN SLIM Breakouts",
+    action: "Deploy capital into trend pullbacks & confirmed breakouts; keep 10–20% liquidity buffer.",
+    standby: "Standby: Deep-bear cash hoarding",
+    border: "rgba(16,185,129,0.4)", bg: "rgba(16,185,129,0.08)", accent: "#6ee7b7"
+  } : _regimeMode === "BEAR" ? {
+    title: "🔴 BEAR / STRESS PLAYBOOK: 200-SMA Capital Preservation + 0–3M Liquid T-Bills",
+    action: "Step aside from equity breakouts; hold 70–90% in liquid 0–3M T-Bills & only nibble deep MoS value.",
+    standby: "Standby: CAN SLIM Breakouts & Momentum Chasing",
+    border: "rgba(244,63,94,0.4)", bg: "rgba(244,63,94,0.08)", accent: "#fda4af"
+  } : {
+    title: "🟡 SIDEWAYS / CHOPPY PLAYBOOK: RSI(2) Mean Reversion + Quality Margin of Safety",
+    action: "Avoid chasing 52W breakouts (high trap rate). Buy sharp oversold dips & discounted quality; hold 40–60% in 0–3M T-Bills.",
+    standby: "Standby: O'Neil CAN SLIM Breakouts",
+    border: "rgba(245,158,11,0.4)", bg: "rgba(245,158,11,0.08)", accent: "#fcd34d"
+  };
+
+  const isTrackedHidden = Boolean(panelCollapsed.tracked);
+  trackedWrap.innerHTML = `
+    <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Live Universe Scans (${mergedUniverse.length} Audited Stocks)</div>
-          <div style="display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; row-gap: 0.5rem; align-items: start;" class="text-xs">
+        <div class="text-[10px] font-bold text-slate-400">3M Risk-Free Hurdle: <span class="text-emerald-300">CAD ${_ca3m.toFixed(2)}%</span> • <span class="text-sky-300">USD ${_us3m.toFixed(2)}%</span></div>
+      </div>
+
+      <div style="background:${_playbook.bg}; border:1px solid ${_playbook.border};" class="rounded-lg p-2.5 space-y-1 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span style="color:${_playbook.accent};" class="font-extrabold">${_playbook.title}</span>
+          <span class="text-[11px] text-slate-400 font-semibold">${_playbook.standby}</span>
+        </div>
+        <div class="text-slate-200 text-[11px]">${_playbook.action}</div>
+        ${_tbillFavored ? `<div class="text-[11px] text-amber-200 font-semibold pt-0.5">🏦 0–3M Liquid T-Bill Advantage (Zero Lock-Up • TFSA/RRSP Eligible): Park idle reserve in <span class="text-white font-bold">CBIL.TO / TDB8150</span> (CAD ${_ca3m.toFixed(2)}%) or <span class="text-white font-bold">SGOV / TDB8152</span> (USD ${_us3m.toFixed(2)}%) rather than forcing marginal trades.</div>` : ""}
+      </div>
+
+      <div style="display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; row-gap: 0.5rem; align-items: start;" class="text-xs">
+        ${maPullbackSetups.length ? `<span class="text-teal-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📈 MA Pullback Trend${_regimeMode === "BULL" ? " ★" : ""}:</span>
+        <div class="flex flex-wrap items-center justify-start gap-1.5">
+          ${renderPills(maPullbackSetups, s => `(50SMA $${Number(s.technicals?.sma50).toFixed(2)} • RSI ${Math.round(Number(s.technicals?.rsi14 ?? 50))})`, "")}
+        </div>` : ""}
+
         ${valueSetups.length ? `<span class="text-emerald-400 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">💎 Buffett/Munger Value:</span>
         <div class="flex flex-wrap items-center justify-start gap-1.5">
           ${renderPills(valueSetups, s => `(MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "")}
