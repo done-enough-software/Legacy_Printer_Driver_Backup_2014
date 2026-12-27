@@ -1351,37 +1351,45 @@ function buildWebBrokerTicketCard(s) {
     ? (iv >= hv ? `✅ 100 shares = 1 Covered Call contract • Rich Premiums (IV ${iv.toFixed(0)}% ≥ HV ${hv.toFixed(0)}%)` : `📞 100 shares = 1 Covered Call contract • Low Premiums (IV ${iv.toFixed(0)}% < HV ${hv.toFixed(0)}%)`)
     : `📞 100 shares = 1 Covered Call contract eligible`;
 
-  return `
-    <div style="grid-column: 1 / -1;" class="bg-slate-950 border border-indigo-500/40 rounded-xl p-4 space-y-3 shadow-lg">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-2.5">
-        <div class="font-bold text-indigo-300 text-sm">📋 TD WebBroker Order Ticket & Trade Logger (${s.ticker})</div>
-        <div class="flex flex-wrap items-center gap-3 text-xs">
-          <label class="text-slate-300 font-semibold">Shares: <input id="wbSharesInput" type="number" min="1" step="1" value="100" oninput="window._recalcWbTicket()" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-extrabold"/></label>
-          <label class="text-slate-300 font-semibold">Entry / Fill Price ($): <input id="wbEntryInput" type="number" min="0.01" step="0.01" value="${px.toFixed(2)}" oninput="window._recalcWbTicket()" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white font-extrabold"/></label>
+    return `
+    <div style="width: 100%;" class="bg-slate-950 border border-indigo-500/40 rounded-xl p-4 space-y-3 shadow-lg">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; align-items: stretch;" class="text-xs">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-between space-y-2">
+          <div class="font-bold text-indigo-300 text-sm">📋 TD WebBroker Order Ticket (${s.ticker})</div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="wbSharesInput" class="text-slate-300 font-semibold">Shares:</label>
+              <input id="wbSharesInput" type="number" min="1" step="1" value="100" oninput="window._recalcWbTicket()" class="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-extrabold"/>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label for="wbEntryInput" class="text-slate-300 font-semibold">Entry / Fill Price ($):</label>
+              <input id="wbEntryInput" type="number" min="0.01" step="0.01" value="${px.toFixed(2)}" oninput="window._recalcWbTicket()" class="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-extrabold"/>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
           <div class="text-slate-400 text-[10px] uppercase font-bold">Total Position Cost (+ $9.99 Comm.)</div>
-          <div id="wbValCost" class="text-white font-extrabold text-base mt-0.5">$${initCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-          <div class="text-[11px] mt-0.5 ${isCAD ? "text-emerald-300" : "text-amber-300"}">${isCAD ? "🇨🇦 CAD Cash • Zero FX Fee" : `🇺🇸 ${curLabel} Cash Required (avoid FX fee)`}</div>
+          <div id="wbValCost" class="text-white font-extrabold text-lg mt-1">$${initCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+          <div class="text-[11px] mt-1 ${isCAD ? "text-emerald-300" : "text-amber-300"}">${isCAD ? "🇨🇦 CAD Cash • Zero FX Fee" : `🇺🇸 ${curLabel} Cash Required (avoid FX fee)`}</div>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
           <div class="text-slate-400 text-[10px] uppercase font-bold">2× ATR Hard Stop-Loss</div>
-          <div id="wbValStop" class="text-rose-300 font-extrabold text-base mt-0.5">$${hardStop.toFixed(2)} <span class="text-xs">(-$${initLoss} risk)</span></div>
-          <div class="text-slate-400 text-[11px] mt-0.5">Set Stop-Loss in WebBroker here</div>
+          <div id="wbValStop" class="text-rose-300 font-extrabold text-lg mt-1">$${hardStop.toFixed(2)} <span class="text-xs">(-$${initLoss} risk)</span></div>
+          <div class="text-slate-400 text-[11px] mt-1">Set Stop-Loss in WebBroker here</div>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
           <div class="text-slate-400 text-[10px] uppercase font-bold">2R Profit Target (2:1 Reward/Risk)</div>
-          <div id="wbValTarget" class="text-emerald-300 font-extrabold text-base mt-0.5">$${target2R.toFixed(2)} <span class="text-xs">(+$${initGain} gain)</span></div>
-          <div class="text-slate-400 text-[11px] mt-0.5">Target zone to sell call or trim</div>
+          <div id="wbValTarget" class="text-emerald-300 font-extrabold text-lg mt-1">$${target2R.toFixed(2)} <span class="text-xs">(+$${initGain} gain)</span></div>
+          <div class="text-slate-400 text-[11px] mt-1">Target zone to sell call or trim</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-xs">
         <div id="wbValCc" class="text-slate-200 font-semibold">${initCc}</div>
-        <button type="button" onclick="window._logCurrentWbTrade()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow">📌 Log Trade to Journal</button>
+        <button type="button" onclick="window._logCurrentWbTrade()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow">📌 Log Trade to Journal</button>
       </div>
     </div>`;
 }
@@ -2257,8 +2265,7 @@ function selectStock(s) {
       ${buildGovernanceCard(s)}
       ${buildWyckoff10Card(s)}
       ${buildHypeCard(s)}
-      <div class="col-span-full mt-2">${buildWebBrokerTicketCard(s)}</div>
-
+      <div style="grid-column: 1 / -1; width: 100%; margin-top: 0.75rem;">${buildWebBrokerTicketCard(s)}</div>
 
   `;
 
