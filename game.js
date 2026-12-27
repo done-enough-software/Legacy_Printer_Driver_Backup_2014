@@ -2246,11 +2246,12 @@ function selectStock(s) {
 
     </div>
 
-    ${buildWebBrokerTicketCard(s)}
-    ${buildOptionsStrategyCard(s)}
-    ${buildGovernanceCard(s)}
-    ${buildWyckoff10Card(s)}
-    ${buildHypeCard(s)}
+      ${buildOptionsStrategyCard(s)}
+      ${buildGovernanceCard(s)}
+      ${buildWyckoff10Card(s)}
+      ${buildHypeCard(s)}
+      <div class="col-span-full mt-2">${buildWebBrokerTicketCard(s)}</div>
+
 
   `;
 
