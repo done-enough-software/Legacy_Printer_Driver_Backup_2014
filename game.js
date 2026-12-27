@@ -832,39 +832,67 @@ function renderWatchlist() {
     return s.safety?.passed && !c.dilution_risk && s200 > 0 && s50 > s200 && p > s200 && nearSupport && rsi14 >= 38 && rsi14 <= 56;
   }).slice(0, 6);
 
+    const _activeSetups = _regimeMode === "BULL"
+    ? [...maPullbackSetups, ...breakoutSetups].slice(0, 5)
+    : _regimeMode === "BEAR"
+      ? valueSetups.filter(s => Number(s.valuation?.margin_of_safety_pct ?? 0) >= 25).slice(0, 4)
+      : [...pullbackSetups, ...valueSetups].slice(0, 5);
+
   const _playbook = _regimeMode === "BULL" ? {
-    title: "🟢 BULL REGIME PLAYBOOK: MA Pullback Trend-Following + CAN SLIM Breakouts",
-    action: "Deploy capital into trend pullbacks & confirmed breakouts; keep 10–20% liquidity buffer.",
-    standby: "Standby: Deep-bear cash hoarding",
-    border: "rgba(16,185,129,0.4)", bg: "rgba(16,185,129,0.08)", accent: "#6ee7b7"
+    title: "🟢 BULL MARKET PLAYBOOK — Buy Uptrend Pullbacks & Breakouts",
+    action: "Focus on the 📈 MA Pullback Trend and 🚀 O'Neil CAN SLIM rows below. Keep 10–20% in liquid cash.",
+    standby: "Ignore: Bear cash hoarding",
+    border: "rgba(16,185,129,0.45)", bg: "linear-gradient(135deg, rgba(16,185,129,0.12), rgba(15,23,42,0.85))", accent: "#6ee7b7"
   } : _regimeMode === "BEAR" ? {
-    title: "🔴 BEAR / STRESS PLAYBOOK: 200-SMA Capital Preservation + 0–3M Liquid T-Bills",
-    action: "Step aside from equity breakouts; hold 70–90% in liquid 0–3M T-Bills & only nibble deep MoS value.",
-    standby: "Standby: CAN SLIM Breakouts & Momentum Chasing",
-    border: "rgba(244,63,94,0.4)", bg: "rgba(244,63,94,0.08)", accent: "#fda4af"
+    title: "🔴 BEAR MARKET PLAYBOOK — Protect Cash in 0–3M T-Bills / ISAs",
+    action: "Avoid buying stock breakouts. Keep 70–90% parked in cash vehicles below; only nibble deep bargains in 💎 Buffett/Munger Value.",
+    standby: "Ignore: CAN SLIM & MA Pullbacks",
+    border: "rgba(244,63,94,0.45)", bg: "linear-gradient(135deg, rgba(244,63,94,0.12), rgba(15,23,42,0.85))", accent: "#fda4af"
   } : {
-    title: "🟡 SIDEWAYS / CHOPPY PLAYBOOK: RSI(2) Mean Reversion + Quality Margin of Safety",
-    action: "Avoid chasing 52W breakouts (high trap rate). Buy sharp oversold dips & discounted quality; hold 40–60% in 0–3M T-Bills.",
-    standby: "Standby: O'Neil CAN SLIM Breakouts",
-    border: "rgba(245,158,11,0.4)", bg: "rgba(245,158,11,0.08)", accent: "#fcd34d"
+    title: "🟡 SIDEWAYS / CHOPPY PLAYBOOK — Buy Sharp Dips & Stocks on Sale",
+    action: "Don't chase breakouts right now (high trap rate). Focus ONLY on 📉 RSI(2) ≤ 15 Pullback (sharp 2-day dips) and 💎 Buffett/Munger Value (stocks on sale) below, and hold 40–60% in cash.",
+    standby: "Ignore today: 🚀 O'Neil CAN SLIM",
+    border: "rgba(245,158,11,0.45)", bg: "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.85))", accent: "#fcd34d"
   };
 
   const isTrackedHidden = Boolean(panelCollapsed.tracked);
   trackedWrap.innerHTML = `
-    <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Live Universe Scans (${mergedUniverse.length} Audited Stocks)</div>
-        <div class="text-[10px] font-bold text-slate-400">3M Risk-Free Hurdle: <span class="text-emerald-300">CAD ${_ca3m.toFixed(2)}%</span> • <span class="text-sky-300">USD ${_us3m.toFixed(2)}%</span></div>
+    <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-3 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">Live Universe Scans <span class="text-slate-500 font-semibold">(${mergedUniverse.length} Audited Stocks)</span></div>
+        <div class="text-[11px] font-bold text-slate-400">3M Risk-Free Benchmark: <span class="text-emerald-300">CAD ${_ca3m.toFixed(2)}%</span> • <span class="text-sky-300">USD ${_us3m.toFixed(2)}%</span></div>
       </div>
 
-      <div style="background:${_playbook.bg}; border:1px solid ${_playbook.border};" class="rounded-lg p-2.5 space-y-1 text-xs">
+      <div style="background:${_playbook.bg}; border:1px solid ${_playbook.border};" class="rounded-xl p-3 space-y-2.5 text-xs shadow-inner">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span style="color:${_playbook.accent};" class="font-extrabold">${_playbook.title}</span>
-          <span class="text-[11px] text-slate-400 font-semibold">${_playbook.standby}</span>
+          <span style="color:${_playbook.accent};" class="font-extrabold text-[13px] tracking-tight">${_playbook.title}</span>
+          <span class="px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 font-bold">${_playbook.standby}</span>
         </div>
-        <div class="text-slate-200 text-[11px]">${_playbook.action}</div>
-        ${_tbillFavored ? `<div class="text-[11px] text-amber-200 font-semibold pt-0.5">🏦 0–3M Liquid T-Bill Advantage (Zero Lock-Up • TFSA/RRSP Eligible): Park idle reserve in <span class="text-white font-bold">CBIL.TO / TDB8150</span> (CAD ${_ca3m.toFixed(2)}%) or <span class="text-white font-bold">SGOV / TDB8152</span> (USD ${_us3m.toFixed(2)}%) rather than forcing marginal trades.</div>` : ""}
+        <div class="text-slate-200 text-[11px] leading-relaxed">${_playbook.action}</div>
+
+        <div class="flex flex-wrap items-center gap-2 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-2">
+          <span class="text-[11px] font-extrabold text-white">👉 Stocks Fitting Today's Strategy:</span>
+          ${_activeSetups.length
+            ? renderPills(_activeSetups, s => pullbackSetups.some(p => p.ticker === s.ticker) ? `(2-Day Dip • RSI2 ${s.technicals?.rsi2})` : `(On Sale • MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "")
+            : `<span class="text-[11px] text-amber-200 font-semibold">None today — keep 100% of trade cash parked below</span>`}
+        </div>
+
+        ${_tbillFavored ? `
+        <div class="bg-slate-950/75 border border-amber-500/30 rounded-lg p-2.5 space-y-1.5 text-[11px]">
+          <div class="font-extrabold text-amber-300">🏦 Idle Cash Parking (Zero Lock-Up • Accrues Daily • TFSA / RRSP Eligible)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-slate-300">
+            <div class="bg-slate-900/80 border border-slate-800 rounded px-2.5 py-1.5">
+              <div class="font-bold text-white">$0 Commission (TD Mutual Funds Ticket • T+1 Cash):</div>
+              <div>CAD: <span class="text-emerald-300 font-extrabold">TDB8150</span> (~2.30%) &nbsp;•&nbsp; USD: <span class="text-sky-300 font-extrabold">TDB8152</span> (~3.65%) <span class="text-slate-400">($100 min)</span></div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded px-2.5 py-1.5">
+              <div class="font-bold text-white">Instant Intraday Liquidity (Stocks/ETFs Ticket • $9.99):</div>
+              <div>CAD: <span class="text-emerald-300 font-extrabold">CBIL.TO</span> (${_ca3m.toFixed(2)}%) &nbsp;•&nbsp; USD: <span class="text-sky-300 font-extrabold">SGOV</span> (${_us3m.toFixed(2)}%) <span class="text-slate-400">(1 share min)</span></div>
+            </div>
+          </div>
+        </div>` : ""}
       </div>
+
 
       <div style="display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; row-gap: 0.5rem; align-items: start;" class="text-xs">
         ${maPullbackSetups.length ? `<span class="text-teal-300 font-bold" style="white-space: nowrap; padding-top: 0.15rem;">📈 MA Pullback Trend${_regimeMode === "BULL" ? " ★" : ""}:</span>
