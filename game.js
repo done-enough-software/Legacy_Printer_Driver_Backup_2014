@@ -855,59 +855,10 @@ function renderWatchlist() {
     border: "rgba(245,158,11,0.45)", bg: "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.85))", accent: "#fcd34d"
   };
 
-    const _journal = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
-  window._removeJournalTrade = (idx) => {
-    const list = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
-    list.splice(idx, 1);
-    localStorage.setItem("edge_trade_journal", JSON.stringify(list));
-    if (typeof renderTrackedSummary === "function") renderTrackedSummary();
-    else location.reload();
-  };
-  const _journalHtml = _journal.length ? `
-    <div class="mb-4 bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-2 shadow-lg">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal & Stop/Target Monitor (${_journal.length} Open)</div>
-        <div class="text-[10px] text-slate-400">Stored locally in browser • Log new trades from any stock's WebBroker Ticket</div>
-      </div>
-      <div class="space-y-1.5 text-xs">
-        ${_journal.map((tr, idx) => {
-          const live = mergedUniverse.find(x => x.ticker === tr.ticker) || {};
-          const curPx = Number(live.price || tr.entry);
-          const stopPx = Number(tr.stop || 0);
-          const targetPx = Number(tr.target || 0);
-          const s50 = Number(live.technicals?.sma50 || 0);
-          const pnl = (curPx - tr.entry) * tr.shares;
-          const pnlPct = ((curPx - tr.entry) / tr.entry) * 100;
-          const stopHit = stopPx > 0 && curPx <= stopPx;
-          const below50 = s50 > 0 && tr.entry > s50 && curPx < s50;
-          const targetHit = targetPx > 0 && curPx >= targetPx;
-          const statusBadge = stopHit
-            ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">🚨 HARD STOP HIT ($${stopPx.toFixed(2)})</span>`
-            : targetHit
-              ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 2R TARGET HIT — SELL CALL / TRIM</span>`
-              : below50
-                ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚠️ CLOSED BELOW 50-SMA ($${s50.toFixed(2)})</span>`
-                : `<span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700 font-semibold text-[10px]">🟢 ACTIVE • Stop $${stopPx.toFixed(2)} • 2R $${targetPx.toFixed(2)}</span>`;
-          return `
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="selectTicker('${tr.ticker}')" class="font-extrabold text-white hover:text-indigo-300 underline">${tr.ticker}</button>
-                <span class="text-slate-300">${tr.shares} shs @ $${Number(tr.entry).toFixed(2)}</span>
-                <span class="text-slate-400">Now: <strong class="text-white">$${curPx.toFixed(2)}</strong></span>
-                <span class="font-bold ${pnl >= 0 ? "text-emerald-300" : "text-rose-300"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)} (${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(1)}%)</span>
-              </div>
-              <div class="flex items-center gap-2">
-                ${statusBadge}
-                <button type="button" onclick="window._removeJournalTrade(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-white text-[10px] font-bold">Close</button>
-              </div>
-            </div>`;
-        }).join("")}
-      </div>
-    </div>` : "";
-
   const isTrackedHidden = Boolean(panelCollapsed.tracked);
   trackedWrap.innerHTML = `
-    ${_journalHtml}
+
+    
 
     <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-3 shadow-lg">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
@@ -1292,106 +1243,108 @@ function buildOptionsStrategyCard(s) {
 function buildWebBrokerTicketCard(s) {
   const px = Number(s.price || 0);
   if (!px) return "";
-  const t = s.technicals || {};
-  const atr = Number(t.atr14 || px * 0.03);
+  const atr = Number(s.technicals?.atr14 || px * 0.03);
   const stopDist = +(2 * atr).toFixed(2);
-  const hardStop = +(px - stopDist).toFixed(2);
-  const target2R = +(px + 2 * stopDist).toFixed(2);
-  const isCAD = String(s.ticker || "").endsWith(".TO") || String(s.ticker || "").endsWith(".V");
-  const curLabel = isCAD ? "CAD" : "USD";
+  const isCAD = /\.(TO|V)$/i.test(s.ticker || "");
+  const iv = Number(s.options?.iv_pct ?? 0), hv = Number(s.technicals?.hv20_pct ?? 0);
 
-  const opt = s.options || {};
-  const iv = Number(opt.iv_pct ?? 0);
-  const hv = Number(t.hv20_pct ?? 0);
+  window._toggleWbMode = () => {
+    const isStk = (document.getElementById("wbModeSelect")?.value || "STOCK") === "STOCK";
+    document.getElementById("wbStockFields").style.display = isStk ? "block" : "none";
+    document.getElementById("wbOptionFields").style.display = isStk ? "none" : "block";
+    window._recalcWbTicket();
+  };
 
   window._recalcWbTicket = () => {
-    const sh = Math.max(1, Number(document.getElementById("wbSharesInput")?.value || 100));
-    const ep = Math.max(0.01, Number(document.getElementById("wbEntryInput")?.value || px));
-    const stp = +(ep - stopDist).toFixed(2);
-    const tgt = +(ep + 2 * stopDist).toFixed(2);
-    const cost = +(sh * ep).toFixed(2);
-    const loss = +(sh * stopDist).toFixed(2);
-    const gain = +(sh * 2 * stopDist).toFixed(2);
-    const lots = Math.floor(sh / 100);
-
-    const elCost = document.getElementById("wbValCost");
-    const elStop = document.getElementById("wbValStop");
-    const elTgt = document.getElementById("wbValTarget");
-    const elCc = document.getElementById("wbValCc");
-    if (elCost) elCost.textContent = `$${cost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    if (elStop) elStop.innerHTML = `$${stp.toFixed(2)} <span class="text-xs">(-$${loss.toFixed(0)} risk)</span>`;
-    if (elTgt) elTgt.innerHTML = `$${tgt.toFixed(2)} <span class="text-xs">(+$${gain.toFixed(0)} gain)</span>`;
-    if (elCc) {
-      if (lots >= 1) {
-        elCc.textContent = iv > 0 && hv > 0
-          ? (iv >= hv ? `✅ ${sh} shares = ${lots} Covered Call contract${lots > 1 ? "s" : ""} • Rich Premiums (IV ${iv.toFixed(0)}% ≥ HV ${hv.toFixed(0)}%)` : `📞 ${sh} shares = ${lots} Covered Call contract${lots > 1 ? "s" : ""} • Low Premiums (IV ${iv.toFixed(0)}% < HV ${hv.toFixed(0)}%)`)
-          : `📞 ${sh} shares = ${lots} Covered Call contract${lots > 1 ? "s" : ""} eligible`;
-      } else {
-        elCc.textContent = `ℹ️ ${sh} shares (under 100-share board lot — stock-only position)`;
-      }
+    const mode = document.getElementById("wbModeSelect")?.value || "STOCK";
+    const $ = id => document.getElementById(id);
+    if (mode === "STOCK") {
+      const sh = Math.max(1, +($("wbSharesInput")?.value || 100)), ep = Math.max(0.01, +($("wbEntryInput")?.value || px));
+      const lots = Math.floor(sh / 100);
+      $("wbCostTitle").textContent = "Total Cost (+ $9.99 Comm.)";
+      $("wbValCost").textContent = `$${(sh * ep).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      $("wbStopTitle").textContent = "2× ATR Hard Stop-Loss";
+      $("wbValStop").innerHTML = `$${(ep - stopDist).toFixed(2)} <span class="text-xs">(-$${(sh * stopDist).toFixed(0)} risk)</span>`;
+      $("wbStopSub").textContent = "Set Stop-Loss in WebBroker";
+      $("wbTgtTitle").textContent = "2R Profit Target";
+      $("wbValTarget").innerHTML = `$${(ep + 2 * stopDist).toFixed(2)} <span class="text-xs">(+$${(sh * 2 * stopDist).toFixed(0)} gain)</span>`;
+      $("wbTgtSub").textContent = "Sell call or trim zone";
+      $("wbValCc").textContent = lots >= 1 ? `📞 ${sh} shs = ${lots} Covered Call${lots > 1 ? "s" : ""}${iv > 0 && hv > 0 ? ` • IV ${iv.toFixed(0)}% vs HV ${hv.toFixed(0)}%` : ""}` : `ℹ️ ${sh} shs (stock-only lot)`;
+    } else {
+      const side = $("wbOptSide")?.value || "LONG", c = Math.max(1, +($("wbOptContracts")?.value || 1));
+      const k = Math.max(0.5, +($("wbOptStrike")?.value || Math.round(px))), p = Math.max(0.01, +($("wbOptPrem")?.value || 1.5));
+      const tot = +(c * 100 * p).toFixed(2), fee = +(9.99 + c * 1.25).toFixed(2);
+      const be = +(mode === "CALL" ? k + (side === "LONG" ? p : -p) : k - (side === "LONG" ? p : -p)).toFixed(2);
+      $("wbCostTitle").textContent = `${side === "SHORT" ? "Credit" : "Debit"} (${side === "SHORT" ? "-" : "+"} $${fee} Fee)`;
+      $("wbValCost").textContent = `$${tot.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      $("wbStopTitle").textContent = side === "SHORT" ? "Max Credit" : "Max Option Risk";
+      $("wbValStop").innerHTML = `${side === "SHORT" ? "+" : "-"}$${tot.toFixed(0)} <span class="text-xs">${c}x @ $${p.toFixed(2)}</span>`;
+      $("wbStopSub").textContent = `100 shs/contract`;
+      $("wbTgtTitle").textContent = "Breakeven at Expiry";
+      $("wbValTarget").innerHTML = `$${be.toFixed(2)} <span class="text-xs">(K $${k.toFixed(2)})</span>`;
+      $("wbTgtSub").textContent = `${side === "SHORT" ? "Max profit" : "Profits"} ${mode === "CALL" === (side === "LONG") ? "above" : "below"} $${side === "SHORT" ? k.toFixed(2) : be.toFixed(2)}`;
+      $("wbValCc").textContent = `⚡ ${side} ${c}x ${s.ticker} $${k.toFixed(2)} ${mode} • Fee: $9.99 + $1.25/ct`;
     }
   };
 
   window._logCurrentWbTrade = () => {
-    const sh = Math.max(1, Number(document.getElementById("wbSharesInput")?.value || 100));
-    const ep = Math.max(0.01, Number(document.getElementById("wbEntryInput")?.value || px));
-    const stp = +(ep - stopDist).toFixed(2);
-    const tgt = +(ep + 2 * stopDist).toFixed(2);
+    const mode = document.getElementById("wbModeSelect")?.value || "STOCK";
     const list = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
-    list.push({ ticker: s.ticker, shares: sh, entry: ep, stop: stp, target: tgt, date: new Date().toISOString().slice(0, 10) });
+    const d = new Date().toISOString().slice(0, 10);
+    if (mode === "STOCK") {
+      const sh = Math.max(1, +(document.getElementById("wbSharesInput")?.value || 100));
+      const ep = Math.max(0.01, +(document.getElementById("wbEntryInput")?.value || px));
+      list.push({ type: "STOCK", ticker: s.ticker, shares: sh, entry: ep, stop: +(ep - stopDist).toFixed(2), target: +(ep + 2 * stopDist).toFixed(2), date: d });
+    } else {
+      const side = document.getElementById("wbOptSide")?.value || "LONG", c = Math.max(1, +(document.getElementById("wbOptContracts")?.value || 1));
+      const k = Math.max(0.5, +(document.getElementById("wbOptStrike")?.value || Math.round(px))), p = Math.max(0.01, +(document.getElementById("wbOptPrem")?.value || 1.5));
+      const exp = document.getElementById("wbOptExpiry")?.value || "N/A";
+      list.push({ type: mode, side, ticker: s.ticker, contracts: c, strike: k, entry: p, expiry: exp, date: d });
+    }
     localStorage.setItem("edge_trade_journal", JSON.stringify(list));
-    alert(`Logged ${sh} shares of ${s.ticker} @ $${ep.toFixed(2)} to your Active Trade Journal!`);
-    if (typeof renderTrackedSummary === "function") renderTrackedSummary();
+    alert(`Logged ${s.ticker} (${mode}) to Trade Journal!`);
+    if (typeof renderLivermoreAndHeader === "function") renderLivermoreAndHeader();
   };
 
-  const initCost = +(100 * px).toFixed(2);
-  const initLoss = +(100 * stopDist).toFixed(0);
-  const initGain = +(100 * 2 * stopDist).toFixed(0);
-  const initCc = iv > 0 && hv > 0
-    ? (iv >= hv ? `✅ 100 shares = 1 Covered Call contract • Rich Premiums (IV ${iv.toFixed(0)}% ≥ HV ${hv.toFixed(0)}%)` : `📞 100 shares = 1 Covered Call contract • Low Premiums (IV ${iv.toFixed(0)}% < HV ${hv.toFixed(0)}%)`)
-    : `📞 100 shares = 1 Covered Call contract eligible`;
-
-    return `
-    <div style="width: 100%;" class="bg-slate-950 border border-indigo-500/40 rounded-xl p-4 space-y-3 shadow-lg">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; align-items: stretch;" class="text-xs">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-between space-y-2">
-          <div class="font-bold text-indigo-300 text-sm">📋 TD WebBroker Order Ticket (${s.ticker})</div>
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <label for="wbSharesInput" class="text-slate-300 font-semibold">Shares:</label>
-              <input id="wbSharesInput" type="number" min="1" step="1" value="100" oninput="window._recalcWbTicket()" class="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-extrabold"/>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <label for="wbEntryInput" class="text-slate-300 font-semibold">Entry / Fill Price ($):</label>
-              <input id="wbEntryInput" type="number" min="0.01" step="0.01" value="${px.toFixed(2)}" oninput="window._recalcWbTicket()" class="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-extrabold"/>
-            </div>
-          </div>
+  return `<div style="width:100%" class="bg-slate-950 border border-indigo-500/40 rounded-xl p-4 space-y-3 shadow-lg text-xs">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2"><span class="font-bold text-indigo-300 text-sm">📋 Order Ticket (${s.ticker})</span>
+          <select id="wbModeSelect" onchange="window._toggleWbMode()" class="bg-slate-950 border border-indigo-500/50 rounded px-2 py-0.5 text-white font-bold text-[11px]"><option value="STOCK">Stock</option><option value="CALL">Call</option><option value="PUT">Put</option></select>
         </div>
-
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
-          <div class="text-slate-400 text-[10px] uppercase font-bold">Total Position Cost (+ $9.99 Comm.)</div>
-          <div id="wbValCost" class="text-white font-extrabold text-lg mt-1">$${initCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-          <div class="text-[11px] mt-1 ${isCAD ? "text-emerald-300" : "text-amber-300"}">${isCAD ? "🇨🇦 CAD Cash • Zero FX Fee" : `🇺🇸 ${curLabel} Cash Required (avoid FX fee)`}</div>
+        <div id="wbStockFields" class="space-y-1.5">
+          <div class="flex justify-between items-center"><span>Shares:</span><input id="wbSharesInput" type="number" value="100" oninput="window._recalcWbTicket()" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-bold"/></div>
+          <div class="flex justify-between items-center"><span>Entry ($):</span><input id="wbEntryInput" type="number" step="0.01" value="${px.toFixed(2)}" oninput="window._recalcWbTicket()" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-bold"/></div>
         </div>
-
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
-          <div class="text-slate-400 text-[10px] uppercase font-bold">2× ATR Hard Stop-Loss</div>
-          <div id="wbValStop" class="text-rose-300 font-extrabold text-lg mt-1">$${hardStop.toFixed(2)} <span class="text-xs">(-$${initLoss} risk)</span></div>
-          <div class="text-slate-400 text-[11px] mt-1">Set Stop-Loss in WebBroker here</div>
-        </div>
-
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
-          <div class="text-slate-400 text-[10px] uppercase font-bold">2R Profit Target (2:1 Reward/Risk)</div>
-          <div id="wbValTarget" class="text-emerald-300 font-extrabold text-lg mt-1">$${target2R.toFixed(2)} <span class="text-xs">(+$${initGain} gain)</span></div>
-          <div class="text-slate-400 text-[11px] mt-1">Target zone to sell call or trim</div>
+        <div id="wbOptionFields" style="display:none" class="space-y-1.5">
+          <div class="flex justify-between gap-1"><select id="wbOptSide" onchange="window._recalcWbTicket()" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"><option value="LONG">Buy</option><option value="SHORT">Sell</option></select>
+            <label>Cts: <input id="wbOptContracts" type="number" value="1" oninput="window._recalcWbTicket()" class="w-14 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label></div>
+          <div class="flex justify-between gap-1"><label>Strike: <input id="wbOptStrike" type="number" step="0.5" value="${Math.round(px)}" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label>
+            <label>Prem: <input id="wbOptPrem" type="number" step="0.05" value="1.50" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label></div>
+          <div class="flex justify-between items-center"><span>Expiry:</span><input id="wbOptExpiry" type="date" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"/></div>
         </div>
       </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-xs">
-        <div id="wbValCc" class="text-slate-200 font-semibold">${initCc}</div>
-        <button type="button" onclick="window._logCurrentWbTrade()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow">📌 Log Trade to Journal</button>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
+        <div id="wbCostTitle" class="text-slate-400 text-[10px] uppercase font-bold">Total Cost (+ $9.99 Comm.)</div>
+        <div id="wbValCost" class="text-white font-extrabold text-lg mt-1">$${(100 * px).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+        <div class="text-[11px] mt-1 ${isCAD ? "text-emerald-300" : "text-amber-300"}">${isCAD ? "🇨🇦 CAD Cash • Zero FX" : "🇺🇸 USD Cash Required"}</div>
       </div>
-    </div>`;
+      <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
+        <div id="wbStopTitle" class="text-slate-400 text-[10px] uppercase font-bold">2× ATR Hard Stop-Loss</div>
+        <div id="wbValStop" class="text-rose-300 font-extrabold text-lg mt-1">$${(px - stopDist).toFixed(2)} <span class="text-xs">(-$${(100 * stopDist).toFixed(0)} risk)</span></div>
+        <div id="wbStopSub" class="text-slate-400 text-[11px] mt-1">Set Stop-Loss in WebBroker</div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
+        <div id="wbTgtTitle" class="text-slate-400 text-[10px] uppercase font-bold">2R Profit Target</div>
+        <div id="wbValTarget" class="text-emerald-300 font-extrabold text-lg mt-1">$${(px + 2 * stopDist).toFixed(2)} <span class="text-xs">(+$${(100 * 2 * stopDist).toFixed(0)} gain)</span></div>
+        <div id="wbTgtSub" class="text-slate-400 text-[11px] mt-1">Sell call or trim zone</div>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+      <div id="wbValCc" class="text-slate-200 font-semibold">📞 100 shs = 1 Covered Call${iv > 0 && hv > 0 ? ` • IV ${iv.toFixed(0)}% vs HV ${hv.toFixed(0)}%` : ""}</div>
+      <button type="button" onclick="window._logCurrentWbTrade()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow">📌 Log Trade to Journal</button>
+    </div>
+  </div>`;
 }
 
 
@@ -3334,6 +3287,96 @@ function renderLivermoreAndHeader() {
   }
 
   if (!grid) return;
+    const _livOuter = (headerWrap && headerWrap.parentElement) || grid.parentElement;
+  if (_livOuter && _livOuter.parentElement) {
+    let _jBox = document.getElementById("edgeBottomTradeJournal");
+    if (!_jBox) {
+      _jBox = document.createElement("div");
+      _jBox.id = "edgeBottomTradeJournal";
+      _livOuter.parentElement.insertBefore(_jBox, _livOuter);
+    }
+    const _jList = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
+    const _allU = [
+      ...(telemetry?.us?.stocks || telemetry?.stocks || []),
+      ...(telemetry?.ca?.stocks || telemetry?.ca_stocks || []),
+      ...(telemetry?.tracked || [])
+    ];
+    window._removeJournalTrade = (idx) => {
+      const list = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
+      list.splice(idx, 1);
+      localStorage.setItem("edge_trade_journal", JSON.stringify(list));
+      if (typeof renderLivermoreAndHeader === "function") renderLivermoreAndHeader();
+    };
+    _jBox.innerHTML = _jList.length ? `
+      <div class="mb-5 bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-2 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal & Stop/Target Monitor (${_jList.length} Open)</div>
+          <div class="text-[10px] text-slate-400">Stored locally in browser • Log stocks or options from any ticker's WebBroker Ticket</div>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          ${_jList.map((tr, idx) => {
+            const live = _allU.find(x => x.ticker === tr.ticker) || {};
+            const curPx = Number(live.price || tr.entry);
+            const isOpt = tr.type === "CALL" || tr.type === "PUT";
+            if (isOpt) {
+              const sideLabel = tr.side === "SHORT" ? "SHORT" : "LONG";
+              const strikePx = Number(tr.strike || 0);
+              const itm = tr.type === "CALL" ? curPx > strikePx : curPx < strikePx;
+              const intrinsic = tr.type === "CALL" ? Math.max(0, curPx - strikePx) : Math.max(0, strikePx - curPx);
+              const estPnl = tr.side === "SHORT"
+                ? (Number(tr.entry) - intrinsic) * Number(tr.contracts || 1) * 100
+                : (intrinsic - Number(tr.entry)) * Number(tr.contracts || 1) * 100;
+              const optBadge = itm
+                ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚡ ITM • Stock $${curPx.toFixed(2)} vs $${strikePx.toFixed(2)} Strike</span>`
+                : `<span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-700 font-semibold text-[10px]">🟢 OTM • Stock $${curPx.toFixed(2)} vs $${strikePx.toFixed(2)} Strike</span>`;
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="selectTicker('${tr.ticker}')" class="font-extrabold text-white hover:text-indigo-300 underline">${tr.ticker}</button>
+                    <span class="px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60 font-bold text-[10px]">${sideLabel} ${tr.contracts}x $${strikePx.toFixed(2)} ${tr.type} (${tr.expiry || "N/A"})</span>
+                    <span class="text-slate-300">@ $${Number(tr.entry).toFixed(2)} prem</span>
+                    <span class="text-slate-400">Stock: <strong class="text-white">$${curPx.toFixed(2)}</strong></span>
+                    <span class="font-bold ${estPnl >= 0 ? "text-emerald-300" : "text-rose-300"}">Intrinsic P&L: ${estPnl >= 0 ? "+" : ""}$${estPnl.toFixed(0)}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${optBadge}
+                    <button type="button" onclick="window._removeJournalTrade(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-white text-[10px] font-bold">Close</button>
+                  </div>
+                </div>`;
+            }
+            const stopPx = Number(tr.stop || 0);
+            const targetPx = Number(tr.target || 0);
+            const s50 = Number(live.technicals?.sma50 || 0);
+            const pnl = (curPx - tr.entry) * tr.shares;
+            const pnlPct = ((curPx - tr.entry) / tr.entry) * 100;
+            const stopHit = stopPx > 0 && curPx <= stopPx;
+            const below50 = s50 > 0 && tr.entry > s50 && curPx < s50;
+            const targetHit = targetPx > 0 && curPx >= targetPx;
+            const statusBadge = stopHit
+              ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">🚨 HARD STOP HIT ($${stopPx.toFixed(2)})</span>`
+              : targetHit
+                ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 2R TARGET HIT — SELL CALL / TRIM</span>`
+                : below50
+                  ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚠️ CLOSED BELOW 50-SMA ($${s50.toFixed(2)})</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700 font-semibold text-[10px]">🟢 ACTIVE • Stop $${stopPx.toFixed(2)} • 2R $${targetPx.toFixed(2)}</span>`;
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="selectTicker('${tr.ticker}')" class="font-extrabold text-white hover:text-indigo-300 underline">${tr.ticker}</button>
+                  <span class="text-slate-300">${tr.shares} shs @ $${Number(tr.entry).toFixed(2)}</span>
+                  <span class="text-slate-400">Now: <strong class="text-white">$${curPx.toFixed(2)}</strong></span>
+                  <span class="font-bold ${pnl >= 0 ? "text-emerald-300" : "text-rose-300"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)} (${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(1)}%)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${statusBadge}
+                  <button type="button" onclick="window._removeJournalTrade(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-white text-[10px] font-bold">Close</button>
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </div>` : "";
+  }
+
     const isRadarHidden = Boolean(panelCollapsed.livermore_radar);
   const headerWrap = grid.previousElementSibling;
   if (headerWrap) {
