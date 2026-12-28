@@ -3318,7 +3318,7 @@ function renderLivermoreAndHeader() {
             const live = _allU.find(x => String(x.ticker || "").toUpperCase() === String(tr.ticker || "").toUpperCase()) || {};
             const curPx = Number(live.price || live.last_price || live.close || tr.stockPx || tr.entry);
             const isOpt = tr.type === "CALL" || tr.type === "PUT";
-            const tkBtn = `<span onclick="location.hash='#${tr.ticker}';location.reload()" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>`;
+            const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>`;
             if (isOpt) {
               const sideLabel = tr.side === "SHORT" ? "SHORT" : "LONG";
               const strikePx = Number(tr.strike || 0);
