@@ -3287,7 +3287,7 @@ function renderLivermoreAndHeader() {
   }
 
   if (!grid) return;
-    const _livOuter = (headerWrap && headerWrap.parentElement) || grid.parentElement;
+      const _livOuter = grid.parentElement;
   if (_livOuter && _livOuter.parentElement) {
     let _jBox = document.getElementById("edgeBottomTradeJournal");
     if (!_jBox) {
