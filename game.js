@@ -1272,13 +1272,14 @@ function buildWebBrokerTicketCard(s) {
       $("wbValCc").textContent = lots >= 1 ? `📞 ${sh} shs = ${lots} Covered Call${lots > 1 ? "s" : ""}${iv > 0 && hv > 0 ? ` • IV ${iv.toFixed(0)}% vs HV ${hv.toFixed(0)}%` : ""}` : `ℹ️ ${sh} shs (stock-only lot)`;
     } else {
       const side = $("wbOptSide")?.value || "LONG", c = Math.max(1, +($("wbOptContracts")?.value || 1));
-      const k = Math.max(0.5, +($("wbOptStrike")?.value || Math.round(px))), p = Math.max(0.01, +($("wbOptPrem")?.value || 1.5));
+      const k = Math.max(0.5, +($("wbOptStrike")?.value || Math.round(px))), p = Math.max(0.0001, +($("wbOptPrem")?.value || 1.5));
       const tot = +(c * 100 * p).toFixed(2), fee = +(9.99 + c * 1.25).toFixed(2);
       const be = +(mode === "CALL" ? k + (side === "LONG" ? p : -p) : k - (side === "LONG" ? p : -p)).toFixed(2);
       $("wbCostTitle").textContent = `${side === "SHORT" ? "Credit" : "Debit"} (${side === "SHORT" ? "-" : "+"} $${fee} Fee)`;
       $("wbValCost").textContent = `$${tot.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       $("wbStopTitle").textContent = side === "SHORT" ? "Max Credit" : "Max Option Risk";
-      $("wbValStop").innerHTML = `${side === "SHORT" ? "+" : "-"}$${tot.toFixed(0)} <span class="text-xs">${c}x @ $${p.toFixed(2)}</span>`;
+      $("wbValStop").innerHTML = `${side === "SHORT" ? "+" : "-"}$${tot.toFixed(0)} <span class="text-xs">${c}x @ $${p.toFixed(4)}</span>`;
+
       $("wbStopSub").textContent = `100 shs/contract`;
       $("wbTgtTitle").textContent = "Breakeven at Expiry";
       $("wbValTarget").innerHTML = `$${be.toFixed(2)} <span class="text-xs">(K $${k.toFixed(2)})</span>`;
@@ -1320,7 +1321,7 @@ function buildWebBrokerTicketCard(s) {
           <div class="flex justify-between gap-1"><select id="wbOptSide" onchange="window._recalcWbTicket()" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"><option value="LONG">Buy</option><option value="SHORT">Sell</option></select>
             <label>Cts: <input id="wbOptContracts" type="number" value="1" oninput="window._recalcWbTicket()" class="w-14 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label></div>
           <div class="flex justify-between gap-1"><label>Strike: <input id="wbOptStrike" type="number" step="0.5" value="${Math.round(px)}" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label>
-            <label>Prem: <input id="wbOptPrem" type="number" step="0.05" value="1.50" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label></div>
+          <label>Prem: <input id="wbOptPrem" type="number" step="0.0001" value="1.5000" oninput="window._recalcWbTicket()" class="w-20 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label></div>
           <div class="flex justify-between items-center"><span>Expiry:</span><input id="wbOptExpiry" type="date" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"/></div>
         </div>
       </div>
@@ -3295,12 +3296,8 @@ function renderLivermoreAndHeader() {
       _jBox.id = "edgeBottomTradeJournal";
       _livOuter.parentElement.insertBefore(_jBox, _livOuter);
     }
-    const _jList = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
-    const _allU = [
-      ...(telemetry?.us?.stocks || telemetry?.stocks || []),
-      ...(telemetry?.ca?.stocks || telemetry?.ca_stocks || []),
-      ...(telemetry?.tracked || [])
-    ];
+        const _jList = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
+    const _allU = Object.values(telemetry || {}).flatMap(v => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v).flat().filter(x => x && typeof x === "object" && x.ticker) : []));
     window._removeJournalTrade = (idx) => {
       const list = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
       list.splice(idx, 1);
@@ -3310,12 +3307,12 @@ function renderLivermoreAndHeader() {
     _jBox.innerHTML = _jList.length ? `
       <div class="mb-5 bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-2 shadow-lg">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal & Stop/Target Monitor (${_jList.length} Open)</div>
-          <div class="text-[10px] text-slate-400">Stored locally in browser • Log stocks or options from any ticker's WebBroker Ticket</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal & Recommended Actions (${_jList.length} Open)</div>
+          <div class="text-[10px] text-slate-400">Stored locally in browser • Log stocks or options from any ticker's Order Ticket</div>
         </div>
         <div class="space-y-1.5 text-xs">
-                    ${_jList.map((tr, idx) => {
-            const live = _allU.find(x => String(x.ticker || "").toUpperCase() === String(tr.ticker || "").toUpperCase()) || {};
+          ${_jList.map((tr, idx) => {
+            const live = _allU.find(x => String(x?.ticker || "").toUpperCase() === String(tr.ticker || "").toUpperCase()) || {};
             const curPx = Number(live.price || live.last_price || live.close || tr.stockPx || tr.entry);
             const isOpt = tr.type === "CALL" || tr.type === "PUT";
             const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>`;
@@ -3327,20 +3324,27 @@ function renderLivermoreAndHeader() {
               const estPnl = tr.side === "SHORT"
                 ? (Number(tr.entry) - intrinsic) * Number(tr.contracts || 1) * 100
                 : (intrinsic - Number(tr.entry)) * Number(tr.contracts || 1) * 100;
-              const optBadge = itm
-                ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚡ ITM • Stock $${curPx.toFixed(2)} vs $${strikePx.toFixed(2)} Strike</span>`
-                : `<span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-700 font-semibold text-[10px]">🟢 OTM • Stock $${curPx.toFixed(2)} vs $${strikePx.toFixed(2)} Strike</span>`;
+              const distPct = strikePx > 0 ? ((strikePx - curPx) / curPx) * 100 : 0;
+              const recAction = tr.side === "SHORT"
+                ? (itm
+                    ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">⚠️ ROLL UP & OUT / DEFEND (ITM)</span>`
+                    : Math.abs(distPct) >= 18
+                      ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">💰 BUY TO CLOSE / LET DECAY (${Math.abs(distPct).toFixed(0)}% OTM)</span>`
+                      : `<span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-700 font-semibold text-[10px]">⏳ HOLD — THETA DECAY WORKING (${Math.abs(distPct).toFixed(0)}% OTM)</span>`)
+                : (itm && intrinsic > Number(tr.entry)
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 TAKE PROFIT / SCALE OUT (ITM)</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-slate-700 font-semibold text-[10px]">⏳ HOLD — WATCH STRIKE $${strikePx.toFixed(2)}</span>`);
               return `
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
                   <div class="flex flex-wrap items-center gap-2">
                     ${tkBtn}
                     <span class="px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60 font-bold text-[10px]">${sideLabel} ${tr.contracts}x $${strikePx.toFixed(2)} ${tr.type} (${tr.expiry || "N/A"})</span>
-                    <span class="text-slate-300">@ $${Number(tr.entry).toFixed(2)} prem</span>
+                    <span class="text-slate-300">@ $${Number(tr.entry).toFixed(4)} prem</span>
                     <span class="text-slate-400">Stock: <strong class="text-white">$${curPx.toFixed(2)}</strong></span>
                     <span class="font-bold ${estPnl >= 0 ? "text-emerald-300" : "text-rose-300"}">Intrinsic P&L: ${estPnl >= 0 ? "+" : ""}$${estPnl.toFixed(0)}</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    ${optBadge}
+                    ${recAction}
                     <button type="button" onclick="window._removeJournalTrade(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-white text-[10px] font-bold">Close</button>
                   </div>
                 </div>`;
@@ -3348,18 +3352,24 @@ function renderLivermoreAndHeader() {
             const stopPx = Number(tr.stop || 0);
             const targetPx = Number(tr.target || 0);
             const s50 = Number(live.technicals?.sma50 || 0);
+            const iv = Number(live.options?.iv_pct ?? 0);
+            const hv = Number(live.technicals?.hv20_pct ?? 0);
+            const hasShortCall = _jList.some(o => o.ticker === tr.ticker && o.type === "CALL" && o.side === "SHORT");
             const pnl = (curPx - tr.entry) * tr.shares;
             const pnlPct = ((curPx - tr.entry) / tr.entry) * 100;
             const stopHit = stopPx > 0 && curPx <= stopPx;
             const below50 = s50 > 0 && tr.entry > s50 && curPx < s50;
             const targetHit = targetPx > 0 && curPx >= targetPx;
-            const statusBadge = stopHit
-              ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">🚨 HARD STOP HIT ($${stopPx.toFixed(2)})</span>`
+            const canSellCC = tr.shares >= 100 && !hasShortCall && iv > 0 && hv > 0 && iv >= hv;
+            const recAction = stopHit
+              ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">🚨 EXIT AT MARKET — STOP HIT ($${stopPx.toFixed(2)})</span>`
               : targetHit
-                ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 2R TARGET HIT — SELL CALL / TRIM</span>`
+                ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 ${tr.shares >= 100 && !hasShortCall ? "SELL COVERED CALL / TRIM" : "TRIM PROFITS (2R HIT)"}</span>`
                 : below50
-                  ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚠️ CLOSED BELOW 50-SMA ($${s50.toFixed(2)})</span>`
-                  : `<span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700 font-semibold text-[10px]">🟢 ACTIVE • Stop $${stopPx.toFixed(2)} • 2R $${targetPx.toFixed(2)}</span>`;
+                  ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚠️ TIGHTEN STOP — BELOW 50-SMA ($${s50.toFixed(2)})</span>`
+                  : canSellCC
+                    ? `<span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700 font-extrabold text-[10px]">📞 SELL COVERED CALL (IV ${iv.toFixed(0)}% ≥ HV ${hv.toFixed(0)}%)</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700 font-semibold text-[10px]">⏳ HOLD — Stop $${stopPx.toFixed(2)} • 2R $${targetPx.toFixed(2)}</span>`;
             return `
               <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
                 <div class="flex flex-wrap items-center gap-2">
@@ -3369,15 +3379,14 @@ function renderLivermoreAndHeader() {
                   <span class="font-bold ${pnl >= 0 ? "text-emerald-300" : "text-rose-300"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)} (${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(1)}%)</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  ${statusBadge}
+                  ${recAction}
                   <button type="button" onclick="window._removeJournalTrade(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-white text-[10px] font-bold">Close</button>
                 </div>
               </div>`;
           }).join("")}
-
         </div>
       </div>` : "";
-  }
+    }
 
     const isRadarHidden = Boolean(panelCollapsed.livermore_radar);
   const headerWrap = grid.previousElementSibling;
