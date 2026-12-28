@@ -1248,10 +1248,11 @@ function buildWebBrokerTicketCard(s) {
   const isCAD = /\.(TO|V)$/i.test(s.ticker || "");
   const iv = Number(s.options?.iv_pct ?? 0), hv = Number(s.technicals?.hv20_pct ?? 0);
 
-  window._toggleWbMode = () => {
-    const isStk = (document.getElementById("wbModeSelect")?.value || "STOCK") === "STOCK";
-    document.getElementById("wbStockFields").style.display = isStk ? "block" : "none";
-    document.getElementById("wbOptionFields").style.display = isStk ? "none" : "block";
+    window._toggleWbMode = () => {
+    const mode = document.getElementById("wbModeSelect")?.value || "STOCK";
+    document.getElementById("wbStockFields").style.display = mode === "STOCK" ? "block" : "none";
+    document.getElementById("wbOptionFields").style.display = (mode === "CALL" || mode === "PUT") ? "block" : "none";
+    document.getElementById("wbCashFields").style.display = mode === "CASH" ? "block" : "none";
     window._recalcWbTicket();
   };
 
@@ -1270,6 +1271,20 @@ function buildWebBrokerTicketCard(s) {
       $("wbValTarget").innerHTML = `$${(ep + 2 * stopDist).toFixed(2)} <span class="text-xs">(+$${(sh * 2 * stopDist).toFixed(0)} gain)</span>`;
       $("wbTgtSub").textContent = "Sell call or trim zone";
       $("wbValCc").textContent = lots >= 1 ? `📞 ${sh} shs = ${lots} Covered Call${lots > 1 ? "s" : ""}${iv > 0 && hv > 0 ? ` • IV ${iv.toFixed(0)}% vs HV ${hv.toFixed(0)}%` : ""}` : `ℹ️ ${sh} shs (stock-only lot)`;
+    } else if (mode === "CASH") {
+      const code = ($("wbCashCode")?.value || "TDB2915").toUpperCase();
+      const amt = Math.max(100, +($("wbCashAmt")?.value || 540));
+      const apy = +($("wbCashApy")?.value || 4.02);
+      const moInt = +(amt * (apy / 100) / 12).toFixed(2), yrInt = +(amt * (apy / 100)).toFixed(2);
+      $("wbCostTitle").textContent = `${code} Principal ($10.00/Unit)`;
+      $("wbValCost").textContent = `$${amt.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      $("wbStopTitle").textContent = "Est. Monthly Interest";
+      $("wbValStop").innerHTML = `+$${moInt.toFixed(2)} <span class="text-xs">/ mo (${apy.toFixed(2)}% APY)</span>`;
+      $("wbStopSub").textContent = `${(amt / 10).toFixed(3)} units • $0 commission`;
+      $("wbTgtTitle").textContent = "Est. Annual Yield";
+      $("wbValTarget").innerHTML = `+$${yrInt.toFixed(2)} <span class="text-xs">/ yr</span>`;
+      $("wbTgtSub").textContent = "T+1 settlement • Hold ≥30d for no fee";
+      $("wbValCc").textContent = `💵 ${code} Dry Powder Reserve • Earning ~$${(yrInt / 365).toFixed(2)}/day while waiting for setups`;
     } else {
       const side = $("wbOptSide")?.value || "LONG", c = Math.max(1, +($("wbOptContracts")?.value || 1));
       const k = Math.max(0.5, +($("wbOptStrike")?.value || Math.round(px))), p = Math.max(0.0001, +($("wbOptPrem")?.value || 1.5));
@@ -1279,7 +1294,6 @@ function buildWebBrokerTicketCard(s) {
       $("wbValCost").textContent = `$${tot.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       $("wbStopTitle").textContent = side === "SHORT" ? "Max Credit" : "Max Option Risk";
       $("wbValStop").innerHTML = `${side === "SHORT" ? "+" : "-"}$${tot.toFixed(0)} <span class="text-xs">${c}x @ $${p.toFixed(4)}</span>`;
-
       $("wbStopSub").textContent = `100 shs/contract`;
       $("wbTgtTitle").textContent = "Breakeven at Expiry";
       $("wbValTarget").innerHTML = `$${be.toFixed(2)} <span class="text-xs">(K $${k.toFixed(2)})</span>`;
@@ -1288,7 +1302,8 @@ function buildWebBrokerTicketCard(s) {
     }
   };
 
-  window._logCurrentWbTrade = () => {
+
+    window._logCurrentWbTrade = () => {
     const mode = document.getElementById("wbModeSelect")?.value || "STOCK";
     const list = JSON.parse(localStorage.getItem("edge_trade_journal") || "[]");
     const d = new Date().toISOString().slice(0, 10);
@@ -1296,14 +1311,21 @@ function buildWebBrokerTicketCard(s) {
       const sh = Math.max(1, +(document.getElementById("wbSharesInput")?.value || 100));
       const ep = Math.max(0.01, +(document.getElementById("wbEntryInput")?.value || px));
       list.push({ type: "STOCK", ticker: s.ticker, shares: sh, entry: ep, stop: +(ep - stopDist).toFixed(2), target: +(ep + 2 * stopDist).toFixed(2), date: d });
+      alert(`Logged ${s.ticker} (STOCK) to Trade Journal!`);
+    } else if (mode === "CASH") {
+      const code = (document.getElementById("wbCashCode")?.value || "TDB2915").toUpperCase();
+      const amt = Math.max(100, +(document.getElementById("wbCashAmt")?.value || 540));
+      const apy = +(document.getElementById("wbCashApy")?.value || 4.02);
+      list.push({ type: "CASH", ticker: code, amount: amt, apy, entry: 10, date: d });
+      alert(`Logged ${code} ($${amt.toFixed(2)} @ ${apy.toFixed(2)}% APY) to Trade Journal!`);
     } else {
       const side = document.getElementById("wbOptSide")?.value || "LONG", c = Math.max(1, +(document.getElementById("wbOptContracts")?.value || 1));
-      const k = Math.max(0.5, +(document.getElementById("wbOptStrike")?.value || Math.round(px))), p = Math.max(0.01, +(document.getElementById("wbOptPrem")?.value || 1.5));
+      const k = Math.max(0.5, +(document.getElementById("wbOptStrike")?.value || Math.round(px))), p = Math.max(0.0001, +(document.getElementById("wbOptPrem")?.value || 1.5));
       const exp = document.getElementById("wbOptExpiry")?.value || "N/A";
       list.push({ type: mode, side, ticker: s.ticker, contracts: c, strike: k, entry: p, expiry: exp, date: d });
+      alert(`Logged ${s.ticker} (${mode}) to Trade Journal!`);
     }
     localStorage.setItem("edge_trade_journal", JSON.stringify(list));
-    alert(`Logged ${s.ticker} (${mode}) to Trade Journal!`);
     if (typeof renderLivermoreAndHeader === "function") renderLivermoreAndHeader();
   };
 
@@ -1311,7 +1333,7 @@ function buildWebBrokerTicketCard(s) {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem">
       <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 space-y-2">
         <div class="flex items-center justify-between gap-2"><span class="font-bold text-indigo-300 text-sm">📋 Order Ticket (${s.ticker})</span>
-          <select id="wbModeSelect" onchange="window._toggleWbMode()" class="bg-slate-950 border border-indigo-500/50 rounded px-2 py-0.5 text-white font-bold text-[11px]"><option value="STOCK">Stock</option><option value="CALL">Call</option><option value="PUT">Put</option></select>
+          <select id="wbModeSelect" onchange="window._toggleWbMode()" class="bg-slate-950 border border-indigo-500/50 rounded px-2 py-0.5 text-white font-bold text-[11px]"><option value="STOCK">Stock</option><option value="CALL">Call</option><option value="PUT">Put</option><option value="CASH">Cash Fund</option></select>
         </div>
         <div id="wbStockFields" class="space-y-1.5">
           <div class="flex justify-between items-center"><span>Shares:</span><input id="wbSharesInput" type="number" value="100" oninput="window._recalcWbTicket()" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-bold"/></div>
@@ -1320,11 +1342,17 @@ function buildWebBrokerTicketCard(s) {
         <div id="wbOptionFields" style="display:none" class="space-y-1.5">
           <div class="flex justify-between gap-1"><select id="wbOptSide" onchange="window._recalcWbTicket()" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"><option value="LONG">Buy</option><option value="SHORT">Sell</option></select>
             <label>Cts: <input id="wbOptContracts" type="number" value="1" oninput="window._recalcWbTicket()" class="w-14 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label></div>
-          <div class="flex justify-between gap-1"><label>Strike: <input id="wbOptStrike" type="number" step="0.5" value="${Math.round(px)}" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label>
-          <label>Prem: <input id="wbOptPrem" type="number" step="0.0001" value="1.5000" oninput="window._recalcWbTicket()" class="w-20 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label></div>
+          <div class="flex justify-between gap-1"><label>Strike: <input id="wbOptStrike" type="number" step="0.5" value="${Math.round(px)}" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label>
+            <label>Prem: <input id="wbOptPrem" type="number" step="0.0001" value="1.5000" oninput="window._recalcWbTicket()" class="w-20 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label></div>
           <div class="flex justify-between items-center"><span>Expiry:</span><input id="wbOptExpiry" type="date" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"/></div>
         </div>
+        <div id="wbCashFields" style="display:none" class="space-y-1.5">
+          <div class="flex justify-between items-center"><span>Fund Code:</span><input id="wbCashCode" type="text" value="TDB2915" oninput="window._recalcWbTicket()" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-right text-white font-bold uppercase"/></div>
+          <div class="flex justify-between gap-1"><label>USD $: <input id="wbCashAmt" type="number" step="10" value="540" oninput="window._recalcWbTicket()" class="w-18 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label>
+            <label>APY %: <input id="wbCashApy" type="number" step="0.01" value="4.02" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label></div>
+        </div>
       </div>
+
       <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
         <div id="wbCostTitle" class="text-slate-400 text-[10px] uppercase font-bold">Total Cost (+ $9.99 Comm.)</div>
         <div id="wbValCost" class="text-white font-extrabold text-lg mt-1">$${(100 * px).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
@@ -3320,7 +3348,34 @@ function renderLivermoreAndHeader() {
             const live = _allU.find(x => String(x?.ticker || "").toUpperCase() === String(tr.ticker || "").toUpperCase()) || {};
             const curPx = Number(live.price || live.last_price || live.close || tr.stockPx || tr.entry);
             const isOpt = tr.type === "CALL" || tr.type === "PUT";
-            const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>`;
+                        const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>`;
+            if (tr.type === "CASH") {
+              const amt = Number(tr.amount || 0);
+              const apy = Number(tr.apy || 4.02);
+              const daysHeld = tr.date ? Math.max(0, Math.floor((new Date() - new Date(tr.date + "T00:00:00")) / 86400000)) : 0;
+              const accrued = amt * (apy / 100) * (daysHeld / 365);
+              const moYield = amt * (apy / 100) / 12;
+              const cashBadge = `<span style="background:#064e3b;color:#6ee7b7;border:1px solid #047857;padding:2px 8px;border-radius:6px;" class="font-extrabold text-xs">💵 ${tr.ticker}</span>`;
+              const cashRec = daysHeld < 30
+                ? `<span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-700 font-semibold text-[10px]">⏳ CASH RESERVE (${apy.toFixed(2)}% APY): HOLD ≥30D (${30 - daysHeld}D LEFT) • +$${moYield.toFixed(2)}/MO</span>`
+                : _isBull
+                  ? `<span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700 font-bold text-[10px]">🚀 BULL REGIME: DRY POWDER READY (T+1 SETTLEMENT) FOR PULLBACK ENTRY</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold text-[10px]">💵 ${_regimeMode}: EARNING ${apy.toFixed(2)}% APY — DEPLOY ONLY ON HIGH-CONVICTION SETUPS</span>`;
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${cashBadge}
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-bold text-[10px]">MONEY MARKET • ${(amt / 10).toFixed(3)} UNITS @ $10.00</span>
+                    <span class="text-slate-300">$${amt.toFixed(2)} USD (${daysHeld}d held)</span>
+                    <span class="font-bold text-emerald-300">Accrued: +$${accrued.toFixed(2)} (~$${moYield.toFixed(2)}/mo)</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${cashRec}
+                    <button type="button" onclick="window._removeJournalTrade(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-white text-[10px] font-bold">Close</button>
+                  </div>
+                </div>`;
+            }
+
             if (isOpt) {
               const sideLabel = tr.side === "SHORT" ? "SHORT" : "LONG";
               const strikePx = Number(tr.strike || 0);
