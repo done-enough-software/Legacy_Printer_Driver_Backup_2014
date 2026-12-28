@@ -3314,10 +3314,11 @@ function renderLivermoreAndHeader() {
           <div class="text-[10px] text-slate-400">Stored locally in browser • Log stocks or options from any ticker's WebBroker Ticket</div>
         </div>
         <div class="space-y-1.5 text-xs">
-          ${_jList.map((tr, idx) => {
-            const live = _allU.find(x => x.ticker === tr.ticker) || {};
-            const curPx = Number(live.price || tr.entry);
+                    ${_jList.map((tr, idx) => {
+            const live = _allU.find(x => String(x.ticker || "").toUpperCase() === String(tr.ticker || "").toUpperCase()) || {};
+            const curPx = Number(live.price || live.last_price || live.close || tr.stockPx || tr.entry);
             const isOpt = tr.type === "CALL" || tr.type === "PUT";
+            const tkBtn = `<span onclick="location.hash='#${tr.ticker}';location.reload()" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>`;
             if (isOpt) {
               const sideLabel = tr.side === "SHORT" ? "SHORT" : "LONG";
               const strikePx = Number(tr.strike || 0);
@@ -3332,7 +3333,7 @@ function renderLivermoreAndHeader() {
               return `
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="selectTicker('${tr.ticker}')" class="font-extrabold text-white hover:text-indigo-300 underline">${tr.ticker}</button>
+                    ${tkBtn}
                     <span class="px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700/60 font-bold text-[10px]">${sideLabel} ${tr.contracts}x $${strikePx.toFixed(2)} ${tr.type} (${tr.expiry || "N/A"})</span>
                     <span class="text-slate-300">@ $${Number(tr.entry).toFixed(2)} prem</span>
                     <span class="text-slate-400">Stock: <strong class="text-white">$${curPx.toFixed(2)}</strong></span>
@@ -3362,7 +3363,7 @@ function renderLivermoreAndHeader() {
             return `
               <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" onclick="selectTicker('${tr.ticker}')" class="font-extrabold text-white hover:text-indigo-300 underline">${tr.ticker}</button>
+                  ${tkBtn}
                   <span class="text-slate-300">${tr.shares} shs @ $${Number(tr.entry).toFixed(2)}</span>
                   <span class="text-slate-400">Now: <strong class="text-white">$${curPx.toFixed(2)}</strong></span>
                   <span class="font-bold ${pnl >= 0 ? "text-emerald-300" : "text-rose-300"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)} (${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(1)}%)</span>
@@ -3373,6 +3374,7 @@ function renderLivermoreAndHeader() {
                 </div>
               </div>`;
           }).join("")}
+
         </div>
       </div>` : "";
   }
