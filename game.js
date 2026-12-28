@@ -3304,11 +3304,16 @@ function renderLivermoreAndHeader() {
       localStorage.setItem("edge_trade_journal", JSON.stringify(list));
       if (typeof renderLivermoreAndHeader === "function") renderLivermoreAndHeader();
     };
+        const _regimeLabel = String(telemetry?.regime?.label || telemetry?.us?.regime || telemetry?.macro?.regime || "CHOPPY / SIDEWAYS GRIND").toUpperCase();
+    const _isBull = /BULL|UPTREND|RISK-ON/i.test(_regimeLabel);
+    const _isBear = /BEAR|CRASH|RISK-OFF|DEFENSIVE/i.test(_regimeLabel);
+    const _regimeMode = _isBull ? "BULL UPTREND" : (_isBear ? "BEAR DEFENSIVE" : "SIDEWAYS GRIND");
+
     _jBox.innerHTML = _jList.length ? `
       <div class="mb-5 bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-2 shadow-lg">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal & Recommended Actions (${_jList.length} Open)</div>
-          <div class="text-[10px] text-slate-400">Stored locally in browser • Log stocks or options from any ticker's Order Ticket</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal • Active Playbook: <span class="text-amber-300">${_regimeMode}</span> (${_jList.length} Open)</div>
+          <div class="text-[10px] text-slate-400">Actions dynamically follow your live ${_regimeMode} regime & strategy rules</div>
         </div>
         <div class="space-y-1.5 text-xs">
           ${_jList.map((tr, idx) => {
@@ -3327,13 +3332,15 @@ function renderLivermoreAndHeader() {
               const distPct = strikePx > 0 ? ((strikePx - curPx) / curPx) * 100 : 0;
               const recAction = tr.side === "SHORT"
                 ? (itm
-                    ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">⚠️ ROLL UP & OUT / DEFEND (ITM)</span>`
-                    : Math.abs(distPct) >= 18
-                      ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">💰 BUY TO CLOSE / LET DECAY (${Math.abs(distPct).toFixed(0)}% OTM)</span>`
-                      : `<span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-700 font-semibold text-[10px]">⏳ HOLD — THETA DECAY WORKING (${Math.abs(distPct).toFixed(0)}% OTM)</span>`)
+                    ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">⚠️ ${_regimeMode}: ROLL UP & OUT / DEFEND (ITM)</span>`
+                    : Math.abs(distPct) >= 20
+                      ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">💰 ${_regimeMode}: BUY TO CLOSE / LET DECAY (${Math.abs(distPct).toFixed(0)}% OTM)</span>`
+                      : _isBull && tr.type === "CALL"
+                        ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚡ BULL REGIME: WATCH CALL CAP (${Math.abs(distPct).toFixed(0)}% OTM)</span>`
+                        : `<span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-700 font-semibold text-[10px]">⏳ ${_regimeMode}: THETA DECAY WORKING (${Math.abs(distPct).toFixed(0)}% OTM)</span>`)
                 : (itm && intrinsic > Number(tr.entry)
-                    ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 TAKE PROFIT / SCALE OUT (ITM)</span>`
-                    : `<span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-slate-700 font-semibold text-[10px]">⏳ HOLD — WATCH STRIKE $${strikePx.toFixed(2)}</span>`);
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 ${_regimeMode}: TAKE PROFIT / SCALE OUT</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-slate-700 font-semibold text-[10px]">⏳ ${_regimeMode}: HOLD — WATCH $${strikePx.toFixed(2)}</span>`);
               return `
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
                   <div class="flex flex-wrap items-center gap-2">
@@ -3352,24 +3359,45 @@ function renderLivermoreAndHeader() {
             const stopPx = Number(tr.stop || 0);
             const targetPx = Number(tr.target || 0);
             const s50 = Number(live.technicals?.sma50 || 0);
+            const s200 = Number(live.technicals?.sma200 || 0);
             const iv = Number(live.options?.iv_pct ?? 0);
             const hv = Number(live.technicals?.hv20_pct ?? 0);
-            const hasShortCall = _jList.some(o => o.ticker === tr.ticker && o.type === "CALL" && o.side === "SHORT");
+            const isValue = Boolean(live.scanners?.buffett || live.buffett_pass || (live.fundamentals?.pe > 0 && live.fundamentals?.pe < 22));
+            const hasShortCall = _jList.some(o => String(o.ticker || "").toUpperCase() === String(tr.ticker || "").toUpperCase() && o.type === "CALL" && o.side === "SHORT");
             const pnl = (curPx - tr.entry) * tr.shares;
             const pnlPct = ((curPx - tr.entry) / tr.entry) * 100;
-            const stopHit = stopPx > 0 && curPx <= stopPx;
-            const below50 = s50 > 0 && tr.entry > s50 && curPx < s50;
-            const targetHit = targetPx > 0 && curPx >= targetPx;
-            const canSellCC = tr.shares >= 100 && !hasShortCall && iv > 0 && hv > 0 && iv >= hv;
-            const recAction = stopHit
-              ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">🚨 EXIT AT MARKET — STOP HIT ($${stopPx.toFixed(2)})</span>`
-              : targetHit
-                ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 ${tr.shares >= 100 && !hasShortCall ? "SELL COVERED CALL / TRIM" : "TRIM PROFITS (2R HIT)"}</span>`
-                : below50
-                  ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚠️ TIGHTEN STOP — BELOW 50-SMA ($${s50.toFixed(2)})</span>`
-                  : canSellCC
-                    ? `<span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700 font-extrabold text-[10px]">📞 SELL COVERED CALL (IV ${iv.toFixed(0)}% ≥ HV ${hv.toFixed(0)}%)</span>`
-                    : `<span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700 font-semibold text-[10px]">⏳ HOLD — Stop $${stopPx.toFixed(2)} • 2R $${targetPx.toFixed(2)}</span>`;
+            const canSellCC = tr.shares >= 100 && !hasShortCall;
+
+            let recAction = "";
+            if (_isBear) {
+              recAction = (s200 > 0 && curPx < s200)
+                ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">🛡️ BEAR REGIME: REDUCE / HEDGE BELOW 200-SMA ($${s200.toFixed(2)})</span>`
+                : canSellCC
+                  ? `<span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700 font-bold text-[10px]">📞 BEAR REGIME: SELL OTM CALL FOR DOWNSIDE BUFFER</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">🛡️ BEAR REGIME: PROTECT GAINS / TIGHTEN STOP</span>`;
+            } else if (_isBull) {
+              recAction = (stopPx > 0 && curPx <= stopPx && !hasShortCall)
+                ? `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-extrabold text-[10px]">🚨 BULL SWING STOP HIT ($${stopPx.toFixed(2)}) — ROTATE CAPITAL</span>`
+                : (s50 > 0 && curPx < s50)
+                  ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚠️ BULL REGIME: LOST 50-SMA ($${s50.toFixed(2)}) — TRAIL STOP</span>`
+                  : targetPx > 0 && curPx >= targetPx
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 BULL 2R HIT — TRAIL STOP / PARTIAL TRIM</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-700/60 font-semibold text-[10px]">🚀 BULL UPTREND: RIDE TREND ABOVE 50-SMA</span>`;
+            } else {
+              if (hasShortCall) {
+                recAction = `<span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700 font-extrabold text-[10px]">📞 SIDEWAYS WHEEL: COVERED CALL ACTIVE — LOWERING BASIS</span>`;
+              } else if (canSellCC) {
+                recAction = (iv > 0 && hv > 0 && iv >= hv)
+                  ? `<span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700 font-extrabold text-[10px]">📞 SIDEWAYS PLAYBOOK: SELL COVERED CALL (IV ${iv.toFixed(0)}% ≥ HV ${hv.toFixed(0)}%)</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-indigo-700/60 font-bold text-[10px]">⏳ SIDEWAYS WHEEL: HOLD 100+ SHS — SELL CALL ON GREEN BOUNCE</span>`;
+              } else if (pnlPct >= 25 || (targetPx > 0 && curPx >= targetPx)) {
+                recAction = `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">🎯 SIDEWAYS PLAYBOOK: TRIM INTO STRENGTH (+${pnlPct.toFixed(0)}%)</span>`;
+              } else if (isValue || (s200 > 0 && curPx >= s200)) {
+                recAction = `<span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-700 font-semibold text-[10px]">💎 SIDEWAYS VALUE HOLD — THESIS INTACT</span>`;
+              } else {
+                recAction = `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px]">⚠️ SIDEWAYS CHOP: BELOW 200-SMA — REVIEW THESIS</span>`;
+              }
+            }
             return `
               <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
                 <div class="flex flex-wrap items-center gap-2">
@@ -3386,6 +3414,7 @@ function renderLivermoreAndHeader() {
           }).join("")}
         </div>
       </div>` : "";
+
     }
 
     const isRadarHidden = Boolean(panelCollapsed.livermore_radar);
