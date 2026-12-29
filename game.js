@@ -31,8 +31,10 @@ const DEFAULT_COLLAPSE = {
   sim_livermore_short: true,
   sim_minervini: true,
   sim_chanos: true,
-  sim_connors: true
+  sim_connors: true,
+  sim_cramer: true
 };
+
 
 
 let panelCollapsed = { ...DEFAULT_COLLAPSE, ...JSON.parse(localStorage.getItem("telemetry_collapse_v1") || "{}") };
