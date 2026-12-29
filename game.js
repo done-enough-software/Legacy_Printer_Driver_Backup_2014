@@ -927,13 +927,14 @@ function renderWatchlist() {
   };
 
       window._latestMacroRegime = _regimeMode;
-    const _simRegimePillsHtml = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
+      const _simRegimePillsHtml = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
       const en = isStrategyRegimeEnabled(sKey);
-      const cls = en
-        ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
-        : "bg-slate-900/80 text-slate-500 border-slate-800 line-through";
-      return `<button type="button" onclick="window._toggleStrategyRegime('${sKey}', 'renderWatchlist')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${cls}">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
+      const st = en
+        ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;"
+        : "background:#0f172a;color:#94a3b8;border:1px solid #334155;text-decoration:line-through;";
+      return `<button type="button" style="${st}" onclick="window._toggleStrategyRegime('${sKey}', 'renderWatchlist')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
     }).join("");
+
     const isTrackedHidden = Boolean(panelCollapsed.tracked);
     trackedWrap.innerHTML = `
    
@@ -3357,13 +3358,13 @@ function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots
   const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
   const countBadgeClass = openCount > 0 ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" : "bg-slate-900 text-slate-300 border-slate-700";
   const regEnabled = isStrategyRegimeEnabled(key);
-  const regBadgeClass = regEnabled ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40" : "bg-slate-900/90 text-slate-400 border-slate-700";
+    const regStyle = regEnabled ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;" : "background:#0f172a;color:#94a3b8;border:1px solid #334155;";
   return `
     <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</span>
         <div class="flex items-center gap-2 ml-auto">
-          <button type="button" onclick="window._toggleStrategyRegime('${key}', '${rerenderFnName}')" title="Auto-toggles based on ${getCurrentMacroRegime()} outlook (click to override)" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${regBadgeClass}">Scan/Journal: ${regEnabled ? "ENABLED" : "DISABLED"}</button>
+          <button type="button" style="${regStyle}" onclick="window._toggleStrategyRegime('${key}', '${rerenderFnName}')" title="Auto-toggles based on ${getCurrentMacroRegime()} outlook (click to override)" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Scan/Journal: ${regEnabled ? "ENABLED" : "DISABLED"}</button>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border border-slate-800 bg-slate-950 ${pnlColor}">${pnlPct >= 0 ? "+" : ""}${pnlPct}%</span>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${countBadgeClass}">${openCount}/${maxSlots} Open</span>
           <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition">${isHidden ? "Show" : "Hide"}</button>
@@ -3454,16 +3455,17 @@ function renderLivermoreAndHeader() {
       localStorage.setItem("edge_trade_journal", JSON.stringify(list));
       if (typeof renderLivermoreAndHeader === "function") renderLivermoreAndHeader();
     };
-        const _regimeLabel = String(telemetry?.regime?.label || telemetry?.us?.regime || telemetry?.macro?.regime || "CHOPPY / SIDEWAYS GRIND").toUpperCase();
+    const _regimeLabel = String(telemetry?.regime?.label || telemetry?.us?.regime || telemetry?.macro?.regime || "CHOPPY / SIDEWAYS GRIND").toUpperCase();
     const _isBull = /BULL|UPTREND|RISK-ON/i.test(_regimeLabel);
     const _isBear = /BEAR|CRASH|RISK-OFF|DEFENSIVE/i.test(_regimeLabel);
     const _regimeMode = _isBull ? "BULL UPTREND" : (_isBear ? "BEAR DEFENSIVE" : "SIDEWAYS GRIND");
     window._latestMacroRegime = _isBull ? "BULL" : (_isBear ? "BEAR" : "SIDEWAYS");
-    const _jSimPills = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
+      const _jSimPills = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
       const en = isStrategyRegimeEnabled(sKey);
-      const cls = en ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40" : "bg-slate-900/80 text-slate-500 border-slate-800 line-through";
-      return `<button type="button" onclick="window._toggleStrategyRegime('${sKey}', 'renderLivermoreAndHeader')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold border transition ${cls}">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
+      const st = en ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;" : "background:#0f172a;color:#94a3b8;border:1px solid #334155;text-decoration:line-through;";
+      return `<button type="button" style="${st}" onclick="window._toggleStrategyRegime('${sKey}', 'renderLivermoreAndHeader')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold transition">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
     }).join("");
+
 
     _jBox.innerHTML = _jList.length ? `
       <div class="mb-5 bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-2 shadow-lg">
