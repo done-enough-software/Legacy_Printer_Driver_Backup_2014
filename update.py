@@ -1921,7 +1921,12 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     chanos_events = new_data.get("chanos_sim", {}).get("last_events", [])
     connors_events = new_data.get("connors_sim", {}).get("last_events", [])
     cramer_events = new_data.get("cramer_sim", {}).get("last_events", [])
-    bot_events = liv_events + liv_short_events + min_events + chanos_events + connors_events + cramer_events
+    raschke_events = new_data.get("raschke_sim", {}).get("last_events", [])
+    tudor_events = new_data.get("tudor_sim", {}).get("last_events", [])
+    greenblatt_events = new_data.get("greenblatt_sim", {}).get("last_events", [])
+    weinstein_events = new_data.get("weinstein_sim", {}).get("last_events", [])
+    bot_events = liv_events + liv_short_events + min_events + chanos_events + connors_events + cramer_events + raschke_events + tudor_events + greenblatt_events + weinstein_events
+
 
 
     if bot_events:
@@ -3893,6 +3898,263 @@ def run_inverse_cramer_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> 
         "last_run_date": today_str,
     }
 
+def _run_standard_long_sim(
+    prev_data: dict, analyzed_map: dict, macro: dict,
+    sim_key: str, ver_key: str, tag: str, max_slots: int,
+    candidates: list[dict], exit_fn
+) -> dict:
+    market_open, market_status = is_regular_market_open()
+    today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    today_dt = dt.date.fromisoformat(today_str)
+    usdcad = float(macro.get("canada", {}).get("usdcad") or 1.38)
+    comm_per_trade = 10.0
+
+    sim = prev_data.get(sim_key)
+    if not isinstance(sim, dict) or "cash_cad" not in sim or not sim.get(ver_key):
+        sim = {
+            ver_key: True,
+            "start_capital_cad": 40000.0,
+            "cash_cad": 40000.0,
+            "total_commissions_cad": 0.0,
+            "open_positions": [],
+            "closed_trades": [],
+            "last_run_date": today_str,
+        }
+
+    cash_cad = float(sim.get("cash_cad", 40000.0))
+    total_comm_cad = float(sim.get("total_commissions_cad", 0.0))
+    open_pos = list(sim.get("open_positions", []))
+    closed_trades = list(sim.get("closed_trades", []))
+    trade_events = []
+
+    def to_cad(amt: float, cur: str) -> float:
+        return amt * usdcad if str(cur).upper() == "USD" else amt
+
+    def from_cad(amt_cad: float, cur: str) -> float:
+        return (amt_cad / usdcad) if str(cur).upper() == "USD" else amt_cad
+
+    def calc_eq(c_cad: float, positions: list) -> float:
+        tot = c_cad
+        for p in positions:
+            c_px = float(p.get("current_price") or p["avg_entry_price"])
+            m_val = to_cad(int(p["shares"]) * c_px, p["currency"])
+            p["unrealized_pnl_cad"] = round(m_val - float(p["cost_basis_cad"]), 2)
+            tot += m_val
+        return round(tot, 2)
+
+    if not market_open:
+        for p in open_pos:
+            stk = analyzed_map.get(p["ticker"])
+            if stk and stk.get("price"):
+                p["current_price"] = round(float(stk["price"]), 2)
+        eq = calc_eq(cash_cad, open_pos)
+        pnl = round(eq - 40000.0, 2)
+        return {
+            ver_key: True, "market_open": False, "market_status": f"Closed • {market_status}",
+            "start_capital_cad": 40000.0, "cash_cad": round(cash_cad, 2),
+            "total_equity_cad": eq, "net_profit_cad": pnl,
+            "net_profit_pct": round((pnl / 40000.0) * 100.0, 2),
+            "total_commissions_cad": round(total_comm_cad, 2), "usdcad_used": usdcad,
+            "open_positions": open_pos, "closed_trades": closed_trades[:50],
+            "last_events": [], "last_run_date": today_str,
+        }
+
+    surviving = []
+    for p in open_pos:
+        tk = p["ticker"]
+        stk = analyzed_map.get(tk)
+        if not stk or not stk.get("price"):
+            surviving.append(p)
+            continue
+        px = float(stk["price"])
+        cur = str(p.get("currency") or stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+        entry_px = float(p["avg_entry_price"])
+        days_held = (today_dt - dt.date.fromisoformat(p["buy_date"])).days
+        gain_pct = ((px - entry_px) / entry_px) * 100.0
+        reason = exit_fn(p, stk, px, gain_pct, days_held)
+        if reason:
+            sh = int(p["shares"])
+            ex_comm = round(to_cad(comm_per_trade, cur), 2)
+            proc = round(to_cad(sh * px, cur) - ex_comm, 2)
+            cost = float(p["cost_basis_cad"])
+            net_pnl = round(proc - cost, 2)
+            cash_cad = round(cash_cad + proc, 2)
+            total_comm_cad = round(total_comm_cad + ex_comm, 2)
+            closed_trades.insert(0, {
+                "ticker": tk, "sector": p.get("sector", "General"), "currency": cur,
+                "buy_date": p["buy_date"], "buy_price": round(entry_px, 2), "shares": sh,
+                "cost_cad": round(cost, 2), "sell_date": today_str, "sell_price": round(px, 2),
+                "sell_reason": reason, "pnl_cad": net_pnl,
+                "pnl_pct": round((net_pnl / cost) * 100.0, 2) if cost > 0 else 0.0,
+                "running_equity_cad": calc_eq(cash_cad, surviving),
+            })
+            trade_events.append(f"{tag} SELL {tk} ({sh} sh @ {px:.2f} {cur}): {reason} | Net P&L {net_pnl:+.0f} CAD")
+            continue
+        p["current_price"] = round(px, 2)
+        surviving.append(p)
+
+    open_pos = surviving
+    held = {p["ticker"] for p in open_pos}
+    eq_now = calc_eq(cash_cad, open_pos)
+    slot_cad = round(eq_now / max_slots, 2)
+
+    for c in candidates:
+        if len(open_pos) >= max_slots or cash_cad < 1500.0:
+            break
+        tk = c["ticker"]
+        if tk in held:
+            continue
+        stk = analyzed_map.get(tk)
+        if not stk:
+            continue
+        px = float(stk.get("price") or 0)
+        if px <= 10.0:
+            continue
+        cur = str(stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+        en_comm = round(to_cad(comm_per_trade, cur), 2)
+        alloc = min(max(0.0, cash_cad - en_comm), slot_cad)
+        sh = int(math.floor(from_cad(alloc, cur) / px))
+        if sh < 1:
+            continue
+        cost = round(to_cad(sh * px, cur) + en_comm, 2)
+        cash_cad = round(cash_cad - cost, 2)
+        total_comm_cad = round(total_comm_cad + en_comm, 2)
+        stop_px = round(float(c.get("stop_price") or px * 0.92), 2)
+        open_pos.append({
+            "ticker": tk, "sector": c.get("sector") or stk.get("sector") or "General",
+            "currency": cur, "buy_date": today_str,
+            "avg_entry_price": round(px, 2), "current_price": round(px, 2),
+            "shares": sh, "cost_basis_cad": cost,
+            "unrealized_pnl_cad": -en_comm, "stop_price": stop_px,
+            "target_price": round(float(c.get("target_price") or 0), 2),
+        })
+        held.add(tk)
+        trade_events.append(f"{tag} BUY {tk} ({sh} sh @ {px:.2f} {cur} | {c.get('note', '')} | Stop {stop_px})")
+
+    final_eq = calc_eq(cash_cad, open_pos)
+    net_pnl = round(final_eq - 40000.0, 2)
+    return {
+        ver_key: True, "market_open": True, "market_status": f"OPEN • {market_status}",
+        "start_capital_cad": 40000.0, "cash_cad": round(cash_cad, 2),
+        "total_equity_cad": final_eq, "net_profit_cad": net_pnl,
+        "net_profit_pct": round((net_pnl / 40000.0) * 100.0, 2),
+        "total_commissions_cad": round(total_comm_cad, 2), "usdcad_used": usdcad,
+        "open_positions": open_pos, "closed_trades": closed_trades[:50],
+        "last_events": trade_events, "last_run_date": today_str,
+    }
+
+def run_raschke_holygrail_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    cands = []
+    for tk, stk in analyzed_map.items():
+        px = float(stk.get("price") or 0)
+        sma20 = float(stk.get("sma20") or 0)
+        sma50 = float(stk.get("sma50") or 0)
+        sma200 = float(stk.get("sma200") or 0)
+        rsi = float(stk.get("rsi") or 50)
+        atr = float(stk.get("atr") or (px * 0.02))
+        if px > 10.0 and sma20 > sma50 > sma200 > 0 and abs(px - sma20) / sma20 <= 0.018 and 42 <= rsi <= 58:
+            trend_slope = ((sma20 - sma50) / sma50) * 100.0
+            if trend_slope >= 2.0:
+                cands.append({
+                    "ticker": tk, "score": trend_slope,
+                    "stop_price": round(px - 1.5 * atr, 2),
+                    "target_price": round(float(stk.get("high_52w") or px * 1.06), 2),
+                    "note": f"20-EMA Pullback (Slope +{trend_slope:.1f}%)",
+                })
+    cands.sort(key=lambda x: x["score"], reverse=True)
+
+    def exit_fn(p, stk, px, gain_pct, days_held):
+        if px <= float(p["stop_price"]):
+            return f"Swing Low Stop Hit ({gain_pct:+.1f}%)"
+        tgt = float(p.get("target_price") or 0)
+        if tgt > 0 and px >= tgt:
+            return f"Prior Swing High Target ({gain_pct:+.1f}%)"
+        if days_held >= 10:
+            return f"7-Trading-Day Swing Exit ({gain_pct:+.1f}%)"
+        return None
+
+    return _run_standard_long_sim(prev_data, analyzed_map, macro, "raschke_sim", "raschke_v1", "RASCHKE HOLY GRAIL", 5, cands, exit_fn)
+
+def run_tudor_200sma_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    cands = []
+    for tk, stk in analyzed_map.items():
+        px = float(stk.get("price") or 0)
+        sma50 = float(stk.get("sma50") or 0)
+        sma200 = float(stk.get("sma200") or 0)
+        rsi = float(stk.get("rsi") or 50)
+        if px > 10.0 and sma200 > 0 and px > sma200 * 1.03 and sma50 > sma200 and 52 <= rsi <= 72:
+            dist = ((px - sma200) / sma200) * 100.0
+            cands.append({
+                "ticker": tk, "score": dist,
+                "stop_price": round(sma200, 2),
+                "note": f"+{dist:.1f}% Above 200-SMA",
+            })
+    cands.sort(key=lambda x: x["score"], reverse=True)
+
+    def exit_fn(p, stk, px, gain_pct, days_held):
+        sma200 = float(stk.get("sma200") or p.get("stop_price") or 0)
+        if sma200 > 0 and px < sma200:
+            return f"Daily Close Below 200-SMA ({gain_pct:+.1f}%)"
+        return None
+
+    return _run_standard_long_sim(prev_data, analyzed_map, macro, "tudor_sim", "tudor_v1", "PAUL TUDOR JONES", 5, cands, exit_fn)
+
+def run_greenblatt_magic_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    pool = []
+    for tk, stk in analyzed_map.items():
+        px = float(stk.get("price") or 0)
+        sec = str(stk.get("sector") or "").lower()
+        pe = float(stk.get("pe") or 0)
+        roe = float(stk.get("roe") or 0)
+        if px > 10.0 and pe > 0 and roe > 0 and "financ" not in sec and "utilit" not in sec:
+            ey = 100.0 / pe
+            pool.append({"ticker": tk, "ey": ey, "roe": roe, "pe": pe})
+
+    if pool:
+        by_ey = {x["ticker"]: i for i, x in enumerate(sorted(pool, key=lambda r: r["ey"], reverse=True))}
+        by_roe = {x["ticker"]: i for i, x in enumerate(sorted(pool, key=lambda r: r["roe"], reverse=True))}
+        for x in pool:
+            x["rank_sum"] = by_ey[x["ticker"]] + by_roe[x["ticker"]]
+        pool.sort(key=lambda x: x["rank_sum"])
+
+    cands = [{
+        "ticker": x["ticker"],
+        "stop_price": 0.0,
+        "note": f"Magic Rank #{idx + 1} (P/E {x['pe']:.1f}, ROE {x['roe']:.0f}%)",
+    } for idx, x in enumerate(pool[:15])]
+
+    def exit_fn(p, stk, px, gain_pct, days_held):
+        if days_held >= 365:
+            return f"1-Year Magic Formula Rotation ({gain_pct:+.1f}%)"
+        return None
+
+    return _run_standard_long_sim(prev_data, analyzed_map, macro, "greenblatt_sim", "greenblatt_v1", "GREENBLATT MAGIC", 5, cands, exit_fn)
+
+def run_weinstein_stage2_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    cands = []
+    for tk, stk in analyzed_map.items():
+        px = float(stk.get("price") or 0)
+        sma150 = float(stk.get("sma150") or stk.get("sma200") or 0)
+        sma50 = float(stk.get("sma50") or 0)
+        vol_r = float(stk.get("vol_ratio") or 1.0)
+        rs = float(stk.get("rs_vs_spy") or stk.get("perf_3m") or 0)
+        if px > 10.0 and sma150 > 0 and sma50 > sma150 and px > sma150 and px <= sma150 * 1.12 and vol_r >= 1.5 and rs > 0:
+            cands.append({
+                "ticker": tk, "score": vol_r + (rs * 0.1),
+                "stop_price": round(sma150 * 0.96, 2),
+                "note": f"Stage 2 Breakout (Vol {vol_r:.1f}x, RS +{rs:.1f}%)",
+            })
+    cands.sort(key=lambda x: x["score"], reverse=True)
+
+    def exit_fn(p, stk, px, gain_pct, days_held):
+        sma150 = float(stk.get("sma150") or stk.get("sma200") or 0)
+        sma50 = float(stk.get("sma50") or 0)
+        if sma150 > 0 and px < sma150 and sma50 <= sma150 * 1.01:
+            return f"Stage 4 Breakdown Below 30-Wk MA ({gain_pct:+.1f}%)"
+        return None
+
+    return _run_standard_long_sim(prev_data, analyzed_map, macro, "weinstein_sim", "weinstein_v1", "WEINSTEIN STAGE 2", 5, cands, exit_fn)
+
 
 import csv
 import io
@@ -4410,6 +4672,10 @@ def main():
     chanos_sim = run_chanos_short_sim(prev_data, analyzed_map, macro)
     connors_sim = run_connors_rsi2_sim(prev_data, analyzed_map, macro)
     cramer_sim = run_inverse_cramer_sim(prev_data, analyzed_map, macro)
+    raschke_sim = run_raschke_holygrail_sim(prev_data, analyzed_map, macro)
+    tudor_sim = run_tudor_200sma_sim(prev_data, analyzed_map, macro)
+    greenblatt_sim = run_greenblatt_magic_sim(prev_data, analyzed_map, macro)
+    weinstein_sim = run_weinstein_stage2_sim(prev_data, analyzed_map, macro)
 
 
     today_hist_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
@@ -4442,6 +4708,11 @@ def main():
         "chanos_sim": chanos_sim,
         "connors_sim": connors_sim,
         "cramer_sim": cramer_sim,
+        "raschke_sim": raschke_sim,
+        "tudor_sim": tudor_sim,
+        "greenblatt_sim": greenblatt_sim,
+        "weinstein_sim": weinstein_sim,
+
         "all_stocks": analyzed_map,
 
     }
