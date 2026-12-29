@@ -32,8 +32,77 @@ const DEFAULT_COLLAPSE = {
   sim_minervini: true,
   sim_chanos: true,
   sim_connors: true,
-  sim_cramer: true
+  sim_cramer: true,
+  sim_raschke: true,
+  sim_tudor: true,
+  sim_greenblatt: true,
+  sim_weinstein: true
 };
+
+// Market Regime Synergy Engine: auto-enables/disables strategies for Live Universe Scan & Trading Journal
+const STRATEGY_REGIME_MAP = {
+  sim_livermore: { label: "Livermore Long", fit: ["BULL"] },
+  sim_livermore_short: { label: "Livermore Short", fit: ["BEAR"] },
+  sim_minervini: { label: "Minervini SEPA", fit: ["BULL"] },
+  sim_chanos: { label: "Chanos Short", fit: ["BEAR"] },
+  sim_connors: { label: "Connors RSI-2", fit: ["SIDEWAYS", "BULL"] },
+  sim_cramer: { label: "Inverse Cramer", fit: ["SIDEWAYS", "BEAR"] },
+  sim_raschke: { label: "Raschke Holy Grail", fit: ["BULL", "SIDEWAYS"] },
+  sim_tudor: { label: "Paul Tudor Jones 200-SMA", fit: ["BULL", "BEAR"] },
+  sim_greenblatt: { label: "Greenblatt Magic Formula", fit: ["SIDEWAYS", "BULL"] },
+  sim_weinstein: { label: "Weinstein Stage 2", fit: ["BULL"] }
+};
+
+let strategyRegimeOverrides = JSON.parse(localStorage.getItem("telemetry_regime_overrides_v1") || "{}");
+
+function getCurrentMacroRegime() {
+  const raw = String(window._latestMacroRegime || document.getElementById("macroRegimeBadge")?.textContent || "BULL").toUpperCase();
+  if (raw.includes("BEAR")) return "BEAR";
+  if (raw.includes("SIDEWAYS") || raw.includes("CHOP") || raw.includes("NEUTRAL")) return "SIDEWAYS";
+  return "BULL";
+}
+
+function isStrategyRegimeEnabled(simKey) {
+  if (typeof strategyRegimeOverrides[simKey] === "boolean") return strategyRegimeOverrides[simKey];
+  const cfg = STRATEGY_REGIME_MAP[simKey];
+  if (!cfg) return true;
+  return cfg.fit.includes(getCurrentMacroRegime());
+}
+
+window._toggleStrategyRegime = function(simKey, rerenderFnName) {
+  strategyRegimeOverrides[simKey] = !isStrategyRegimeEnabled(simKey);
+  localStorage.setItem("telemetry_regime_overrides_v1", JSON.stringify(strategyRegimeOverrides));
+  if (rerenderFnName && typeof window[rerenderFnName] === "function") window[rerenderFnName]();
+  if (typeof renderUniverseGrid === "function") renderUniverseGrid();
+  if (typeof renderJournal === "function") renderJournal();
+};
+
+function getRegimeMatchedBadgesForTicker(ticker) {
+  const tk = String(ticker || "").toUpperCase();
+  const bots = [
+    ["sim_livermore", "livermore_sim", "Livermore"],
+    ["sim_livermore_short", "livermore_short_sim", "Livermore Short"],
+    ["sim_minervini", "minervini_sim", "Minervini"],
+    ["sim_chanos", "chanos_sim", "Chanos"],
+    ["sim_connors", "connors_sim", "Connors"],
+    ["sim_cramer", "cramer_sim", "Inv. Cramer"],
+    ["sim_raschke", "raschke_sim", "Raschke"],
+    ["sim_tudor", "tudor_sim", "Tudor 200-SMA"],
+    ["sim_greenblatt", "greenblatt_sim", "Greenblatt"],
+    ["sim_weinstein", "weinstein_sim", "Weinstein"]
+  ];
+  const hits = [];
+  const data = (typeof telemetry !== "undefined" ? telemetry : {});
+  for (const [sKey, dKey, label] of bots) {
+    if (!isStrategyRegimeEnabled(sKey)) continue;
+    const open = data[dKey]?.open_positions || [];
+    if (open.some(p => String(p.ticker || "").toUpperCase() === tk)) {
+      hits.push(label);
+    }
+  }
+  return hits;
+}
+
 
 
 
@@ -857,10 +926,17 @@ function renderWatchlist() {
     border: "rgba(245,158,11,0.45)", bg: "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.85))", accent: "#fcd34d"
   };
 
-  const isTrackedHidden = Boolean(panelCollapsed.tracked);
-  trackedWrap.innerHTML = `
-
-    
+      window._latestMacroRegime = _regimeMode;
+    const _simRegimePillsHtml = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
+      const en = isStrategyRegimeEnabled(sKey);
+      const cls = en
+        ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
+        : "bg-slate-900/80 text-slate-500 border-slate-800 line-through";
+      return `<button type="button" onclick="window._toggleStrategyRegime('${sKey}', 'renderWatchlist')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${cls}">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
+    }).join("");
+    const isTrackedHidden = Boolean(panelCollapsed.tracked);
+    trackedWrap.innerHTML = `
+   
 
     <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-3 shadow-lg">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
@@ -873,6 +949,11 @@ function renderWatchlist() {
           <span style="color:${_playbook.accent};" class="font-extrabold text-[13px] tracking-tight">${_playbook.title}</span>
           <span class="px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 font-bold">${_playbook.standby}</span>
         </div>
+                  <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-2">
+            <span class="text-[11px] font-extrabold text-white mr-1">Simulator Sync (${_regimeMode}):</span>
+            ${_simRegimePillsHtml}
+          </div>
+
         <div class="text-slate-200 text-[11px] leading-relaxed">${_playbook.action}</div>
 
         <div class="flex flex-wrap items-center gap-2 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-2">
@@ -3265,21 +3346,27 @@ function renderSimulator() {
   renderChanosSim();
   renderConnorsSim();
   renderCramerSim();
+  renderRaschkeSim();
+  renderTudorSim();
+  renderGreenblattSim();
+  renderWeinsteinSim();
 }
-
 
 function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots, subtitle, marketOpen, marketStatus, cash, eq, pnl, pnlPct, closedCount, winRate, openHeader, openHtml, closedHeader, closedHtml, rerenderFnName }) {
   const isHidden = Boolean(panelCollapsed[key]);
   const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
   const countBadgeClass = openCount > 0 ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" : "bg-slate-900 text-slate-300 border-slate-700";
+  const regEnabled = isStrategyRegimeEnabled(key);
+  const regBadgeClass = regEnabled ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40" : "bg-slate-900/90 text-slate-400 border-slate-700";
   return `
-        <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
+    <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</span>
         <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="window._toggleStrategyRegime('${key}', '${rerenderFnName}')" title="Auto-toggles based on ${getCurrentMacroRegime()} outlook (click to override)" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${regBadgeClass}">Scan/Journal: ${regEnabled ? "ENABLED" : "DISABLED"}</button>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border border-slate-800 bg-slate-950 ${pnlColor}">${pnlPct >= 0 ? "+" : ""}${pnlPct}%</span>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${countBadgeClass}">${openCount}/${maxSlots} Open</span>
-          <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${isHidden ? "Show" : "Hide"}</button>
+          <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition">${isHidden ? "Show" : "Hide"}</button>
         </div>
       </div>
 
@@ -3371,19 +3458,31 @@ function renderLivermoreAndHeader() {
     const _isBull = /BULL|UPTREND|RISK-ON/i.test(_regimeLabel);
     const _isBear = /BEAR|CRASH|RISK-OFF|DEFENSIVE/i.test(_regimeLabel);
     const _regimeMode = _isBull ? "BULL UPTREND" : (_isBear ? "BEAR DEFENSIVE" : "SIDEWAYS GRIND");
+    window._latestMacroRegime = _isBull ? "BULL" : (_isBear ? "BEAR" : "SIDEWAYS");
+    const _jSimPills = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
+      const en = isStrategyRegimeEnabled(sKey);
+      const cls = en ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40" : "bg-slate-900/80 text-slate-500 border-slate-800 line-through";
+      return `<button type="button" onclick="window._toggleStrategyRegime('${sKey}', 'renderLivermoreAndHeader')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold border transition ${cls}">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
+    }).join("");
 
     _jBox.innerHTML = _jList.length ? `
       <div class="mb-5 bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-2 shadow-lg">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal • Regime: <span class="text-amber-300">${_regimeMode}</span> (${_jList.length} Open)</div>
-          <div class="text-[10px] text-slate-400">Matches each stock's active strategy (Buffett Value, Wheel/CC, 50-SMA Trend) + DTE & lot coverage</div>
+          <div class="text-[10px] text-slate-400">Matches each stock's active strategy (Buffett Value, Wheel/CC, 50-SMA Trend) + DTE &amp; lot coverage</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1 bg-slate-900/70 border border-slate-800/80 rounded-lg px-2 py-1.5">
+          <span class="text-[10px] font-extrabold text-indigo-200 mr-1">Active Bot Strategies:</span>
+          ${_jSimPills}
         </div>
         <div class="space-y-1.5 text-xs">
           ${_jList.map((tr, idx) => {
             const live = _allU.find(x => String(x?.ticker || "").toUpperCase() === String(tr.ticker || "").toUpperCase()) || {};
             const curPx = Number(live.price || live.last_price || live.close || tr.stockPx || tr.entry);
             const isOpt = tr.type === "CALL" || tr.type === "PUT";
-                        const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>`;
+            const _botHits = getRegimeMatchedBadgesForTicker(tr.ticker);
+            const _botHitHtml = _botHits.length ? _botHits.map(b => `<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">🤖 ${b}</span>`).join("") : "";
+            const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>${_botHitHtml}`;
             if (tr.type === "CASH") {
               const amt = Number(tr.amount || 0);
               const apy = Number(tr.apy || 4.02);
@@ -3812,6 +3911,75 @@ function renderCramerSim() {
     closedHeader: "Completed Inverse Cramer Ledger"
   });
 }
+
+function renderRaschkeSim() {
+  renderLongBotCard({
+    hostId: "raschkeSimWrap",
+    simKey: "raschke_sim",
+    key: "sim_raschke",
+    title: "Linda Raschke (Holy Grail ADX Pullback)",
+    accentClass: "text-cyan-300",
+    hoverClass: "hover:text-cyan-300",
+    rerenderFnName: "renderRaschkeSim",
+    subtitle: "Best in: BULL / SIDEWAYS • Strong Trend Pullback to 20-EMA • Exit: Swing High Target, 1.5x ATR Stop, or 7-Day Swing",
+    initMsg: "Linda Raschke $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active Raschke Holy Grail setups — scanning for strong trends pulling back to 20-EMA.",
+    openHeader: "Active Raschke Holy Grail Swings",
+    closedHeader: "Completed Raschke Swing Ledger"
+  });
+}
+
+function renderTudorSim() {
+  renderLongBotCard({
+    hostId: "tudorSimWrap",
+    simKey: "tudor_sim",
+    key: "sim_tudor",
+    title: "Paul Tudor Jones (200-Day SMA Defense)",
+    accentClass: "text-sky-300",
+    hoverClass: "hover:text-sky-300",
+    rerenderFnName: "renderTudorSim",
+    subtitle: "Best in: BULL (Cash Defense in BEAR) • Trend Leaders > 200-SMA • Exit: Immediate Sell on Daily Close < 200-SMA",
+    initMsg: "Paul Tudor Jones $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active 200-SMA trend positions — holding cash protection.",
+    openHeader: "Active 200-SMA Trend Positions",
+    closedHeader: "Completed 200-SMA Defense Ledger"
+  });
+}
+
+function renderGreenblattSim() {
+  renderLongBotCard({
+    hostId: "greenblattSimWrap",
+    simKey: "greenblatt_sim",
+    key: "sim_greenblatt",
+    title: "Joel Greenblatt (Magic Formula Value)",
+    accentClass: "text-lime-300",
+    hoverClass: "hover:text-lime-300",
+    rerenderFnName: "renderGreenblattSim",
+    subtitle: "Best in: SIDEWAYS / BULL • Top Ranked Earnings Yield + Return on Capital (Ex-Financials/Utilities) • Exit: 1-Year Cycle",
+    initMsg: "Joel Greenblatt $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active Magic Formula holdings — ranking universe by Earnings Yield + ROE.",
+    openHeader: "Active Magic Formula Value Positions",
+    closedHeader: "Completed 1-Year Magic Formula Ledger"
+  });
+}
+
+function renderWeinsteinSim() {
+  renderLongBotCard({
+    hostId: "weinsteinSimWrap",
+    simKey: "weinstein_sim",
+    key: "sim_weinstein",
+    title: "Stan Weinstein (Stage 2 Breakout)",
+    accentClass: "text-indigo-300",
+    hoverClass: "hover:text-indigo-300",
+    rerenderFnName: "renderWeinsteinSim",
+    subtitle: "Best in: BULL • Stage 1 Base Breakout Above Rising 30-Wk (150-Day) MA on High Volume • Exit: Stage 4 Breakdown",
+    initMsg: "Stan Weinstein $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active Stage 2 breakouts — scanning for high-volume breakouts above rising 150-day MA.",
+    openHeader: "Active Weinstein Stage 2 Leaders",
+    closedHeader: "Completed Stage 2 Cycle Ledger"
+  });
+}
+
 
 
 
