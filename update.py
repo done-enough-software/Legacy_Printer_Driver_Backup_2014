@@ -1920,7 +1920,9 @@ def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
     liv_short_events = new_data.get("livermore_short_sim", {}).get("last_events", [])
     chanos_events = new_data.get("chanos_sim", {}).get("last_events", [])
     connors_events = new_data.get("connors_sim", {}).get("last_events", [])
-    bot_events = liv_events + liv_short_events + min_events + chanos_events + connors_events
+    cramer_events = new_data.get("cramer_sim", {}).get("last_events", [])
+    bot_events = liv_events + liv_short_events + min_events + chanos_events + connors_events + cramer_events
+
 
     if bot_events:
         alerts.extend(bot_events)
@@ -3578,6 +3580,320 @@ def run_connors_rsi2_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> di
         "last_run_date": today_str,
     }
 
+def fetch_inverse_cramer_signals(valid_tickers: set) -> list[dict]:
+    """Dual-source scraper: cross-checks CNBC Mad Money recaps + Quiver Quant Cramer Tracker."""
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    cnbc_calls = {}
+    quiver_calls = {}
+
+    # 1. Source A: CNBC Mad Money & Lightning Round recaps via Google News RSS
+    try:
+        q = requests.utils.quote('site:cnbc.com ("Mad Money" OR "Lightning Round" OR "Jim Cramer")')
+        rss_url = "https://" + "news.google." + f"com/rss/search?q={q}+when:7d&hl=en-US&gl=US&ceid=US:en"
+        r = requests.get(rss_url, timeout=10, headers=headers)
+        if r.ok:
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item")[:12]:
+                title = item.findtext("title") or ""
+                link = item.findtext("link") or ""
+                text_blob = title
+                if "cnbc.com" in link:
+                    try:
+                        art = requests.get(link, timeout=8, headers=headers)
+                        if art.ok:
+                            clean_txt = re.sub(r"<[^>]+>", " ", art.text)
+                            text_blob += " " + clean_txt[:8000]
+                    except Exception:
+                        pass
+                for m in re.finditer(r"\(([A-Z]{1,5})\)", text_blob):
+                    tk = m.group(1).upper()
+                    if tk not in valid_tickers:
+                        continue
+                    ctx = text_blob[max(0, m.start() - 100):min(len(text_blob), m.end() + 100)].lower()
+                    is_buy = bool(re.search(r"\b(buy|bullish|like|pull the trigger|winner|own it)\b", ctx))
+                    is_sell = bool(re.search(r"\b(sell|bearish|avoid|stay away|pass|ring the register|dump)\b", ctx))
+                    if is_buy and not is_sell:
+                        cnbc_calls[tk] = "BUY"
+                    elif is_sell and not is_buy:
+                        cnbc_calls[tk] = "SELL"
+    except Exception:
+        pass
+
+    # 2. Source B: Quiver Quant Cramer Tracker public table
+    try:
+        qr = requests.get("https://" + "www.quiverquant." + "com/cramertracker/", timeout=10, headers=headers)
+        if qr.ok:
+            rows = re.findall(r"<tr[^>]*>(.*?)</tr>", qr.text, flags=re.S | re.I)
+            for row in rows[:60]:
+                cells = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S | re.I)]
+                if len(cells) >= 3:
+                    tk_cand = re.sub(r"[^A-Z]", "", cells[0].upper())
+                    if not tk_cand or tk_cand not in valid_tickers:
+                        tk_cand = re.sub(r"[^A-Z]", "", cells[1].upper())
+                    if tk_cand in valid_tickers:
+                        row_txt = " ".join(cells).lower()
+                        if re.search(r"\b(buy|bullish|positive)\b", row_txt) and not re.search(r"\b(sell|bearish|negative|not recommending)\b", row_txt):
+                            quiver_calls[tk_cand] = "BUY"
+                        elif re.search(r"\b(sell|bearish|negative|not recommending)\b", row_txt) and not re.search(r"\b(buy|bullish|positive)\b", row_txt):
+                            quiver_calls[tk_cand] = "SELL"
+    except Exception:
+        pass
+
+    # 3. Cross-check consensus & invert Cramer's call
+    signals = []
+    for tk in sorted(set(cnbc_calls.keys()) | set(quiver_calls.keys())):
+        c_dir = cnbc_calls.get(tk)
+        q_dir = quiver_calls.get(tk)
+        if c_dir and q_dir and c_dir != q_dir:
+            continue
+        cramer_dir = c_dir or q_dir
+        verified = bool(c_dir and q_dir)
+        source_tag = "CNBC + Quiver Verified" if verified else ("CNBC Recap" if c_dir else "Quiver Tracker")
+        signals.append({
+            "ticker": tk,
+            "cramer_call": cramer_dir,
+            "action": "SHORT" if cramer_dir == "BUY" else "LONG",
+            "verified": verified,
+            "source": source_tag,
+        })
+    signals.sort(key=lambda x: (not x["verified"], x["ticker"]))
+    return signals
+
+def run_inverse_cramer_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> dict:
+    market_open, market_status = is_regular_market_open()
+    today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    today_dt = dt.date.fromisoformat(today_str)
+    usdcad = float(macro.get("canada", {}).get("usdcad") or 1.38)
+    comm_per_trade = 10.0
+
+    sim = prev_data.get("cramer_sim")
+    if not isinstance(sim, dict) or "cash_cad" not in sim or not sim.get("cramer_v1"):
+        sim = {
+            "cramer_v1": True,
+            "start_capital_cad": 40000.0,
+            "cash_cad": 40000.0,
+            "total_commissions_cad": 0.0,
+            "open_positions": [],
+            "closed_trades": [],
+            "last_run_date": today_str,
+        }
+
+    cash_cad = float(sim.get("cash_cad", 40000.0))
+    total_comm_cad = float(sim.get("total_commissions_cad", 0.0))
+    open_pos = list(sim.get("open_positions", []))
+    closed_trades = list(sim.get("closed_trades", []))
+    trade_events = []
+
+    def to_cad(amount_native: float, currency: str) -> float:
+        return amount_native * usdcad if str(currency).upper() == "USD" else amount_native
+
+    def from_cad(amount_cad: float, currency: str) -> float:
+        return (amount_cad / usdcad) if str(currency).upper() == "USD" else amount_cad
+
+    def calc_cramer_equity(c_cad: float, positions: list) -> float:
+        total = c_cad
+        for p in positions:
+            cur_px = float(p.get("current_price") or p["avg_entry_price"])
+            entry_px = float(p["avg_entry_price"])
+            sh = int(p["shares"])
+            cur_c = p["currency"]
+            if p.get("side", "LONG") == "SHORT":
+                collat = float(p["collateral_cad"])
+                u_pnl = to_cad((entry_px - cur_px) * sh, cur_c)
+                p["unrealized_pnl_cad"] = round(u_pnl, 2)
+                total += (collat + u_pnl)
+            else:
+                mkt_val = to_cad(sh * cur_px, cur_c)
+                p["unrealized_pnl_cad"] = round(mkt_val - float(p["cost_basis_cad"]), 2)
+                total += mkt_val
+        return round(total, 2)
+
+    if not market_open:
+        for pos in open_pos:
+            stk = analyzed_map.get(pos["ticker"])
+            if stk and stk.get("price"):
+                pos["current_price"] = round(float(stk["price"]), 2)
+        final_equity_cad = calc_cramer_equity(cash_cad, open_pos)
+        net_profit_cad = round(final_equity_cad - 40000.0, 2)
+        return {
+            "cramer_v1": True,
+            "market_open": False,
+            "market_status": f"Closed • {market_status}",
+            "start_capital_cad": 40000.0,
+            "cash_cad": round(cash_cad, 2),
+            "total_equity_cad": final_equity_cad,
+            "net_profit_cad": net_profit_cad,
+            "net_profit_pct": round((net_profit_cad / 40000.0) * 100.0, 2),
+            "total_commissions_cad": round(total_comm_cad, 2),
+            "usdcad_used": usdcad,
+            "open_positions": open_pos,
+            "closed_trades": closed_trades[:50],
+            "last_events": [],
+            "last_run_date": today_str,
+        }
+
+    fresh_signals = fetch_inverse_cramer_signals(set(analyzed_map.keys()))
+    sig_by_tk = {s["ticker"]: s for s in fresh_signals}
+
+    surviving_positions = []
+    for pos in open_pos:
+        tk = pos["ticker"]
+        stk = analyzed_map.get(tk)
+        if not stk or not stk.get("price"):
+            surviving_positions.append(pos)
+            continue
+
+        px = float(stk["price"])
+        cur = str(pos.get("currency") or stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+        entry_px = float(pos["avg_entry_price"])
+        stop_px = float(pos["stop_price"])
+        side = pos.get("side", "LONG")
+        days_held = (today_dt - dt.date.fromisoformat(pos["buy_date"])).days
+        gain_pct = (((entry_px - px) / entry_px) * 100.0) if side == "SHORT" else (((px - entry_px) / entry_px) * 100.0)
+
+        new_sig = sig_by_tk.get(tk)
+        flipped = bool(new_sig and new_sig["action"] != side)
+
+        exit_reason = None
+        if (side == "SHORT" and px >= stop_px) or (side == "LONG" and px <= stop_px):
+            exit_reason = f"8% Hard Stop Hit ({gain_pct:+.1f}%)"
+        elif gain_pct >= 12.0:
+            exit_reason = f"12% Inverse Target Hit ({gain_pct:+.1f}%)"
+        elif days_held >= 28:
+            exit_reason = f"20-Trading-Day Hold Expired ({gain_pct:+.1f}%)"
+        elif flipped:
+            exit_reason = f"Cramer Flipped Call ({gain_pct:+.1f}%)"
+
+        if exit_reason:
+            shares = int(pos["shares"])
+            exit_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+            if side == "SHORT":
+                gross_pnl_cad = to_cad((entry_px - px) * shares, cur)
+                cost_cad = float(pos["collateral_cad"])
+                net_pnl_cad = round(gross_pnl_cad - float(pos.get("entry_comm_cad", 0.0)) - exit_comm_cad, 2)
+                cash_cad = round(cash_cad + cost_cad + gross_pnl_cad - exit_comm_cad, 2)
+            else:
+                proceeds_cad = round(to_cad(shares * px, cur) - exit_comm_cad, 2)
+                cost_cad = float(pos["cost_basis_cad"])
+                net_pnl_cad = round(proceeds_cad - cost_cad, 2)
+                cash_cad = round(cash_cad + proceeds_cad, 2)
+
+            total_comm_cad = round(total_comm_cad + exit_comm_cad, 2)
+            pnl_pct = round((net_pnl_cad / cost_cad) * 100.0, 2) if cost_cad > 0 else 0.0
+            running_eq = calc_cramer_equity(cash_cad, surviving_positions)
+
+            closed_trades.insert(0, {
+                "ticker": tk,
+                "sector": f"{side} • {pos.get('source', 'Mad Money')}",
+                "currency": cur,
+                "buy_date": pos["buy_date"],
+                "buy_price": round(entry_px, 2),
+                "shares": shares,
+                "cost_cad": round(cost_cad, 2),
+                "sell_date": today_str,
+                "sell_price": round(px, 2),
+                "sell_reason": exit_reason,
+                "pnl_cad": net_pnl_cad,
+                "pnl_pct": pnl_pct,
+                "running_equity_cad": running_eq,
+            })
+            verb = "COVER" if side == "SHORT" else "SELL"
+            trade_events.append(f"INVERSE CRAMER {verb} {tk} ({shares} sh @ {px:.2f} {cur}): {exit_reason} | Net P&L {net_pnl_cad:+.0f} CAD")
+            continue
+
+        pos["current_price"] = round(px, 2)
+        surviving_positions.append(pos)
+
+    open_pos = surviving_positions
+    held_tickers = {p["ticker"] for p in open_pos}
+    total_equity_cad = calc_cramer_equity(cash_cad, open_pos)
+
+    max_slots = 5
+    slot_budget_cad = round(total_equity_cad / max_slots, 2)
+    for sig in fresh_signals:
+        if len(open_pos) >= max_slots or cash_cad < 1500.0:
+            break
+        tk = sig["ticker"]
+        if tk in held_tickers:
+            continue
+        stk = analyzed_map.get(tk)
+        if not stk:
+            continue
+        px = float(stk.get("price") or 0)
+        if px <= 10.0:
+            continue
+
+        cur = str(stk.get("currency") or ("CAD" if tk.endswith(".TO") else "USD"))
+        side = sig["action"]
+        entry_comm_cad = round(to_cad(comm_per_trade, cur), 2)
+        alloc_cad = min(max(0.0, cash_cad - entry_comm_cad), slot_budget_cad)
+        shares = int(math.floor(from_cad(alloc_cad, cur) / px))
+        if shares < 1:
+            continue
+
+        if side == "SHORT":
+            collat_cad = round(to_cad(shares * px, cur), 2)
+            cash_cad = round(cash_cad - collat_cad - entry_comm_cad, 2)
+            stop_px = round(px * 1.08, 2)
+            open_pos.append({
+                "ticker": tk,
+                "side": "SHORT",
+                "source": sig["source"],
+                "sector": f"SHORT (Fade Cramer BUY) • {sig['source']}",
+                "currency": cur,
+                "buy_date": today_str,
+                "avg_entry_price": round(px, 2),
+                "current_price": round(px, 2),
+                "shares": shares,
+                "collateral_cad": collat_cad,
+                "entry_comm_cad": entry_comm_cad,
+                "unrealized_pnl_cad": -entry_comm_cad,
+                "stop_price": stop_px,
+            })
+        else:
+            cost_cad = round(to_cad(shares * px, cur) + entry_comm_cad, 2)
+            cash_cad = round(cash_cad - cost_cad, 2)
+            stop_px = round(px * 0.92, 2)
+            open_pos.append({
+                "ticker": tk,
+                "side": "LONG",
+                "source": sig["source"],
+                "sector": f"LONG (Fade Cramer SELL) • {sig['source']}",
+                "currency": cur,
+                "buy_date": today_str,
+                "avg_entry_price": round(px, 2),
+                "current_price": round(px, 2),
+                "shares": shares,
+                "cost_basis_cad": cost_cad,
+                "unrealized_pnl_cad": -entry_comm_cad,
+                "stop_price": stop_px,
+            })
+
+        total_comm_cad = round(total_comm_cad + entry_comm_cad, 2)
+        held_tickers.add(tk)
+        trade_events.append(f"INVERSE CRAMER {side} {tk} ({shares} sh @ {px:.2f} {cur} | {sig['source']} | Stop {stop_px})")
+
+    final_equity_cad = calc_cramer_equity(cash_cad, open_pos)
+    net_profit_cad = round(final_equity_cad - 40000.0, 2)
+    return {
+        "cramer_v1": True,
+        "market_open": True,
+        "market_status": f"OPEN • {market_status}",
+        "start_capital_cad": 40000.0,
+        "cash_cad": round(cash_cad, 2),
+        "total_equity_cad": final_equity_cad,
+        "net_profit_cad": net_profit_cad,
+        "net_profit_pct": round((net_profit_cad / 40000.0) * 100.0, 2),
+        "total_commissions_cad": round(total_comm_cad, 2),
+        "usdcad_used": usdcad,
+        "open_positions": open_pos,
+        "closed_trades": closed_trades[:50],
+        "last_signals": fresh_signals[:10],
+        "last_events": trade_events,
+        "last_run_date": today_str,
+    }
+
+
 import csv
 import io
 import xml.etree.ElementTree as ET
@@ -4093,6 +4409,8 @@ def main():
     liv_short_sim = run_livermore_short_sim(prev_data, liv_scan, analyzed_map, macro)
     chanos_sim = run_chanos_short_sim(prev_data, analyzed_map, macro)
     connors_sim = run_connors_rsi2_sim(prev_data, analyzed_map, macro)
+    cramer_sim = run_inverse_cramer_sim(prev_data, analyzed_map, macro)
+
 
     today_hist_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     prev_all_stocks = prev_data.get("all_stocks") or {}
@@ -4123,6 +4441,7 @@ def main():
         "livermore_short_sim": liv_short_sim,
         "chanos_sim": chanos_sim,
         "connors_sim": connors_sim,
+        "cramer_sim": cramer_sim,
         "all_stocks": analyzed_map,
 
     }
