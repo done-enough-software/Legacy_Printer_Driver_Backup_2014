@@ -3262,7 +3262,9 @@ function renderSimulator() {
   renderMinerviniSim();
   renderChanosSim();
   renderConnorsSim();
+  renderCramerSim();
 }
+
 
 function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots, subtitle, marketOpen, marketStatus, cash, eq, pnl, pnlPct, closedCount, winRate, openHeader, openHtml, closedHeader, closedHtml, rerenderFnName }) {
   const isHidden = Boolean(panelCollapsed[key]);
@@ -3791,6 +3793,24 @@ function renderConnorsSim() {
     closedHeader: "Completed RSI(2) Bounce Ledger"
   });
 }
+
+function renderCramerSim() {
+  renderLongBotCard({
+    hostId: "cramerSimWrap",
+    simKey: "cramer_sim",
+    key: "sim_cramer",
+    title: "Inverse Cramer (Mad Money Fade)",
+    accentClass: "text-amber-300",
+    hoverClass: "hover:text-amber-300",
+    rerenderFnName: "renderCramerSim",
+    subtitle: "CNBC + Quiver Dual-Verified • Short Cramer Buys / Long Cramer Sells • Exit: 20-Day Hold, +12% Target, -8% Stop, or Flip",
+    initMsg: "Inverse Cramer $40,000 CAD Bot initializes on the next GitHub Actions sync.",
+    emptyOpenMsg: "No active Inverse Cramer positions — scanning CNBC Mad Money & Quiver Quant for calls.",
+    openHeader: "Active Inverse Cramer Positions",
+    closedHeader: "Completed Inverse Cramer Ledger"
+  });
+}
+
 
 
 function renderLongBotCard(opts) {
