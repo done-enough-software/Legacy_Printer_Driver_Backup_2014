@@ -1339,18 +1339,49 @@ function buildWebBrokerTicketCard(s) {
           <div class="flex justify-between items-center"><span>Shares:</span><input id="wbSharesInput" type="number" value="100" oninput="window._recalcWbTicket()" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-bold"/></div>
           <div class="flex justify-between items-center"><span>Entry ($):</span><input id="wbEntryInput" type="number" step="0.01" value="${px.toFixed(2)}" oninput="window._recalcWbTicket()" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-white font-bold"/></div>
         </div>
-        <div id="wbOptionFields" style="display:none" class="space-y-1.5">
-          <div class="flex justify-between gap-1"><select id="wbOptSide" onchange="window._recalcWbTicket()" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"><option value="LONG">Buy</option><option value="SHORT">Sell</option></select>
-            <label>Cts: <input id="wbOptContracts" type="number" value="1" oninput="window._recalcWbTicket()" class="w-14 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label></div>
-          <div class="flex justify-between gap-1"><label>Strike: <input id="wbOptStrike" type="number" step="0.5" value="${Math.round(px)}" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label>
-            <label>Prem: <input id="wbOptPrem" type="number" step="0.0001" value="1.5000" oninput="window._recalcWbTicket()" class="w-20 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-right text-white font-bold"/></label></div>
-          <div class="flex justify-between items-center"><span>Expiry:</span><input id="wbOptExpiry" type="date" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"/></div>
+                <div id="wbOptionFields" style="display:none" class="space-y-1.5">
+          <div class="grid grid-cols-2 gap-2 items-center">
+            <select id="wbOptSide" onchange="window._recalcWbTicket()" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold">
+              <option value="LONG">Buy</option>
+              <option value="SHORT">Sell</option>
+            </select>
+            <label class="flex items-center justify-between gap-1 min-w-0">
+              <span class="shrink-0">Cts:</span>
+              <input id="wbOptContracts" type="number" value="1" oninput="window._recalcWbTicket()" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2 items-center">
+            <label class="flex items-center justify-between gap-1 min-w-0">
+              <span class="shrink-0">Strike:</span>
+              <input id="wbOptStrike" type="number" step="0.5" value="${Math.round(px)}" oninput="window._recalcWbTicket()" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/>
+            </label>
+            <label class="flex items-center justify-between gap-1 min-w-0">
+              <span class="shrink-0">Prem:</span>
+              <input id="wbOptPrem" type="number" step="0.0001" value="1.5000" oninput="window._recalcWbTicket()" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/>
+            </label>
+          </div>
+          <div class="flex justify-between items-center gap-2">
+            <span class="shrink-0">Expiry:</span>
+            <input id="wbOptExpiry" type="date" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-white font-bold"/>
+          </div>
         </div>
         <div id="wbCashFields" style="display:none" class="space-y-1.5">
-          <div class="flex justify-between items-center"><span>Fund Code:</span><input id="wbCashCode" type="text" value="TDB2915" oninput="window._recalcWbTicket()" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-right text-white font-bold uppercase"/></div>
-          <div class="flex justify-between gap-1"><label>USD $: <input id="wbCashAmt" type="number" step="10" value="540" oninput="window._recalcWbTicket()" class="w-18 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label>
-            <label>APY %: <input id="wbCashApy" type="number" step="0.01" value="4.02" oninput="window._recalcWbTicket()" class="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/></label></div>
+          <div class="flex justify-between items-center gap-2">
+            <span class="shrink-0">Fund Code:</span>
+            <input id="wbCashCode" type="text" value="TDB2915" oninput="window._recalcWbTicket()" class="w-24 min-w-0 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-right text-white font-bold uppercase"/>
+          </div>
+          <div class="grid grid-cols-2 gap-2 items-center">
+            <label class="flex items-center justify-between gap-1 min-w-0">
+              <span class="shrink-0">USD $:</span>
+              <input id="wbCashAmt" type="number" step="10" value="540" oninput="window._recalcWbTicket()" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/>
+            </label>
+            <label class="flex items-center justify-between gap-1 min-w-0">
+              <span class="shrink-0">APY %:</span>
+              <input id="wbCashApy" type="number" step="0.01" value="4.02" oninput="window._recalcWbTicket()" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-right text-white font-bold"/>
+            </label>
+          </div>
         </div>
+
       </div>
 
       <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 flex flex-col justify-center">
