@@ -33957,7 +33957,7 @@
         "status": "blue",
         "reasons": [
           "StockTwits 78% Bullish",
-          "Media Spike (13 articles/48h)"
+          "Media Spike (14 articles/48h)"
         ],
         "vol_ratio": 0.72,
         "ret_5d": 0.6,
@@ -38628,7 +38628,7 @@
       "peer_comps": {
         "peer_count": 1,
         "peer_tickers": [
-          "NVO"
+          "SU.TO"
         ],
         "peer_forward_pe": 11.4,
         "peer_roe_pct": 58.4,
@@ -48058,8 +48058,8 @@
           },
           {
             "step": "S \u2014 Supply & Demand (Volume)",
-            "passed": true,
-            "detail": "20D Up/Down Vol Ratio 1.36x (req \u22651.10x institutional accumulation)"
+            "passed": false,
+            "detail": "20D Up/Down Vol Ratio 1.04x (req \u22651.10x institutional accumulation)"
           },
           {
             "step": "L \u2014 Leader vs. Laggard",
@@ -488172,7 +488172,7 @@
         "vol_ratio": 0.48,
         "ret_5d": 3.2,
         "iv_skew": null,
-        "news_48h": 2,
+        "news_48h": 3,
         "bull_hits": 0,
         "bear_hits": 0,
         "reddit_rank": null,
@@ -714305,44 +714305,34 @@
           "v": 75318000
         },
         {
-          "d": "2026-12-21",
-          "o": 12.48,
-          "h": 12.75,
-          "l": 12.41,
-          "c": 12.5,
-          "v": 28792800
+          "title": "CCL vs. RCL: Which Cruise Stock Holds Greater Potential for 2027?",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVFRiYU5NMU1ZU3JuMUNWOGRqZDFmWkJkQ0hNSzFmYVhpNWthNno0SF91akdSTWNmT01VWVlOYVhOQXA1ZjN3RFhfaVIyVkhabk15d0ttb1NsM3E1U3FoZTl3TEh5dGhSdkFJdVhMeGdtU2UyMTlLRzkweHE0U2pNSDQtdUw2Z2JCd29jVjhFdDltR000?oc=5",
+          "source": "Nasdaq",
+          "pubDate": "Mon, 28 Dec 2026 16:17:00 GMT"
         },
         {
-          "d": "2026-12-22",
-          "o": 12.35,
-          "h": 12.48,
-          "l": 12.01,
-          "c": 12.22,
-          "v": 24073300
+          "title": "CCL Jan 2027 31.500 call (CCL270129C00031500) Stock Price, News, Quote & History",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBLT0xfcHFKbGljQm1XM0lDbXplY1dnZ3UyY3I4b1BSRVZGVFFESjZBSzI3emlsZU9tVENGMlNUcUJ5aUItaXhFYkxyRmlJcmY3a3Vjc0tRMl93NUlUTF9VaTlVQzE?oc=5",
+          "source": "Yahoo! Finance Canada",
+          "pubDate": "Wed, 30 Dec 2026 07:09:34 GMT"
         },
         {
-          "d": "2026-12-23",
-          "o": 12.14,
-          "h": 12.46,
-          "l": 12.05,
-          "c": 12.45,
-          "v": 19114000
+          "title": "FSLR, CLF, AGX, CCL, SPHR Stocks Among Goldman Sachs\u2019 Top Picks For 2027",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUzJYbF9WTTVWcTdVZkxDWkdSRmxCNkE4Nnl6clZrZGd2bVhjZXdVTW9mb2t6R1N3OHhRT2YwazEzNnBtMXhCX2dWV1VzTVlCWG83SFF5blJCcldRNzdVVTVndjBPcnpaTEx2WUlSbE02MmgwaC1wVERoakhXblhoemRVakVDV2hYcUJYZUZJb0VUenlVNWJmbThZUDlzbzR4YVFrZWJJajFLTk9PMjVnaDlWaVZuTTA0R3U4aFZwVjRKc3pCX1FEOGc1MA?oc=5",
+          "source": "Stocktwits",
+          "pubDate": "Tue, 29 Dec 2026 20:20:27 GMT"
         },
         {
-          "d": "2026-12-24",
-          "o": 12.56,
-          "h": 12.65,
-          "l": 12.4,
-          "c": 12.45,
-          "v": 8654200
+          "title": "Here's Why Carnival (CCL) is a Strong Momentum Stock",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONk9sM3VSd0wwWGplNHFSRWxfSmIyRk5UVUNWcHVFd2ZyRkZtWlhYSTN4elhpVEYxYjFIMl9udXBzS01PZ20xLWpDVVEyN0NRTWxlc2czVUR6QlR2S3ZYZ3VyRFNCSXBjd2cxZmNxdE1VYU4teXJWcWJYRUdDaW91aUJORExYQ2ZIWkNxWmRpd2ppRXBZVzVPTm5nTnVDOXlDMTdsSDF6NGNCcHhvNURQWmZ4TW9MZ01hcldtdkF3VU9YOTFZ?oc=5",
+          "source": "NewsBreak: Local News & Alerts",
+          "pubDate": "Fri, 25 Dec 2026 16:23:33 GMT"
         },
         {
-          "d": "2026-12-28",
-          "o": 12.13,
-          "h": 12.3,
-          "l": 12.05,
-          "c": 12.18,
-          "v": 15878800
+          "title": "Why Is Carnival Stock Falling Monday?",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTGNJampiZURhcGc4R3RpRHU2QkpBLU5rMjVGQWdjRjVtUHE4Zkh2QlB0MGdIRWdJOEdkaTZxaTBreE1zNGZUYkN6NlZUbEhsQ2prQ3AxR2hLcm5ibEU3d0tPblhmRVd5b255RWQ3Qll5ZkFZUzdoYzl2eTM0OXJHZDIwdFBYdFM2M1p4a0gxcTZOQQ?oc=5",
+          "source": "Benzinga",
+          "pubDate": "Mon, 28 Dec 2026 14:13:42 GMT"
         },
         {
           "d": "2026-12-29",
