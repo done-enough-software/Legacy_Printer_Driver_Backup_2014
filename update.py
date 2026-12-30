@@ -4892,6 +4892,19 @@ def main():
         except Exception as wiki_err:
             print("Wikipedia S&P 500 fallback to cik_map:", wiki_err)
             sp_tickers = [k.strip().upper() for k in (cik_map or {}).keys() if k.strip()]
+    try:
+        nq_headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+        nq_url = "https://" + "en.wikipedia.org/wiki/List_of_Nasdaq-100_companies"
+        nq_req = urllib.request.Request(nq_url, headers=nq_headers)
+        nq_html = urllib.request.urlopen(nq_req, timeout=15).read().decode("utf-8", errors="ignore")
+        for tbl in pd.read_html(io.StringIO(nq_html)):
+            col = "Ticker" if "Ticker" in tbl.columns else ("Symbol" if "Symbol" in tbl.columns else None)
+            if col and len(tbl) >= 80:
+                sp_tickers.extend([str(x).strip().upper() for x in tbl[col].dropna()])
+                break
+    except Exception:
+        pass
+
         tsx_60 = [
             "AEM.TO", "AQN.TO", "ATD.TO", "BAM.TO", "BCE.TO", "BIP-UN.TO", "BMO.TO", "BN.TO", "BNS.TO", "CAE.TO",
             "CAR-UN.TO", "CCL-B.TO", "CCO.TO", "CM.TO", "CNQ.TO", "CNR.TO", "CP.TO", "CSU.TO", "CTC-A.TO", "CVE.TO",
@@ -4902,9 +4915,6 @@ def main():
             "XIU.TO", "XEQT.TO", "VEQT.TO", "VFV.TO", "XIC.TO", "ZEB.TO", "VDY.TO", "XEI.TO"
         ]
         universe = sorted(set(sp_tickers) | set(DEFAULT_TRACKED) | set(EXTRA_CACHE_TICKERS) | set(tsx_60))
-
-
-
 
         for sym in universe:
             if sym in audit_cache and audit_cache[sym].get("fScore") is not None:
