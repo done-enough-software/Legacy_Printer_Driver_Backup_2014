@@ -878,7 +878,8 @@ function renderWatchlist() {
     ? list.map(s => {
      const ev = evalForensicRisk(s);
      const isSkull = ev.level === "BLACKLIST";
-     const bdr = isSkull ? "border-rose-500/70 bg-rose-950/40 text-rose-200" : (ev.level === "CAUTION" ? "border-amber-500/50 bg-amber-950/20 text-amber-100" : "border-slate-700 bg-slate-900 text-slate-200");
+     const bdr = isSkull ? "border-rose-500/70 bg-slate-900 text-rose-200" : (ev.level === "CAUTION" ? "border-amber-500/60 bg-slate-900 text-amber-200" : "border-slate-700 bg-slate-900 text-slate-200");
+
 
         return `<button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2 py-0.5 rounded hover:bg-slate-800 border ${bdr} text-[11px] font-bold transition">${fmtTicker(s.ticker)} <span class="text-slate-400 font-normal">${fmtFn(s)}</span></button>`;
       }).join("")
@@ -1502,6 +1503,7 @@ function buildWebBrokerTicketCard(s) {
 
 function evalForensicRisk(s) {
   if (!s || typeof s !== "object") return { level: "SAFE", fragScore: 0, montier: 0, reasons: [] };
+  if (String(s.ticker || "").toUpperCase().endsWith("-UN.TO")) return { level: "SAFE", fragScore: 15, montier: 0, reasons: [] };
   const g = s.governance || {};
   const saf = s.safety || {};
   const val = s.valuation || {};
