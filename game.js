@@ -1520,6 +1520,34 @@ function evalForensicRisk(s) {
   const sbcFcf = (g.sbc_fcf_pct != null && !isNaN(Number(g.sbc_fcf_pct))) ? Number(g.sbc_fcf_pct) : null;
   const iss = (g.iss_overall != null && !isNaN(Number(g.iss_overall))) ? Number(g.iss_overall) : null;
 
+    if (String(s.ticker || "").toUpperCase().endsWith("-UN.TO")) {
+    let rPts = 10;
+    const rReasons = [];
+    if (shareChg !== null) {
+      if (shareChg > 8) { rPts += 35; rReasons.push(`Heavy Unit Dilution +${shareChg.toFixed(1)}%`); }
+      else if (shareChg > 3.5) { rPts += 18; rReasons.push(`Unit Dilution +${shareChg.toFixed(1)}%`); }
+    }
+    const de = (saf.debt_equity != null && !isNaN(Number(saf.debt_equity))) ? Number(saf.debt_equity) : null;
+    if ((de !== null && de > 180) || (evEbitda !== null && evEbitda > 22)) {
+      rPts += 30;
+      rReasons.push(de !== null && de > 180 ? `High Leverage (D/E ${Math.round(de)}%)` : `Stretched EV/EBITDA ${evEbitda.toFixed(1)}x`);
+    } else if ((de !== null && de > 130) || (evEbitda !== null && evEbitda > 17)) {
+      rPts += 15;
+    }
+    if ((g.cash_conversion != null && Number(g.cash_conversion) < 0.75) || (oey !== null && oey < 3.5)) {
+      rPts += 20;
+      rReasons.push("Thin Cash-Flow / Payout Coverage");
+    }
+    if (fScore !== null && fScore <= 3) {
+      rPts += 20;
+      rReasons.push(`Weak Piotroski ${fScore}/9`);
+    }
+    const rFrag = Math.min(100, Math.round(rPts));
+    const rLevel = rFrag >= 70 ? "BLACKLIST" : (rFrag >= 45 ? "CAUTION" : "SAFE");
+    return { level: rLevel, fragScore: rFrag, montier: 0, reasons: rReasons };
+  }
+
+
   let pts = 0;
   const reasons = [];
 
