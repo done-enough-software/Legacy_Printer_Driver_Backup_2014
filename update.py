@@ -1288,16 +1288,16 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
             cogs_1 = get_row(fin, ["Cost Of Revenue", "Reconciled Cost Of Revenue"], 1)
             dep_0 = get_row(cf, ["Depreciation And Amortization", "Depreciation"], 0)
             dep_1 = get_row(cf, ["Depreciation And Amortization", "Depreciation"], 1)
-            ar_0 = get_row(bal, ["Accounts Receivable", "Receivables"], 0)
-            ar_1 = get_row(bal, ["Accounts Receivable", "Receivables"], 1)
-            inv_0 = get_row(bal, ["Inventory"], 0)
-            inv_1 = get_row(bal, ["Inventory"], 1)
-            oca_0 = get_row(bal, ["Other Current Assets"], 0)
-            oca_1 = get_row(bal, ["Other Current Assets"], 1)
-            ta_0 = get_row(bal, ["Total Assets"], 0)
-            ta_1 = get_row(bal, ["Total Assets"], 1)
-            ppe_0 = get_row(bal, ["Gross PPE", "Net PPE"], 0)
-            ppe_1 = get_row(bal, ["Gross PPE", "Net PPE"], 1)
+            ar_0 = get_row(bs, ["Accounts Receivable", "Receivables"], 0)
+            ar_1 = get_row(bs, ["Accounts Receivable", "Receivables"], 1)
+            inv_0 = get_row(bs, ["Inventory"], 0)
+            inv_1 = get_row(bs, ["Inventory"], 1)
+            oca_0 = get_row(bs, ["Other Current Assets"], 0)
+            oca_1 = get_row(bs, ["Other Current Assets"], 1)
+            ta_0 = get_row(bs, ["Total Assets"], 0)
+            ta_1 = get_row(bs, ["Total Assets"], 1)
+            ppe_0 = get_row(bs, ["Gross PPE", "Net PPE"], 0)
+            ppe_1 = get_row(bs, ["Gross PPE", "Net PPE"], 1)
 
             # 1. Net Income > Operating Cash Flow
             c1 = (net_inc is not None and ocf is not None and net_inc > ocf)
@@ -4892,18 +4892,18 @@ def main():
         except Exception as wiki_err:
             print("Wikipedia S&P 500 fallback to cik_map:", wiki_err)
             sp_tickers = [k.strip().upper() for k in (cik_map or {}).keys() if k.strip()]
-    try:
-        nq_headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-        nq_url = "https://" + "en.wikipedia.org/wiki/List_of_Nasdaq-100_companies"
-        nq_req = urllib.request.Request(nq_url, headers=nq_headers)
-        nq_html = urllib.request.urlopen(nq_req, timeout=15).read().decode("utf-8", errors="ignore")
-        for tbl in pd.read_html(io.StringIO(nq_html)):
-            col = "Ticker" if "Ticker" in tbl.columns else ("Symbol" if "Symbol" in tbl.columns else None)
-            if col and len(tbl) >= 80:
-                sp_tickers.extend([str(x).strip().upper() for x in tbl[col].dropna()])
-                break
-    except Exception:
-        pass
+        try:
+            nq_headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+            nq_url = "https://" + "en.wikipedia.org/wiki/List_of_Nasdaq-100_companies"
+            nq_req = urllib.request.Request(nq_url, headers=nq_headers)
+            nq_html = urllib.request.urlopen(nq_req, timeout=15).read().decode("utf-8", errors="ignore")
+            for tbl in pd.read_html(io.StringIO(nq_html)):
+                col = "Ticker" if "Ticker" in tbl.columns else ("Symbol" if "Symbol" in tbl.columns else None)
+                if col and len(tbl) >= 80:
+                    sp_tickers.extend([str(x).strip().upper() for x in tbl[col].dropna()])
+                    break
+        except Exception:
+            pass
 
         tsx_60 = [
             "AEM.TO", "AQN.TO", "ATD.TO", "BAM.TO", "BCE.TO", "BIP-UN.TO", "BMO.TO", "BN.TO", "BNS.TO", "CAE.TO",
