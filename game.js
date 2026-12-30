@@ -1498,8 +1498,8 @@ function buildWebBrokerTicketCard(s) {
   </div>`;
 }
 
-function calcFragilityScore(s) {
-  if (!s || typeof s !== "object") return 0;
+function evalForensicRisk(s) {
+  if (!s || typeof s !== "object") return { level: "SAFE", fragScore: 0, montier: 0, reasons: [] };
   const g = s.governance || {};
   const saf = s.safety || {};
   const val = s.valuation || {};
@@ -1509,78 +1509,146 @@ function calcFragilityScore(s) {
   const mos = val.margin_of_safety_pct != null ? Number(val.margin_of_safety_pct) : null;
   const oey = val.owner_earn_yield != null ? Number(val.owner_earn_yield) : null;
   const fScore = saf.piotroski_f != null ? Number(saf.piotroski_f) : null;
+  const montier = saf.montier_c_score != null ? Number(saf.montier_c_score) : 0;
   const roe = g.roe_pct != null ? Number(g.roe_pct) : null;
-  const shareChg = g.share_chg_pct != null ? Number(g.share_chg_pct) : 0;
-  const sbcFcf = g.sbc_fcf_pct != null ? Number(g.sbc_fcf_pct) : 0;
-  const iss = g.iss_overall != null ? Number(g.iss_overall) : 0;
+  const shareChg = g.share_chg_pct != null ? Number(g.share_chg_pct) : null;
+  const sbcFcf = g.sbc_fcf_pct != null ? Number(g.sbc_fcf_pct) : null;
+  const iss = g.iss_overall != null ? Number(g.iss_overall) : null;
 
-  let pts = 0;
+  // Proportional N/A-Aware Scoring (tracks earned points vs. available max points)
+  let earned = 0, avail = 0;
+  const reasons = [];
 
   // 1. Earnings & Cash-Yield Multiple Stretch (35 pts)
-  if (pe === null || pe <= 0 || pe > 100) pts += 25;
-  else if (pe > 50) pts += 16;
-  else if (pe > 25) pts += 8;
+  avail += 25;
+  if (pe === null || pe <= 0 || pe > 100) { earned += 25; reasons.push(pe > 100 ? `P/E ${Math.round(pe)}x` : "Unprofitable / Neg P/E"); }
+  else if (pe > 50) { earned += 16; reasons.push(`High P/E ${Math.round(pe)}x`); }
+  else if (pe > 25) { earned += 8; }
 
-  if ((evEbitda !== null && (evEbitda <= 0 || evEbitda > 40)) || (oey !== null && oey < 1.5)) pts += 10;
-  else if ((evEbitda !== null && evEbitda > 22) || (oey !== null && oey < 3.0)) pts += 5;
+  if (evEbitda !== null || oey !== null) {
+    avail += 10;
+    if ((evEbitda !== null && (evEbitda <= 0 || evEbitda > 40)) || (oey !== null && oey < 1.5)) earned += 10;
+    else if ((evEbitda !== null && evEbitda > 22) || (oey !== null && oey < 3.0)) earned += 5;
+  }
 
-  // 2. Intrinsic Value / Margin of Safety Disconnect (25 pts)
-  if (mos !== null && mos < -60) pts += 25;
-  else if (mos !== null && mos < -30) pts += 16;
-  else if (mos !== null && mos < 0) pts += 8;
+  // 2. Intrinsic Value Disconnect (25 pts)
+  if (mos !== null) {
+    avail += 25;
+    if (mos < -60) { earned += 25; reasons.push(`Overvalued (${Math.round(mos)}% MoS)`); }
+    else if (mos < -30) { earned += 16; }
+    else if (mos < 0) { earned += 8; }
+  }
 
-  // 3. Forensic Quality & Earnings Integrity (20 pts)
-  if (saf.beneish_flag) pts += 10;
-  if (fScore !== null && fScore <= 4) pts += 10;
-  else if (fScore !== null && fScore <= 6) pts += 5;
+  // 3. Share Dilution & SBC Burn (25 pts)
+  if (shareChg !== null) {
+    avail += 13;
+    if (shareChg > 10) { earned += 13; reasons.push(`Heavy Dilution +${shareChg.toFixed(1)}%`); }
+    else if (shareChg > 3) { earned += 7; reasons.push(`Dilution +${shareChg.toFixed(1)}%`); }
+  }
+  if (sbcFcf !== null) {
+    avail += 12;
+    if (sbcFcf > 30) { earned += 12; reasons.push(`High SBC/FCF ${sbcFcf.toFixed(0)}%`); }
+    else if (sbcFcf > 15) { earned += 6; }
+  }
 
-  // 4. Governance, Share Dilution & SBC Burn (20 pts)
-  if (shareChg > 10) pts += 8;
-  else if (shareChg > 3) pts += 4;
-  if (sbcFcf > 30) pts += 6;
-  else if (sbcFcf > 15) pts += 3;
-  if (iss >= 8 || (roe !== null && roe < 8)) pts += 6;
-  else if (roe !== null && roe < 15) pts += 3;
+  // 4. Governance & Return on Capital (15 pts — only counted when not N/A)
+  if (iss !== null) {
+    avail += 8;
+    if (iss >= 8) { earned += 8; reasons.push(`ISS Governance ${iss}/10`); }
+    else if (iss >= 6) { earned += 4; }
+  }
+  if (roe !== null) {
+    avail += 7;
+    if (roe < 8) { earned += 7; }
+    else if (roe < 15) { earned += 3; }
+  }
 
-  return Math.min(100, Math.max(0, Math.round(pts)));
+  const fragScore = avail > 0 ? Math.min(100, Math.max(0, Math.round((earned / avail) * 100))) : 0;
+
+  // Three-Pillar Convergence Logic
+  if (montier >= 4) reasons.unshift(`Montier C-Score ${montier}/6`);
+  else if (montier === 3) reasons.unshift(`Montier C-Score 3/6`);
+  if (saf.beneish_flag) reasons.unshift("Beneish Accrual Flag");
+  if (fScore !== null && fScore <= 3) reasons.push(`Weak Piotroski ${fScore}/9`);
+
+  const redPillars = (montier >= 4 || saf.beneish_flag ? 1 : 0) + (fragScore >= 70 ? 1 : 0);
+  const amberPillars = (montier === 3 ? 1 : 0) + (fragScore >= 55 && fragScore < 70 ? 1 : 0) + (fScore !== null && fScore <= 4 ? 1 : 0);
+
+  let level = "SAFE";
+  if (redPillars >= 1 || amberPillars >= 2) level = "BLACKLIST";
+  else if (amberPillars === 1 || fragScore >= 45) level = "CAUTION";
+
+  return { level, fragScore, montier, reasons };
+}
+
+function calcFragilityScore(s) {
+  return evalForensicRisk(s).fragScore;
 }
 
 function fmtTicker(tk) {
   const clean = String(tk || "").toUpperCase();
   const s = (typeof liveCache !== "undefined" && liveCache[clean]) ? liveCache[clean] : null;
-  return (s && calcFragilityScore(s) >= 70) ? `${clean} 💀` : clean;
+  if (!s) return clean;
+  const ev = evalForensicRisk(s);
+  const tip = ev.reasons.length ? ev.reasons.join(" • ") : `Fragility ${ev.fragScore}/100`;
+  if (ev.level === "BLACKLIST") return `<span title="💀 BLACKLISTED: ${tip}">${clean} 💀</span>`;
+  if (ev.level === "CAUTION") return `<span title="⚠️ CAUTION: ${tip}">${clean} ⚠️</span>`;
+  return clean;
 }
 
 function buildFragilityGaugeHtml(s) {
-  const fScore = calcFragilityScore(s);
-  const isBlacklisted = fScore >= 70;
-  const zoneLabel = isBlacklisted ? "BLACKLISTED • EXTREME HYPE / FRAGILE" : (fScore >= 35 ? "STRETCHED GROWTH PREMIUM" : "GROUNDED FUNDAMENTALS");
-  const zoneColor = isBlacklisted ? "#fb7185" : (fScore >= 35 ? "#fbbf24" : "#34d399");
-  // Angle from -90deg (left, 0) to +90deg (right, 100)
+  const ev = evalForensicRisk(s);
+  const fScore = ev.fragScore;
+  const saf = s.safety || {};
+  const mScore = ev.montier;
+  const mChecks = Array.isArray(saf.montier_checks) ? saf.montier_checks : [];
+
+  const isBlacklisted = ev.level === "BLACKLIST";
+  const isCaution = ev.level === "CAUTION";
+  const zoneLabel = isBlacklisted ? "BLACKLISTED • HIGH RISK" : (isCaution ? "CAUTION • WATCHLIST" : "GROUNDED FUNDAMENTALS");
+  const zoneColor = isBlacklisted ? "#fb7185" : (isCaution ? "#fbbf24" : "#34d399");
   const angle = -90 + (fScore / 100) * 180;
+
+  const mBadgeCls = mScore >= 4 ? "bg-rose-500/20 text-rose-300 border-rose-500/50" : (mScore >= 2 ? "bg-amber-500/20 text-amber-300 border-amber-500/50" : "bg-emerald-500/15 text-emerald-300 border-emerald-500/40");
+  const mPillsHtml = mChecks.length ? `
+    <div class="grid grid-cols-2 gap-1 mt-1.5 text-[10px]">
+      ${mChecks.map(c => `<div title="${c.detail}" class="px-1.5 py-0.5 rounded border ${c.flagged ? "bg-rose-950/60 border-rose-500/50 text-rose-200 font-bold" : "bg-slate-900/70 border-slate-800 text-slate-400"}">${c.flagged ? "🚩" : "✓"} ${c.step}</div>`).join("")}
+    </div>` : `<div class="text-[10px] text-slate-500 mt-1">Run next GitHub Action sync to populate 6-point Montier breakdown</div>`;
+
   return `
-    <div class="mt-2 pt-2.5 border-t border-slate-900 flex flex-col items-center">
-      <div class="w-full flex items-center justify-between text-[11px] mb-1">
-        <span class="font-bold text-slate-300">Hype / Fragility Gauge (0–100)</span>
-        <span style="color:${zoneColor};" class="font-extrabold">${fScore} / 100 • ${zoneLabel}</span>
+    <div class="mt-2.5 pt-2.5 border-t border-slate-900 space-y-2.5">
+      <div class="bg-slate-950/80 border border-slate-800/90 rounded-lg p-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-slate-300">Montier C-Score (Accounting Check)</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${mBadgeCls}">${mScore} / 6 ${mScore >= 4 ? "🚨 BOOK-COOKING RISK" : (mScore >= 2 ? "⚠️ WATCH" : "✅ CLEAN")}</span>
+        </div>
+        ${mPillsHtml}
       </div>
-      <svg viewBox="0 0 220 120" class="w-52 h-28 overflow-visible">
-        <defs>
-          <linearGradient id="fragGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#10b981"/>
-            <stop offset="50%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#ef4444"/>
-          </linearGradient>
-        </defs>
-        <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="url(#fragGrad)" stroke-width="14" stroke-linecap="round"/>
-        <g transform="translate(110, 105) rotate(${angle})">
-          <polygon points="-3.5,0 3.5,0 0,-76" fill="#f8fafc"/>
-          <circle cx="0" cy="0" r="6" fill="#f8fafc"/>
-        </g>
-        <text x="16" y="119" fill="#34d399" font-size="10" font-weight="800">0 SAFE</text>
-        <text x="103" y="119" fill="#fbbf24" font-size="10" font-weight="800">50</text>
-        <text x="164" y="119" fill="#fb7185" font-size="10" font-weight="800">100 HYPE</text>
-      </svg>
+
+      <div class="flex flex-col items-center">
+        <div class="w-full flex items-center justify-between text-[11px] mb-1">
+          <span class="font-bold text-slate-300">Hype / Fragility Gauge (N/A-Adjusted)</span>
+          <span style="color:${zoneColor};" class="font-extrabold">${fScore} / 100 • ${zoneLabel}</span>
+        </div>
+        <svg viewBox="0 0 220 120" class="w-52 h-28 overflow-visible">
+          <defs>
+            <linearGradient id="fragGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#ef4444"/>
+            </linearGradient>
+          </defs>
+          <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="url(#fragGrad)" stroke-width="14" stroke-linecap="round"/>
+          <g transform="translate(110, 105) rotate(${angle})">
+            <polygon points="-3.5,0 3.5,0 0,-76" fill="#f8fafc"/>
+            <circle cx="0" cy="0" r="6" fill="#f8fafc"/>
+          </g>
+          <text x="16" y="119" fill="#34d399" font-size="10" font-weight="800">0 SAFE</text>
+          <text x="103" y="119" fill="#fbbf24" font-size="10" font-weight="800">50</text>
+          <text x="164" y="119" fill="#fb7185" font-size="10" font-weight="800">100 HYPE</text>
+        </svg>
+        ${ev.reasons.length ? `<div class="text-[10px] text-center text-slate-400 mt-1">Triggers: <span class="text-slate-200 font-semibold">${ev.reasons.join(" • ")}</span></div>` : ""}
+      </div>
     </div>
   `;
 }
@@ -2159,7 +2227,7 @@ function selectStock(s) {
   const panel = document.getElementById("detailPanel");
   panel.classList.remove("hidden");
 
-  document.getElementById("detTitle").textContent = `${fmtTicker(s.ticker)} - ${s.name}`;
+  document.getElementById("detTitle").innerHTML = `${fmtTicker(s.ticker)} - ${s.name}`;
   document.getElementById("detSub").textContent = `${s.sector} • ${s.safety.sec_audit.jurisdiction} • Ex-Div: ${s.dividend.ex_div_date ?? "N/A"} • Earnings: ${s.catalysts.earnings_date ?? "N/A"}`;
     if (window.location.hash !== `#${s.ticker}`) {
     history.replaceState(null, "", `#${s.ticker}`);
