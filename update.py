@@ -1246,6 +1246,59 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
             {"step": f"TATA Accrual Ratio: {accrual_pct}% (Max 8.0%)", "passed": not beneish_flag, "detail": "(Net Income − Operating Cash Flow) ÷ Total Assets"},
         ]
 
+            # Montier C-Score (0-6 Cooking-the-Books Forensic Checklist)
+        montier_c_score = 0
+        montier_checks = []
+        try:
+            rev_0 = get_row(fin, ["Total Revenue", "Operating Revenue"], 0)
+            rev_1 = get_row(fin, ["Total Revenue", "Operating Revenue"], 1)
+            cogs_0 = get_row(fin, ["Cost Of Revenue", "Reconciled Cost Of Revenue"], 0)
+            cogs_1 = get_row(fin, ["Cost Of Revenue", "Reconciled Cost Of Revenue"], 1)
+            dep_0 = get_row(cf, ["Depreciation And Amortization", "Depreciation"], 0)
+            dep_1 = get_row(cf, ["Depreciation And Amortization", "Depreciation"], 1)
+            ar_0 = get_row(bal, ["Accounts Receivable", "Receivables"], 0)
+            ar_1 = get_row(bal, ["Accounts Receivable", "Receivables"], 1)
+            inv_0 = get_row(bal, ["Inventory"], 0)
+            inv_1 = get_row(bal, ["Inventory"], 1)
+            oca_0 = get_row(bal, ["Other Current Assets"], 0)
+            oca_1 = get_row(bal, ["Other Current Assets"], 1)
+            ta_0 = get_row(bal, ["Total Assets"], 0)
+            ta_1 = get_row(bal, ["Total Assets"], 1)
+            ppe_0 = get_row(bal, ["Gross PPE", "Net PPE"], 0)
+            ppe_1 = get_row(bal, ["Gross PPE", "Net PPE"], 1)
+
+            # 1. Net Income > Operating Cash Flow
+            c1 = (net_inc is not None and ocf is not None and net_inc > ocf)
+            if c1: montier_c_score += 1
+            montier_checks.append({"step": "1. Profit > Cash Flow", "flagged": bool(c1), "detail": "Net income exceeds operating cash flow"})
+
+            # 2. Rising Days Sales Outstanding (AR / Revenue)
+            c2 = (all(v is not None and v > 0 for v in [ar_0, rev_0, ar_1, rev_1]) and (ar_0 / rev_0) > (ar_1 / rev_1) * 1.03)
+            if c2: montier_c_score += 1
+            montier_checks.append({"step": "2. Rising Receivables (DSO)", "flagged": bool(c2), "detail": "Accounts receivable growing faster than sales"})
+
+            # 3. Growing Inventory Days (Inventory / COGS)
+            c3 = (all(v is not None and v > 0 for v in [inv_0, cogs_0, inv_1, cogs_1]) and (inv_0 / cogs_0) > (inv_1 / cogs_1) * 1.03)
+            if c3: montier_c_score += 1
+            montier_checks.append({"step": "3. Inventory Bloat (DSI)", "flagged": bool(c3), "detail": "Inventory piling up faster than cost of sales"})
+
+            # 4. Rising Other Current Assets / Total Assets
+            c4 = (all(v is not None and v > 0 for v in [oca_0, ta_0, oca_1, ta_1]) and (oca_0 / ta_0) > (oca_1 / ta_1) * 1.03)
+            if c4: montier_c_score += 1
+            montier_checks.append({"step": "4. Rising Other Current Assets", "flagged": bool(c4), "detail": "Other current assets growing as % of total assets"})
+
+            # 5. Declining Depreciation / Gross PPE
+            c5 = (all(v is not None and v > 0 for v in [dep_0, ppe_0, dep_1, ppe_1]) and (abs(dep_0) / ppe_0) < (abs(dep_1) / ppe_1) * 0.97)
+            if c5: montier_c_score += 1
+            montier_checks.append({"step": "5. Falling Depreciation Rate", "flagged": bool(c5), "detail": "Depreciation / PPE ratio fell YoY (possible useful-life stretch)"})
+
+            # 6. High Total Asset Growth (> 10% YoY)
+            c6 = (all(v is not None and v > 0 for v in [ta_0, ta_1]) and ((ta_0 - ta_1) / ta_1) > 0.10)
+            if c6: montier_c_score += 1
+            montier_checks.append({"step": "6. Rapid Asset Growth (>10%)", "flagged": bool(c6), "detail": "Total assets expanded >10% YoY"})
+        except Exception:
+            pass
+
 
     int_exp = get_row(fin, ["Interest Expense", "Interest Expense Non Operating"])
     interest_coverage = None
@@ -1845,7 +1898,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
         "catalysts": {"earnings_date": earn_str, "days_to_earnings": days_to_earn},
         "safety": {"passed": safety_passed, "issues": safety_issues, "altman_z": altman_z, "altman_model": altman_model, "altman_checks": altman_checks,
                    "interest_coverage": interest_coverage, "piotroski_f": f_score, "piotroski_checks": piotroski_checks,
-                   "beneish_flag": beneish_flag, "beneish_checks": beneish_checks, "sec_audit": sec_audit},
+                   "beneish_flag": beneish_flag, "beneish_checks": beneish_checks, "montier_c_score": montier_c_score, "montier_checks": montier_checks, "sec_audit": sec_audit},
         "valuation": {"model": model_used, "intrinsic_value": intrinsic_value, "net_cash_per_share": net_cash_ps, "margin_of_safety_pct": margin_of_safety,
                       "would_buffett_buy": would_buffett_buy, "owner_earn_yield": owner_earn_yield, "us_10y_yield": us_10y, "treasury_spread": treasury_spread,
                       "buffett_checks": buffett_checks, "would_munger_buy": would_munger_buy, "munger_checks": munger_checks, "would_oneil_buy": would_oneil_buy, "oneil_checks": oneil_checks,
