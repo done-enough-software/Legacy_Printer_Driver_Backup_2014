@@ -11,6 +11,35 @@ import pandas as pd
 import yfinance as yf
 from universal_red_flags import run_universal_checks
 from hype_detector import check_hype_signals
+import urllib.parse
+import xml.etree.ElementTree as ET
+
+def fetch_google_news(ticker, name=""):
+    try:
+        clean_tk = str(ticker).split(".")[0]
+        q_str = f'"{clean_tk}" OR "{name}" stock' if name and name != ticker else f'"{clean_tk}" stock'
+        host = "news." + "google.com"
+        path = "/rss/" + "search?q="
+        url = "https://" + host + path + urllib.parse.quote(q_str) + "&hl=en-US&gl=US&ceid=US:en"
+
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+        if r.status_code != 200:
+            return []
+        root = ET.fromstring(r.content)
+        items = []
+        for it in root.findall(".//item")[:6]:
+            title = (it.findtext("title") or "").strip()
+            link = (it.findtext("link") or "").strip()
+            pub = (it.findtext("pubDate") or "").strip()
+            src = ""
+            if " - " in title:
+                parts = title.rsplit(" - ", 1)
+                title, src = parts[0].strip(), parts[1].strip()
+            if title and link:
+                items.append({"title": title, "link": link, "source": src, "pubDate": pub})
+        return items
+    except Exception:
+        return []
 
 
 
@@ -1917,6 +1946,7 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
         "governance": governance,
         "options_chain": opt_chain,
         "hype": check_hype_signals(ticker, hist, sec_audit.get("recent_filings"), company_name=name, options_chain=opt_chain, wyckoff_signal=wyckoff_signal, safety_passed=safety_passed),
+        "news": fetch_google_news(ticker, name),
 
 
 
