@@ -874,9 +874,15 @@ function renderWatchlist() {
     })
     .slice(0, 8);
 
-  const renderPills = (list, fmtFn, emptyTxt) => list.length
-    ? list.map(s => `<button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition cursor-pointer">${s.ticker} <span class="text-slate-400 font-normal">${fmtFn(s)}</span></button>`).join("")
+    const renderPills = (list, fmtFn, emptyTxt) => list.length
+    ? list.map(s => {
+        const isSkull = calcFragilityScore(s) >= 70;
+        const bdr = isSkull ? "border-rose-500/70 bg-rose-950/40 text-rose-200" : "border-slate-700 bg-slate-900 text-slate-200";
+        return `<button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2 py-0.5 rounded hover:bg-slate-800 border ${bdr} text-[11px] font-bold transition">${fmtTicker(s.ticker)} <span class="text-slate-400 font-normal">${fmtFn(s)}</span></button>`;
+      }).join("")
     : `<span class="text-[11px] text-slate-500">${emptyTxt}</span>`;
+
+
 
   if (trackedWrap) {
       const _mObj = telemetry?.macro || {};
@@ -959,9 +965,10 @@ function renderWatchlist() {
 
         <div class="flex flex-wrap items-center gap-2 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-2">
           <span class="text-[11px] font-extrabold text-white">👉 Stocks Fitting Today's Strategy:</span>
-          ${_activeSetups.length
-            ? renderPills(_activeSetups, s => pullbackSetups.some(p => p.ticker === s.ticker) ? `(2-Day Dip • RSI2 ${s.technicals?.rsi2})` : `(On Sale • MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "")
+          ${_activeSetups.filter(s => calcFragilityScore(s) < 70).length
+            ? renderPills(_activeSetups.filter(s => calcFragilityScore(s) < 70), s => pullbackSetups.some(p => p.ticker === s.ticker) ? `(2-Day Dip • RSI2 ${s.technicals?.rsi2})` : `(On Sale • MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "")
             : `<span class="text-[11px] text-amber-200 font-semibold">None today — keep 100% of trade cash parked below</span>`}
+
         </div>
 
         ${_tbillFavored ? `
@@ -1491,6 +1498,83 @@ function buildWebBrokerTicketCard(s) {
   </div>`;
 }
 
+function calcFragilityScore(s) {
+  if (!s || typeof s !== "object") return 0;
+  const g = s.governance || {};
+  const saf = s.safety || {};
+  const val = s.valuation || {};
+  const pe = Number(s.pe ?? val.pe ?? 0);
+  const opMargin = Number(saf.operating_margin ?? val.operating_margin ?? s.operating_margin ?? 15);
+  const fcf = Number(saf.free_cash_flow ?? val.free_cash_flow ?? s.free_cash_flow ?? 1);
+  const roe = Number(g.roe_pct ?? saf.roe ?? s.roe ?? 15);
+  const ps = Number(val.price_to_sales ?? s.price_to_sales ?? 2);
+
+  let pts = 0;
+  // 1. Earnings Multiple (35 pts)
+  if (pe <= 0 || pe > 100) pts += 35;
+  else if (pe > 50) pts += 22;
+  else if (pe > 20) pts += 10;
+
+  // 2. Operating Margin Reality (25 pts)
+  if (opMargin < 5) pts += 25;
+  else if (opMargin < 10) pts += 16;
+  else if (opMargin < 20) pts += 8;
+
+  // 3. Free Cash Flow Backing (20 pts)
+  if (fcf < 0) pts += 20;
+  else if (g.cash_conversion != null && Number(g.cash_conversion) < 0.7) pts += 12;
+
+  // 4. Return on Equity (10 pts)
+  if (roe < 8) pts += 10;
+  else if (roe < 15) pts += 5;
+
+  // 5. Price-to-Sales Stretch (10 pts)
+  if (ps > 8) pts += 10;
+  else if (ps > 3) pts += 5;
+
+  return Math.min(100, Math.max(0, Math.round(pts)));
+}
+
+function fmtTicker(tk) {
+  const clean = String(tk || "").toUpperCase();
+  const s = (typeof liveCache !== "undefined" && liveCache[clean]) ? liveCache[clean] : null;
+  return (s && calcFragilityScore(s) >= 70) ? `${clean} 💀` : clean;
+}
+
+function buildFragilityGaugeHtml(s) {
+  const fScore = calcFragilityScore(s);
+  const isBlacklisted = fScore >= 70;
+  const zoneLabel = isBlacklisted ? "BLACKLISTED • EXTREME HYPE / FRAGILE" : (fScore >= 35 ? "STRETCHED GROWTH PREMIUM" : "GROUNDED FUNDAMENTALS");
+  const zoneColor = isBlacklisted ? "#fb7185" : (fScore >= 35 ? "#fbbf24" : "#34d399");
+  // Angle from -90deg (left, 0) to +90deg (right, 100)
+  const angle = -90 + (fScore / 100) * 180;
+  return `
+    <div class="mt-2 pt-2.5 border-t border-slate-900 flex flex-col items-center">
+      <div class="w-full flex items-center justify-between text-[11px] mb-1">
+        <span class="font-bold text-slate-300">Hype / Fragility Gauge (0–100)</span>
+        <span style="color:${zoneColor};" class="font-extrabold">${fScore} / 100 • ${zoneLabel}</span>
+      </div>
+      <svg viewBox="0 0 220 120" class="w-52 h-28 overflow-visible">
+        <defs>
+          <linearGradient id="fragGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+        </defs>
+        <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="url(#fragGrad)" stroke-width="14" stroke-linecap="round"/>
+        <g transform="translate(110, 105) rotate(${angle})">
+          <polygon points="-3.5,0 3.5,0 0,-76" fill="#f8fafc"/>
+          <circle cx="0" cy="0" r="6" fill="#f8fafc"/>
+        </g>
+        <text x="16" y="119" fill="#34d399" font-size="10" font-weight="800">0 SAFE</text>
+        <text x="103" y="119" fill="#fbbf24" font-size="10" font-weight="800">50</text>
+        <text x="164" y="119" fill="#fb7185" font-size="10" font-weight="800">100 HYPE</text>
+      </svg>
+    </div>
+  `;
+}
+
 
 function buildGovernanceCard(s) {
   const g = s.governance || {};
@@ -1533,6 +1617,8 @@ function buildGovernanceCard(s) {
         <span>ISS Governance Risk: <strong class="text-slate-300">${issStr}</strong></span>
         <span class="${Array.isArray(g.flags) && g.flags.length ? "text-rose-400 font-semibold" : "text-emerald-400"}">${flags}</span>
       </div>
+            ${buildFragilityGaugeHtml(s)}
+
     </div>
   `;
 }
@@ -2063,7 +2149,7 @@ function selectStock(s) {
   const panel = document.getElementById("detailPanel");
   panel.classList.remove("hidden");
 
-  document.getElementById("detTitle").textContent = `${s.ticker} — ${s.name}`;
+  document.getElementById("detTitle").textContent = `${fmtTicker(s.ticker)} - ${s.name}`;
   document.getElementById("detSub").textContent = `${s.sector} • ${s.safety.sec_audit.jurisdiction} • Ex-Div: ${s.dividend.ex_div_date ?? "N/A"} • Earnings: ${s.catalysts.earnings_date ?? "N/A"}`;
     if (window.location.hash !== `#${s.ticker}`) {
     history.replaceState(null, "", `#${s.ticker}`);
@@ -3484,7 +3570,7 @@ function renderLivermoreAndHeader() {
             const isOpt = tr.type === "CALL" || tr.type === "PUT";
             const _botHits = getRegimeMatchedBadgesForTicker(tr.ticker);
             const _botHitHtml = _botHits.length ? _botHits.map(b => `<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">🤖 ${b}</span>`).join("") : "";
-            const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${tr.ticker}</span>${_botHitHtml}`;
+            const tkBtn = `<span onclick="selectStockByTicker('${tr.ticker}')" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4338ca;padding:2px 8px;border-radius:6px;cursor:pointer;" class="font-extrabold text-xs">${fmtTicker(tr.ticker)}</span>${_botHitHtml}`;
             if (tr.type === "CASH") {
               const amt = Number(tr.amount || 0);
               const apy = Number(tr.apy || 4.02);
@@ -3753,7 +3839,7 @@ function buildSimTablesHtml({ openPos, closed, isShort, hoverClass, emptyOpenMsg
           ? `${p.tranche}/4`
           : (p.tranches != null ? `${p.tranches}/4` : "1/1");
         return `<tr class="hover:bg-slate-900/60">
-          <td class="py-2 pr-2 font-bold text-white cursor-pointer ${hoverClass}" onclick="quickAnalyzeLivermore('${p.ticker}')">${pfx}${p.ticker} <span class="text-[10px] text-slate-400 font-normal">(${p.currency})</span></td>
+          <td class="py-2 pr-2 font-bold text-white cursor-pointer ${hoverClass}" onclick="quickAnalyzeLivermore('${p.ticker}')">${pfx}${fmtTicker(p.ticker)} <span class="text-[10px] text-slate-400 font-normal">(${p.currency})</span></td>
           <td class="py-2 px-2 text-slate-300">${trancheTxt}</td><td class="py-2 px-2 text-slate-300">${p.shares}</td>
           <td class="py-2 px-2 text-slate-300">${entryPx.toFixed(2)}</td><td class="py-2 px-2 text-white font-semibold">${curPx.toFixed(2)}</td>
           <td class="py-2 px-2 ${isShort ? "text-rose-300" : "text-amber-300"}">${Number(p.stop_price ?? 0).toFixed(2)}</td>
@@ -3795,7 +3881,7 @@ function buildSimTablesHtml({ openPos, closed, isShort, hoverClass, emptyOpenMsg
         const tPct = Number(t.pnl_pct ?? 0);
         const reasonTxt = t.sell_reason ?? t.reason ?? "";
         return `<tr class="hover:bg-slate-900/60">
-          <td class="py-1.5 pr-2 font-bold text-white">${pfx}${t.ticker}</td>
+          <td class="py-1.5 pr-2 font-bold text-white">${pfx}${fmtTicker(t.ticker)}</td>
           <td class="py-1.5 px-2 text-slate-300">${t.buy_date} @ ${Number(t.buy_price ?? 0).toFixed(2)}</td>
           <td class="py-1.5 px-2 text-slate-300">${pfx}${t.shares} sh ($${Number(t.cost_cad ?? 0).toFixed(0)})</td>
           <td class="py-1.5 px-2 text-slate-200">${t.sell_date} @ ${Number(t.sell_price ?? 0).toFixed(2)} <span class="text-[11px] text-slate-400">(${reasonTxt})</span></td>
