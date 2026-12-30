@@ -876,8 +876,10 @@ function renderWatchlist() {
 
     const renderPills = (list, fmtFn, emptyTxt) => list.length
     ? list.map(s => {
-        const isSkull = calcFragilityScore(s) >= 70;
-        const bdr = isSkull ? "border-rose-500/70 bg-rose-950/40 text-rose-200" : "border-slate-700 bg-slate-900 text-slate-200";
+     const ev = evalForensicRisk(s);
+     const isSkull = ev.level === "BLACKLIST";
+     const bdr = isSkull ? "border-rose-500/70 bg-rose-950/40 text-rose-200" : (ev.level === "CAUTION" ? "border-amber-500/50 bg-amber-950/20 text-amber-100" : "border-slate-700 bg-slate-900 text-slate-200");
+
         return `<button type="button" onclick="selectStockByTicker('${s.ticker}')" class="px-2 py-0.5 rounded hover:bg-slate-800 border ${bdr} text-[11px] font-bold transition">${fmtTicker(s.ticker)} <span class="text-slate-400 font-normal">${fmtFn(s)}</span></button>`;
       }).join("")
     : `<span class="text-[11px] text-slate-500">${emptyTxt}</span>`;
@@ -965,8 +967,8 @@ function renderWatchlist() {
 
         <div class="flex flex-wrap items-center gap-2 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-2">
           <span class="text-[11px] font-extrabold text-white">👉 Stocks Fitting Today's Strategy:</span>
-          ${_activeSetups.filter(s => calcFragilityScore(s) < 70).length
-            ? renderPills(_activeSetups.filter(s => calcFragilityScore(s) < 70), s => pullbackSetups.some(p => p.ticker === s.ticker) ? `(2-Day Dip • RSI2 ${s.technicals?.rsi2})` : `(On Sale • MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "")
+            ${_activeSetups.filter(s => evalForensicRisk(s).level !== "BLACKLIST").length
+            ? renderPills(_activeSetups.filter(s => evalForensicRisk(s).level !== "BLACKLIST"), s => pullbackSetups.some(p => p.ticker === s.ticker) ? `(2-Day Dip • RSI2 ${s.technicals?.rsi2})` : `(On Sale • MoS ${s.valuation?.margin_of_safety_pct ?? "N/A"}%)`, "")
             : `<span class="text-[11px] text-amber-200 font-semibold">None today — keep 100% of trade cash parked below</span>`}
 
         </div>
@@ -1504,66 +1506,52 @@ function evalForensicRisk(s) {
   const saf = s.safety || {};
   const val = s.valuation || {};
 
-  const pe = s.trailing_pe != null ? Number(s.trailing_pe) : (s.forward_pe != null ? Number(s.forward_pe) : null);
-  const evEbitda = s.ev_ebitda != null ? Number(s.ev_ebitda) : null;
-  const mos = val.margin_of_safety_pct != null ? Number(val.margin_of_safety_pct) : null;
-  const oey = val.owner_earn_yield != null ? Number(val.owner_earn_yield) : null;
-  const fScore = saf.piotroski_f != null ? Number(saf.piotroski_f) : null;
-  const montier = saf.montier_c_score != null ? Number(saf.montier_c_score) : 0;
-  const roe = g.roe_pct != null ? Number(g.roe_pct) : null;
-  const shareChg = g.share_chg_pct != null ? Number(g.share_chg_pct) : null;
-  const sbcFcf = g.sbc_fcf_pct != null ? Number(g.sbc_fcf_pct) : null;
-  const iss = g.iss_overall != null ? Number(g.iss_overall) : null;
+  const rawPe = s.trailing_pe ?? s.pe ?? val.trailing_pe ?? val.pe ?? s.forward_pe ?? null;
+  const pe = (rawPe !== null && rawPe !== "" && !isNaN(Number(rawPe))) ? Number(rawPe) : null;
+  const evEbitda = (s.ev_ebitda != null && !isNaN(Number(s.ev_ebitda))) ? Number(s.ev_ebitda) : null;
+  const mos = (val.margin_of_safety_pct != null && !isNaN(Number(val.margin_of_safety_pct))) ? Number(val.margin_of_safety_pct) : null;
+  const oey = (val.owner_earn_yield != null && !isNaN(Number(val.owner_earn_yield))) ? Number(val.owner_earn_yield) : null;
+  const fScore = (saf.piotroski_f != null && !isNaN(Number(saf.piotroski_f))) ? Number(saf.piotroski_f) : null;
+  const montier = (saf.montier_c_score != null && !isNaN(Number(saf.montier_c_score))) ? Number(saf.montier_c_score) : 0;
+  const roe = (g.roe_pct != null && !isNaN(Number(g.roe_pct))) ? Number(g.roe_pct) : null;
+  const shareChg = (g.share_chg_pct != null && !isNaN(Number(g.share_chg_pct))) ? Number(g.share_chg_pct) : null;
+  const sbcFcf = (g.sbc_fcf_pct != null && !isNaN(Number(g.sbc_fcf_pct))) ? Number(g.sbc_fcf_pct) : null;
+  const iss = (g.iss_overall != null && !isNaN(Number(g.iss_overall))) ? Number(g.iss_overall) : null;
 
-  // Proportional N/A-Aware Scoring (tracks earned points vs. available max points)
-  let earned = 0, avail = 0;
+  let pts = 0;
   const reasons = [];
 
-  // 1. Earnings & Cash-Yield Multiple Stretch (35 pts)
-  avail += 25;
-  if (pe === null || pe <= 0 || pe > 100) { earned += 25; reasons.push(pe > 100 ? `P/E ${Math.round(pe)}x` : "Unprofitable / Neg P/E"); }
-  else if (pe > 50) { earned += 16; reasons.push(`High P/E ${Math.round(pe)}x`); }
-  else if (pe > 25) { earned += 8; }
-
-  if (evEbitda !== null || oey !== null) {
-    avail += 10;
-    if ((evEbitda !== null && (evEbitda <= 0 || evEbitda > 40)) || (oey !== null && oey < 1.5)) earned += 10;
-    else if ((evEbitda !== null && evEbitda > 22) || (oey !== null && oey < 3.0)) earned += 5;
+  // 1. Trailing Earnings & Cash-Yield Multiple Stretch (35 pts — skips if P/E is N/A)
+  if (pe !== null) {
+    if (pe <= 0 || pe > 100) { pts += 25; reasons.push(pe > 100 ? `P/E ${Math.round(pe)}x` : "Negative Earnings"); }
+    else if (pe > 55) { pts += 15; reasons.push(`High P/E ${Math.round(pe)}x`); }
+    else if (pe > 32) { pts += 6; }
   }
+  if ((evEbitda !== null && (evEbitda <= 0 || evEbitda > 45)) || (oey !== null && oey < 1.2)) pts += 10;
+  else if ((evEbitda !== null && evEbitda > 28) || (oey !== null && oey < 2.5)) pts += 4;
 
   // 2. Intrinsic Value Disconnect (25 pts)
   if (mos !== null) {
-    avail += 25;
-    if (mos < -60) { earned += 25; reasons.push(`Overvalued (${Math.round(mos)}% MoS)`); }
-    else if (mos < -30) { earned += 16; }
-    else if (mos < 0) { earned += 8; }
+    if (mos < -65) { pts += 25; reasons.push(`Overvalued (${Math.round(mos)}% MoS)`); }
+    else if (mos < -40) { pts += 12; }
+    else if (mos < -15) { pts += 4; }
   }
 
   // 3. Share Dilution & SBC Burn (25 pts)
   if (shareChg !== null) {
-    avail += 13;
-    if (shareChg > 10) { earned += 13; reasons.push(`Heavy Dilution +${shareChg.toFixed(1)}%`); }
-    else if (shareChg > 3) { earned += 7; reasons.push(`Dilution +${shareChg.toFixed(1)}%`); }
+    if (shareChg > 10) { pts += 13; reasons.push(`Heavy Dilution +${shareChg.toFixed(1)}%`); }
+    else if (shareChg > 3) { pts += 6; reasons.push(`Dilution +${shareChg.toFixed(1)}%`); }
   }
   if (sbcFcf !== null) {
-    avail += 12;
-    if (sbcFcf > 30) { earned += 12; reasons.push(`High SBC/FCF ${sbcFcf.toFixed(0)}%`); }
-    else if (sbcFcf > 15) { earned += 6; }
+    if (sbcFcf > 30) { pts += 12; reasons.push(`High SBC/FCF ${sbcFcf.toFixed(0)}%`); }
+    else if (sbcFcf > 15) { pts += 5; }
   }
 
-  // 4. Governance & Return on Capital (15 pts — only counted when not N/A)
-  if (iss !== null) {
-    avail += 8;
-    if (iss >= 8) { earned += 8; reasons.push(`ISS Governance ${iss}/10`); }
-    else if (iss >= 6) { earned += 4; }
-  }
-  if (roe !== null) {
-    avail += 7;
-    if (roe < 8) { earned += 7; }
-    else if (roe < 15) { earned += 3; }
-  }
+  // 4. Governance & Return on Capital (15 pts)
+  if (iss !== null && iss >= 8) { pts += 8; reasons.push(`ISS Governance ${iss}/10`); }
+  if (roe !== null && roe < 8) { pts += 7; }
 
-  const fragScore = avail > 0 ? Math.min(100, Math.max(0, Math.round((earned / avail) * 100))) : 0;
+  const fragScore = Math.min(100, Math.max(0, Math.round(pts)));
 
   // Three-Pillar Convergence Logic
   if (montier >= 4) reasons.unshift(`Montier C-Score ${montier}/6`);
@@ -1572,7 +1560,7 @@ function evalForensicRisk(s) {
   if (fScore !== null && fScore <= 3) reasons.push(`Weak Piotroski ${fScore}/9`);
 
   const redPillars = (montier >= 4 || saf.beneish_flag ? 1 : 0) + (fragScore >= 70 ? 1 : 0);
-  const amberPillars = (montier === 3 ? 1 : 0) + (fragScore >= 55 && fragScore < 70 ? 1 : 0) + (fScore !== null && fScore <= 4 ? 1 : 0);
+  const amberPillars = (montier === 3 ? 1 : 0) + (fragScore >= 55 && fragScore < 70 ? 1 : 0) + (fScore !== null && fScore <= 3 ? 1 : 0);
 
   let level = "SAFE";
   if (redPillars >= 1 || amberPillars >= 2) level = "BLACKLIST";
