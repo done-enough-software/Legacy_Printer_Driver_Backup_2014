@@ -1503,34 +1503,44 @@ function calcFragilityScore(s) {
   const g = s.governance || {};
   const saf = s.safety || {};
   const val = s.valuation || {};
-  const pe = Number(s.pe ?? val.pe ?? 0);
-  const opMargin = Number(saf.operating_margin ?? val.operating_margin ?? s.operating_margin ?? 15);
-  const fcf = Number(saf.free_cash_flow ?? val.free_cash_flow ?? s.free_cash_flow ?? 1);
-  const roe = Number(g.roe_pct ?? saf.roe ?? s.roe ?? 15);
-  const ps = Number(val.price_to_sales ?? s.price_to_sales ?? 2);
+
+  const pe = s.trailing_pe != null ? Number(s.trailing_pe) : (s.forward_pe != null ? Number(s.forward_pe) : null);
+  const evEbitda = s.ev_ebitda != null ? Number(s.ev_ebitda) : null;
+  const mos = val.margin_of_safety_pct != null ? Number(val.margin_of_safety_pct) : null;
+  const oey = val.owner_earn_yield != null ? Number(val.owner_earn_yield) : null;
+  const fScore = saf.piotroski_f != null ? Number(saf.piotroski_f) : null;
+  const roe = g.roe_pct != null ? Number(g.roe_pct) : null;
+  const shareChg = g.share_chg_pct != null ? Number(g.share_chg_pct) : 0;
+  const sbcFcf = g.sbc_fcf_pct != null ? Number(g.sbc_fcf_pct) : 0;
+  const iss = g.iss_overall != null ? Number(g.iss_overall) : 0;
 
   let pts = 0;
-  // 1. Earnings Multiple (35 pts)
-  if (pe <= 0 || pe > 100) pts += 35;
-  else if (pe > 50) pts += 22;
-  else if (pe > 20) pts += 10;
 
-  // 2. Operating Margin Reality (25 pts)
-  if (opMargin < 5) pts += 25;
-  else if (opMargin < 10) pts += 16;
-  else if (opMargin < 20) pts += 8;
+  // 1. Earnings & Cash-Yield Multiple Stretch (35 pts)
+  if (pe === null || pe <= 0 || pe > 100) pts += 25;
+  else if (pe > 50) pts += 16;
+  else if (pe > 25) pts += 8;
 
-  // 3. Free Cash Flow Backing (20 pts)
-  if (fcf < 0) pts += 20;
-  else if (g.cash_conversion != null && Number(g.cash_conversion) < 0.7) pts += 12;
+  if ((evEbitda !== null && (evEbitda <= 0 || evEbitda > 40)) || (oey !== null && oey < 1.5)) pts += 10;
+  else if ((evEbitda !== null && evEbitda > 22) || (oey !== null && oey < 3.0)) pts += 5;
 
-  // 4. Return on Equity (10 pts)
-  if (roe < 8) pts += 10;
-  else if (roe < 15) pts += 5;
+  // 2. Intrinsic Value / Margin of Safety Disconnect (25 pts)
+  if (mos !== null && mos < -60) pts += 25;
+  else if (mos !== null && mos < -30) pts += 16;
+  else if (mos !== null && mos < 0) pts += 8;
 
-  // 5. Price-to-Sales Stretch (10 pts)
-  if (ps > 8) pts += 10;
-  else if (ps > 3) pts += 5;
+  // 3. Forensic Quality & Earnings Integrity (20 pts)
+  if (saf.beneish_flag) pts += 10;
+  if (fScore !== null && fScore <= 4) pts += 10;
+  else if (fScore !== null && fScore <= 6) pts += 5;
+
+  // 4. Governance, Share Dilution & SBC Burn (20 pts)
+  if (shareChg > 10) pts += 8;
+  else if (shareChg > 3) pts += 4;
+  if (sbcFcf > 30) pts += 6;
+  else if (sbcFcf > 15) pts += 3;
+  if (iss >= 8 || (roe !== null && roe < 8)) pts += 6;
+  else if (roe !== null && roe < 15) pts += 3;
 
   return Math.min(100, Math.max(0, Math.round(pts)));
 }
