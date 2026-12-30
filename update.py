@@ -4892,7 +4892,7 @@ def main():
         except Exception as wiki_err:
             print("Wikipedia S&P 500 fallback to cik_map:", wiki_err)
             sp_tickers = [k.strip().upper() for k in (cik_map or {}).keys() if k.strip()]
-        try:
+    try:
         nq_headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
         nq_url = "https://" + "en.wikipedia.org/wiki/List_of_Nasdaq-100_companies"
         nq_req = urllib.request.Request(nq_url, headers=nq_headers)
