@@ -1172,6 +1172,9 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
 
     f_score = 0
     piotroski_checks = []
+    montier_c_score = 0
+    montier_checks = []
+
 
     p1 = net_inc is not None and net_inc > 0
     if p1:
