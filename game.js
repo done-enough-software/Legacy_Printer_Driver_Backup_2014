@@ -889,15 +889,17 @@ function renderWatchlist() {
 
   if (trackedWrap) {
   const _mObj = telemetry?.macro || {};
-  const _parseReg = (obj, fallback = "SIDEWAYS") => {
-    const lbl = String(obj?.market_regime?.regime || obj?.regime || "").toUpperCase();
-    const sc = Number(obj?.market_regime?.score ?? obj?.regime_score ?? 50);
+    const _parseReg = (obj, fallback = "SIDEWAYS") => {
+    const lbl = String(obj?.market_regime?.regime || obj?.regime || obj?.tsx_regime || obj?.label || "").toUpperCase();
+    const sc = Number(obj?.market_regime?.score ?? obj?.regime_score ?? obj?.score ?? 50);
     if (lbl.includes("BEAR") || lbl.includes("STRESS") || sc < 45) return "BEAR";
     if (lbl.includes("BULL") || lbl.includes("EXPANSION") || sc >= 62) return "BULL";
     return lbl.includes("SIDEWAYS") ? "SIDEWAYS" : fallback;
   };
   const _usRegime = _parseReg(_mObj, "SIDEWAYS");
-  const _caRegime = _parseReg(_mObj?.ca_macro || {}, _usRegime);
+  const _caObj = _mObj?.ca_macro || telemetry?.ca_macro || _mObj?.canada || {};
+  const _caRegime = _parseReg(_caObj, "SIDEWAYS");
+
   const _regimeMode = _usRegime;
   const _isBear = _usRegime === "BEAR";
   const _isBull = _usRegime === "BULL";
