@@ -57,13 +57,17 @@ let strategyRegimeOverrides = JSON.parse(localStorage.getItem("telemetry_regime_
 
 function getMacroRegimes() {
   const m = telemetry?.macro || {};
-  const parseReg = (obj, fallback = "SIDEWAYS") => {
+    const parseReg = (obj, fallback = "SIDEWAYS") => {
     const lbl = String(obj?.market_regime?.regime || obj?.regime || obj?.tsx_regime || obj?.label || "").toUpperCase();
+    if (lbl.includes("BEAR") || lbl.includes("STRESS")) return "BEAR";
+    if (lbl.includes("BULL") || lbl.includes("EXPANSION")) return "BULL";
+    if (lbl.includes("SIDEWAYS") || lbl.includes("CHOP") || lbl.includes("NEUTRAL")) return "SIDEWAYS";
     const sc = Number(obj?.market_regime?.score ?? obj?.regime_score ?? obj?.score ?? 50);
-    if (lbl.includes("BEAR") || lbl.includes("STRESS") || sc < 45) return "BEAR";
-    if (lbl.includes("BULL") || lbl.includes("EXPANSION") || sc >= 62) return "BULL";
-    return lbl.includes("SIDEWAYS") ? "SIDEWAYS" : fallback;
+    if (sc <= 35) return "BEAR";
+    if (sc >= 65) return "BULL";
+    return fallback;
   };
+
   const us = window._latestUsRegime || parseReg(m, "SIDEWAYS");
   const caObj = m?.ca_macro || telemetry?.ca_macro || m?.canada || {};
   const ca = window._latestCaRegime || parseReg(caObj, "SIDEWAYS");
@@ -919,13 +923,17 @@ function renderWatchlist() {
 
   if (trackedWrap) {
   const _mObj = telemetry?.macro || {};
-    const _parseReg = (obj, fallback = "SIDEWAYS") => {
-    const lbl = String(obj?.market_regime?.regime || obj?.regime || obj?.tsx_regime || obj?.label || "").toUpperCase();
-    const sc = Number(obj?.market_regime?.score ?? obj?.regime_score ?? obj?.score ?? 50);
-    if (lbl.includes("BEAR") || lbl.includes("STRESS") || sc < 45) return "BEAR";
-    if (lbl.includes("BULL") || lbl.includes("EXPANSION") || sc >= 62) return "BULL";
-    return lbl.includes("SIDEWAYS") ? "SIDEWAYS" : fallback;
-  };
+      const _parseReg = (obj, fallback = "SIDEWAYS") => {
+      const lbl = String(obj?.market_regime?.regime || obj?.regime || obj?.tsx_regime || obj?.label || "").toUpperCase();
+      if (lbl.includes("BEAR") || lbl.includes("STRESS")) return "BEAR";
+      if (lbl.includes("BULL") || lbl.includes("EXPANSION")) return "BULL";
+      if (lbl.includes("SIDEWAYS") || lbl.includes("CHOP") || lbl.includes("NEUTRAL")) return "SIDEWAYS";
+      const sc = Number(obj?.market_regime?.score ?? obj?.regime_score ?? obj?.score ?? 50);
+      if (sc <= 35) return "BEAR";
+      if (sc >= 65) return "BULL";
+      return fallback;
+    };
+
   const _usRegime = _parseReg(_mObj, "SIDEWAYS");
   const _caObj = _mObj?.ca_macro || telemetry?.ca_macro || _mObj?.canada || {};
   const _caRegime = _parseReg(_caObj, "SIDEWAYS");
