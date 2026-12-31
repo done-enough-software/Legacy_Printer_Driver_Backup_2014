@@ -888,12 +888,19 @@ function renderWatchlist() {
 
 
   if (trackedWrap) {
-      const _mObj = telemetry?.macro || {};
-  const _mScore = Number(_mObj?.macro_health?.score ?? 50);
-  const _mLabel = String(_mObj?.macro_health?.regime || _mObj?.regime || "").toUpperCase();
-  const _isBear = _mScore < 40 || _mLabel.includes("BEAR") || _mLabel.includes("STRESS");
-  const _isBull = !_isBear && (_mScore >= 65 || _mLabel.includes("BULL") || _mLabel.includes("EXPANSION"));
-  const _regimeMode = _isBear ? "BEAR" : (_isBull ? "BULL" : "SIDEWAYS");
+  const _mObj = telemetry?.macro || {};
+  const _parseReg = (obj, fallback = "SIDEWAYS") => {
+    const lbl = String(obj?.market_regime?.regime || obj?.regime || "").toUpperCase();
+    const sc = Number(obj?.market_regime?.score ?? obj?.regime_score ?? 50);
+    if (lbl.includes("BEAR") || lbl.includes("STRESS") || sc < 45) return "BEAR";
+    if (lbl.includes("BULL") || lbl.includes("EXPANSION") || sc >= 62) return "BULL";
+    return lbl.includes("SIDEWAYS") ? "SIDEWAYS" : fallback;
+  };
+  const _usRegime = _parseReg(_mObj, "SIDEWAYS");
+  const _caRegime = _parseReg(_mObj?.ca_macro || {}, _usRegime);
+  const _regimeMode = _usRegime;
+  const _isBear = _usRegime === "BEAR";
+  const _isBull = _usRegime === "BULL";
 
   const _us3m = Number(_mObj?.us_3m_yield ?? _mObj?.tbill_3m ?? 4.25);
   const _ca3m = Number(_mObj?.ca_macro?.boc_rate ?? _mObj?.boc_rate ?? 2.75);
@@ -912,28 +919,36 @@ function renderWatchlist() {
     return s.safety?.passed && !c.dilution_risk && s200 > 0 && s50 > s200 && p > s200 && nearSupport && rsi14 >= 38 && rsi14 <= 56;
   }).slice(0, 6);
 
-    const _activeSetups = _regimeMode === "BULL"
-    ? [...maPullbackSetups, ...breakoutSetups].slice(0, 5)
-    : _regimeMode === "BEAR"
-      ? valueSetups.filter(s => Number(s.valuation?.margin_of_safety_pct ?? 0) >= 25).slice(0, 4)
-      : [...pullbackSetups, ...valueSetups].slice(0, 5);
-
-  const _playbook = _regimeMode === "BULL" ? {
-    title: "🟢 BULL MARKET PLAYBOOK — Buy Uptrend Pullbacks & Breakouts",
-    action: "Focus on the 📈 MA Pullback Trend and 🚀 O'Neil CAN SLIM rows below. Keep 10–20% in liquid cash.",
-    standby: "Ignore: Bear cash hoarding",
-    border: "rgba(16,185,129,0.45)", bg: "linear-gradient(135deg, rgba(16,185,129,0.12), rgba(15,23,42,0.85))", accent: "#6ee7b7"
-  } : _regimeMode === "BEAR" ? {
-    title: "🔴 BEAR MARKET PLAYBOOK — Protect Cash in 0–3M T-Bills / ISAs",
-    action: "Avoid buying stock breakouts. Keep 70–90% parked in cash vehicles below; only nibble deep bargains in 💎 Buffett/Munger Value.",
-    standby: "Ignore: CAN SLIM & MA Pullbacks",
-    border: "rgba(244,63,94,0.45)", bg: "linear-gradient(135deg, rgba(244,63,94,0.12), rgba(15,23,42,0.85))", accent: "#fda4af"
-  } : {
-    title: "🟡 SIDEWAYS / CHOPPY PLAYBOOK — Buy Sharp Dips & Stocks on Sale",
-    action: "Don't chase breakouts right now (high trap rate). Focus ONLY on 📉 RSI(2) ≤ 15 Pullback (sharp 2-day dips) and 💎 Buffett/Munger Value (stocks on sale) below, and hold 40–60% in cash.",
-    standby: "Ignore today: 🚀 O'Neil CAN SLIM",
-    border: "rgba(245,158,11,0.45)", bg: "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.85))", accent: "#fcd34d"
+      const _isCaTk = s => String(s?.ticker || "").toUpperCase().endsWith(".TO");
+  const _pickForRegime = (reg, poolFn) => {
+    if (reg === "BULL") return poolFn([...maPullbackSetups, ...breakoutSetups]).slice(0, 4);
+    if (reg === "BEAR") return poolFn(valueSetups.filter(s => Number(s.valuation?.margin_of_safety_pct ?? 0) >= 25)).slice(0, 3);
+    return poolFn([...pullbackSetups, ...valueSetups]).slice(0, 4);
   };
+  const _activeSetups = [
+    ..._pickForRegime(_usRegime, arr => arr.filter(s => !_isCaTk(s))),
+    ..._pickForRegime(_caRegime, arr => arr.filter(s => _isCaTk(s)))
+  ].slice(0, 6);
+
+  const _regIcon = r => r === "BULL" ? "🟢" : (r === "BEAR" ? "🔴" : "🟡");
+  const _regRule = (flag, reg) => reg === "BULL" ? `${flag} Uptrend Pullbacks & Breakouts` : (reg === "BEAR" ? `${flag} Defensive / Deep Value ≥25% MoS Only` : `${flag} Sharp Dips & Range Value`);
+  const _sameReg = _usRegime === _caRegime;
+  const _playbook = {
+    title: _sameReg
+      ? `${_regIcon(_usRegime)} ${_usRegime} MARKET PLAYBOOK (🇺🇸 U.S. & 🇨🇦 CAN)`
+      : `${_regIcon(_usRegime)} 🇺🇸 U.S.: ${_usRegime}  |  ${_regIcon(_caRegime)} 🇨🇦 CAN: ${_caRegime} — SPLIT MARKET PLAYBOOK`,
+    action: _sameReg
+      ? _regRule("Active Rule:", _usRegime)
+      : `${_regRule("🇺🇸 U.S. Stocks:", _usRegime)}  •  ${_regRule("🇨🇦 TSX (.TO):", _caRegime)}`,
+    standby: (_usRegime === "BEAR" && _caRegime === "BEAR")
+      ? "Ignore: CAN SLIM & MA Pullbacks (Keep 70–90% in cash / T-bills)"
+      : (_usRegime === "BEAR" ? "🇺🇸 U.S. Breakouts & MA Pullbacks LOCKED • 🇨🇦 TSX Range/Value Active" : "Ignore: Bear cash hoarding"),
+    border: _usRegime === "BEAR" ? "rgba(244,63,94,0.45)" : (_usRegime === "BULL" ? "rgba(16,185,129,0.45)" : "rgba(245,158,11,0.45)"),
+    bg: _usRegime === "BEAR" ? "linear-gradient(135deg, rgba(244,63,94,0.12), rgba(15,23,42,0.85))" : (_usRegime === "BULL" ? "linear-gradient(135deg, rgba(16,185,129,0.12), rgba(15,23,42,0.85))" : "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.85))"),
+    accent: _usRegime === "BEAR" ? "#fda4af" : (_usRegime === "BULL" ? "#6ee7b7" : "#fcd34d")
+  };
+
+
 
       window._latestMacroRegime = _regimeMode;
       const _simRegimePillsHtml = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
