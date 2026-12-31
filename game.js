@@ -55,18 +55,53 @@ const STRATEGY_REGIME_MAP = {
 
 let strategyRegimeOverrides = JSON.parse(localStorage.getItem("telemetry_regime_overrides_v1") || "{}");
 
-function getCurrentMacroRegime() {
-  const raw = String(window._latestMacroRegime || document.getElementById("macroRegimeBadge")?.textContent || "BULL").toUpperCase();
-  if (raw.includes("BEAR")) return "BEAR";
-  if (raw.includes("SIDEWAYS") || raw.includes("CHOP") || raw.includes("NEUTRAL")) return "SIDEWAYS";
-  return "BULL";
+function getMacroRegimes() {
+  const m = telemetry?.macro || {};
+  const parseReg = (obj, fallback = "SIDEWAYS") => {
+    const lbl = String(obj?.market_regime?.regime || obj?.regime || obj?.tsx_regime || obj?.label || "").toUpperCase();
+    const sc = Number(obj?.market_regime?.score ?? obj?.regime_score ?? obj?.score ?? 50);
+    if (lbl.includes("BEAR") || lbl.includes("STRESS") || sc < 45) return "BEAR";
+    if (lbl.includes("BULL") || lbl.includes("EXPANSION") || sc >= 62) return "BULL";
+    return lbl.includes("SIDEWAYS") ? "SIDEWAYS" : fallback;
+  };
+  const us = window._latestUsRegime || parseReg(m, "SIDEWAYS");
+  const caObj = m?.ca_macro || telemetry?.ca_macro || m?.canada || {};
+  const ca = window._latestCaRegime || parseReg(caObj, "SIDEWAYS");
+  return { us, ca };
 }
 
-function isStrategyRegimeEnabled(simKey) {
+function getCurrentMacroRegime() {
+  return getMacroRegimes().us;
+}
+
+function isStrategyRegimeEnabled(simKey, marketOrTicker = null) {
   if (typeof strategyRegimeOverrides[simKey] === "boolean") return strategyRegimeOverrides[simKey];
   const cfg = STRATEGY_REGIME_MAP[simKey];
   if (!cfg) return true;
-  return cfg.fit.includes(getCurrentMacroRegime());
+  const { us, ca } = getMacroRegimes();
+
+  if (marketOrTicker) {
+    const target = String(marketOrTicker).toUpperCase();
+    const isCa = target === "CA" || target.endsWith(".TO") || target.endsWith(".V");
+    return cfg.fit.includes(isCa ? ca : us);
+  }
+  return cfg.fit.includes(us) || cfg.fit.includes(ca);
+}
+
+function getStrategySplitStatus(simKey) {
+  const cfg = STRATEGY_REGIME_MAP[simKey] || { fit: ["BULL"] };
+  if (typeof strategyRegimeOverrides[simKey] === "boolean") {
+    const on = strategyRegimeOverrides[simKey];
+    return { active: on, usOn: on, caOn: on, badge: on ? "ENABLED (MANUAL)" : "DISABLED (MANUAL)", split: false };
+  }
+  const { us, ca } = getMacroRegimes();
+  const usOn = cfg.fit.includes(us);
+  const caOn = cfg.fit.includes(ca);
+
+  if (usOn && caOn) return { active: true, usOn: true, caOn: true, badge: "ENABLED", split: false };
+  if (caOn && !usOn) return { active: true, usOn: false, caOn: true, badge: "ENABLED (🇨🇦 TSX ONLY)", split: true };
+  if (usOn && !caOn) return { active: true, usOn: true, caOn: false, badge: "ENABLED (🇺🇸 U.S. ONLY)", split: true };
+  return { active: false, usOn: false, caOn: false, badge: "DISABLED", split: false };
 }
 
 window._toggleStrategyRegime = function(simKey, rerenderFnName) {
@@ -94,7 +129,7 @@ function getRegimeMatchedBadgesForTicker(ticker) {
   const hits = [];
   const data = (typeof telemetry !== "undefined" ? telemetry : {});
   for (const [sKey, dKey, label] of bots) {
-    if (!isStrategyRegimeEnabled(sKey)) continue;
+    if (!isStrategyRegimeEnabled(sKey, tk)) continue;
     const open = data[dKey]?.open_positions || [];
     if (open.some(p => String(p.ticker || "").toUpperCase() === tk)) {
       hits.push(label);
@@ -103,9 +138,6 @@ function getRegimeMatchedBadgesForTicker(ticker) {
   return hits;
 }
 
-
-
-
 let panelCollapsed = { ...DEFAULT_COLLAPSE, ...JSON.parse(localStorage.getItem("telemetry_collapse_v1") || "{}") };
 
 function togglePanelSection(key, rerenderFn) {
@@ -113,8 +145,6 @@ function togglePanelSection(key, rerenderFn) {
   localStorage.setItem("telemetry_collapse_v1", JSON.stringify(panelCollapsed));
   if (typeof rerenderFn === "function") rerenderFn();
 }
-
-
 
 function syncOneSignalTrackedTags() {
   if (!window.OneSignalDeferred) return;
@@ -951,20 +981,21 @@ function renderWatchlist() {
   };
 
 
-
-      window._latestMacroRegime = _regimeMode;
+      window._latestMacroRegime = _usRegime;
+      window._latestUsRegime = _usRegime;
+      window._latestCaRegime = _caRegime;
+      
       const _simRegimePillsHtml = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
-      const en = isStrategyRegimeEnabled(sKey);
-      const st = en
-        ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;"
-        : "background:#0f172a;color:#94a3b8;border:1px solid #334155;text-decoration:line-through;";
-      return `<button type="button" style="${st}" onclick="window._toggleStrategyRegime('${sKey}', 'renderWatchlist')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
-    }).join("");
+        const stObj = getStrategySplitStatus(sKey);
+        const st = stObj.split
+          ? "background:#451a03;color:#fcd34d;border:1px solid #f59e0b;"
+          : stObj.active
+            ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;"
+            : "background:#0f172a;color:#94a3b8;border:1px solid #334155;text-decoration:line-through;";
+        return `<button type="button" style="${st}" onclick="window._toggleStrategyRegime('${sKey}', 'renderWatchlist')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition">${cfg.label}: ${stObj.badge}</button>`;
+      }).join("");
 
-    const isTrackedHidden = Boolean(panelCollapsed.tracked);
-    trackedWrap.innerHTML = `
    
-
     <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-3 shadow-lg">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
         <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">Live Universe Scans <span class="text-slate-500 font-semibold">(${mergedUniverse.length} Audited Stocks)</span></div>
@@ -977,7 +1008,8 @@ function renderWatchlist() {
           <span class="px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 font-bold">${_playbook.standby}</span>
         </div>
                   <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-2">
-            <span class="text-[11px] font-extrabold text-white mr-1">Simulator Sync (${_regimeMode}):</span>
+                  <span class="text-[11px] font-extrabold text-white mr-1">Simulator Sync (${_sameReg ? _usRegime : `🇺🇸 ${_usRegime} / 🇨🇦 ${_caRegime}`}):</span>
+
             ${_simRegimePillsHtml}
           </div>
 
@@ -3502,14 +3534,20 @@ function buildCollapsibleSimShell({ key, title, accentClass, openCount, maxSlots
   const isHidden = Boolean(panelCollapsed[key]);
   const pnlColor = pnl >= 0 ? "text-emerald-400" : "text-rose-400";
   const countBadgeClass = openCount > 0 ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" : "bg-slate-900 text-slate-300 border-slate-700";
-  const regEnabled = isStrategyRegimeEnabled(key);
-    const regStyle = regEnabled ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;" : "background:#0f172a;color:#94a3b8;border:1px solid #334155;";
+    const stObj = getStrategySplitStatus(key);
+  const regEnabled = stObj.active;
+  const regStyle = stObj.split
+    ? "background:#451a03;color:#fcd34d;border:1px solid #f59e0b;"
+    : regEnabled
+      ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;"
+      : "background:#0f172a;color:#94a3b8;border:1px solid #334155;";
+
   return `
     <div class="mt-4 pt-3.5 border-t border-slate-800 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-extrabold uppercase tracking-wider ${accentClass}">${title}</span>
         <div class="flex items-center gap-2 ml-auto">
-          <button type="button" style="${regStyle}" onclick="window._toggleStrategyRegime('${key}', '${rerenderFnName}')" title="Auto-toggles based on ${getCurrentMacroRegime()} outlook (click to override)" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Scan/Journal: ${regEnabled ? "ENABLED" : "DISABLED"}</button>
+          <button type="button" style="${regStyle}" onclick="window._toggleStrategyRegime('${key}', '${rerenderFnName}')" title="Auto-toggles based on ${getCurrentMacroRegime()} outlook (click to override)" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Scan/Journal: ${stObj.badge}</button>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border border-slate-800 bg-slate-950 ${pnlColor}">${pnlPct >= 0 ? "+" : ""}${pnlPct}%</span>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${countBadgeClass}">${openCount}/${maxSlots} Open</span>
           <button type="button" onclick="togglePanelSection('${key}', ${rerenderFnName})" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition">${isHidden ? "Show" : "Hide"}</button>
@@ -3604,18 +3642,22 @@ function renderLivermoreAndHeader() {
     const _isBull = /BULL|UPTREND|RISK-ON/i.test(_regimeLabel);
     const _isBear = /BEAR|CRASH|RISK-OFF|DEFENSIVE/i.test(_regimeLabel);
     const _regimeMode = _isBull ? "BULL UPTREND" : (_isBear ? "BEAR DEFENSIVE" : "SIDEWAYS GRIND");
-    window._latestMacroRegime = _isBull ? "BULL" : (_isBear ? "BEAR" : "SIDEWAYS");
-      const _jSimPills = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
-      const en = isStrategyRegimeEnabled(sKey);
-      const st = en ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;" : "background:#0f172a;color:#94a3b8;border:1px solid #334155;text-decoration:line-through;";
-      return `<button type="button" style="${st}" onclick="window._toggleStrategyRegime('${sKey}', 'renderLivermoreAndHeader')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold transition">${cfg.label}: ${en ? "ENABLED" : "DISABLED"}</button>`;
-    }).join("");
-
-
+      const { us: _usReg, ca: _caReg } = getMacroRegimes();
+  window._latestMacroRegime = _usReg;
+  const _jSimPills = Object.entries(STRATEGY_REGIME_MAP).map(([sKey, cfg]) => {
+    const stObj = getStrategySplitStatus(sKey);
+    const st = stObj.split
+      ? "background:#451a03;color:#fcd34d;border:1px solid #f59e0b;"
+      : stObj.active
+        ? "background:#064e3b;color:#6ee7b7;border:1px solid #10b981;"
+        : "background:#0f172a;color:#94a3b8;border:1px solid #334155;text-decoration:line-through;";
+    return `<button type="button" style="${st}" onclick="window._toggleStrategyRegime('${sKey}', 'renderLivermoreAndHeader')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold transition">${cfg.label}: ${stObj.badge}</button>`;
+  }).join("");
+    
     _jBox.innerHTML = _jList.length ? `
       <div class="mb-5 bg-slate-950/90 border border-indigo-500/40 rounded-xl p-3.5 space-y-2 shadow-lg">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal • Regime: <span class="text-amber-300">${_regimeMode}</span> (${_jList.length} Open)</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">📒 Active Trade Journal • Regime: <span class="text-amber-300">${_usReg === _caReg ? _usReg : `🇺🇸 ${_usReg} / 🇨🇦 ${_caReg}`}</span> (${_jList.length} Open)</div>
           <div class="text-[10px] text-slate-400">Matches each stock's active strategy (Buffett Value, Wheel/CC, 50-SMA Trend) + DTE &amp; lot coverage</div>
         </div>
         <div class="flex flex-wrap items-center gap-1 bg-slate-900/70 border border-slate-800/80 rounded-lg px-2 py-1.5">
