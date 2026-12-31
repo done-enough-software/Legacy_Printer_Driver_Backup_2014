@@ -1721,7 +1721,7 @@ function buildFragilityGaugeHtml(s) {
             <circle cx="0" cy="0" r="6" fill="#f8fafc"/>
           </g>
           <text x="16" y="119" fill="#34d399" font-size="10" font-weight="800">0 SAFE</text>
-          <text x="103" y="119" fill="#fbbf24" font-size="10" font-weight="800">50</text>
+          <text x="110" y="121" text-anchor="middle" fill="${zoneColor}" font-size="13" font-weight="900">${fScore}</text>
           <text x="164" y="119" fill="#fb7185" font-size="10" font-weight="800">100 HYPE</text>
         </svg>
         ${ev.reasons.length ? `<div class="text-[10px] text-center text-slate-400 mt-1">Triggers: <span class="text-slate-200 font-semibold">${ev.reasons.join(" • ")}</span></div>` : ""}
