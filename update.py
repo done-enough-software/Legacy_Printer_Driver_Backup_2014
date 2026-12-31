@@ -1957,19 +1957,22 @@ def analyze_ticker(ticker: str, regime: str, us_10y: float = 4.25, bench_map: di
 
 def _send_push(app_id: str, rest_key: str, headings: str, body: str, filters: list):
     try:
-        requests.post(
+        auth_hdr = f"Key {rest_key}" if rest_key.startswith("os_v2_") else f"Basic {rest_key}"
+        r = requests.post(
             "https://" + "api." + "onesignal.com" + "/notifications",
             json={
                 "app_id": app_id,
+                "target_channel": "push",
                 "filters": filters,
                 "headings": {"en": headings},
                 "contents": {"en": body},
             },
-            headers={"Authorization": f"Key {rest_key}", "Content-Type": "application/json"},
+            headers={"Authorization": auth_hdr, "Content-Type": "application/json"},
             timeout=10,
         )
-    except Exception:
-        pass
+        print(f"OneSignal [{r.status_code}]: {r.text[:200]}")
+    except Exception as e:
+        print("OneSignal push error:", e)
 
 
 def evaluate_and_send_alerts(prev_data: dict, new_data: dict):
