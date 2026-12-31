@@ -995,6 +995,8 @@ function renderWatchlist() {
         return `<button type="button" style="${st}" onclick="window._toggleStrategyRegime('${sKey}', 'renderWatchlist')" title="Best in ${cfg.fit.join("/")} • Click to toggle" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition">${cfg.label}: ${stObj.badge}</button>`;
       }).join("");
 
+  const isTrackedHidden = Boolean(panelCollapsed.tracked);
+  trackedWrap.innerHTML = `
    
     <div class="mb-5 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-3 shadow-lg">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
