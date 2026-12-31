@@ -2418,6 +2418,25 @@ def is_regular_market_open() -> tuple[bool, str]:
         return False, f"After-Hours ({now_et.strftime('%H:%M ET')})"
     return True, now_et.strftime("%Y-%m-%d %H:%M ET")
 
+STRATEGY_FIT_MAP = {
+    "livermore_sim": ["BULL"],
+    "livermore_short_sim": ["BEAR"],
+    "minervini_sim": ["BULL"],
+    "chanos_sim": ["BEAR"],
+    "connors_sim": ["SIDEWAYS", "BULL"],
+    "cramer_sim": ["SIDEWAYS", "BEAR"],
+    "raschke_sim": ["BULL", "SIDEWAYS"],
+    "tudor_sim": ["BULL", "BEAR"],
+    "greenblatt_sim": ["SIDEWAYS", "BULL"],
+    "weinstein_sim": ["BULL"],
+}
+
+def is_ticker_regime_allowed(sim_key: str, ticker: str, macro: dict) -> bool:
+    fit = STRATEGY_FIT_MAP.get(sim_key, ["BULL"])
+    is_ca = str(ticker or "").upper().endswith((".TO", ".V", ".CN", ".NE"))
+    reg = str((macro.get("canada") or {}).get("regime") if is_ca else macro.get("regime") or "SIDEWAYS").upper()
+    return reg in fit
+
 
 def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map: dict, macro: dict) -> dict:
     market_open, market_status = is_regular_market_open()
@@ -2611,7 +2630,7 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
     total_equity_cad = round(cash_cad + open_market_val, 2)
 
     max_slots = 5
-    if regime == "BULL" and len(open_pos) < max_slots and cash_cad >= 1200.0:
+    if len(open_pos) < max_slots and cash_cad >= 1200.0:
         buy_pairs = sorted(
             [p for p in livermore_data.get("pairs", []) if "BUY" in str(p.get("signal", ""))],
             key=lambda x: float(x.get("activity_score", 0)),
@@ -2622,8 +2641,11 @@ def run_livermore_thorp_sim(prev_data: dict, livermore_data: dict, analyzed_map:
                 break
             pick_tk = p["leader"]
             sis_tk = p.get("sister", "")
+            if not is_ticker_regime_allowed("livermore_sim", pick_tk, macro):
+                continue
             if pick_tk in held_tickers or pick_tk == "CHTR" or sis_tk in ("LBRDK", "LBRDA"):
                 continue
+
             stk = analyzed_map.get(pick_tk)
             sis_stk = analyzed_map.get(sis_tk)
             if not stk or not sis_stk:
@@ -2900,7 +2922,7 @@ def run_livermore_short_sim(prev_data: dict, livermore_data: dict, analyzed_map:
     total_equity_cad = calc_short_equity(cash_cad, open_pos)
 
     max_slots = 5
-    if regime != "BULL" and len(open_pos) < max_slots and cash_cad >= 1200.0:
+    if len(open_pos) < max_slots and cash_cad >= 1200.0:
         avoid_pairs = sorted(
             [p for p in livermore_data.get("pairs", []) if "AVOID" in str(p.get("signal", ""))],
             key=lambda x: float(x.get("activity_score", 0)),
@@ -2910,8 +2932,11 @@ def run_livermore_short_sim(prev_data: dict, livermore_data: dict, analyzed_map:
                 break
             pick_tk = p["leader"]
             sis_tk = p.get("sister", "")
+            if not is_ticker_regime_allowed("livermore_short_sim", pick_tk, macro):
+                continue
             if pick_tk in held_tickers:
                 continue
+
             stk = analyzed_map.get(pick_tk)
             sis_stk = analyzed_map.get(sis_tk)
             if not stk or not sis_stk:
@@ -3145,7 +3170,7 @@ def run_minervini_sepa_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> 
     total_equity_cad = round(cash_cad + open_market_val, 2)
 
     max_slots = 5
-    if regime != "BEAR" and len(open_pos) < max_slots and cash_cad >= 1500.0:
+    if len(open_pos) < max_slots and cash_cad >= 1500.0:
         spy_stk = analyzed_map.get("SPY")
         xiu_stk = analyzed_map.get("XIU.TO")
         spy_20d = ((spy_stk["ohlcv"][-1]["c"] / spy_stk["ohlcv"][-21]["c"]) - 1.0) if (spy_stk and len(spy_stk.get("ohlcv", [])) >= 21) else 0.0
@@ -3153,8 +3178,11 @@ def run_minervini_sepa_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> 
 
         sepa_candidates = []
         for tk, stk in analyzed_map.items():
+            if not is_ticker_regime_allowed("minervini_sim", tk, macro):
+                continue
             if tk in held_tickers or not stk:
                 continue
+
             saf = stk.get("safety") or {}
             val = stk.get("valuation") or {}
             tech = stk.get("technicals") or {}
@@ -3400,8 +3428,11 @@ def run_chanos_short_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> di
     if len(open_pos) < max_slots and cash_cad >= 1200.0:
         chanos_candidates = []
         for tk, stk in analyzed_map.items():
+            if not is_ticker_regime_allowed("chanos_sim", tk, macro):
+                continue
             if tk in held_tickers or not stk:
                 continue
+
             val = stk.get("valuation") or {}
             tech = stk.get("technicals") or {}
             px = float(stk.get("price") or 0)
@@ -3601,8 +3632,11 @@ def run_connors_rsi2_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> di
     if len(open_pos) < max_slots and cash_cad >= 1500.0:
         pullback_candidates = []
         for tk, stk in analyzed_map.items():
+            if not is_ticker_regime_allowed("connors_sim", tk, macro):
+                continue
             if tk in held_tickers or not stk:
                 continue
+
             saf = stk.get("safety") or {}
             tech = stk.get("technicals") or {}
             px = float(stk.get("price") or 0)
@@ -3908,8 +3942,11 @@ def run_inverse_cramer_sim(prev_data: dict, analyzed_map: dict, macro: dict) -> 
         if len(open_pos) >= max_slots or cash_cad < 1500.0:
             break
         tk = sig["ticker"]
+        if not is_ticker_regime_allowed("cramer_sim", tk, macro):
+            continue
         if tk in held_tickers:
             continue
+
         stk = analyzed_map.get(tk)
         if not stk:
             continue
@@ -4091,8 +4128,11 @@ def _run_standard_long_sim(
         if len(open_pos) >= max_slots or cash_cad < 1500.0:
             break
         tk = c["ticker"]
+        if not is_ticker_regime_allowed(sim_key, tk, macro):
+            continue
         if tk in held:
             continue
+
         stk = analyzed_map.get(tk)
         if not stk:
             continue
